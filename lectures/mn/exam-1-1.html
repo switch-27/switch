@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنك أسئلة محاضرة الدورة الشهرية (Menstrual Cycle)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+    }
+    body.standalone {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 24px;
+      background: #f8fafc;
+    }
+    body.standalone .lecture-wrapper {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lec-section-banner {
+      background: #0F3D5E;
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .lec-section-banner:first-child { margin-top: 4px; }
+    .quiz-score-bar {
+      background: #F0F7FA;
+      border: 1.5px solid #cbd5e1;
+      border-right: 5px solid #16697A;
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 8px;
+      z-index: 10;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .quiz-score-text {
+      font-weight: 700;
+      color: #0F3D5E;
+      font-size: 1.05rem;
+    }
+    .quiz-reset-btn {
+      background: #0F3D5E;
+      color: #ffffff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .quiz-reset-btn:hover { background: #16697A; }
+    .quiz-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s;
+    }
+    .quiz-card.answered-correct { border-color: #10B981; }
+    .quiz-card.answered-wrong { border-color: #EF4444; }
+    .quiz-q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .quiz-q-num {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0F3D5E;
+    }
+    .quiz-q-tag {
+      background: #F0F7FA;
+      color: #16697A;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 20px;
+      border: 1px solid #bae6fd;
+    }
+    .quiz-q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+    .quiz-q-text[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .quiz-options[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+    .quiz-option {
+      background: #F8FAFC;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: #1e293b;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .quiz-option:hover:not(.disabled) {
+      background: #F0F7FA;
+      border-color: #16697A;
+    }
+    .quiz-option.disabled {
+      cursor: default;
+    }
+    .opt-letter {
+      background: #ffffff;
+      color: #0F3D5E;
+      border: 1.5px solid #0F3D5E;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .quiz-option.correct {
+      background: #ECFDF5;
+      border-color: #10B981;
+      color: #065F46;
+    }
+    .quiz-option.correct .opt-letter {
+      background: #10B981;
+      border-color: #10B981;
+      color: #ffffff;
+    }
+    .quiz-option.wrong {
+      background: #FEF2F2;
+      border-color: #EF4444;
+      color: #991B1B;
+    }
+    .quiz-option.wrong .opt-letter {
+      background: #EF4444;
+      border-color: #EF4444;
+      color: #ffffff;
+    }
+    .quiz-rationale {
+      display: none;
+      background: #FEF9E7;
+      border: 1.5px solid #F59E0B;
+      border-right: 5px solid #B45309;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 14px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .quiz-rationale.show {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <div class="lec-section-banner">
+      <span>بنك أسئلة محاضرة الدورة الشهرية (Menstrual Cycle) — 70 سؤالاً</span>
+      <span style="font-size: 0.9rem; font-weight: 600; opacity: 0.9;">تمريض النساء والتوليد (OGN 301)</span>
+    </div>
+
+    <div class="quiz-score-bar">
+      <div class="quiz-score-text">النتيجة الحالية: <span id="score-val">0</span> من <span id="total-val">0</span></div>
+      <button class="quiz-reset-btn" onclick="resetQuiz()">إعادة الاختبار ↺</button>
+    </div>
+
+    <div id="quiz-container" style="display: flex; flex-direction: column; gap: 14px;"></div>
+
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        section: "أولاً | مراحل البلوغ، سن اليأس، وطول الدورة الشهرية (الأسئلة 1 - 8)",
+        q: "The menstrual cycle begins at:",
+        opts: ["Menarche", "Menopause", "Fertilization", "Ovulation"],
+        ans: 0,
+        rat: "تبدأ الدورات الشهرية في حياة الأنثى عند أول طمث يحدث عند البلوغ ويُسمى طبياً Menarche وتستمر حتى Menopause."
+      },
+      {
+        q: "The average age of menarche is:",
+        opts: ["8 years", "10 years", "12-13 years", "16 years"],
+        ans: 2,
+        rat: "المتوسط الطبيعي لبدء الطمث (Average age of menarche) هو من 12 إلى 13 سنة."
+      },
+      {
+        q: "The normal age range for menarche is:",
+        opts: ["5-10 years", "8-16 years", "12-18 years", "15-20 years"],
+        ans: 1,
+        rat: "المدى العمري الطبيعي لحدوث أول دورة شهرية (Normal range) يتراوح ما بين 8 و 16 سنة."
+      },
+      {
+        q: "The average length of the menstrual cycle is:",
+        opts: ["21 days", "25 days", "28 days", "35 days"],
+        ans: 2,
+        rat: "طبقاً للمحاضرة، المتوسط القياسي لطول الدورة الشهرية (Median / Average length) هو 28 يوماً."
+      },
+      {
+        q: "The normal cycle length range is:",
+        opts: ["10-15 days", "18-25 days", "21-35 days", "35-45 days"],
+        ans: 2,
+        rat: "المدى الطبيعي لتكرار الدورة الشهرية (Normal cycle length) يتراوح بين 21 و 35 يوماً."
+      },
+      {
+        q: "The cessation of menstrual cycle is called:",
+        opts: ["Menarche", "Menopause", "Fertilization", "Ovulation"],
+        ans: 1,
+        rat: "التوقف الدائم للدورة الشهرية وانتهاء سنوات الخصوبة يُعرف بسن انقطاع الطمث (Menopause)."
+      },
+      {
+        q: "The average age of menopause is:",
+        opts: ["35 years", "42 years", "52 years", "60 years"],
+        ans: 2,
+        rat: "تذكر المحاضرة أن سن اليأس يحدث غالباً بين 45-55 سنة، بمتوسط عمري يبلغ نحو 51-52 سنة."
+      },
+      {
+        q: "Menopause before age 45 is considered:",
+        opts: ["Normal", "Late menopause", "Premature", "Secondary"],
+        ans: 2,
+        rat: "انقطاع الطمث قبل سن 45 سنة (أو قبل سن 40 كفشل مبيضي مبكر) يُصنف كانقطاع مبكر (Premature / Early menopause)."
+      },
+      {
+        section: "ثانياً | التحكم الهرموني ودورة المبيض (الأسئلة 9 - 19)",
+        q: "The hormone released from the hypothalamus is:",
+        opts: ["LH", "FSH", "GnRH", "Estrogen"],
+        ans: 2,
+        rat: "يفرز تحت المهاد (Hypothalamus) هرمون GnRH (ويُعرف أيضاً باسم LHRH) في نبضات منتظمة بعد البلوغ."
+      },
+      {
+        q: "GnRH acts on the:",
+        opts: ["Thyroid gland", "Pituitary gland", "Ovary", "Uterus"],
+        ans: 1,
+        rat: "يعمل GnRH على الفص الأمامي للغدة النخامية (Anterior pituitary gland) لتحفيزها على إفراز الهرمونات المنشطة للمناسل."
+      },
+      {
+        q: "The anterior pituitary secretes:",
+        opts: ["FSH and LH", "Estrogen and progesterone", "hCG and oxytocin", "Insulin and glucagon"],
+        ans: 0,
+        rat: "تستجيب Anterior pituitary لـ GnRH بإفراز هرموني FSH و LH إلى مجرى الدم."
+      },
+      {
+        q: "The ovarian hormones are:",
+        opts: ["Estrogen and progesterone", "LH and FSH", "Prolactin and oxytocin", "GnRH and TRH"],
+        ans: 0,
+        rat: "يفرز المبيض (Ovary) الهرمونين الاستيرويديين الرئيسيين Estrogen و Progesterone إلى جانب Inhibin و Relaxin."
+      },
+      {
+        q: "FSH mainly stimulates:",
+        opts: ["Ovulation", "Maturation of follicles", "Formation of corpus luteum", "Milk secretion"],
+        ans: 1,
+        rat: "الوظيفة الأساسية لهرمون FSH هي تحفيز نمو ونضج 15-20 حويصلة مبيضية (Ovarian follicles) حتى تصل واحدة إلى مرحلة Graafian follicle."
+      },
+      {
+        q: "LH mainly causes:",
+        opts: ["Follicle maturation", "Ovulation", "Menstruation", "Implantation"],
+        ans: 1,
+        rat: "تؤدي القفزة المفاجئة لهرمون LH إلى انفجار الحويصلة الناضجة وإطلاق البويضة، أي حدوث التبويض (Ovulation)."
+      },
+      {
+        q: "The LH surge occurs around:",
+        opts: ["Day 5", "Day 10", "Day 13-14", "Day 20"],
+        ans: 2,
+        rat: "طبقاً للمخطط البياني في الكتاب النظري، يبلغ LH surge ذروته حول اليوم 13-14 ليُحدث التبويض في اليوم 14."
+      },
+      {
+        q: "The follicular phase lasts from:",
+        opts: ["Day 1-5", "Day 1-13", "Day 14-28", "Day 10-20"],
+        ans: 1,
+        rat: "تمتد المرحلة الحويصلية (Follicular phase) من اليوم الأول للطمث وحتى ما قبل التبويض مباشرة (الأيام 1-13 أو 1-14)."
+      },
+      {
+        q: "Ovulation usually occurs on:",
+        opts: ["Day 7", "Day 10", "Day 14", "Day 28"],
+        ans: 2,
+        rat: "في الدورة القياسية ذات الـ 28 يوماً، يحدث التبويض (Ovulation) في منتصف الدورة في اليوم 14."
+      },
+      {
+        q: "The luteal phase lasts from:",
+        opts: ["Day 1-10", "Day 10-15", "Day 15-28", "Day 1-5"],
+        ans: 2,
+        rat: "تبدأ Luteal phase بعد التبويض مباشرة وتمتد 14 يوماً ثابتة، أي من اليوم 15 إلى اليوم 28 (كما ورد صراحة في أسئلة الكتاب)."
+      },
+      {
+        q: "The ovarian cycle consists of:",
+        opts: ["Two phases", "Three phases", "Four phases", "Five phases"],
+        ans: 0,
+        rat: "تنقسم دورة المبيض (Ovarian cycle) إلى مرحلتين رئيسيتين تفصلهما لحظة التبويض: Follicular phase و Luteal phase."
+      },
+      {
+        section: "ثالثاً | دورة الرحم، الجسم الأصفر، والهرمونات (الأسئلة 20 - 45)",
+        q: "The uterine cycle consists of:",
+        opts: ["Menstrual, proliferative, and secretory phases", "Follicular, ovulatory, and luteal phases", "Estrogen and progesterone phases", "None of the above"],
+        ans: 0,
+        rat: "تنقسم دورة بطانة الرحم (Uterine / Endometrial cycle) إلى ثلاث مراحل متتابعة: الحيض (Menstrual)، التكاثر (Proliferative)، والإفراز (Secretory)."
+      },
+      {
+        q: "The first phase of the uterine cycle is:",
+        opts: ["Proliferative", "Secretory", "Menstrual", "Ovulatory"],
+        ans: 2,
+        rat: "تبدأ الدورة الشهرية باليوم الأول لنزول الدم، لذا فإن المرحلة الأولى هي Menstrual phase."
+      },
+      {
+        q: "Menstruation occurs due to:",
+        opts: ["Decrease in estrogen and progesterone", "Increase in LH", "Decrease in FSH", "Increase in prolactin"],
+        ans: 0,
+        rat: "عند عدم حدوث حمل، يضمر الجسم الأصفر فينخفض مستويا Estrogen و Progesterone بشدة، مما يسبب انقباض الشرايين الحلزونية وتساقط الطبقة الوظيفية لبطانة الرحم (Stratum functionalis)."
+      },
+      {
+        q: "Average duration of menstruation is:",
+        opts: ["1 day", "2-7 days", "10 days", "14 days"],
+        ans: 1,
+        rat: "تستمر فترة نزول دم الحيض (Duration of menstrual flow) في المتوسط من 2 إلى 7 أيام."
+      },
+      {
+        q: "Average blood loss during menstruation is:",
+        opts: ["20-30 ml", "50-80 ml", "100 ml", "150 ml"],
+        ans: 1,
+        rat: "كمية الدم المفقودة طبيعياً أثناء الطمث تتراوح في المتوسط بين 50 و 80 مل، وأكثر من 80 مل يُعد نزيفاً غزيراً (Menorrhagia)."
+      },
+      {
+        q: "The color of menstrual blood is:",
+        opts: ["Bright red", "Dark red", "Brown", "Pink"],
+        ans: 1,
+        rat: "يتميز دم الحيض بلونه الأحمر الداكن (Dark red) وعدم تجلطه لاحتوائه على إنزيم Plasmin المحلل للفيبرين."
+      },
+      {
+        q: "The corpus luteum secretes:",
+        opts: ["Estrogen and progesterone", "FSH and LH", "Prolactin", "Oxytocin"],
+        ans: 0,
+        rat: "يعمل الجسم الأصفر (Corpus luteum) كمصنع مؤقت يفرز كميات كبيرة من Progesterone وكمية من Estrogen بالإضافة إلى Relaxin و Inhibin."
+      },
+      {
+        q: "If fertilization does not occur, corpus luteum becomes:",
+        opts: ["Placenta", "Corpus albicans", "Ovary", "Follicle"],
+        ans: 1,
+        rat: "إذا لم يحدث إخصاب وانغراس، يتحلل Corpus luteum خلال نحو أسبوعين ويتحول إلى ندبة بيضاء غير نشطة هرمونياً تسمى Corpus albicans."
+      },
+      {
+        q: "If fertilization occurs, corpus luteum:",
+        opts: ["Degenerates", "Continues to secrete hormones", "Stops functioning", "Disappears"],
+        ans: 1,
+        rat: "عند حدوث الحمل، تفرز الخلايا المغذية (Trophoblastic cells) هرمون hCG الذي يحافظ على Corpus luteum ليستمر في إفراز Estrogen و Progesterone لدعم الحمل."
+      },
+      {
+        q: "The ovarian hormone that builds the endometrium is:",
+        opts: ["Estrogen", "Progesterone", "FSH", "LH"],
+        ans: 0,
+        rat: "هرمون Estrogen هو المسؤول عن إعادة بناء وتكثيف بطانة الرحم (Proliferative phase) بعد انتهاء الطمث."
+      },
+      {
+        q: "The hormone that maintains the endometrium for pregnancy is:",
+        opts: ["FSH", "LH", "Estrogen", "Progesterone"],
+        ans: 3,
+        rat: "يحافظ Progesterone على بطانة الرحم ويجعلها غنية بالغدد والأوعية الدموية لاستقبال الجنين وتثبيت الحمل."
+      },
+      {
+        q: "The hormone responsible for positive feedback before ovulation is:",
+        opts: ["FSH", "LH", "Estrogen", "Progesterone"],
+        ans: 2,
+        rat: "ارتفاع Estrogen إلى مستوى حرج ومستمر قبل التبويض يتحول إلى تغذية راجعة إيجابية (Positive feedback) على النخامية لتحفيز LH surge."
+      },
+      {
+        q: "Low estrogen levels stimulate secretion of:",
+        opts: ["GnRH", "FSH only", "LH only", "Prolactin"],
+        ans: 0,
+        rat: "في بداية الدورة، انخفاض Estrogen و Progesterone يزيل التثبيط عن Hypothalamus فيحفزه لإفراز GnRH وبدء دورة جديدة."
+      },
+      {
+        q: "High estrogen levels inhibit secretion of:",
+        opts: ["FSH and LH", "GnRH", "Oxytocin", "hCG"],
+        ans: 0,
+        rat: "خلال معظم مراحل الدورة، يمارس ارتفاع Estrogen تغذية راجعة سلبية (Negative feedback) تثبط إفراز FSH و LH (باستثناء لحظة ذروة ما قبل التبويض)."
+      },
+      {
+        q: "Prolactin mainly prevents:",
+        opts: ["Ovulation after fertilization", "Menstruation", "Follicular growth", "Estrogen secretion"],
+        ans: 0,
+        rat: "يثبط هرمون Prolactin إفراز GnRH وبالتالي يمنع حدوث تبويض جديد أثناء الحمل والرضاعة (Lactational amenorrhea)."
+      },
+      {
+        q: "Ovulation is triggered by:",
+        opts: ["FSH", "LH surge", "Progesterone rise", "Estrogen fall"],
+        ans: 1,
+        rat: "الطفرة الحادة في هرمون LH surge هي المحفز المباشر لتمزق جدار Graafian follicle وخروج البويضة."
+      },
+      {
+        q: "Ovulation involves the release of:",
+        opts: ["Graafian follicle", "Mature ovum", "Corpus luteum", "Corpus albicans"],
+        ans: 1,
+        rat: "التبويض (Ovulation) هو عملية تحرر البويضة الناضجة (Mature ovum) من المبيض نحو قناة فالوب."
+      },
+      {
+        q: "Fertilization usually occurs in:",
+        opts: ["Ovary", "Ampulla of fallopian tube", "Cervix", "Uterus"],
+        ans: 1,
+        rat: "يحدث الإخصاب (Fertilization) عادة في الجزء الأوسع من قناة فالوب وهو Ampulla of fallopian tube."
+      },
+      {
+        q: "An unfertilized ovum disintegrates after about:",
+        opts: ["6 hours", "12 hours", "24 hours", "72 hours"],
+        ans: 2,
+        rat: "تظل البويضة قابلة للإخصاب لمدة 12-24 ساعة فقط بعد التبويض، وتتحلل (Disintegrates) بعد نحو 24 ساعة إذا لم تُخصب."
+      },
+      {
+        q: "The proliferative phase is under control of:",
+        opts: ["Estrogen", "Progesterone", "FSH", "LH"],
+        ans: 0,
+        rat: "تخضع مرحلة التكاثر (Proliferative phase) لسيطرة هرمون Estrogen المفرز من الحويصلات النامية."
+      },
+      {
+        q: "The secretory phase is under control of:",
+        opts: ["FSH", "LH", "Progesterone", "Estrogen"],
+        ans: 2,
+        rat: "تخضع المرحلة الإفرازية (Secretory phase) لسيطرة هرمون Progesterone المفرز من Corpus luteum."
+      },
+      {
+        q: "The proliferative phase occurs before:",
+        opts: ["Ovulation", "Menstruation", "Fertilization", "Implantation"],
+        ans: 0,
+        rat: "تحدث Proliferative phase بعد انتهاء الحيض وقبل التبويض مباشرة (الأيام 6-14)، وتسمى أيضاً Preovulatory phase."
+      },
+      {
+        q: "The secretory phase occurs after:",
+        opts: ["Ovulation", "Menstruation", "Fertilization", "Estrogen secretion"],
+        ans: 0,
+        rat: "تبدأ Secretory phase بعد حدوث التبويض (الأيام 15-28) وتسمى أيضاً Postovulatory phase."
+      },
+      {
+        q: "The uterine lining is thickest during:",
+        opts: ["Menstruation", "Ovulation", "Secretory phase", "Proliferative phase"],
+        ans: 2,
+        rat: "تبلغ بطانة الرحم أقصى سمك وامتلاء بالدم والغدد والجليكوجين خلال Secretory phase استعداداً لانغراس البويضة."
+      },
+      {
+        q: "Cervical mucus becomes thin and stretchable due to:",
+        opts: ["Progesterone", "Estrogen", "LH", "FSH"],
+        ans: 1,
+        rat: "قرب التبويض، يجعل Estrogen مخاط عنق الرحم (Cervical mucus) رقيقاً ومائياً وقابلاً للمط (Spinnbarkeit) لتسهيل مرور الحيوانات المنوية."
+      },
+      {
+        q: "Corpus luteum degeneration causes:",
+        opts: ["Menstruation", "Ovulation", "Fertilization", "Implantation"],
+        ans: 0,
+        rat: "ضمور Corpus luteum يؤدي إلى هبوط مفاجئ في Progesterone و Estrogen، مما يسبب بدء نزيف الطمث (Menstruation)."
+      },
+      {
+        section: "رابعاً | الحمل المبكر، التغيرات النسيجية للرحم، والتنظيم العصبي الهرموني (الأسئلة 46 - 70)",
+        q: "The ovarian follicle that releases the ovum is called:",
+        opts: ["Primordial follicle", "Graafian follicle", "Corpus luteum", "Corpus albicans"],
+        ans: 1,
+        rat: "الحويصلة الناضجة تماماً التي تنفجر لتحرير البويضة عند التبويض تسمى Mature (Graafian) follicle."
+      },
+      {
+        q: "The ovarian cycle is controlled by:",
+        opts: ["Pituitary hormones", "Thyroid hormones", "Adrenal hormones", "Pancreatic hormones"],
+        ans: 0,
+        rat: "تتحكم هرمونات الغدة النخامية الأمامية (FSH و LH) في نمو الحويصلات والتبويض وتكوين الجسم الأصفر."
+      },
+      {
+        q: "Human chorionic gonadotropin (hCG) is secreted by:",
+        opts: ["Ovary", "Fertilized ovum", "Pituitary gland", "Uterus"],
+        ans: 1,
+        rat: "طبقاً للكتاب النظري، يُفرز هرمون hCG من الخلايا المغذية (Trophoblastic cells / Chorionic villi) الناتجة عن البويضة المخصبة (Fertilized ovum)."
+      },
+      {
+        q: "High hCG levels indicate:",
+        opts: ["Menstruation", "Pregnancy", "Ovulation", "Menopause"],
+        ans: 1,
+        rat: "ارتفاع hCG في الدم والبول هو الأساس العلمي لاختبارات التشخيص المبكر للحمل (Pregnancy)."
+      },
+      {
+        q: "Which hormone prevents new ovulation during pregnancy?",
+        opts: ["FSH", "LH", "Prolactin", "Estrogen"],
+        ans: 2,
+        rat: "حسب نص المحاضرة ونموذج الإجابة، يمنع Prolactin حدوث تبويض جديد أثناء الحمل إلى جانب تأثير المستويات المرتفعة لـ Estrogen و Progesterone في تثبيط FSH/LH."
+      },
+      {
+        q: "Menstrual bleeding represents:",
+        opts: ["Shedding of the endometrium", "Ovulation", "Follicular growth", "Fertilization"],
+        ans: 0,
+        rat: "الحيض هو انسلاخ وتساقط الطبقة الوظيفية لبطانة الرحم (Shedding of the functional layer of endometrium) مع نزيف الدم."
+      },
+      {
+        q: "The first day of menstruation corresponds to:",
+        opts: ["Day 1 of the ovarian cycle", "Day 14 of the ovarian cycle", "Day 28 of the ovarian cycle", "End of the cycle"],
+        ans: 0,
+        rat: "يُحتسب اليوم الأول لنزول دم الحيض كـ Day 1 لكل من دورة الرحم ودورة المبيض (Follicular phase) في آن واحد."
+      },
+      {
+        q: "The uterine endometrium is thinnest:",
+        opts: ["After menstruation", "During secretory phase", "During ovulation", "Before menstruation"],
+        ans: 0,
+        rat: "بعد انتهاء تساقط الطبقة الوظيفية في مرحلة الحيض تبقى الطبقة القاعدية (Stratum basalis) فقط فتكون البطانة في أرق حالاتها."
+      },
+      {
+        q: "The phase when new endometrium forms is:",
+        opts: ["Proliferative phase", "Secretory phase", "Menstrual phase", "Luteal phase"],
+        ans: 0,
+        rat: "تتجدد خلايا بطانة الرحم وتنمو لتكوين طبقة وظيفية جديدة خلال Proliferative phase بتأثير Estrogen."
+      },
+      {
+        q: "The phase when the endometrium becomes glandular and vascular is:",
+        opts: ["Follicular phase", "Proliferative phase", "Secretory phase", "Menstrual phase"],
+        ans: 2,
+        rat: "خلال Secretory phase تتعرج الغدد الرحمية وتفرز المغذيات وتزداد التروية الدموية (Glandular and vascular) تحت تأثير Progesterone."
+      },
+      {
+        q: "The endometrium becomes receptive to implantation due to:",
+        opts: ["Estrogen", "Progesterone", "FSH", "LH"],
+        ans: 1,
+        rat: "يُهيئ هرمون Progesterone بطانة الرحم ويحولها إلى بيئة إفرازية جاهزة لانغراس البويضة المخصبة (Implantation)."
+      },
+      {
+        q: "During secretory phase, uterine contractility:",
+        opts: ["Increases", "Decreases", "Remains same", "Stops completely"],
+        ans: 1,
+        rat: "يُقلل Progesterone (بمساعدة Relaxin) من انقباضات عضلة الرحم (Myometrium contractility) لمنع طرد البويضة المخصبة."
+      },
+      {
+        q: "Which of the following increases blood flow to the uterus?",
+        opts: ["Estrogen", "Progesterone", "FSH", "LH"],
+        ans: 1,
+        rat: "وفقاً لنموذج الإجابة المرفق بالمحاضرة، يُعزز Progesterone نمو الأوعية الدموية الحلزونية (Spiral arteries) وزيادة الإمداد الدموي لبطانة الرحم في Secretory phase (مع مشاركة Estrogen في التوسع الوعائي)."
+      },
+      {
+        q: "Which of the following is NOT a part of uterine cycle?",
+        opts: ["Menstrual", "Proliferative", "Secretory", "Ovulatory"],
+        ans: 3,
+        rat: "التبويض (Ovulation) حدث يخص المبيض (Ovarian cycle) وليس مرحلة من مراحل دورة بطانة الرحم (Uterine cycle)."
+      },
+      {
+        q: "The corpus albicans is formed from:",
+        opts: ["Corpus luteum", "Graafian follicle", "Ovum", "Follicular fluid"],
+        ans: 0,
+        rat: "يتكون Corpus albicans نتيجة ضمور وتليف Corpus luteum عند عدم حدوث حمل."
+      },
+      {
+        q: "The menstrual cycle is regulated by interaction between:",
+        opts: ["Thyroid, pancreas, and ovaries", "Hypothalamus, pituitary, and ovaries", "Heart, brain, and kidney", "Liver, adrenal, and thyroid"],
+        ans: 1,
+        rat: "يُدار التنظيم الهرموني للدورة عبر المحور الثلاثي المعروف باسم Hypothalamic-pituitary-ovarian (HPO) axis."
+      },
+      {
+        q: "The Graafian follicle produces mainly:",
+        opts: ["Estrogen", "Progesterone", "LH", "FSH"],
+        ans: 0,
+        rat: "تفرز الحويصلة الناضجة (Graafian follicle) كميات كبيرة من Estrogen تبلغ ذروتها قبيل التبويض مباشرة."
+      },
+      {
+        q: "The main function of progesterone is to:",
+        opts: ["Promote ovulation", "Prepare uterus for implantation", "Stimulate FSH", "Thin cervical mucus"],
+        ans: 1,
+        rat: "الوظيفة الرئيسية لـ Progesterone هي تهيئة بطانة الرحم وتهدئة عضلته لإتمام الانغراس (Implantation) واستمرار الحمل."
+      },
+      {
+        q: "Estrogen exerts:",
+        opts: ["Only negative feedback", "Only positive feedback", "Both positive and negative feedback", "No feedback"],
+        ans: 2,
+        rat: "يمارس Estrogen تغذية راجعة سلبية (Negative feedback) في معظم أيام الدورة، وتغذية راجعة إيجابية (Positive feedback) عند ذروته قبيل التبويض لإحداث LH surge."
+      },
+      {
+        q: "The hypothalamus controls the menstrual cycle through:",
+        opts: ["GnRH", "FSH", "LH", "Prolactin"],
+        ans: 0,
+        rat: "يُرسل تحت المهاد (Hypothalamus) إشاراته التحكمية إلى الغدة النخامية عبر هرمون GnRH."
+      },
+      {
+        q: "The corpus luteum forms immediately after:",
+        opts: ["Menstruation", "Ovulation", "Fertilization", "Implantation"],
+        ans: 1,
+        rat: "يتكون Corpus luteum مباشرة بعد التبويض (Ovulation) من بقايا جدار الحويصلة المنفجرة تحت تأثير هرمون LH."
+      },
+      {
+        q: "The menstrual flow stops when:",
+        opts: ["Ovulation occurs", "Estrogen rises", "New endometrium begins to form", "LH peaks"],
+        ans: 2,
+        rat: "يتوقف نزيف الطمث (Menstrual flow stops) عندما يبدأ تجدد الخلايا الظهارية وتكوين بطانة رحم جديدة (New endometrium begins to form) بفعل ارتفاع Estrogen."
+      },
+      {
+        q: "The menstrual cycle repeats every:",
+        opts: ["7 days", "14 days", "21-35 days", "40 days"],
+        ans: 2,
+        rat: "تتكرر الدورة الشهرية الطبيعية كل 21 إلى 35 يوماً (بمتوسط 28 يوماً)."
+      },
+      {
+        q: "The main purpose of the menstrual cycle is to:",
+        opts: ["Produce milk", "Prepare body for pregnancy", "Maintain metabolism", "Control heart rate"],
+        ans: 1,
+        rat: "الهدف الفسيولوجي الأساسي للدورة الشهرية هو إنضاج بويضة وتهيئة بطانة الرحم لاستقبال الحمل كل شهر (Prepare body for pregnancy)."
+      },
+      {
+        q: "The first visible sign of puberty in girls is usually:",
+        opts: ["Ovulation", "Menarche", "Breast development", "Growth spurt"],
+        ans: 2,
+        rat: "أول علامة ظاهرة للبلوغ عند الفتيات هي بدء نمو الثديين (Breast development / Thelarche)، بينما يحدث Menarche كمرحلة متأخرة بعد ذلك بنحو سنتين."
+      }
+    ];
+
+    const container = document.getElementById('quiz-container');
+    const letters = ['A', 'B', 'C', 'D'];
+
+    quizData.forEach((item, idx) => {
+      if (item.section) {
+        const banner = document.createElement('div');
+        banner.className = 'lec-section-banner';
+        banner.innerHTML = `<span>${item.section}</span>`;
+        container.appendChild(banner);
+      }
+
+      const card = document.createElement('div');
+      card.className = 'quiz-card';
+
+      const optionsHtml = item.opts.map((optText, optIdx) => {
+        const isCorrectAttr = optIdx === item.ans ? 'data-correct="true"' : '';
+        return `
+          <div class="quiz-option" ${isCorrectAttr} onclick="checkAnswer(this)">
+            <span class="opt-letter">${letters[optIdx]}</span>
+            <span>${optText}</span>
+          </div>
+        `;
+      }).join('');
+
+      card.innerHTML = `
+        <div class="quiz-q-header">
+          <span class="quiz-q-num">السؤال ${idx + 1}</span>
+          <span class="quiz-q-tag">MCQ</span>
+        </div>
+        <div class="quiz-q-text" dir="ltr">${item.q}</div>
+        <div class="quiz-options" dir="ltr">${optionsHtml}</div>
+        <div class="quiz-rationale">
+          <strong style="color:#B45309">التفسير / تِركة السؤال:</strong> ${item.rat}
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    let score = 0;
+    const totalQuestions = document.querySelectorAll('.quiz-card').length;
+    document.getElementById('total-val').textContent = totalQuestions;
+
+    function checkAnswer(selectedOption) {
+      const card = selectedOption.closest('.quiz-card');
+      if (card.dataset.answered === 'true') return;
+      card.dataset.answered = 'true';
+
+      const options = card.querySelectorAll('.quiz-option');
+      const isCorrect = selectedOption.dataset.correct === 'true';
+
+      options.forEach(opt => {
+        opt.classList.add('disabled');
+        if (opt.dataset.correct === 'true') {
+          opt.classList.add('correct');
+        }
+      });
+
+      if (isCorrect) {
+        score++;
+        document.getElementById('score-val').textContent = score;
+        card.classList.add('answered-correct');
+      } else {
+        selectedOption.classList.add('wrong');
+        card.classList.add('answered-wrong');
+      }
+
+      const rationale = card.querySelector('.quiz-rationale');
+      if (rationale) rationale.classList.add('show');
+      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
+    }
+
+    function resetQuiz() {
+      score = 0;
+      document.getElementById('score-val').textContent = '0';
+      document.querySelectorAll('.quiz-card').forEach(card => {
+        card.dataset.answered = 'false';
+        card.classList.remove('answered-correct', 'answered-wrong');
+        card.querySelectorAll('.quiz-option').forEach(opt => {
+          opt.classList.remove('disabled', 'correct', 'wrong');
+        });
+        const rationale = card.querySelector('.quiz-rationale');
+        if (rationale) rationale.classList.remove('show');
+      });
+      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
+    }
+
+    let notifyHeight;
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      notifyHeight = function() {
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      };
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+  </script>
+</body>
+</html>
