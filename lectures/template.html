@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عنوان المحاضرة الجديدة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+    }
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 24px;
+      background: #f8fafc;
+    }
+    body.standalone .lecture-wrapper {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: #0F3D5E;
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
+    }
+    .lec-section-banner:first-child { margin-top: 4px; }
+    .lec-term-heading {
+      font-size: 1.15rem;
+      color: #0F3D5E;
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .lec-def-box {
+      background: #F0F7FA;
+      border-left: 4px solid #16697A;
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      text-align: left;
+    }
+    .lec-exam-trick {
+      background: #FEF9E7;
+      border: 1.5px solid #F59E0B;
+      border-right: 5px solid #B45309;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 10px 0;
+    }
+    .lec-subpoint { padding-right: 6px; }
+    .lec-bullet { padding-right: 18px; }
+    .lec-table-caption { font-weight: 700; color: #0F3D5E; margin-top: 14px; }
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+    }
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+    .lec-table th {
+      background: #0F3D5E;
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid #e2e8f0;
+      vertical-align: top;
+      background: #ffffff;
+    }
+    .lec-table tr.lec-tr-alt td { background: #F8FAFC; }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- =================================================================== -->
+    <!-- قالب محاضرة جاهز: انسخ الملف ده وغير اسمه (مثلاً mn-1.html) وعدّل براحتك -->
+    <!-- =================================================================== -->
+
+    <!-- 1. عنوان قسم رئيسي -->
+    <div class="lec-section-banner">أولاً | عنوان القسم الأول في المحاضرة</div>
+
+    <!-- 2. عنوان نقطة أو مصطلح -->
+    <h4 class="lec-term-heading">1. اسم المصطلح (Term Name) — الترجمة بالعربي</h4>
+
+    <!-- 3. صندوق تعريف إنجليزي (من الشمال لليمين) -->
+    <div class="lec-def-box" dir="ltr">
+      • Write the English definition here with <strong style="color:#C0392B">important keywords</strong> highlighted.
+    </div>
+
+    <!-- 4. شرح بالعامية ونقط فرعية -->
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> اكتب الشرح المبسط هنا بأسلوبك.</p>
+    <p class="lec-bullet">• <strong>نقطة مهمة 1:</strong> تفاصيل النقطة الأولى.</p>
+    <p class="lec-bullet">• <strong>نقطة مهمة 2:</strong> تفاصيل النقطة الثانية.</p>
+
+    <!-- 5. تنبيه امتحان / خلي بالك -->
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">خلي بالك / تِركة امتحان:</strong> اكتب هنا أي ملاحظة مهمة بتيجي في الأسئلة.
+    </div>
+
+    <!-- 6. جدول مقارنة (اختياري - تقدر تمسحه لو مش محتاجه) -->
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>العمود الأول</th>
+          <th>العمود الثاني</th>
+          <th>العمود الثالث</th>
+        </tr>
+        <tr>
+          <td><strong>العنصر الأول</strong></td>
+          <td>الوصف</td>
+          <td>مثال عملي</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>العنصر الثاني</strong></td>
+          <td>الوصف</td>
+          <td>مثال عملي</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+    <script>
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+  </script>
+
+</body>
+</html>

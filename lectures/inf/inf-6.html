@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظم المعلومات الإدارية — Management Information Systems (MIS)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+    }
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 24px;
+      background: #f8fafc;
+    }
+    body.standalone .lecture-wrapper {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: #0F3D5E;
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
+    }
+    .lec-section-banner:first-child { margin-top: 4px; }
+    .lec-term-heading {
+      font-size: 1.15rem;
+      color: #0F3D5E;
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .lec-def-box {
+      background: #F0F7FA;
+      border-left: 4px solid #16697A;
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      text-align: left;
+    }
+    .lec-exam-trick {
+      background: #FEF9E7;
+      border: 1.5px solid #F59E0B;
+      border-right: 5px solid #B45309;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 10px 0;
+    }
+    .lec-subpoint { padding-right: 6px; }
+    .lec-bullet { padding-right: 18px; }
+    .lec-table-caption { font-weight: 700; color: #0F3D5E; margin-top: 14px; }
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+    }
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+    .lec-table th {
+      background: #0F3D5E;
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid #e2e8f0;
+      vertical-align: top;
+      background: #ffffff;
+    }
+    .lec-table tr.lec-tr-alt td { background: #F8FAFC; }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">🔑 إزاي تذاكر الملف ده؟</strong> كل نقطة فيها النص الإنجليزي الأصلي للمحاضرة، وجواه الكلمة المفتاحية (<strong style="color:#C0392B">Keyword</strong>) مميزة علشان تلقطها بعينك فوراً في أسئلة الـ MCQ والـ True/False، وتحتها مباشرة الفكرة العملية اللي تخليك تستنتج الإجابة حتى لو السؤال جه لافف.
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- أولاً: المقدمة والمفاهيم والمبادئ الأساسية -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">أولاً | المقدمة والمفاهيم والمبادئ الأساسية — Introduction & Basic Concepts and Principles of MIS</div>
+
+    <h4 class="lec-term-heading">1. Introduction — المقدمة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Management Information Systems (MIS) plays a critical role in supporting organizational <strong style="color:#C0392B">decision-making</strong>. By providing <strong style="color:#C0392B">timely and accurate information</strong>, enhancing <strong style="color:#C0392B">collaboration</strong>, and enabling <strong style="color:#C0392B">data-driven decision-making</strong>, MIS improves the <strong style="color:#C0392B">efficiency and effectiveness</strong> of decision-making processes, leading to better outcomes.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه على أرض الواقع؟</strong> تخيل مدير مستشفى مضطر ياخد قرارات كل يوم (نزوّد طاقم التمريض في الطوارئ؟ نطلب أدوية زيادة؟ نفتح عيادة جديدة؟). زمان القرارات دي كانت بتتاخد بالـ "إحساس" أو ورق متبعتر. الـ MIS هو العقل المدبر اللي بيجمع البيانات، ينظمها، ويديها للمدير في وقتها بالظبط، فقراراته تبقى مبنية على أرقام وحقائق (Data-driven) مش تخمين.</p>
+    <p class="lec-bullet">• <strong>Efficiency (الكفاءة):</strong> إنك تعمل الشغل بأقل وقت ومجهود وتكلفة.</p>
+    <p class="lec-bullet">• <strong>Effectiveness (الفعالية):</strong> إنك تحقق الهدف الصح فعلاً.</p>
+
+    <h4 class="lec-term-heading">2. Basic Concepts and Principles of MIS — المفاهيم والمبادئ العشرة الأساسية</h4>
+
+    <h4 class="lec-term-heading">2.1 Information — المعلومات</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS is a system that provides information to support decision-making, planning, and controls. Information can be <strong style="color:#C0392B">raw data or processed data</strong> that is <strong style="color:#C0392B">meaningful and relevant</strong> to the decision-making process.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> الـ <strong>Data (البيانات الخام)</strong> زي رقم '39' لوحده — رقم أخرس ملوش معنى. لما ندخله السيستم ونربطه باسم مريض وحالته، بيتحول لـ <strong>Information (معلومة ليها معنى ومرتبطة بالقرار)</strong>: المريض ده عنده حمى ومحتاج خافض حرارة فوراً.</p>
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">تِركة امتحان:</strong> أي سؤال يجيب سيرة <strong style="color:#C0392B">meaningful and relevant</strong> يبقى بيتكلم عن <strong>Information</strong>.
+    </div>
+
+    <h4 class="lec-term-heading">2.2 Systems Theory — نظرية النظم</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS follows the <strong style="color:#C0392B">systems theory</strong>, which is an interdisciplinary theory that studies systems in terms of their <strong style="color:#C0392B">components, organization, and interrelationships</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> أي مؤسسة (زي المستشفى) مش جزر منعزلة، دي جسم واحد متكامل. قسم الطوارئ بيأثر على المعمل، والمعمل بيأثر على الصيدلية، والصيدلية بتأثر على الحسابات. <strong>Systems Theory</strong> معناها إننا ندرس النظام ككل: إيه مكوناته (components)، إزاي مترتبة (organization)، وإيه العلاقات المتبادلة بينها (interrelationships).</p>
+
+    <h4 class="lec-term-heading">2.3 Integration — التكامل والربط</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS <strong style="color:#C0392B">integrates</strong> different functions and departments of an organization to provide a <strong style="color:#C0392B">comprehensive view</strong> of the organization's operations.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> لو شؤون العاملين عندها شيت لوحدها، والتمريض عنده دفتر لوحده، والمخازن ليها برنامج لوحدها، الإدارة عمرها ما هتشوف الصورة كاملة. مبدأ الـ <strong>Integration</strong> بيربط كل الوظائف والأقسام ببعض علشان يدي الإدارة رؤية شاملة (comprehensive view) لكل اللي بيحصل في المؤسسة في نفس اللحظة.</p>
+
+    <h4 class="lec-term-heading">2.4 Automation — الأتمتة / التشغيل الآلي</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS <strong style="color:#C0392B">automates routine tasks</strong>, such as data entry and report generation, to <strong style="color:#C0392B">save time and reduce errors</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> أي شغل روتيني متكرر وممل (زي إدخال البيانات اليومية أو طباعة التقارير الدورية) السيستم بيعمله أوتوماتيك لوحده، وده بيحقق نتيجتين مباشرتين:</p>
+    <p class="lec-bullet">• <strong>Save time:</strong> توفير وقت الموظفين.</p>
+    <p class="lec-bullet">• <strong>Reduce errors:</strong> القضاء على الأخطاء البشرية.</p>
+
+    <h4 class="lec-term-heading">2.5 Decision Making — اتخاذ القرار</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS provides information to support decision-making at <strong style="color:#C0392B">all levels</strong> of an organization.
+    </div>
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">فخ امتحان مشهور جداً — خلي بالك!</strong> لو جالك سؤال بيقول إن الـ MIS بيساعد الإدارة العليا (Top Management) بس في اتخاذ القرار، الإجابة <strong>غلط (False)</strong>! النص واضح: بيدعم اتخاذ القرار في كل المستويات الإدارية (<strong style="color:#C0392B">all levels</strong>): الإدارة العليا، الإدارة الوسطى، والإدارة التشغيلية (زي مشرفي التمريض).
+    </div>
+
+    <h4 class="lec-term-heading">2.6 Competitive Advantage — الميزة التنافسية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS can provide a <strong style="color:#C0392B">competitive advantage</strong> to an organization by providing <strong style="color:#C0392B">timely and accurate information</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> إيه اللي يخلي مستشفى أو شركة تتفوق على منافسيها في السوق؟ السرعة والدقة! لما يكون عندك معلومة دقيقة قبل منافسك، بتعالج المريض أسرع، بتقلل الهدر، وبتكسب ثقة الناس — وده اللي بنسميه <strong>Competitive Advantage</strong>.</p>
+
+    <h4 class="lec-term-heading">2.7 Flexibility — المرونة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS should be <strong style="color:#C0392B">flexible</strong> enough to <strong style="color:#C0392B">adapt to changes</strong> in an organization's operations and strategy.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> النظام الجامد بيتكسر مع أول أزمة أو تغيير (زي ظهور وباء مفاجئ، أو تغيير قوانين التأمين الصحي، أو توسع المستشفى). الـ <strong>Flexibility</strong> معناها إن السيستم يقدر يتكيف بسهولة (adapt to changes) مع أي تعديل في شغل المؤسسة أو خططها.</p>
+
+    <h4 class="lec-term-heading">2.8 Planning — التخطيط والرقابة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS can help to <strong style="color:#C0392B">plan and control</strong> an organization's resources, including <strong style="color:#C0392B">inventory, personnel, and finances</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ خلي بالك من الموارد التلاتة دول:</strong> علشان تخطط صح وتراقب مواردك (plan and control resources)، الـ MIS بيظبطلك تلات حاجات أساسية:</p>
+    <p class="lec-bullet">• <strong>Inventory (المخزون):</strong> زي المستلزمات الطبية والأدوية.</p>
+    <p class="lec-bullet">• <strong>Personnel (القوى البشرية):</strong> زي جداول النبطشيات وتوزيع الطاقم.</p>
+    <p class="lec-bullet">• <strong>Finances (الأمور المالية):</strong> زي الميزانية والمصروفات.</p>
+
+    <h4 class="lec-term-heading">2.9 Collaboration — التعاون</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS enables <strong style="color:#C0392B">collaboration</strong> among different <strong style="color:#C0392B">departments and stakeholders</strong> to support the achievement of organizational goals.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> التعاون هنا مش بس بين الأقسام الداخلية، ده كمان بيشمل كل أصحاب المصلحة (<strong>stakeholders</strong> زي الموردين، شركات التأمين، والمرضى). لما المعلومة تتشارك بسهولة، الكل بيتعاون لتحقيق أهداف المؤسسة.</p>
+
+    <h4 class="lec-term-heading">2.10 Security — الأمن والسرية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS should ensure the <strong style="color:#C0392B">security and confidentiality</strong> of information within an organization.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ خلي بالك:</strong> إننا نربط الأقسام ببعض مش معناه إن أي حد يشوف أي حاجة! لازم السيستم يضمن أمن وسرية البيانات (<strong>security and confidentiality</strong>) علشان أسرار المرضى والمؤسسة متتسربش.</p>
+
+    <!-- =================================================================== -->
+    <!-- ثانياً: دور نظم المعلومات الإدارية في دعم اتخاذ القرار -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">ثانياً | دور نظم المعلومات الإدارية في دعم اتخاذ القرار — Role of MIS in Supporting Organizational Decision-Making</div>
+
+    <h4 class="lec-term-heading">1. Provides timely and accurate information — توفير معلومات دقيقة وفي وقتها</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS provides information that is <strong style="color:#C0392B">up-to-date and accurate</strong>, which is essential for <strong style="color:#C0392B">informed decision-making</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> معلومة صح بس جت متأخر ملهاش لازمة، ومعلومة جت بدري بس غلط هتوديك في داهية! الـ MIS بيضمن إن المعلومة تبقى محدّثة (up-to-date) ودقيقة (accurate) علشان القرار يبقى مبني على وعي (informed).</p>
+
+    <h4 class="lec-term-heading">2. Improves decision-making quality — تحسين جودة القرارات</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS provides <strong style="color:#C0392B">data analytics tools</strong> that help managers process and analyze information quickly and accurately, leading to <strong style="color:#C0392B">better quality decisions</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> وجود أدوات تحليل البيانات (data analytics tools) جوه النظام بيخلي المدير يعالج آلاف البيانات في ثواني بدل ما يغرق في الورق، فجودة القرار بتعلى جداً.</p>
+
+    <h4 class="lec-term-heading">3. Enables data-driven decisions — التمكين من اتخاذ قرارات مبنية على البيانات</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS identifies <strong style="color:#C0392B">trends, patterns, and opportunities</strong> that may be hidden or difficult to identify in large and complex data sets. This encourages <strong style="color:#C0392B">data-driven decisions</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> وسط جبل من البيانات المعقدة، العين البشرية مش بتشوف الأنماط المستخبية (hidden trends & patterns). السيستم بيكشفها فبيخلي المدير ياخد قراره بناءً على بيانات حقيقية (data-driven) مش مجرد تخمين.</p>
+
+    <h4 class="lec-term-heading">4. Enhances planning and forecasting — تعزيز التخطيط والتنبؤ بالمستقبل</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS provides <strong style="color:#C0392B">real-time data</strong> that helps in <strong style="color:#C0392B">forecasting trends and future demands</strong>, improving the efficiency and effectiveness of decision-making.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> البيانات اللحظية (real-time data) بتخليك تتوقع المستقبل (forecasting). مثلاً: السيستم بيوريك إن حالات النزلات الشعبية بتزيد الأسبوع ده، فتتوقع زيادة الطلب على أجهزة التنفس والأدوية الأسبوع الجاي وتجهز نفسك من بدري.</p>
+
+    <h4 class="lec-term-heading">5. Supports communication and collaboration — دعم التواصل والتعاون</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS allows for the <strong style="color:#C0392B">sharing of information</strong> across departments and stakeholders, supporting collaboration and leading to better decision-making.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> مشاركة المعلومة بين الأقسام بتمنع الجزر المنعزلة؛ الدكتور والممرض والصيدلي والإداري شايفين نفس الصورة، فالقرار بيطلع متناغم ومفيهوش تعارض.</p>
+
+    <h4 class="lec-term-heading">6. Improves operational efficiency — تحسين الكفاءة التشغيلية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS <strong style="color:#C0392B">optimizes organizational processes</strong> and <strong style="color:#C0392B">automates routine tasks</strong>, leading to <strong style="color:#C0392B">reduced costs and improved productivity</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ المعادلة الذهبية:</strong> تحسين العمليات (optimizes processes) + أتمتة المهام الروتينية (automates routine tasks) = تقليل التكاليف (reduced costs) + زيادة الإنتاجية (improved productivity).</p>
+
+    <h4 class="lec-term-heading">7. Provides a comprehensive view of the organization — توفير رؤية شاملة للمؤسسة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS integrates data from various sources to provide a <strong style="color:#C0392B">comprehensive view</strong> of the organization, highlighting areas of <strong style="color:#C0392B">strength and weakness</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> لما تجمع بيانات كل الأقسام في شاشة واحدة، بتاخد رؤية بانورامية تكشفلك فين نقاط القوة (strength) اللي تحافظ عليها، وفين نقاط الضعف (weakness) اللي محتاجة تدخل فوري.</p>
+
+    <h4 class="lec-term-heading">8. Enables scenario analysis — التمكين من تحليل السيناريوهات</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS enables managers to run <strong style="color:#C0392B">hypothetical scenarios and model outcomes</strong>, allowing organizations to be prepared for potential risks and opportunities.
+    </div>
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">خلي بالك — مهم جداً:</strong> كلمة <strong>Scenario Analysis</strong> معناها اختبار "ماذا لو؟" (<strong style="color:#C0392B">What-if / hypothetical scenarios</strong>) على الكمبيوتر قبل ما تنفذ في الحقيقة! مثلاً: لو زودنا عدد أسرّة الرعاية 15% إيه اللي هيحصل للتكلفة والأرباح؟ ده بيخليك مستعد للمخاطر والفرص قبل ما تقع.
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ثالثاً: المكونات الأساسية لنظم المعلومات الإدارية -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">ثالثاً | المكونات الأساسية لنظم المعلومات الإدارية — Key Components of MIS</div>
+
+    <p class="lec-subpoint">أي نظام معلومات إداري بيتكون من <strong>4 أركان أساسية</strong> لو وقع منهم ركن النظام يقف: <strong>Hardware, Software, Data, People</strong>.</p>
+
+    <h4 class="lec-term-heading">1. Hardware — المكونات المادية / الأجهزة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • The hardware components of MIS include <strong style="color:#C0392B">servers, computers, networks, and other peripheral devices</strong> such as printers and scanners. Hardware components of MIS execute <strong style="color:#C0392B">data processing and storage</strong> tasks.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> أي حاجة مادية تقدر تلمسها بإيدك: السيرفرات، أجهزة الكمبيوتر، كابلات وشبكات الاتصال، والأجهزة الملحقة (peripheral devices) زي الطابعات والسكانر. وظيفتها الأساسية: تنفيذ معالجة البيانات وتخزينها (processing and storage).</p>
+
+    <h4 class="lec-term-heading">2. Software — البرمجيات</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It includes <strong style="color:#C0392B">application software</strong> and <strong style="color:#C0392B">system software</strong>.<br>
+      • The <strong style="color:#C0392B">application software</strong> includes the software application that performs <strong style="color:#C0392B">specific tasks</strong> such as accounting, customer relationship management (CRM), and financial analysis.<br>
+      • <strong style="color:#C0392B">System software</strong> includes <strong style="color:#C0392B">operating systems, database management systems</strong>, and other software that manage and control the hardware resources.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الفرق اللي بيجي في الامتحان بين النوعين:</strong></p>
+    <p class="lec-bullet">• <strong>System Software:</strong> ده روح الجهاز اللي بيشغّل ويتحكم في الهاردوير نفسه (زي الويندوز Operating Systems ونظم إدارة قواعد البيانات DBMS).</p>
+    <p class="lec-bullet">• <strong>Application Software:</strong> ده البرنامج المتخصص اللي بيعمل مهمة محددة للمستخدم (specific tasks) زي برنامج الحسابات أو الـ CRM أو التحليل المالي.</p>
+
+    <h4 class="lec-term-heading">3. Data — البيانات</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Data is the <strong style="color:#C0392B">most critical component</strong> of MIS. Data is collected from various sources, including <strong style="color:#C0392B">internal and external sources</strong>, and then processed by MIS to provide information to decision-makers. Data can be in <strong style="color:#C0392B">structured or unstructured forms</strong> and can be stored in databases, data warehouses, or other storage devices.
+    </div>
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">الجملة الذهبية في الامتحان:</strong> أهم مكون على الإطلاق في الـ MIS هو الـ <strong>Data (<strong style="color:#C0392B">most critical component</strong>)</strong> — لأن من غير بيانات، أغلى أجهزة وأحدث برامج ملهاش أي قيمة! وبتيجي من مصادر داخلية وخارجية، وممكن تكون منظمة في جداول (Structured) أو غير منظمة زي التقارير النصية والصور (Unstructured).
+    </div>
+
+    <h4 class="lec-term-heading">4. People — العنصر البشري</h4>
+    <div class="lec-def-box" dir="ltr">
+      • People are the <strong style="color:#C0392B">users</strong> of MIS and include all stakeholders, including management, employees, and customers. People use the information provided by MIS to support decision-making, planning, and controls. MIS also requires a team of <strong style="color:#C0392B">skilled professionals</strong> to operate, maintain, and develop the system.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الناس في الـ MIS بينقسموا لفئتين:</strong></p>
+    <p class="lec-bullet">• <strong>المستخدمين (Users):</strong> اللي بيستفيدوا من المعلومات (المديرين، الموظفين، العملاء).</p>
+    <p class="lec-bullet">• <strong>المتخصصين (Skilled professionals):</strong> زي مهندسي الـ IT اللي بيشغّلوا النظام ويصينوه ويطوروه.</p>
+
+    <!-- =================================================================== -->
+    <!-- رابعاً: أهمية إدارة البيانات وتحليلها في MIS -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">رابعاً | أهمية إدارة البيانات وتحليلها في MIS — Importance of Data Management & Data Analysis in MIS</div>
+
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">الفرق الجوهري علشان متتلخبطش أبداً:</strong><br>
+      • <strong>Data Management (إدارة البيانات):</strong> ده "ترتيب البيت وتأمينه" — إزاي نجمع البيانات، ننظمها، نخزنها، نمنع تكرارها، ونحميها.<br>
+      • <strong>Data Analysis (تحليل البيانات):</strong> ده "استخراج الكنوز من البيانات" — إزاي نحلل البيانات المتنظمة دي علشان نفهم الأداء، نكتشف الأنماط، ونتنبأ بالمستقبل.
+    </div>
+
+    <h4 class="lec-term-heading">أولاً: Importance of Data Management in MIS (5 نقاط)</h4>
+
+    <h4 class="lec-term-heading">1. Efficiency — الكفاءة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Good data management ensures data is <strong style="color:#C0392B">organized, collected, stored, and maintained efficiently</strong> for better MIS performance.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> لما البيانات تبقى متنظمة ومتخزنة صح، السيستم بيشتغل بسرعة وكفاءة عالية من غير تهنيج أو تضييع وقت في التدوير.</p>
+
+    <h4 class="lec-term-heading">2. Accuracy — الدقة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Accurate data is the <strong style="color:#C0392B">backbone</strong> of an effective MIS system. Proper data management ensures data accuracy by avoiding <strong style="color:#C0392B">data duplication and data inconsistency</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> البيانات الدقيقة هي العمود الفقري (backbone) للنظام. إدارة البيانات بتضمن الدقة عن طريق منع حاجتين: تكرار البيانات (<strong>Duplication</strong>) وتضارب البيانات (<strong>Inconsistency</strong>) — يعني ميبقاش المريض متسجل مرتين أو بفصيلتين دم مختلفتين!</p>
+
+    <h4 class="lec-term-heading">3. Security — الأمان</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Data management ensures data security by establishing <strong style="color:#C0392B">access controls</strong> and restricting access to the data based on <strong style="color:#C0392B">user roles and privileges</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> كل موظف بيدخل يشوف البيانات المسموح بيها لدوره الوظيفي وصلاحياته فقط (user roles and privileges).</p>
+
+    <h4 class="lec-term-heading">4. Compliance — الامتثال القانوني</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Good data management practices ensure <strong style="color:#C0392B">regulatory compliance</strong> related to <strong style="color:#C0392B">data privacy, data protection, and data retention</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> الالتزام بالقوانين واللوائح المنظمة لخصوصية البيانات (privacy)، وحمايتها (protection)، ومدة الاحتفاظ بيها (retention).</p>
+
+    <h4 class="lec-term-heading">5. Collaboration — التعاون</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Good data management practices allow different departments in an organization to <strong style="color:#C0392B">share data, collaborate, and make optimal use</strong> of the data available.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> لما البيانات تبقى موحدة ونضيفة، كل الأقسام تقدر تشاركها وتستفيد منها بأقصى شكل ممكن (optimal use).</p>
+
+    <h4 class="lec-term-heading">ثانياً: Importance of Data Analysis in MIS (5 نقاط)</h4>
+
+    <h4 class="lec-term-heading">1. Improved decision-making — تحسين اتخاذ القرار</h4>
+    <div class="lec-def-box" dir="ltr">
+      • The data analysis component of MIS can help convert <strong style="color:#C0392B">raw data into meaningful insights</strong>. These insights can help decision-makers make <strong style="color:#C0392B">informed decisions</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> التحليل هو اللي بيحوّل البيانات الخام الصماء (raw data) لرؤى واستنتاجات ليها معنى (meaningful insights) تساعد المدير ياخد قرار سليم.</p>
+
+    <h4 class="lec-term-heading">2. Identifying Trends — اكتشاف الاتجاهات والأنماط</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Data analysis highlights <strong style="color:#C0392B">patterns and trends</strong> in both <strong style="color:#C0392B">historical and real-time data</strong>, leading to better decision-making and forecasting.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> التحليل بيدرس بيانات الماضي (historical) وبيانات دلوقتي (real-time) علشان يلقط الأنماط المتكررة (مثلاً: زيادة الإصابات في شهور معينة).</p>
+
+    <h4 class="lec-term-heading">3. Business Intelligence (BI) — ذكاء الأعمال</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Data analysis in MIS provides an organization with a view of critical <strong style="color:#C0392B">key performance indicators (KPIs)</strong>, enabling it to understand better performance, identify areas that need improvement, and identify new opportunities.
+    </div>
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">علامة مسجلة في الامتحان:</strong> أول ما تشوف مصطلح <strong style="color:#C0392B">KPIs</strong> (مؤشرات الأداء الرئيسية) اعرف فوراً إنه بيتكلم عن <strong>Business Intelligence (BI)</strong> اللي بتقيس أداء المؤسسة وتحدد نقط التحسين.
+    </div>
+
+    <h4 class="lec-term-heading">4. Identifying Opportunities and Risks — تحديد الفرص والمخاطر</h4>
+    <div class="lec-def-box" dir="ltr">
+      • By analyzing data, MIS helps identify <strong style="color:#C0392B">potential opportunities and threats</strong> and gives businesses a <strong style="color:#C0392B">competitive edge</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> تحليل البيانات بيكشفلك الفرص الذهبية اللي تستغلها والتهديدات (threats) اللي تتجنبها، فبيديك تفوق تنافسي (competitive edge).</p>
+
+    <h4 class="lec-term-heading">5. Forecasting — التنبؤ بالمستقبل</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Data analysis enables <strong style="color:#C0392B">forecasting of future trends</strong>, allowing organizations to make <strong style="color:#C0392B">strategic investments</strong> and better prepare for future business scenarios.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> التنبؤ بالاتجاهات المستقبلية بيخلي المؤسسة توجه استثماراتها صح (strategic investments) وتستعد لأي سيناريو جاي.</p>
+
+    <!-- =================================================================== -->
+    <!-- خامساً: الأنواع السبعة لنظم المعلومات -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">خامساً | الأنواع السبعة لنظم المعلومات — Different Types of Information Systems</div>
+
+    <p class="lec-subpoint">الأنظمة دي متدرجة من أول الموظف اللي قاعد على الشباك يسجل فواتير يومية، لحد رئيس مجلس الإدارة اللي بياخد قرارات استراتيجية، مروراً بالأنظمة اللي بتربط الأقسام أو الموردين أو العملاء.</p>
+
+    <h4 class="lec-term-heading">1. Transaction Processing Systems (TPS) — نظم معالجة المعاملات</h4>
+    <div class="lec-def-box" dir="ltr">
+      • TPS systems are designed to process and record the <strong style="color:#C0392B">day-to-day transactions</strong> of a business.<br>
+      • TPS systems are responsible for <strong style="color:#C0392B">collecting, storing, modifying, and retrieving</strong> transactions in a business.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الكلمة السحرية:</strong> <strong style="color:#C0392B">day-to-day transactions</strong>! ده نظام العمليات اليومية الروتينية (قاعدة الهرم). أي حركة بتحصل كل يوم: تسجيل دخول مريض، صرف دوا من الصيدلية، دفع فاتورة، تسجيل حضور وانصراف — ده شغل TPS (تجميع، تخزين، تعديل، واسترجاع المعاملات اليومية).</p>
+
+    <h4 class="lec-term-heading">2. Management Information Systems (MIS) — نظم المعلومات الإدارية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS collects data from various sources and processes it to give managers insights that help them make better decisions.<br>
+      • MIS provides <strong style="color:#C0392B">reports</strong> on <strong style="color:#C0392B">operations, finance, human resources, and marketing</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> الـ MIS بياخد البيانات اللي جمعها الـ TPS ويطلع بيها تقارير دورية للمديرين (الإدارة الوسطى) تغطي 4 مجالات أساسية: التشغيل (operations)، المالية (finance)، الموارد البشرية (HR)، والتسويق (marketing).</p>
+
+    <h4 class="lec-term-heading">3. Decision Support Systems (DSS) — نظم دعم القرار</h4>
+    <div class="lec-def-box" dir="ltr">
+      • DSS provides managers with decision-making tools that help them <strong style="color:#C0392B">analyze complex data</strong> from different sources and variables.<br>
+      • DSS assists in analyzing situations with the use of <strong style="color:#C0392B">interactive software, models, and databases</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الفرق بين MIS و DSS:</strong> الـ MIS بيطلع تقارير روتينية لمشاكل واضحة، إنما لما تظهر مشكلة معقدة وفيها متغيرات كتير (analyze complex data) ومحتاجة تجربة بدائل، بنستخدم DSS اللي بيعتمد على برامج تفاعلية (interactive software) ونماذج رياضية (models).</p>
+
+    <h4 class="lec-term-heading">4. Executive Information Systems (EIS) — نظم المعلومات التنفيذية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • EIS is designed for <strong style="color:#C0392B">top-level executives</strong> to provide quick access to <strong style="color:#C0392B">summarized internal and external information</strong> relevant to <strong style="color:#C0392B">strategic goals</strong>, often via <strong style="color:#C0392B">visual dashboards</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> ده نظام الإدارة العليا (المدير التنفيذي / رئيس مجلس الإدارة). الراجل ده معندوش وقت يقرأ تقارير من 100 صفحة؛ الـ EIS بيديله ملخص بصري سريع (visual dashboards) يوضح وضع المؤسسة الداخلي واتجاهات السوق الخارجية علشان ياخد القرارات الاستراتيجية الكبرى.</p>
+
+    <h4 class="lec-term-heading">5. Enterprise Resource Planning (ERP) Systems — نظم تخطيط موارد المؤسسة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • ERP systems <strong style="color:#C0392B">integrate core business processes</strong> (such as finance, HR, manufacturing, supply chain, and services) into a <strong style="color:#C0392B">single unified system</strong> with a <strong style="color:#C0392B">central database</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> فاكر مبدأ الـ Integration؟ الـ ERP هو البرنامج العملي اللي بيحقق التكامل ده! بدل ما كل قسم شغال على برنامج لوحده، الـ ERP بيربط كل موارد وعمليات المؤسسة في نظام واحد موحد (single unified system).</p>
+
+    <h4 class="lec-term-heading">6. Supply Chain Management (SCM) Systems — نظم إدارة سلسلة الإمداد</h4>
+    <div class="lec-def-box" dir="ltr">
+      • SCM systems help manage the supply chain from <strong style="color:#C0392B">raw materials to finished products</strong>.<br>
+      • SCM systems assist with planning production, purchasing materials, <strong style="color:#C0392B">inventory control, and logistics</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ خلي بالك من رحلة المنتج:</strong> أي سؤال يتكلم عن رحلة الإمداد والتوريد من أول شراء المواد الخام (raw materials)، للتصنيع والإنتاج، للتحكم في المخزون (inventory control)، لحد النقل والتوزيع (logistics) ووصول المنتج النهائي (finished products) — ده <strong>SCM</strong> بلا نقاش!</p>
+
+    <h4 class="lec-term-heading">7. Customer Relationship Management (CRM) Systems — نظم إدارة علاقات العملاء</h4>
+    <div class="lec-def-box" dir="ltr">
+      • CRM systems automate the <strong style="color:#C0392B">interaction between the business and its customers</strong>.<br>
+      • CRM systems assist in managing <strong style="color:#C0392B">customer data, sales, and customer service</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> محور النظام ده هو العميل (أو المريض في المستشفى). بينظم العلاقة مع العميل، بيحفظ بياناته وتاريخ تعاملاته (customer data)، بيتابع المبيعات (sales)، وبيحسن خدمة العملاء (customer service).</p>
+
+    <p class="lec-table-caption">📊 جدول المقارنة السريعة بين الأنواع السبعة (للمراجعة السريعة)</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>النظام (System)</th>
+          <th>الفئة المستهدفة / الوظيفة الأساسية</th>
+          <th>الكلمة المفتاحية في الامتحان</th>
+        </tr>
+        <tr>
+          <td><strong>TPS</strong></td>
+          <td>تسجيل المعاملات اليومية الروتينية (تشغيل يومي)</td>
+          <td dir="ltr"><strong>Day-to-day transactions</strong></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>MIS</strong></td>
+          <td>تقارير دورية للمديرين (تشغيل، مالية، HR، تسويق)</td>
+          <td dir="ltr"><strong>Reports on operations, finance, HR, marketing</strong></td>
+        </tr>
+        <tr>
+          <td><strong>DSS</strong></td>
+          <td>تحليل البيانات المعقدة للمساعدة في قرارات غير روتينية</td>
+          <td dir="ltr"><strong>Complex data / Interactive software &amp; models</strong></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>EIS</strong></td>
+          <td>شاشات ملخصة للإدارة العليا للأهداف الاستراتيجية</td>
+          <td dir="ltr"><strong>Top-level executives / Strategic goals</strong></td>
+        </tr>
+        <tr>
+          <td><strong>ERP</strong></td>
+          <td>ربط وتوحيد كل أقسام وعمليات المؤسسة في نظام واحد</td>
+          <td dir="ltr"><strong>Integrate core processes / Single unified system</strong></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>SCM</strong></td>
+          <td>إدارة سلسلة الإمداد من المادة الخام للمنتج النهائي</td>
+          <td dir="ltr"><strong>Raw materials to finished products / Inventory &amp; logistics</strong></td>
+        </tr>
+        <tr>
+          <td><strong>CRM</strong></td>
+          <td>إدارة التفاعل مع العملاء والمبيعات وخدمة العملاء</td>
+          <td dir="ltr"><strong>Interaction with customers / Customer service</strong></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- سادساً: أهمية أمن المعلومات والخصوصية في MIS -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">سادساً | أهمية أمن المعلومات والخصوصية في MIS — Importance of Information Security and Privacy in MIS</div>
+
+    <h4 class="lec-term-heading">1. Protect Confidential Business Information — حماية المعلومات السرية للمؤسسة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS systems contain <strong style="color:#C0392B">sensitive and confidential information</strong> about the organization's operations, clients, finances, and employees. Securing this information is necessary to prevent <strong style="color:#C0392B">unauthorized access, hacking, or theft</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> النظام شايل أسرار المرضى، بيانات الموظفين، والحسابات المالية. تأمينه بيمنع الدخول غير المصرح به (unauthorized access)، الاختراق (hacking)، أو السرقة (theft).</p>
+
+    <h4 class="lec-term-heading">2. Ensure Regulatory Compliance — ضمان الامتثال للقوانين واللوائح</h4>
+    <div class="lec-def-box" dir="ltr">
+      • MIS systems must comply with <strong style="color:#C0392B">legal requirements and regulations</strong> governing <strong style="color:#C0392B">data privacy, data protection, and data retention</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> فيه قوانين بتلزم المستشفيات والشركات بحماية خصوصية بيانات الناس (زي قوانين حماية البيانات الطبية). عدم الالتزام بيعرّض المؤسسة لغرامات قانونية ضخمة.</p>
+
+    <h4 class="lec-term-heading">3. Minimize Cyber Security Risks — تقليل مخاطر الأمن السيبراني</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Risks such as <strong style="color:#C0392B">malware, phishing attacks, and ransomware</strong> can expose an organization’s information and cause significant financial or reputational damage. Strong security and privacy measures in MIS prevent these incidents.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ المصطلحات التلاتة دول مهمين جداً في الأسئلة:</strong></p>
+    <p class="lec-bullet">• <strong>Malware (البرامج الضارة):</strong> فيروسات أو برامج خبيثة بتتزرع في السيستم لتخريبه أو التجسس عليه.</p>
+    <p class="lec-bullet">• <strong>Phishing Attacks (هجمات التصيد الاحتيالي):</strong> رسائل أو إيميلات مزيفة بتخدع الموظف علشان يكتب الباسورد أو بيانات حساسة.</p>
+    <p class="lec-bullet">• <strong>Ransomware (برامج الفدية):</strong> هجوم بيشفر ملفات المؤسسة ويقفلها تماماً، والهاكر يطلب فلوس (فدية) علشان يفك التشفير!</p>
+
+    <h4 class="lec-term-heading">4. Mitigate Insider Threats — الحد من التهديدات الداخلية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong style="color:#C0392B">Insider threats</strong> occur when <strong style="color:#C0392B">employees, contractors, or authorized users</strong> intentionally or unintentionally misuse their access to leak, alter, or damage sensitive data.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> الخطر مش دايماً هاكر من بره! ساعات الخطر بيجي من "جوه البيت" (<strong>Insider Threat</strong>) — موظف معاه صلاحية دخول بيسرّب بيانات بقصد أو عن إهمال. الحل هو تحديد الصلاحيات بدقة ومراقبة سجل الدخول.</p>
+
+    <h4 class="lec-term-heading">5. Ensure Business Continuity — ضمان استمرارية العمل</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Security measures (such as <strong style="color:#C0392B">backups and disaster recovery</strong>) ensure that critical operations can <strong style="color:#C0392B">continue without interruption</strong> even after a cyberattack or system failure.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> تخيل مستشفى السيستم بتاعها وقع بسبب هجمة إلكترونية ومفيش نسخ احتياطية (backups) — الشغل هيقف وحياة المرضى هتتعرض للخطر! الأمن السيبراني بيضمن استمرار الشغل بدون توقف (without interruption).</p>
+
+    <h4 class="lec-term-heading">6. Protect Brand Reputation — حماية سمعة المؤسسة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong style="color:#C0392B">Data breaches</strong> destroy customer and patient trust. Strong privacy and security protect the organization's <strong style="color:#C0392B">credibility and public image</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> لو اتسربت بيانات المرضى أو العملاء، ثقة الناس في المؤسسة بتنهار وسمعتها بتتدمر؛ فحماية البيانات هي حماية لسمعة ومصداقية المكان.</p>
+
+    <h4 class="lec-term-heading">7. Preserve Competitive Advantage — الحفاظ على الميزة التنافسية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Proper information security and privacy measures in MIS provide a competitive advantage by allowing the organization to secure their <strong style="color:#C0392B">intellectual property, trade secrets</strong>, and other confidential information.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> أسرار الشغل والملكية الفكرية (<strong style="color:#C0392B">intellectual property, trade secrets</strong>) هي سر تفوقك على المنافسين؛ لو اتسرقت راحت ميزتك التنافسية!</p>
+
+    <!-- =================================================================== -->
+    <!-- سابعاً: تأثير التكنولوجيا الحديثة على التمريض ونظم المعلومات -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">سابعاً | تأثير التكنولوجيا الحديثة على التمريض ونظم المعلومات — The Influence of Emerging Technologies on Nursing and MIS</div>
+
+    <div class="lec-def-box" dir="ltr">
+      • The impact of emerging technologies on Management Information Systems (MIS), including <strong style="color:#C0392B">cloud computing, big data, and mobile computing</strong> are significant for the <strong style="color:#C0392B">nursing profession</strong> in several ways.
+    </div>
+
+    <h4 class="lec-term-heading">1. Cloud Computing — الحوسبة السحابية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Storing and accessing patient records, clinical applications, and MIS data over <strong style="color:#C0392B">internet-based servers (the cloud)</strong> rather than isolated local computers, enabling <strong style="color:#C0392B">real-time access from anywhere</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ فائدتها للتمريض:</strong> بدل ما ملف المريض يبقى محبوس على كمبيوتر واحد في القسم، الحوسبة السحابية بتخلي الفريق الطبي (تمريض وأطباء) يفتحوا الملف الطبي الإلكتروني (EHR) من أي مكان في المستشفى أو عن بُعد بأمان، وأي تحديث في جرعة الدواء بيسمّع لحظياً عند الكل.</p>
+
+    <h4 class="lec-term-heading">2. Big Data — البيانات الضخمة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Collecting and analyzing <strong style="color:#C0392B">massive volumes of complex healthcare data</strong> (vital signs, lab results, treatment outcomes) to uncover patterns, support <strong style="color:#C0392B">evidence-based nursing care</strong>, and <strong style="color:#C0392B">predict patient risks</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ فائدتها للتمريض:</strong> تحليل ملايين السجلات الصحية بيخلي السيستم يتوقع بدري مين المريض المعرض لخطر التدهور أو العدوى داخل المستشفى قبل ما تحصل، وبيساعد التمريض يطبق رعاية مبنية على الأدلة العلمية (Evidence-based practice).</p>
+
+    <h4 class="lec-term-heading">3. Mobile Computing — الحوسبة المتنقلة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Using portable devices (such as smartphones, tablets, and wireless clinical carts) directly <strong style="color:#C0392B">at the point of care</strong> for <strong style="color:#C0392B">instant documentation, medication verification</strong>, and communication.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الكلمة السحرية:</strong> <strong style="color:#C0392B">Point of Care</strong>! زمان الممرض كان بيكتب العلامات الحيوية على ورقة ويروح المحطة ينقلها على الكمبيوتر (فيضيع وقت أو يحصل خطأ نقل). مع Mobile Computing، الممرض معاه تابلت أو جهاز محمول بيسجل البيانات وهو واقف جنب سرير المريض (at the point of care) ويتأكد من الدواء بالباركود فوراً.</p>
+
+    <h4 class="lec-term-heading">4. Wearable Devices / Sensors — الأجهزة القابلة للارتداء والمستشعرات</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong style="color:#C0392B">Wearable devices and sensors</strong> track patients’ vitals, monitor their health, collect data, and <strong style="color:#C0392B">alert healthcare providers</strong> to emerging trends, enabling <strong style="color:#C0392B">prompt, personalized treatment</strong> for patients.
+    </div>
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">نقطة امتحان أساسية:</strong> ساعات طبية ذكية أو لاصقات استشعار على الجلد (زي مستشعر العرق أو النبض) بتراقب العلامات الحيوية للمريض 24 ساعة في المستشفى أو في البيت، وتبعت البيانات لاسلكياً للنظام. أول ما يحصل أي مؤشر خطر، بتبعت إنذار فوري (<strong style="color:#C0392B">alert healthcare providers</strong>) للتمريض والأطباء علشان يتدخلوا بسرعة بعلاج مخصص لحالة المريض (<strong style="color:#C0392B">prompt, personalized treatment</strong>).
+    </div>
+
+  </div>
+    <script>
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+  </script>
+
+</body>
+</html>

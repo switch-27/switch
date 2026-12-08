@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Switch (OB/GYN)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f4f7fa;
+      --bg-card: #ffffff;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.75;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    header h1 { font-size: 1.85rem; font-weight: 800; margin-bottom: 6px; }
+    header p { font-size: 0.98rem; opacity: 0.92; max-width: 620px; margin: 0 auto; }
+
+    .container {
+      width: 100%;
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 28px 18px 50px;
+      flex: 1;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .subject-btn {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: inherit;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+
+    .subject-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .subject-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(15, 110, 140, 0.28);
+    }
+
+    .subject-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      transition: all 0.22s ease;
+    }
+
+    .subject-btn.active .subject-icon {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .subject-name { font-size: 1.08rem; font-weight: 700; }
+    .subject-count { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+    .subject-btn.active .subject-count { color: rgba(255, 255, 255, 0.88); }
+
+    .lectures-panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-header h2 { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); }
+
+    .search-box {
+      padding: 9px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      min-width: 240px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box:focus { border-color: var(--primary); }
+
+    .lectures-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .lecture-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .lecture-card:hover {
+      border-color: var(--primary);
+      background: #f8fcfe;
+      transform: translateX(-4px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lecture-info { display: flex; align-items: center; gap: 14px; }
+
+    .lecture-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lecture-title { font-size: 1.06rem; font-weight: 700; color: var(--text-main); }
+    .lecture-sub { font-size: 0.86rem; color: var(--text-muted); }
+
+    .open-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .lecture-card:hover .open-badge { background: var(--primary); color: #ffffff; }
+    .empty-state { text-align: center; padding: 45px 20px; color: var(--text-muted); }
+
+    /* صفحة عرض المحاضرة */
+    .lecture-detail-page {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .subject-tag {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .breadcrumb-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover { background: #e2e8f0; }
+
+    .detail-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .detail-meta {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .lecture-iframe {
+      width: 100%;
+      min-height: 520px;
+      border: none;
+      display: block;
+      background: transparent;
+    }
+
+    .quiz-cta-section {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 2px dashed var(--border);
+      text-align: center;
+    }
+
+    .quiz-cta-section p {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .quiz-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 15px 38px;
+      border-radius: 14px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.28);
+      transition: all 0.22s ease;
+    }
+
+    .quiz-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(13, 148, 136, 0.36);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.45rem; }
+      .subjects-grid { grid-template-columns: repeat(2, 1fr); }
+      .lecture-card { flex-direction: column; align-items: flex-start; }
+      .open-badge { align-self: flex-end; }
+      .lecture-detail-page { padding: 20px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Switch (OB/GYN)</h1>
+    <p>اختر المادة لعرض المحاضرات المتاحة، واضغط على أي محاضرة لعرض تفاصيلها الكاملة وعرض الاختبار</p>
+  </header>
+
+  <main class="container" id="app-root"></main>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; 2026 - Switch (OB/GYN)
+  </footer>
+
+  <script>
+    // =========================================================================
+    // قائمة المواد والمحاضرات — كل محاضرة عبارة عن لينك ملف بس (fileUrl) ولينك أسئلة (quizUrl)
+    // لإضافة محاضرة جديدة: انسخ قالب lectures/template.html وعدّل محتواه، وحط اسمه هنا
+    // =========================================================================
+    const SUBJECTS_DATA = [
+      {
+        id: "maternal-nursing",
+        name: "تمريض نسا",
+        icon: "🩺",
+        lectures: [
+          {
+            id: "mn-1",
+            title: "Mensterual Cycle",
+            instructor: "تمريض النساء والتوليد",
+            fileUrl: "lectures/mn/mn-1.html", // غيّره لاسم ملف المحاضرة لما تعمله
+            quizUrl: "#" // ضع هنا لينك أسئلة المحاضرة
+          },  
+          // {
+          //   id: "mn-2",
+          //   title: "Preconception Care",
+          //   instructor: "تمريض النساء والتوليد",
+          //   fileUrl: "lectures/mn/mn-2.html", // غيّره لاسم ملف المحاضرة لما تعمله
+          //   quizUrl: "https://forms.google.com" // ضع هنا لينك أسئلة المحاضرة
+          // },  
+          // {
+          //   id: "mn-3",
+          //   title: "Fertilization",
+          //   instructor: "تمريض النساء والتوليد",
+          //   fileUrl: "lectures/mn/mn-3.html", // غيّره لاسم ملف المحاضرة لما تعمله
+          //   quizUrl: "https://forms.google.com" // ضع هنا لينك أسئلة المحاضرة
+          // },  
+          // {
+          //   id: "mn-4",
+          //   title: "Physiological changes",
+          //   instructor: "تمريض النساء والتوليد",
+          //   fileUrl: "lectures/mn/mn-4.html", // غيّره لاسم ملف المحاضرة لما تعمله
+          //   quizUrl: "https://forms.google.com" // ضع هنا لينك أسئلة المحاضرة
+          // },  
+          // {
+          //   id: "mn-5",
+          //   title: "Normal of labor",
+          //   instructor: "تمريض النساء والتوليد",
+          //   fileUrl: "lectures/mn/mn-5.html", // غيّره لاسم ملف المحاضرة لما تعمله
+          //   quizUrl: "https://forms.google.com" // ضع هنا لينك أسئلة المحاضرة
+          // },  
+          // {
+          //   id: "mn-6",
+          //   title: "1st stage of labor",
+          //   instructor: "تمريض النساء والتوليد",
+          //   fileUrl: "lectures/mn/mn-6.html", // غيّره لاسم ملف المحاضرة لما تعمله
+          //   quizUrl: "https://forms.google.com" // ضع هنا لينك أسئلة المحاضرة
+          // },  
+          // {
+          //   id: "mn-7",
+          //   title: "2nd stage of labor",
+          //   instructor: "تمريض النساء والتوليد",
+          //   fileUrl: "lectures/mn/mn-7.html", // غيّره لاسم ملف المحاضرة لما تعمله
+          //   quizUrl: "https://forms.google.com" // ضع هنا لينك أسئلة المحاضرة
+          // },  
+          // {
+          //   id: "mn-8",
+          //   title: "3rd stage of labor",
+          //   instructor: "تمريض النساء والتوليد",
+          //   fileUrl: "lectures/mn/mn-8.html", // غيّره لاسم ملف المحاضرة لما تعمله
+          //   quizUrl: "https://forms.google.com" // ضع هنا لينك أسئلة المحاضرة
+          // },  
+          // {
+          //   id: "mn-9",
+          //   title: "Post-partum",
+          //   instructor: "تمريض النساء والتوليد",
+          //   fileUrl: "lectures/mn/mn-9.html", // غيّره لاسم ملف المحاضرة لما تعمله
+          //   quizUrl: "https://forms.google.com" // ضع هنا لينك أسئلة المحاضرة
+          // },  
+          // {
+          //   id: "mn-10",
+          //   title: "HTN during pregnancy",
+          //   instructor: "تمريض النساء والتوليد",
+          //   fileUrl: "lectures/mn/mn-10.html", // غيّره لاسم ملف المحاضرة لما تعمله
+          //   quizUrl: "https://forms.google.com" // ضع هنا لينك أسئلة المحاضرة
+          // },  
+          // {
+          //   id: "mn-11",
+          //   title: "Family planning",
+          //   instructor: "تمريض النساء والتوليد",
+          //   fileUrl: "lectures/mn/mn-11.html", // غيّره لاسم ملف المحاضرة لما تعمله
+          //   quizUrl: "https://forms.google.com" // ضع هنا لينك أسئلة المحاضرة
+          // },  
+          // {
+          //   id: "mn-12",
+          //   title: "Mensterual Cycle",
+          //   instructor: "تمريض النساء والتوليد",
+          //   fileUrl: "lectures/mn/mn-12.html", // غيّره لاسم ملف المحاضرة لما تعمله
+          //   quizUrl: "https://forms.google.com" // ضع هنا لينك أسئلة المحاضرة
+          // },  
+          // {
+          //   id: "mn-13",
+          //   title: "Mensterual Cycle",
+          //   instructor: "تمريض النساء والتوليد",
+          //   fileUrl: "lectures/mn/mn-13.html", // غيّره لاسم ملف المحاضرة لما تعمله
+          //   quizUrl: "https://forms.google.com" // ضع هنا لينك أسئلة المحاضرة
+          // },  
+        ]
+      },
+      {
+        id: "scientific-research",
+        name: "بحث علمي",
+        icon: "🔬",
+        lectures: [
+          // {
+          //   id: "sr-1",
+          //   title: "Introduction to scientific Nursing Research",
+          //   instructor: "البحث العلمي في التمريض",
+          //   fileUrl: "lectures/sr/sr-1.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "sr-2",
+          //   title: "Ethical issues",
+          //   instructor: "البحث العلمي في التمريض",
+          //   fileUrl: "lectures/sr/sr-2.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "sr-3",
+          //   title: "Major steps",
+          //   instructor: "البحث العلمي في التمريض",
+          //   fileUrl: "lectures/sr/sr-3.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "sr-4",
+          //   title: "Formulating the research problem",
+          //   instructor: "البحث العلمي في التمريض",
+          //   fileUrl: "lectures/sr/sr-4.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "sr-5",
+          //   title: "Research Desigan",
+          //   instructor: "البحث العلمي في التمريض",
+          //   fileUrl: "lectures/sr/sr-5.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "sr-6",
+          //   title: "Sampling design",
+          //   instructor: "البحث العلمي في التمريض",
+          //   fileUrl: "lectures/sr/sr-6.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "sr-7",
+          //   title: "Data collection technique",
+          //   instructor: "البحث العلمي في التمريض",
+          //   fileUrl: "lectures/sr/sr-7.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "sr-8",
+          //   title: "Tools of data collection",
+          //   instructor: "البحث العلمي في التمريض",
+          //   fileUrl: "lectures/sr/sr-8.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "sr-9",
+          //   title: "Review of literature",
+          //   instructor: "البحث العلمي في التمريض",
+          //   fileUrl: "lectures/sr/sr-9.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+        ]
+      },
+      {
+        id: "teaching-strategies",
+        name: "استراتيجيات تدريس",
+        icon: "🎓",
+        lectures: [
+          {
+            id: "ts-1",
+            title: "Introduction to Learning – Teaching Process",
+            instructor: "مهارات واستراتيجيات التدريس",
+            fileUrl: "lectures/ts/ts-1.html", // ملف المحاضرة جاهز جوه فولدر lectures
+            quizUrl: "https://forms.google.com"
+          },
+          {
+            id: "ts-2",
+            title: "Principles of learning & Conditions facilitate learning",
+            instructor: "مهارات واستراتيجيات التدريس",
+            fileUrl: "lectures/ts/ts-2.html", // ملف المحاضرة جاهز جوه فولدر lectures
+            quizUrl: "https://forms.google.com"
+          },
+          // {
+          //   id: "ts-3",
+          //   title: "Ed spiral & Ed objective",
+          //   instructor: "مهارات واستراتيجيات التدريس",
+          //   fileUrl: "lectures/ts/ts-3.html", // ملف المحاضرة جاهز جوه فولدر lectures
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "ts-4",
+          //   title: "Teaching methods",
+          //   instructor: "مهارات واستراتيجيات التدريس",
+          //   fileUrl: "lectures/ts/ts-4.html", // ملف المحاضرة جاهز جوه فولدر lectures
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "ts-5",
+          //   title: "Educational Materials",
+          //   instructor: "مهارات واستراتيجيات التدريس",
+          //   fileUrl: "lectures/ts/ts-5.html", // ملف المحاضرة جاهز جوه فولدر lectures
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "ts-6",
+          //   title: "Evaluation",
+          //   instructor: "مهارات واستراتيجيات التدريس",
+          //   fileUrl: "lectures/ts/ts-6.html", // ملف المحاضرة جاهز جوه فولدر lectures
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "ts-7",
+          //   title: "Factors contributing to effective teaching strategies",
+          //   instructor: "مهارات واستراتيجيات التدريس",
+          //   fileUrl: "lectures/ts/ts-7.html", // ملف المحاضرة جاهز جوه فولدر lectures
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "ts-8",
+          //   title: "Factors Interfering with Learning-Teaching Process",
+          //   instructor: "مهارات واستراتيجيات التدريس",
+          //   fileUrl: "lectures/ts/ts-8.html", // ملف المحاضرة جاهز جوه فولدر lectures
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "ts-9",
+          //   title: "Teaching process",
+          //   instructor: "مهارات واستراتيجيات التدريس",
+          //   fileUrl: "lectures/ts/ts-9.html", // ملف المحاضرة جاهز جوه فولدر lectures
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "ts-10",
+          //   title: "Learning environment",
+          //   instructor: "مهارات واستراتيجيات التدريس",
+          //   fileUrl: "lectures/ts/ts-10.html", // ملف المحاضرة جاهز جوه فولدر lectures
+          //   quizUrl: "https://forms.google.com"
+          // },
+        ]
+      },
+      {
+        id: "informatics",
+        name: "معلوماتية",
+        icon: "💻",
+        lectures: [
+          {
+            id: "inf-1",
+            title: "Introduction to Information Technology",
+            instructor: "المعلوماتية وتكنولوجيا التعليم في التمريض",
+            fileUrl: "lectures/inf/inf-1.html",
+            quizUrl: "https://forms.google.com"
+          },
+          // {
+          //   id: "inf-2",
+          //   title: "Web-based educational tools",
+          //   instructor: "المعلوماتية وتكنولوجيا التعليم في التمريض",
+          //   fileUrl: "lectures/inf/inf-2.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "inf-3",
+          //   title: "Confidentiality",
+          //   instructor: "المعلوماتية وتكنولوجيا التعليم في التمريض",
+          //   fileUrl: "lectures/inf/inf-3.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "inf-4",
+          //   title: "E-Learning",
+          //   instructor: "المعلوماتية وتكنولوجيا التعليم في التمريض",
+          //   fileUrl: "lectures/inf/inf-4.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "inf-5",
+          //   title: "Digital Citizenship",
+          //   instructor: "المعلوماتية وتكنولوجيا التعليم في التمريض",
+          //   fileUrl: "lectures/inf/inf-5.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "inf-6",
+          //   title: "Management Information System (MIS)",
+          //   instructor: "المعلوماتية وتكنولوجيا التعليم في التمريض",
+          //   fileUrl: "lectures/inf/inf-6.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "inf-7",
+          //   title: "Healthcare Information System (HCIS)",
+          //   instructor: "المعلوماتية وتكنولوجيا التعليم في التمريض",
+          //   fileUrl: "lectures/inf/inf-7.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "inf-8",
+          //   title: "Technological communication",
+          //   instructor: "المعلوماتية وتكنولوجيا التعليم في التمريض",
+          //   fileUrl: "lectures/inf/inf-8.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "inf-9",
+          //   title: "Blended learning",
+          //   instructor: "المعلوماتية وتكنولوجيا التعليم في التمريض",
+          //   fileUrl: "lectures/inf/inf-9.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "inf-10",
+          //   title: "Issues and trends",
+          //   instructor: "المعلوماتية وتكنولوجيا التعليم في التمريض",
+          //   fileUrl: "lectures/inf/inf-10.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "inf-11",
+          //   title: "E-nursing",
+          //   instructor: "المعلوماتية وتكنولوجيا التعليم في التمريض",
+          //   fileUrl: "lectures/inf/inf-11.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+        ]
+      },
+      {
+        id: "gynecology",
+        name: "طب نسا",
+        icon: "🏥",
+        lectures: [
+          // {
+          //   id: "gyn-1",
+          //   title: "Diabetes",
+          //   instructor: "'طب أمراض النساء والتوليد",
+          //   fileUrl: "lectures/gyn/gyn-1.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "gyn-2",
+          //   title: "Preeclampsia",
+          //   instructor: "'طب أمراض النساء والتوليد",
+          //   fileUrl: "lectures/gyn/gyn-2.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "gyn-3",
+          //   title: "Types of abortion",
+          //   instructor: "'طب أمراض النساء والتوليد",
+          //   fileUrl: "lectures/gyn/gyn-3.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+          // {
+          //   id: "gyn-4",
+          //   title: "Utrine fibroids",
+          //   instructor: "'طب أمراض النساء والتوليد",
+          //   fileUrl: "lectures/gyn/gyn-4.html",
+          //   quizUrl: "https://forms.google.com"
+          // },
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // منطق العرض والتنقل
+    // =========================================================================
+    const appRoot = document.getElementById("app-root");
+    let selectedSubjectId = null;
+    let searchQuery = "";
+
+    function getLectureFromHash() {
+      const hash = window.location.hash;
+      if (!hash.startsWith("#lecture=")) return null;
+      const value = decodeURIComponent(hash.replace("#lecture=", ""));
+      const [subId, lecId] = value.split(":");
+      const subject = SUBJECTS_DATA.find(s => s.id === subId);
+      if (!subject) return null;
+      const lecture = subject.lectures.find(l => l.id === lecId);
+      if (!lecture) return null;
+      return { subject, lecture };
+    }
+
+    // تحويل روابط Google Drive / Google Docs تلقائياً لوضع العرض المدمج لو استخدمت روابط خارجية
+    function normalizeEmbedUrl(url) {
+      if (!url) return "";
+      if (url.includes("docs.google.com/document/d/")) {
+        return url.replace(/\/(edit|view).*$/, "/preview");
+      }
+      if (url.includes("drive.google.com/file/d/")) {
+        return url.replace(/\/(view|edit).*$/, "/preview");
+      }
+      return url;
+    }
+
+    function renderHomePage() {
+      const selectedSubject = SUBJECTS_DATA.find(s => s.id === selectedSubjectId);
+
+      const subjectsHtml = SUBJECTS_DATA.map(sub => {
+        const isActive = sub.id === selectedSubjectId ? "active" : "";
+        return `
+          <button class="subject-btn ${isActive}" onclick="selectSubject('${sub.id}')">
+            <div class="subject-icon">${sub.icon}</div>
+            <div class="subject-name">${sub.name}</div>
+            <div class="subject-count">${sub.lectures.length} محاضرة</div>
+          </button>
+        `;
+      }).join("");
+
+      let lecturesSectionHtml = "";
+      if (selectedSubject) {
+        const filteredLectures = selectedSubject.lectures.filter(lec =>
+          lec.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          (lec.instructor || "").toLowerCase().includes(searchQuery.toLowerCase())
+        );
+
+        const listItemsHtml = filteredLectures.length
+          ? filteredLectures.map((lec, index) => `
+              <a class="lecture-card"
+                 href="#lecture=${encodeURIComponent(selectedSubject.id + ':' + lec.id)}"
+                 rel="noopener noreferrer">
+                <div class="lecture-info">
+                  <div class="lecture-num">${index + 1}</div>
+                  <div>
+                    <div class="lecture-title">${lec.title}</div>
+                    <div class="lecture-sub">${lec.instructor || ""}</div>
+                  </div>
+                </div>
+                <span class="open-badge">عرض المحاضرة ↗</span>
+              </a>
+            `).join("")
+          : `<div class="empty-state">لا توجد محاضرات مطابقة لبحثك حالياً.</div>`;
+
+        lecturesSectionHtml = `
+          <section class="lectures-panel">
+            <div class="panel-header">
+              <h2>محاضرات مادة: ${selectedSubject.name}</h2>
+              <input
+                type="text"
+                class="search-box"
+                placeholder="ابحث باسم المحاضرة..."
+                value="${searchQuery}"
+                oninput="handleSearch(this.value)"
+              />
+            </div>
+            <div class="lectures-list">
+              ${listItemsHtml}
+            </div>
+          </section>
+        `;
+      } else {
+        lecturesSectionHtml = `
+          <section class="lectures-panel">
+            <div class="empty-state">
+              👆 اضغط على أي مادة من الأزرار بالأعلى لعرض قائمة المحاضرات الخاصة بها
+            </div>
+          </section>
+        `;
+      }
+
+      appRoot.innerHTML = `
+        <h2 class="section-title">📚 اختر المادة الدراسية</h2>
+        <div class="subjects-grid">
+          ${subjectsHtml}
+        </div>
+        ${lecturesSectionHtml}
+      `;
+    }
+
+    function renderLectureDetailPage(subject, lecture) {
+      document.title = `${lecture.title} - ${subject.name}`;
+      const embedSrc = normalizeEmbedUrl(lecture.fileUrl);
+
+      appRoot.innerHTML = `
+        <article class="lecture-detail-page">
+          <div class="breadcrumb">
+            <span class="subject-tag">${subject.icon} مادة: ${subject.name}</span>
+            <div class="breadcrumb-actions">
+              <a href="#" onclick="goHome(event)" class="back-btn">← العودة للصفحة الرئيسية</a>
+            </div>
+          </div>
+
+          <h2 class="detail-title">${lecture.title}</h2>
+          <div class="detail-meta">${lecture.instructor || ""}</div>
+
+          <iframe
+            id="lecture-frame"
+            class="lecture-iframe"
+            src="${embedSrc}"
+            title="${lecture.title}"
+            loading="lazy"
+          ></iframe>
+
+          <div class="quiz-cta-section">
+            <p>انتهيت من مراجعة المحاضرة؟ قيّم فهمك الآن من خلال الأسئلة التدريبية</p>
+            <a href="${lecture.quizUrl}" target="_blank" rel="noopener noreferrer" class="quiz-btn">
+              📝 اختبر نفسك
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    // ضبط ارتفاع ملف المحاضرة تلقائياً بدون شريط تمرير داخلي
+    window.addEventListener("message", function (event) {
+      if (event.data && event.data.type === "lecture-height") {
+        const frame = document.getElementById("lecture-frame");
+        if (frame && event.data.height) {
+          frame.style.height = (event.data.height + 24) + "px";
+        }
+      }
+    });
+
+    function selectSubject(subjectId) {
+      selectedSubjectId = subjectId;
+      searchQuery = "";
+      renderHomePage();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderHomePage();
+      const input = document.querySelector(".search-box");
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function goHome(e) {
+      e.preventDefault();
+      window.location.hash = "";
+      document.title = "بوابة المحاضرات الدراسية";
+      renderHomePage();
+    }
+
+    function initApp() {
+      const lectureRoute = getLectureFromHash();
+      if (lectureRoute) {
+        renderLectureDetailPage(lectureRoute.subject, lectureRoute.lecture);
+      } else {
+        renderHomePage();
+      }
+    }
+
+    window.addEventListener("hashchange", initApp);
+    initApp();
+  </script>
+</body>
+</html>

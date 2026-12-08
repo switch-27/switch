@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الفهم الشامل لمحاضرة التعليم القائم على الويب - Web-Based Education (WBE) &amp; Educational Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+    }
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 24px;
+      background: #f8fafc;
+    }
+    body.standalone .lecture-wrapper {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lec-main-header {
+      background: linear-gradient(135deg, #0F3D5E 0%, #16697A 100%);
+      color: #ffffff;
+      padding: 20px 22px;
+      border-radius: 14px;
+      text-align: center;
+      margin-bottom: 6px;
+      box-shadow: 0 4px 14px rgba(15, 61, 94, 0.18);
+    }
+    .lec-main-header h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .lec-main-header p {
+      font-size: 1.05rem;
+      font-weight: 600;
+      opacity: 0.92;
+      direction: ltr;
+    }
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: #0F3D5E;
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
+    }
+    .lec-section-banner:first-child { margin-top: 4px; }
+    .lec-term-heading {
+      font-size: 1.15rem;
+      color: #0F3D5E;
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .lec-def-box {
+      background: #F0F7FA;
+      border-left: 4px solid #16697A;
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      text-align: left;
+    }
+    .lec-exam-trick {
+      background: #FEF9E7;
+      border: 1.5px solid #F59E0B;
+      border-right: 5px solid #B45309;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 10px 0;
+    }
+    .lec-subpoint { padding-right: 6px; }
+    .lec-bullet { padding-right: 18px; }
+    .lec-table-caption { font-weight: 700; color: #0F3D5E; margin-top: 14px; }
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+    }
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+    .lec-table th {
+      background: #0F3D5E;
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid #e2e8f0;
+      vertical-align: top;
+      background: #ffffff;
+    }
+    .lec-table tr.lec-tr-alt td { background: #F8FAFC; }
+    .kw { color: #C0392B; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <div class="lec-main-header">
+      <h1>الفهم الشامل لمحاضرة التعليم القائم على الويب</h1>
+      <p>Web-Based Education (WBE) &amp; Educational Tools</p>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- أولاً -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">أولاً | يعني إيه تعليم قائم على الويب؟ (Web-Based Education - WBE)</div>
+
+    <h4 class="lec-term-heading">📌 التعريف الرسمي (Official Definitions)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Web-based education (WBE):</strong> It refers to the type of learning that uses the <span class="kw">Internet as an instructional delivery tool</span> to carry out various learning activities.<br>
+      • <strong>Web-based education (WBE)</strong> encompasses all aspects and processes of education that use <span class="kw">World Wide Web as a communication medium and supporting technology</span>.
+    </div>
+
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه ببساطة؟</strong> تخيل إن الإنترنت (World Wide Web) بقى هو <strong>"وسيلة التوصيل" (Instructional delivery tool)</strong> اللي بتنقل العلم من الدكتور للطالب، وهو كمان <strong>"الوسط" (Communication medium)</strong> اللي بنتواصل من خلاله والتكنولوجيا اللي بتدعم كل خطوة في العملية التعليمية. يعني أي نشاط تعليمي بيتم باستخدام شبكة الويب يدخل تحت المظلة دي.</p>
+
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">👀 خلي بالك من المسميات التانية (Other terms for WBE):</strong> في الامتحان ممكن مايجيبش اسم Web-based education صريح، ويجيبلك أي اسم من الأسماء المرادفة دي، فاعرف إنهم كلهم نفس المعنى:
+      <p class="lec-bullet" style="margin-top:6px;">• <strong dir="ltr">Online education</strong> ← (التعليم عبر الإنترنت)</p>
+      <p class="lec-bullet">• <strong dir="ltr">Virtual education</strong> ← (التعليم الافتراضي)</p>
+      <p class="lec-bullet">• <strong dir="ltr">Internet-based education</strong> ← (التعليم القائم على الإنترنت)</p>
+      <p class="lec-bullet">• <strong dir="ltr">Education via computer-mediated communication</strong> ← (التعليم عبر التواصل بوساطة الكمبيوتر)</p>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ثانياً -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">ثانياً | خصائص التعليم القائم على الويب (Characteristics of Web-Based Education)</div>
+
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">🎯 بص كدا على الأربع خصائص دول..</strong> كل خاصية فيهم بتجاوب على سؤال: <em>"إيه اللي يفرق التعليم ده عن غيره؟"</em> لو فهمت الفرق هتحل أي سؤال صح وغلط أو اختياري بسهولة:</p>
+
+    <h4 class="lec-term-heading">1. Separation of teachers and learners — انفصال المعلمين عن المتعلمين في المكان/الزمان</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Separation of teachers and learners:</strong> (which distinguishes it from <span class="kw">face-to-face education</span>).
+    </div>
+    <p class="lec-subpoint">← وده اللي بيميزه عن التعليم التقليدي وجهاً لوجه (Face-to-face) اللي لازم الدكتور والطالب يكونوا في نفس المدرج.</p>
+
+    <h4 class="lec-term-heading">2. Influence of an educational organization — وجود تأثير وإشراف من مؤسسة تعليمية (جامعة أو مدرسة)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Influence of an educational organization:</strong> (which distinguishes it from <span class="kw">self-study and private tutoring</span>).
+    </div>
+    <p class="lec-subpoint">← خلي بالك! ده اللي بيفرقه عن إنك تقعد تذاكر مع نفسك على يوتيوب (Self-study) أو تاخد درس خصوصي (Private tutoring)؛ لأن هنا فيه جامعة أو جهة بتحط منهج وتقيمك وتديك شهادة.</p>
+
+    <h4 class="lec-term-heading">3. Use of Web technologies — استخدام تقنيات الويب</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Use of Web technologies:</strong> (to <span class="kw">present and/or distribute</span> some educational content).
+    </div>
+    <p class="lec-subpoint">← عشان نعرض أو نوزع المحتوى التعليمي (فيديوهات، ملفات، روابط) على الطلاب.</p>
+
+    <h4 class="lec-term-heading">4. Provision of two-way communication via the Internet — توفير تواصل ثنائي الاتجاه عبر الإنترنت</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Provision of two-way communication via the Internet:</strong> (so that students may benefit from communication with <span class="kw">each other, teachers, and staff</span>).
+    </div>
+    <p class="lec-subpoint">← يعني مش مجرد موقع بترمي عليه المعلومة وخلاص (اتجاه واحد)، لأ ده في تفاعل رايح جاي (Two-way) يخلي الطالب يتواصل مع زمايله ومع الدكاترة ومع الإدارة.</p>
+
+    <!-- =================================================================== -->
+    <!-- ثالثاً -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">ثالثاً | أنواع أنشطة التعلم القائمة على الويب (Types of Web-Based Learning Activities)</div>
+
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">📈 بص كدا على التدرج ده..</strong> الأنشطة دي متدرجة من <strong>"أقل اعتماد على الإنترنت"</strong> لحد <strong>"اعتماد كامل 100% على الإنترنت"</strong>. ركز في الكلمة المفتاحية لكل نوع:</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>النوع (Type)</th>
+          <th>التعريف والكلمة المفتاحية</th>
+          <th>طب ده معناه إيه؟ (مثال عملي)</th>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">Web-supported</strong></td>
+          <td dir="ltr" style="text-align:left;"><span class="kw">posting or distributing materials</span> in a face-to-face course</td>
+          <td>الكورس حضوري عادي، بس الدكتور بيرفع ملفات المحاضرة (PDF أو باوربوينت) على موقع عشان الطلاب يحملوها. مجرد توزيع مواد.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong dir="ltr">Web-enhanced</strong></td>
+          <td dir="ltr" style="text-align:left;"><span class="kw">improve</span> a face-to-face course with <span class="kw">Internet resources</span></td>
+          <td>الكورس حضوري برضه، بس الدكتور بيحسّنه ويطوره بإضافة مصادر من الإنترنت (زي فيديوهات شرح، مقالات، روابط خارجية).</td>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">Web-enabled</strong></td>
+          <td dir="ltr" style="text-align:left;"><span class="kw">supports</span> face-to-face courses with <span class="kw">online learning activities</span></td>
+          <td>هنا الدرجة أعلى شوية: الكورس حضوري بس مدعوم بأنشطة تفاعلية أونلاين (زي كويزات أونلاين، منتديات نقاش، تسليم واجبات).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong dir="ltr">Web-delivered</strong></td>
+          <td dir="ltr" style="text-align:left;"><span class="kw">completely online</span></td>
+          <td>الكورس كله من أوله لآخره أونلاين 100% ومفيش أي حضور في الجامعة.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- رابعاً -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">رابعاً | مميزات أنشطة التعلم القائمة على الويب (Advantages of Web-Based Learning Activities)</div>
+
+    <p class="lec-subpoint">✨ المحاضرة قسمت المميزات دي لجزئين: مميزات عامة للمعلمين والنظام التعليمي، ومميزات خاصة بالمتعلمين (الطلاب):</p>
+
+    <h4 class="lec-term-heading">◆ أولاً: المميزات العامة وللمعلمين ومؤلفي المحتوى [General &amp; Teachers/Authors Advantages]</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Providing access to information and knowledge sources that are <span class="kw">practically unlimited</span>.<br>
+      • Enabling several opportunities for <span class="kw">personalized learning, tele-learning, distance-learning, and collaboration</span>.<br>
+      • Teachers and authors of educational material can use numerous possibilities for Web-based course offering, <span class="kw">cheap and efficient storage and distribution</span> of course materials, <span class="kw">hyperlinks</span> to suggested readings, digital libraries, and other sources of references relevant to the course.
+    </div>
+    <p class="lec-bullet">• <strong>وصول غير محدود للمعرفة:</strong> توفير وصول لمصادر معلومات ومعرفة غير محدودة تقريباً (مكتبات الدنيا كلها قدامك).</p>
+    <p class="lec-bullet">• <strong>فرص تعلم متنوعة:</strong> بيفتح فرص كتير للتعلم المخصص حسب احتياج كل طالب (Personalized learning)، والتعلم عن بُعد (Tele-learning / Distance-learning)، والتعاون بين الطلاب (Collaboration).</p>
+    <p class="lec-bullet">• <strong>إمكانيات ضخمة للمعلمين ومؤلفي المناهج:</strong> يقدروا يقدموا كورسات أونلاين، ويخزنوا ويوزعوا المواد العلمية بتكلفة رخيصة وكفاءة عالية (Cheap and efficient storage &amp; distribution)، ويحطوا روابط تشعبية (Hyperlinks) لقراءات مقترحة ومكتبات رقمية ومراجع مرتبطة بالكورس.</p>
+
+    <h4 class="lec-term-heading">◆ ثانياً: المميزات الخاصة بالطلاب في بيئة الويب [Learners' Advantages]</h4>
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">🎓 احفظ الـ 6 مميزات كقصة:</strong> طالب قاعد مرتاح في بيته، فبيوفر وقته وفلوسه، وبيشير الحاجات بسهولة، وبيشوف صور وفيديوهات واضحة وخط مقروء مش خط إيد مش مفهوم!
+    </div>
+    <p class="lec-bullet">• <strong dir="ltr">Comfort</strong> ← الراحة (بتتعلم من مكانك وفي الوقت اللي يريحك)</p>
+    <p class="lec-bullet">• <strong dir="ltr">Time-saving</strong> ← توفير الوقت (مفيش وقت ضايع في المواصلات)</p>
+    <p class="lec-bullet">• <strong dir="ltr">Economic efficiency</strong> ← الكفاءة الاقتصادية / توفير الفلوس (أرخص من السفر والطباعة)</p>
+    <p class="lec-bullet">• <strong dir="ltr">Easy sharing opportunities</strong> ← سهولة مشاركة الملفات والمعلومات مع زمايلك</p>
+    <p class="lec-bullet">• <strong dir="ltr">Visual use</strong> ← الاستخدام البصري (صور، رسوم، فيديوهات بتثبت المعلومة)</p>
+    <p class="lec-bullet">• <strong dir="ltr">Legible writing</strong> ← كتابة واضحة ومقروءة (مش خط سبورة مش باين أو تصوير ورق بهتان)</p>
+
+    <!-- =================================================================== -->
+    <!-- خامساً -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">خامساً | الفئات المشاركة في نظام التعليم القائم على الويب (Categories of People Involved in WBE System)</div>
+
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">⚠️ خلي بالك من التقسيمة دي في الأسئلة:</strong> الناس اللي ليهم علاقة بالنظام بيتقسموا لنوعين:
+      <p class="lec-bullet" style="margin-top:6px;"><strong>1. الفئات الأساسية (Four major categories of users):</strong> Students, Instructors, Authors, and System developers.</p>
+      <p class="lec-bullet"><strong>2. فئات تانية مهتمة بالنظام (Other interested categories):</strong> أولياء أمور الطلاب (Parents of the students)، أصحاب العمل لطلاب التعليم المستمر والكبار (Employers of continuing and adult education students)، الإداريين التعليميين (Educational administrators)، والمسؤولين الحكوميين (Government officials).</p>
+    </div>
+
+    <h4 class="lec-term-heading">◆ 1. Students and trainees (i.e., learners) — الطلاب والمتدربين</h4>
+    <p class="lec-bullet">• هم <strong>أهم وأكتر فئة عدداً</strong> (<span class="kw">the most important and most numerous users</span>).</p>
+    <p class="lec-bullet">• لازم تصميم النظام كله يكون متمركز حوالين الطالب (<span class="kw">learner-centered</span>)، لأنهم بيحتاجوا واجهات سهلة وبديهية في الاستخدام (easy-to-use and intuitive interfaces)، ووصول سريع وتحديثات مستمرة للمحتوى (timely access to and updates of learning).</p>
+
+    <h4 class="lec-term-heading">◆ 2. Instructors — المعلمون / الدكاترة</h4>
+    <p class="lec-subpoint">دورهم في النظام بيشمل حاجتين أساسيتين:</p>
+    <p class="lec-bullet">• <strong>تجهيز وتطوير المناهج:</strong> بيختاروا ويعدلوا ويدمجوا المواد التعليمية والدروس والمشاريع الموجودة (sample, select, customize, and combine learning materials)، وكمان بيطوروا مناهج وكورسات ومشاريع جديدة (develop new curricula, courses, and projects).</p>
+    <p class="lec-bullet">• <strong>التدريس والتقييم:</strong> بيقدموا المادة العلمية، وبيقوموا بالتدريس، والتقييم، ورصد الدرجات، ومراجعة مشاريع الطلاب (deliver course material, teaching, assessment, grading, and reviewing student projects).</p>
+
+    <h4 class="lec-term-heading">◆ 3. Authors — المؤلفون / مطورو المحتوى التعليمي (Courseware developers)</h4>
+    <p class="lec-bullet">• خلي بالك! في أغلب الحالات المؤلفين دول <strong>مش خبراء كمبيوتر وأنظمة</strong> (<span class="kw">in most cases, they are not computer and system experts</span>).</p>
+    <p class="lec-bullet">• عشان كدا، أدوات التأليف والواجهات (Authoring tools &amp; interfaces) اللي بيعملها المبرمجين ليهم لازم تكون سهلة التعلم وسهلة الاستخدام (easy to learn and easy to use)؛ علشان المؤلف يركز في كتابة المحتوى العلمي بدل ما يتعقد ويصارع مع السيستم (concentrate on content development rather than struggle with the system).</p>
+
+    <h4 class="lec-term-heading">◆ 4. System developers — مطورو النظام / المبرمجون</h4>
+    <p class="lec-bullet">• مسؤولين عن تطوير وصيانة هيكل النظام (developing and maintaining the WBE system framework).</p>
+    <p class="lec-bullet">• لازم يكون عندهم خبرة ومعرفة واسعة في: هندسة البرمجيات والاتصالات (software and communications engineering)، هندسة الويب (Web engineering)، تصميم الواجهات (interface design)، التعليم (education)، قواعد المعرفة (knowledge bases)، والذكاء الاصطناعي (artificial intelligence).</p>
+    <p class="lec-bullet">• <strong>وظيفتهم العملية:</strong> بيطوروا أدوات التأليف (authoring tools)، ومنصات الويب للمستخدمين، وواجهات النظام اللي بتساعد المؤلفين في إنتاج المحتوى التعليمي (assist authors in courseware generation).</p>
+
+    <!-- =================================================================== -->
+    <!-- سادساً -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">سادساً | جودة الخدمة في التعليم القائم على الويب (Quality-of-Service (QoS) in WBE)</div>
+
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">🏆 طب إزاي نحكم إن نظام التعليم الأونلاين ده "جودته عالية"؟</strong> في الأنظمة المتمركزة حول المتعلم (learner-centered WBE systems)، بنقيس جودة الخدمة (QoS) من خلال 3 محاور رئيسية:</p>
+
+    <h4 class="lec-term-heading">◆ 1. جودة المحتوى التعليمي [Quality of Educational Content]</h4>
+    <p class="lec-bullet">• <strong>التقييم والتحديث المستمر:</strong> الطلاب بيقبلوا أكتر على المحتوى الجيد وبيفهموه أحسن من المحتوى الضعيف. وعشان نضمن قبول واسع للمحتوى من مختلف الطلاب، لازم تقييم مستمر للمحتوى (constantly evaluate the material) وإلزام المعلمين والمؤلفين إنهم يحدثوا المحتوى باستمرار بناءً على نتائج التقييم دي (constantly update the material according to evaluation results).</p>
+    <p class="lec-bullet">• <strong>مقاييس جودة المحتوى التعليمي (Typical measures of quality of educational content):</strong> احفظ الـ 4 نقط دول كويس جداً:</p>
+    <div class="lec-def-box" dir="ltr">
+      1) <span class="kw">Quality of lessons</span> (جودة الدروس نفسها).<br>
+      2) <span class="kw">Appropriateness of the teaching/learning paradigm</span> (ملاءمة أسلوب ونموذج التدريس والتعلم).<br>
+      3) <span class="kw">Quality of user-system interactions</span> (جودة التفاعل بين المستخدم والنظام).<br>
+      4) <span class="kw">Semantic interoperability</span> (التوافق الدلالي — يعني النظام والمحتوى يقدروا يتبادلوا المعلومات ويفهموها بنفس المعنى بين مختلف المنصات).
+    </div>
+    <p class="lec-bullet">• <strong>التحديث السريع (Rapid integration):</strong> النظام عالي الجودة لازم يدعم الدمج السريع للاكتشافات ونتائج الأبحاث الجديدة في المناهج. وعشان ده يحصل، المعلمين لازم يتابعوا أحدث التطورات في المجالات سريعة التغير ويتعاونوا بشكل مكثف مع المؤلفين ومطوري النظام لتحديث المقررات في الوقت المناسب (update the courseware in a timely way).</p>
+
+    <h4 class="lec-term-heading">◆ 2. جودة أسلوب التدريس والتربية [Quality of Pedagogy]</h4>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 يعني إيه Pedagogy؟</strong> يعني "فن وطريقة التدريس". مش كفاية تحط منهج حلو، لازم طريقة تدريسه تكون ذكية!</p>
+    <p class="lec-bullet">• <strong>التكيف مع احتياجات المتعلم (Adaptation):</strong> التدريس الجيد معناه التكيف مع احتياجات الطلاب الفردية والجماعية (individual and group needs)، وأهدافهم التعليمية (learning goals)، وأساليب التعلم المفضلة ليهم (preferred learning styles) لزيادة كفاءة التعلم.</p>
+    <p class="lec-bullet">• <strong>القياس والتغذية الراجعة التكيفية (Adaptive feedback):</strong> النظام لازم يكون عنده وسائل يقيس بيها التعلم ويدي تغذية راجعة تكيفية (adaptive feedback) من حيث سرعة وعمق المادة المقدمة (pace and depth of the presented material) — يعني لو طالب مستواه سريع يزودله العمق، ولو محتاج وقت يبسطله ويمشي معاه بالراحة.</p>
+    <p class="lec-bullet">• <strong>إزاي النظام بيراقب تفاعل الطالب؟</strong> النظام بيلاحظ تفاعل المتعلم أثناء: الاختبارات (tests)، حل المشكلات (problem-solving)، جلسات الأسئلة والأجوبة (question/answer sessions)، وطلبات الشرح أو إنتاجه (explanation requests/generation).</p>
+    <p class="lec-bullet">• <strong>معايير ومقاييس التقييم (Benchmarks and measurements):</strong> النظام لازم يدعم استخدام مقاييس مختلفة لتقييم فعالية التدريس والتعلم من حيث: نقل المعرفة (knowledge transfer)، معدلات الاحتفاظ بالمعلومات/الطلاب (retention rates)، إحصائيات التقييم (assessment statistics)، ومعدلات التخرج (graduation rates).</p>
+
+    <h4 class="lec-term-heading">◆ 3. جودة الإطار التكنولوجي [Quality of Technological Framework]</h4>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💻 ده الجانب التقني والفني للسيستم (شامل دعم النموذج التعليمي والشبكات):</strong></p>
+    <p class="lec-bullet">• <strong>الانطباع الأول والأداء:</strong> التكنولوجيا الجذابة بتكون دافع لقبول النظام في البداية، والعكس صحيح: التكنولوجيا الضعيفة والأداء البطيء بيحبطوا الطلاب ويطفشوهم (frustrate the learners and drive them away). ومعظم مقاييس جودة الإطار التكنولوجي بتكون مرتبطة بـ <span class="kw">الشبكة (Network)</span>.</p>
+    <p class="lec-bullet">• <strong>قنوات تواصل مباشرة للدعم:</strong> ضروري جداً لنجاح النظام وجود خطوط اتصال مباشرة لتلقي ملاحظات الطلاب والإبلاغ عن الأعطال (learners' feedback and error reporting)، مع تقديم ردود سريعة وفي الوقت المناسب.</p>
+    <p class="lec-bullet">• <strong>الصيانة المركزية والمزامنة:</strong> وجود صيانة مركزية ومزامنة شاملة على مستوى النظام كله للمحتوى والبرمجيات (centralized maintenance and system-wide synchronization of content and software).</p>
+    <p class="lec-bullet">• <strong>الأمان والخصوصية (Security and privacy):</strong> نقطة في غاية الأهمية! لازم النظام ياخد باله بحذر شديد من: إدارة التقييمات والامتحانات عن بُعد (administration of remote assessment)، منع الغش الإلكتروني ونقل الواجبات (electronic cheating and copying of homework and assignments)، وضمان الخصوصية بحيث إن كل طالب يشوف درجاته هو بس من غير ما تتكشف لحد تاني (letting only the right student know his/her grades without revealing that information to others).</p>
+
+    <!-- =================================================================== -->
+    <!-- سابعاً -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">سابعاً | أدوات التعليم القائمة على الويب (Web-Based Education Tools)</div>
+
+    <h4 class="lec-term-heading">🛠️ إيه هي أدوات التعليم القائمة على الويب؟ (Web-based education tools)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • They are the <span class="kw">most important and inevitable e-resources</span> for the students and teachers in their teaching and learning process. Web tools help the teachers to <span class="kw">engage students and promote their learning</span>.
+    </div>
+    <p class="lec-subpoint"><strong>يعني:</strong> هي أهم المصادر الإلكترونية التي لا غنى عنها للطلاب والمعلمين، وبتساعد المعلمين يشركوا الطلاب في العملية التعليمية ويعززوا تعلمهم.</p>
+
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">🎯 بص كدا على الـ 9 أدوات دول..</strong> في الامتحان بيجيبلك وصف الأداة أو وظيفتها ويسألك دي أداة إيه، فركز على <span class="kw">الكلمة المميزة</span> لكل أداة:</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>الأداة (Tool)</th>
+          <th>الوصف الرسمي والكلمة المفتاحية</th>
+          <th>افهمها في كلمة (الخلاصة)</th>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">1. BLOGGER</strong></td>
+          <td dir="ltr" style="text-align:left;">Blogs allow educators and students to collaborate, share instructional resources, create content, and <span class="kw">connect to mainstream social media channels</span> (YouTube, podcasts, other blogs, tweets, social bookmarks) <span class="kw">all on a single centralized page</span>.</td>
+          <td>مدونة بتجمعلك كل قنوات السوشيال ميديا (يوتيوب، بودكاست، تويتات) في صفحة واحدة مركزية عشان تتشارك المحتوى.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong dir="ltr">2. VOKI</strong></td>
+          <td dir="ltr" style="text-align:left;">Great way to have students share their knowledge of a topic in <span class="kw">60 seconds or less</span>. It makes the students organize their thoughts to focus on key details.</td>
+          <td>أداة بتعمل شخصية كرتونية بتتكلم، بتخلي الطالب يلخص اللي فهمه في 60 ثانية أو أقل، فبتعلمه ينظم أفكاره ويركز على التفاصيل المهمة.</td>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">3. EYEJOT</strong></td>
+          <td dir="ltr" style="text-align:left;">Great way to share a <span class="kw">quick video message</span> and allows for the <span class="kw">nonverbal message</span> to be heard with the written.</td>
+          <td>إيميل فيديو سريع! بيخليك تبعت رسالة فيديو سريعة فتجمع بين الكلام المكتوب وبين تعبيرات وشك ونبرة صوتك (Nonverbal message).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong dir="ltr">4. ANIMOTO</strong></td>
+          <td dir="ltr" style="text-align:left;">Great tool to use for <span class="kw">turning photos and short video clips into great videos</span>.</td>
+          <td>أداة مونتاج سهلة بتحول الصور ومقاطع الفيديو القصيرة لفيديو احترافي كامل.</td>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">5. EDMODO</strong></td>
+          <td dir="ltr" style="text-align:left;">The <span class="kw">look and feel of Facebook</span> with an educational perspective such as polls, assignments, a grade book, and quizzes.</td>
+          <td>منصة شكلها وطريقة استخدامها شبه الفيسبوك بالظبط بس تعليمية (فيها استطلاعات رأي، واجبات، دفتر درجات، وكويزات).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong dir="ltr">6. TRIPITCO</strong></td>
+          <td dir="ltr" style="text-align:left;">Gives the tools to <span class="kw">create learning activities for any subject or level</span>.</td>
+          <td>أداة مرنة بتدي المعلم أدوات يعمل بيها أنشطة تعليمية تفاعلية لأي مادة ولأي مرحلة دراسية.</td>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">7. KIDBLOG</strong></td>
+          <td dir="ltr" style="text-align:left;">Designed for <span class="kw">elementary and middle school teachers</span> who want to provide each student with an <span class="kw">individual blog</span>.</td>
+          <td>من اسمها (Kid): معمولة لمدرسين الابتدائي والإعدادي عشان يدوا كل طالب مدونة خاصة بيه لوحده في بيئة آمنة.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong dir="ltr">8. Egyptian Knowledge Bank (EKB)</strong></td>
+          <td dir="ltr" style="text-align:left;">A <span class="kw">database</span> that provides learners of different ages with <span class="kw">huge scientific resources in all specialties</span>.</td>
+          <td>بنك المعرفة المصري: قاعدة بيانات ضخمة بتوفر للمتعلمين من كل الأعمار مصادر علمية هائلة في كل التخصصات.</td>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">9. Microsoft Teams</strong></td>
+          <td dir="ltr" style="text-align:left;">A platform that enables instructors to conduct online lectures and give assignments. It represents a <span class="kw">virtual classroom</span>.</td>
+          <td>يمثل فصل دراسي افتراضي (Virtual classroom) بيخلي الدكتور يدي محاضرات أونلاين ويبعت واجبات.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ثامناً -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">ثامناً | مميزات استخدام أدوات الويب في التعليم (Advantages of Using Web Tools)</div>
+
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">🚀 خلي بالك من الفرق:</strong> في <strong>رابعاً</strong> اتكلمنا عن مميزات أنشطة التعلم (Web-based learning activities)، أما هنا بنتكلم عن مميزات استخدام أدوات الويب نفسها (Web tools) في بناء شخصية ومهارات الطالب:
+    </div>
+
+    <p class="lec-bullet">• <strong dir="ltr">1. Engage students and promote learning</strong> ← بتشد انتباه الطلاب وتخليهم مندمجين ومشاركين بدل الملل، وده بيعزز عملية التعلم.</p>
+    <p class="lec-bullet">• <strong dir="ltr">2. Develop effective communication skills among the students</strong> ← بتطور مهارات التواصل الفعال بين الطلاب (<span class="kw">as these are very important in all walks of life</span> — لأن مهارات التواصل دي مهمة جداً في كل مجالات الحياة).</p>
+    <p class="lec-bullet">• <strong dir="ltr">3. Create collaborative learning environments</strong> ← بتساعد في خلق بيئات تعلم تعاونية (الطلاب يشتغلوا مع بعض في مشاريع ومناقشات).</p>
+    <p class="lec-bullet">• <strong dir="ltr">4. Creativity</strong> ← الإبداع في صميم تقنيات الويب وأدواتها الكتيرة (<span class="kw">Creativity is at the heart of Web technologies and many of its vast array of tools</span>).</p>
+    <p class="lec-bullet">• <strong dir="ltr">5. Develop critical thinking skills</strong> ← بتنمي مهارات التفكير النقدي اللازمة للمنافسة في الاقتصاد العالمي النهارده (<span class="kw">necessary for competing in today's global economy</span>).</p>
+
+  </div>
+
+  <script>
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+  </script>
+</body>
+</html>

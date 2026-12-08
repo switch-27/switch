@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction to Information Technology in Nursing Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+    }
+    body.standalone {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 24px;
+      background: #f8fafc;
+    }
+    body.standalone .lecture-wrapper {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lec-main-header {
+      background: linear-gradient(135deg, #0F3D5E 0%, #16697A 100%);
+      color: #ffffff;
+      padding: 20px 22px;
+      border-radius: 14px;
+      margin-bottom: 6px;
+      box-shadow: 0 4px 14px rgba(15, 61, 94, 0.18);
+    }
+    .lec-main-header h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+    .lec-main-header p {
+      font-size: 0.98rem;
+      opacity: 0.92;
+    }
+    .lec-section-banner {
+      background: #0F3D5E;
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
+    }
+    .lec-section-banner:first-child { margin-top: 4px; }
+    .lec-term-heading {
+      font-size: 1.15rem;
+      color: #0F3D5E;
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .lec-def-box {
+      background: #F0F7FA;
+      border-left: 4px solid #16697A;
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      text-align: left;
+    }
+    .lec-exam-trick {
+      background: #FEF9E7;
+      border: 1.5px solid #F59E0B;
+      border-right: 5px solid #B45309;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 10px 0;
+    }
+    .lec-subpoint { padding-right: 6px; }
+    .lec-bullet { padding-right: 18px; }
+    .lec-table-caption { font-weight: 700; color: #0F3D5E; margin-top: 14px; }
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+    }
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+    .lec-table th {
+      background: #0F3D5E;
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid #e2e8f0;
+      vertical-align: top;
+      background: #ffffff;
+    }
+    .lec-table tr.lec-tr-alt td { background: #F8FAFC; }
+    .kw { color: #C0392B; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- ترويسة المحاضرة -->
+    <div class="lec-main-header">
+      <h1 dir="ltr">Introduction to Information Technology in Nursing Education</h1>
+      <p>دليل الفهم العميق والاستنتاج — كل مفاهيم المحاضرة مشروحة بالمنطق التمريضي</p>
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">ملاحظة مهمة:</strong> الكلمات المميزة باللون الأحمر الغامق داخل كل تعريف هي الكلمات المفتاحية التي تربطك بالإجابة فوراً في أي سؤال.
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- القسم 1 -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">القسم 1 | مقدمة: ليه التكنولوجيا والمعلوماتية أساسية في التمريض؟ (Introduction)</div>
+
+    <h4 class="lec-term-heading">Health &amp; Nursing Informatics — المعلوماتية الصحية والتمريضية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Health &amp; Nursing Informatics:</strong> The <span class="kw">integration of nursing/healthcare science, computer science, and information science</span> to manage and communicate <span class="kw">data, information, knowledge, and wisdom</span> in nursing practice and education.
+    </div>
+
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟ وإيه علاقة التمريض بالكمبيوتر أصلاً؟</strong></p>
+    <p class="lec-subpoint">زمان في المستشفيات، الممرض كان بيقضي نص شيفته يكتب في ورق وملفات، والورق ده ممكن يضيع، أو خط الدكتور ميبقاش واضح، أو مريض ياخد دواء عنده حساسية منه بالغلط. هنا دخلت <strong>Information Technology (IT)</strong> و <strong>Health Informatics</strong> علشان تحول الشغل من ورق عشوائي لنظام رقمي ذكي يحمي المريض ويسرّع شغل التمريض.</p>
+
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ رحلة المعلومة جوه دماغك وجوه الكمبيوتر (DIKW Hierarchy):</strong></p>
+    <p class="lec-bullet">• <strong>1. Data (بيانات خام):</strong> مجرد رقم أو رمز لوحده ملوش معنى واضح، زي إنك تشوف رقم <strong>39.2</strong> مكتوب لوحده.</p>
+    <p class="lec-bullet">• <strong>2. Information (معلومات):</strong> لما تربط الرقم بسياق ومعنى: درجة حرارة المريض فلان بعد العملية = <strong>39.2 درجة مئوية</strong>.</p>
+    <p class="lec-bullet">• <strong>3. Knowledge (معرفة إكلينيكية):</strong> لما تفهم بعلمك التمريضي إن الحرارة دي بعد العملية معناها احتمال وجود عدوى (<strong>Post-operative Infection</strong>).</p>
+    <p class="lec-bullet">• <strong>4. Wisdom (حكمة واتخاذ قرار):</strong> إنك تتصرف صح في الوقت الصح: تبلغ الطبيب، تسحب مزرعة دم، وتبدأ بروتوكول خفض الحرارة ومراقبة العلامات الحيوية.</p>
+
+    <!-- =================================================================== -->
+    <!-- القسم 2 -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">القسم 2 | المفاهيم الأساسية للمعلوماتية الصحية (The Basic Concepts of Health Informatics)</div>
+
+    <!-- 2.1 -->
+    <h4 class="lec-term-heading">2.1 Computer Science — علوم الحاسب</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Computer science:</strong> <span class="kw">development, configuration, architecture (building)</span> of computer <span class="kw">hardware and software</span>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> ده الجانب التقني والهندسي البحت: إزاي تصمم وتبني (<strong>Architecture / Building</strong>) وتظبط إعدادات (<strong>Configuration</strong>) وتطور (<strong>Development</strong>) مكونات الكمبيوتر الملموسة زي الشاشات والسيرفرات والأجهزة (<strong>Hardware</strong>) والبرامج والتطبيقات اللي شغالة عليها (<strong>Software</strong>).</p>
+
+    <!-- 2.2 -->
+    <h4 class="lec-term-heading">2.2 Healthcare Science — علوم الرعاية الصحية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Healthcare science:</strong> <span class="kw">body of knowledge</span> on which healthcare profession bases their practice. The sciences of <span class="kw">anatomy, physiology and knowledge specific to each profession</span>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ بص كدا على الربط بين الاتنين!</strong> الـ <strong>Healthcare Science</strong> هو الأساس العلمي الطبي والتمريضي اللي بنبني عليه ممارستنا المهنية: زي علم التشريح (<strong>Anatomy</strong>)، وعلم وظائف الأعضاء (<strong>Physiology</strong>)، والمهارات والمعرفة الخاصة بكل تخصص (تمريض، طب، صيدلة).</p>
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">خلي بالك:</strong> لما تدمج <strong>Computer Science + Healthcare Science</strong> مع بعض، بيطلعلك علم الـ <strong>Health Informatics</strong>!
+    </div>
+
+    <!-- 2.3 -->
+    <h4 class="lec-term-heading">2.3 Healthcare Information Technology (HIT) — تكنولوجيا المعلومات الصحية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Healthcare information technology (HIT):</strong> It uses computer systems and apps to <span class="kw">store, analyze, and exchange</span> patient health information with the goal of <span class="kw">improving healthcare outcomes</span>.<br>
+      • <strong>HIT includes:</strong> <span class="kw">captures</span> (يلتقط / يجمع) health information, <span class="kw">processes</span> health information, and <span class="kw">generates</span> health information.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ دورة حياة المعلومة جوه الـ HIT (3 خطوات بالترتيب بتيجي في الأسئلة):</strong></p>
+    <p class="lec-bullet">• <strong>Captures:</strong> تلتقط وتجمع البيانات (زي ما الممرض يدخل الضغط والحرارة على الجهاز).</p>
+    <p class="lec-bullet">• <strong>Processes:</strong> تعالج البيانات وترتبها وتربطها ببعض.</p>
+    <p class="lec-bullet">• <strong>Generates:</strong> تُخرج وتولّد معلومات مفيدة وتقارير تساعد الفريق الطبي في تحسين نتائج الرعاية الصحية (<strong>Improving healthcare outcomes</strong>).</p>
+
+    <!-- 2.4 -->
+    <h4 class="lec-term-heading">2.4 Electronic Medical Records (EMRs) — السجلات الطبية الإلكترونية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Electronic Medical Records (EMRs):</strong> EMRs are <span class="kw">digital versions of paper-based patient records</span>. They contain patient medical histories, diagnoses, medications, lab results, and other clinical data. EMRs enable healthcare providers to access patient information quickly and make informed clinical decisions.<br>
+      • <strong>Related Concepts:</strong> <span class="kw">Electronic Health Records (EHRs)</span> contain a patient's complete medical history from all providers the patient has seen <span class="kw">across organizations</span>, while <span class="kw">Personal Health Records (PHRs)</span> are electronic tools <span class="kw">managed by patients themselves</span> to track health indicators and engage in self-management.
+    </div>
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">تِركة امتحان (الفرق بين EMR و EHR و PHR):</strong> استنتجها من الحرف اللي في النص:<br>
+      • <strong>EMR (Medical):</strong> ملف طبي جوه مستشفى أو عيادة واحدة بس (ما بيطلعش براها لوحده).<br>
+      • <strong>EHR (Health):</strong> ملف صحي شامل بيتشارك بين كل المستشفيات والدكاترة اللي المريض راح لهم طول حياته.<br>
+      • <strong>PHR (Personal):</strong> ملف شخصي المريض نفسه هو اللي بيديره على موبايله علشان يتابع صحته وسكره وضغطه بنفسه.
+    </div>
+
+    <!-- 2.5 -->
+    <h4 class="lec-term-heading">2.5 Health Information Systems (HIS) — نظم المعلومات الصحية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Health Information Systems (HIS):</strong> HIS refers to a <span class="kw">combination of technology, people, and processes</span> that enable the management and processing of healthcare-related data.<br>
+      • <strong>HIS includes:</strong> EMRs, health information exchange (HIE), practice management systems, and other software applications that support healthcare workflows.
+    </div>
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">خلي بالك! HIS مش مجرد أجهزة وبرامج:</strong> لو جالك سؤال صح وغلط يقولك إن الـ HIS عبارة عن كمبيوترات وبرامج بس، الإجابة <strong>غلط</strong>! الـ HIS هو منظومة متكاملة من 3 عناصر مع بعض:<br>
+      <strong>1. Technology</strong> (تكنولوجيا وأجهزة وبرامج) + <strong>2. People</strong> (بشر: ممرضين، أطباء، إداريين) + <strong>3. Processes</strong> (خطوات وإجراءات عمل).<br>
+      وهو المظلة الكبيرة اللي بتشمل جواها الـ EMRs والـ HIE وبرامج إدارة العيادات، ونظام تسجيل أوامر الطبيب إلكترونياً (<strong>CPOE - Computerized Physician Order Entry</strong>) اللي بيمنع أخطاء خط الإيد.
+    </div>
+
+    <!-- 2.6 -->
+    <h4 class="lec-term-heading">2.6 Clinical Decision Support Systems (CDSS) — نظم دعم القرار الإكلينيكي</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Clinical Decision Support Systems (CDSS):</strong> A CDSS is a technology-based system that <span class="kw">integrates patient data with clinical knowledge</span> and provides <span class="kw">real-time recommendations</span> to healthcare providers.<br>
+      • CDSS uses <span class="kw">algorithms (processes)</span> to analyze patient data and provide <span class="kw">alerts, reminders, and decision support</span> to improve patient safety, reduce errors, and improve clinical outcomes.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ تخيل الموقف ده في المستشفى:</strong> مريض عنده حساسية شديدة من البنسلين متسجلة في ملفه. الدكتور جه يكتبله مضاد حيوي فيه بنسلين، أو الممرضة جت تسجل الجرعة. في نفس اللحظة (<strong>Real-time</strong>)، السيستم يطلعلك رسالة تحذير حمراء (<strong>Alert</strong>): "انتبه! المريض ده عنده حساسية من البنسلين!". الـ CDSS بيساعد الممرض والطبيب في القرار، لكنه مش بديل عنهم — القرار النهائي دايماً للإنسان.</p>
+
+    <!-- 2.7 -->
+    <h4 class="lec-term-heading">2.7 Health Information Exchange (HIE) — تبادل المعلومات الصحية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Health Information Exchange (HIE):</strong> HIE is the <span class="kw">electronic sharing of patient health information</span> between healthcare providers and systems. HIE enables healthcare providers to access patient information in <span class="kw">real-time</span>, streamlining care delivery and reducing errors.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> لو مريض عمل أشعة وتحاليل في مستشفى (أ)، وبعدين اتنقل للطوارئ في مستشفى (ب) وهو فاقد الوعي، بدل ما نعيدله التحاليل من الأول ونضيع وقت ينقذ حياته، الـ <strong>HIE</strong> بيسمح بتبادل ومشاركة بيانات المريض إلكترونياً (<strong>Electronic sharing</strong>) بين مقدمي الرعاية والأنظمة المختلفة في نفس اللحظة (<strong>In real-time</strong>).</p>
+
+    <!-- 2.8 -->
+    <h4 class="lec-term-heading">2.8 Telemedicine — الطب / التمريض عن بُعد</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Telemedicine:</strong> Telemedicine uses technology to enable <span class="kw">remote</span> (عن بعد) healthcare delivery, including <span class="kw">virtual consultations, remote patient monitoring, and video conferencing</span>. Telemedicine improves access to care, reduces healthcare costs, and enables healthcare providers to deliver care to patients in <span class="kw">remote or underserved areas</span>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الفكرة الأساسية:</strong> كلمة <strong>Tele</strong> معناها "عن بُعد". بدل ما مريض ساكن في قرية بعيدة أو منطقة محرومة من الخدمات (<strong>Remote or underserved areas</strong>) يسافر ساعات ويدفع تكاليف، بنوصله الرعاية الصحية وهو في بيته عن طريق استشارات افتراضية ومكالمات فيديو ومتابعة عن بُعد.</p>
+
+    <!-- 2.9 -->
+    <h4 class="lec-term-heading">2.9 Healthcare Analytics — تحليلات الرعاية الصحية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Healthcare Analytics:</strong> Healthcare analytics is the use of data analysis tools and techniques to <span class="kw">extract insights from healthcare data</span>, enabling healthcare providers to improve patient care processes and outcomes. Healthcare analytics can be used to <span class="kw">identify trends and patterns, anticipate patient needs, and inform policy decisions</span>.
+    </div>
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">إزاي تفرق في الامتحان بين CDSS و Healthcare Analytics؟</strong><br>
+      • <strong>CDSS:</strong> بيركز على <strong>مريض واحد بعينه دلوقتي</strong> علشان يديك تنبيه فوري (Real-time alert) وأنت بتديله الدواء.<br>
+      • <strong>Healthcare Analytics:</strong> بيبص من فوق على <strong>آلاف البيانات والملفات عبر الزمن</strong> علشان يكتشف أنماط واتجاهات (Trends and patterns) فيتوقع احتياجات المرضى ويساعد الإدارة تاخد قرارات وسياسات صحية (Inform policy decisions).
+    </div>
+
+    <!-- جدول ملخص القسم 2 -->
+    <div class="lec-table-caption">جدول تجميعي لمفاهيم القسم الثاني:</div>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المصطلح (Term)</th>
+          <th>الكلمة المفتاحية في التعريف</th>
+          <th>وظيفته الأساسية بالفهم</th>
+        </tr>
+        <tr>
+          <td><strong>Computer Science</strong></td>
+          <td dir="ltr">Hardware &amp; Software architecture</td>
+          <td>تصميم وبناء وتطوير الأجهزة والبرامج</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Healthcare Science</strong></td>
+          <td dir="ltr">Anatomy, physiology, practice knowledge</td>
+          <td>العلوم الطبية والتمريضية اللي بنمارس بيها مهنتنا</td>
+        </tr>
+        <tr>
+          <td><strong>HIT</strong></td>
+          <td dir="ltr">Captures, processes, generates info</td>
+          <td>استخدام الكمبيوتر والتطبيقات لالتقاط ومعالجة وإخراج بيانات المريض</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>EMRs</strong></td>
+          <td dir="ltr">Digital versions of paper records</td>
+          <td>النسخة الرقمية من ملف المريض داخل المستشفى</td>
+        </tr>
+        <tr>
+          <td><strong>HIS</strong></td>
+          <td dir="ltr">Technology + People + Processes</td>
+          <td>المنظومة الشاملة (بشر + تكنولوجيا + إجراءات) لإدارة بيانات المستشفى</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>CDSS</strong></td>
+          <td dir="ltr">Algorithms, alerts, real-time recommendations</td>
+          <td>المساعد الذكي اللي بيديك تحذيرات وتوصيات فورية لحماية المريض</td>
+        </tr>
+        <tr>
+          <td><strong>HIE</strong></td>
+          <td dir="ltr">Electronic sharing between providers</td>
+          <td>تبادل بيانات المريض إلكترونياً بين المستشفيات والأطباء في نفس اللحظة</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Telemedicine</strong></td>
+          <td dir="ltr">Remote healthcare delivery</td>
+          <td>تقديم الرعاية والكشف والمتابعة للمريض عن بُعد</td>
+        </tr>
+        <tr>
+          <td><strong>Healthcare Analytics</strong></td>
+          <td dir="ltr">Extract insights, trends, patterns, policies</td>
+          <td>تحليل البيانات الضخمة لاكتشاف الأنماط والتنبؤ بالاحتياجات ووضع السياسات</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- القسم 3 -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">القسم 3 | دور التكنولوجيا في الرعاية الصحية وممارسة التمريض (The Role of Technology in Healthcare and Nursing Practice)</div>
+
+    <!-- 3.1 -->
+    <h4 class="lec-term-heading">3.1 Improved Patient Care — تحسين رعاية المريض</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Improved patient care:</strong> Technology has enabled healthcare providers to <span class="kw">access and share patient information quickly and accurately</span>. With electronic health records (EHRs), nurses and other healthcare providers can review patient data, including medical history, allergies, and medications, in <span class="kw">real-time</span>. The use of technology in clinical decision-making and monitoring has <span class="kw">improved patient safety and reduced medical errors</span>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ في شغل التمريض اليومي:</strong> الممرض وهو واقف جنب سرير المريض يقدر يفتح الـ EHR في ثانية ويشوف التاريخ المرضي، والحساسية (<strong>Allergies</strong>)، والأدوية اللي بياخدها دلوقتي (<strong>In real-time</strong>)، وده بيمنع الأخطاء الدوائية ويرفع أمان المريض (<strong>Patient safety</strong>).</p>
+
+    <!-- 3.2 -->
+    <h4 class="lec-term-heading">3.2 Remote Patient Monitoring — مراقبة المريض عن بُعد</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Remote patient monitoring:</strong> Technology has enabled nurses and other healthcare providers to remotely monitor patients with <span class="kw">chronic conditions</span> or those living in <span class="kw">remote areas</span>. Through telemedicine and telehealth, healthcare professionals can monitor <span class="kw">vital signs</span>, provide remote consultations, and assess, diagnose, and treat patients via video conferencing, enhancing <span class="kw">patient-centered care</span> and access to healthcare.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الفئة المستهدفة:</strong> 1) مرضى الأمراض المزمنة (<strong>Chronic conditions</strong> زي الضغط والسكر والقلب)، و 2) الناس اللي عايشين في مناطق نائية وبعيدة (<strong>Remote areas</strong>). التمريض يتابع علاماتهم الحيوية (<strong>Vital signs</strong>) عن طريق الفيديو كول، وده بيحقق رعاية متمحورة حول المريض (<strong>Patient-centered care</strong>).</p>
+
+    <!-- 3.3 -->
+    <h4 class="lec-term-heading">3.3 Advanced Medical Equipment — الأجهزة الطبية المتقدمة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Advanced medical equipment:</strong> Medical technology advancements, including imaging technologies such as <span class="kw">CT scans, MRI machines, and ultrasound systems</span>, have improved patient diagnosis and treatment. Nurses and healthcare providers use medical equipment to perform tests and treatments <span class="kw">accurately, efficiently, and safely</span>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ خلي بالك من الأمثلة والـ 3 صفات:</strong> الأشعة المقطعية (<strong>CT scans</strong>)، الرنين المغناطيسي (<strong>MRI machines</strong>)، والسونار (<strong>Ultrasound systems</strong>) بتخلي الفريق الطبي يعمل الفحوصات والعلاجات بـ 3 صفات أساسية: بدقة (<strong>Accurately</strong>)، وبكفاءة (<strong>Efficiently</strong>)، وبأمان (<strong>Safely</strong>).</p>
+
+    <!-- 3.4 -->
+    <h4 class="lec-term-heading">3.4 Better Patient Education — تثقيف صحي أفضل للمريض</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Better patient education:</strong> With the advent of technology, patient education has become more <span class="kw">accessible and personalized</span>. <span class="kw">Videos, interactive media, and other digital tools</span> are used to help patients understand their medical conditions, treatments, and medications, enabling them to take an <span class="kw">active role in their healthcare</span>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> التكنولوجيا خلت تثقيف المريض أسهل ومفصّل على مقاسه (<strong>Accessible and personalized</strong>) باستخدام فيديوهات توضيحية ووسائط تفاعلية (<strong>Videos &amp; interactive media</strong>) — زي فيديو يوريه إزاي يستخدم قلم الأنسولين صح — فالمريض بيبقى شريك إيجابي ونشط في علاجه (<strong>Active role in their healthcare</strong>).</p>
+
+    <!-- 3.5 -->
+    <h4 class="lec-term-heading">3.5 Data Analytics for Healthcare Management — تحليل البيانات لإدارة الرعاية الصحية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Data analytics for healthcare management:</strong> Technology has enabled healthcare providers to collect vast amounts of data, which, when analyzed, can provide insights into <span class="kw">public health trends, track epidemics</span>, and inform the development of healthcare policies. Nurses can use analytics to <span class="kw">identify potential safety concerns</span> and trends in their patient population and develop plans to improve care.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ دور التمريض هنا:</strong> رصد اتجاهات الصحة العامة وتتبع الأوبئة (<strong>Track epidemics</strong>)، وعلى مستوى القسم الممرضين بيستخدموا التحليلات علشان يكتشفوا أي مخاطر محتملة على سلامة المرضى (<strong>Potential safety concerns</strong>) — زي زيادة معدلات سقوط المرضى أو قرح الفراش — فيحطوا خطط وقائية.</p>
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">تجميعة أدوات التواصل التكنولوجية في الرعاية الصحية (5 أدوات):</strong><br>
+      1. <strong>EHRs</strong> &nbsp;|&nbsp; 2. <strong>Telehealth</strong> &nbsp;|&nbsp; 3. <strong>Video conferencing</strong> &nbsp;|&nbsp; 4. <strong>Mobile health apps</strong> &nbsp;|&nbsp; 5. <strong>CDSS</strong>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- القسم 4 -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">القسم 4 | أساسيات نقل البيانات والشبكات (The Basics of Data Communication and Networking)</div>
+
+    <!-- 4.1 -->
+    <h4 class="lec-term-heading">4.1 Data Communication — نقل وتبادل البيانات</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Data communication:</strong> The <span class="kw">exchange of digital data</span> between two or more devices via some form of <span class="kw">transmission medium</span> (such as a wire cable or wireless signal), governed by <span class="kw">protocols</span>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الـ 5 أركان لعملية نقل البيانات:</strong></p>
+    <p class="lec-bullet">• <strong>1. Sender (المُرسِل):</strong> الجهاز اللي بيبعت البيانات (زي جهاز المعمل).</p>
+    <p class="lec-bullet">• <strong>2. Receiver (المُستقبِل):</strong> الجهاز اللي بيستلم البيانات (زي كمبيوتر التمريض).</p>
+    <p class="lec-bullet">• <strong>3. Message (الرسالة / البيانات):</strong> المعلومة نفسها (نتيجة التحليل أو رسم القلب).</p>
+    <p class="lec-bullet">• <strong>4. Transmission Medium (وسط النقل):</strong> الطريق اللي البيانات هتمشي فيه (سلك أو وايفاي).</p>
+    <p class="lec-bullet">• <strong>5. Protocol (البروتوكول):</strong> القواعد اللي الجهازين متفقين عليها علشان يفهموا بعض.</p>
+
+    <!-- 4.2 -->
+    <h4 class="lec-term-heading">4.2 Networking — الشبكات</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Networking:</strong> The practice of <span class="kw">connecting two or more computing devices</span> together for the purpose of <span class="kw">sharing data, information, and resources</span> (such as printers, servers, and medical databases).
+    </div>
+    <p class="lec-bullet">• <strong>LAN (Local Area Network - شبكة محلية):</strong> شبكة جوه مكان جغرافي صغير ومحدود، زي شبكة الكمبيوترات جوه مبنى مستشفى واحد.</p>
+    <p class="lec-bullet">• <strong>WAN (Wide Area Network - شبكة واسعة):</strong> شبكة بتربط فروع مستشفيات في محافظات أو دول مختلفة ببعض (وأكبر مثال ليها هو الإنترنت).</p>
+
+    <!-- 4.3 -->
+    <h4 class="lec-term-heading">4.3 Transmission Media — وسائط نقل البيانات</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Transmission media:</strong> The physical or wireless pathways (channels) that carry data signals from a sender to a receiver. Divided into <span class="kw">Guided (wired) media</span> and <span class="kw">Unguided (wireless) media</span>.
+    </div>
+    <p class="lec-bullet">• <strong>1. Guided Media (وسائط سلكية / موجَّهة):</strong> الإشارة ماشية جوه كابل ملموس: <strong>Twisted-Pair Cables</strong> (كابلات الإنترنت العادية Ethernet)، <strong>Coaxial Cables</strong> (كابلات نحاسية معزولة)، و <strong>Fiber-Optic Cables</strong> (الألياف الضوئية: بتنقل البيانات بالضوء وسريعة جداً ومبتتأثرش بالتشويش).</p>
+    <p class="lec-bullet">• <strong>2. Unguided Media (وسائط لاسلكية / غير موجَّهة):</strong> الإشارة بتنتقل في الهواء كموجات بدون أسلاك: <strong>Wi-Fi</strong> (موجات الراديو) و <strong>Bluetooth</strong> (لربط الأجهزة المحمولة عن قرب).</p>
+
+    <!-- 4.4 -->
+    <h4 class="lec-term-heading">4.4 Network Protocols — بروتوكولات الشبكة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Network protocols:</strong> A <span class="kw">set of rules and standards</span> that govern how data is formatted, transmitted, received, and understood across a network so different devices can communicate reliably.
+    </div>
+    <p class="lec-bullet">• <strong>TCP/IP:</strong> البروتوكول الأساسي لتشغيل الإنترنت وتوصيل البيانات للعنوان الصح.</p>
+    <p class="lec-bullet">• <strong>HTTP / HTTPS:</strong> بروتوكول تصفح المواقع (وحرف الـ S في HTTPS معناه Secure يعني مشفر وآمن).</p>
+    <p class="lec-bullet">• <strong>HL7 &amp; FHIR:</strong> بروتوكولات طبية متخصصة بتخلي أنظمة المستشفيات المختلفة (المعمل، الأشعة، الـ EMR) تفهم بيانات المرضى وتتبادلها بسلاسة.</p>
+
+    <!-- =================================================================== -->
+    <!-- القسم 5 -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">القسم 5 | أساسيات أمن المعلومات والخصوصية (The Basics of Information Security and Privacy)</div>
+
+    <!-- 5.1 - 5.3 -->
+    <h4 class="lec-term-heading">5.1 – 5.3 The CIA Triad — مثلث أمن المعلومات الأساسي</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>1. Confidentiality:</strong> Ensuring that sensitive patient information is <span class="kw">accessible only to authorized individuals</span>, preventing unauthorized disclosure and protecting patient privacy.<br>
+      • <strong>2. Integrity:</strong> Maintaining the <span class="kw">accuracy, completeness, and trustworthiness</span> of data, ensuring data is <span class="kw">not altered, tampered with, or corrupted</span> in an unauthorized manner.<br>
+      • <strong>3. Availability:</strong> Ensuring that information and systems are <span class="kw">accessible and usable when needed</span> by authorized users (reliable uptime during clinical care and emergencies).
+    </div>
+    <p class="lec-bullet">• <strong>Confidentiality (السرية والخصوصية):</strong> مفتاحها: <em>"مين مسموح له يشوف؟"</em> — لو ممرضة في قسم تاني ملهاش علاقة بالمريض فتحت ملفه بدافع الفضول، ده اختراق للـ Confidentiality.</p>
+    <p class="lec-bullet">• <strong>Integrity (سلامة ودقة البيانات):</strong> مفتاحها: <em>"هل البيانات سليمة ومتلعبش فيها؟"</em> — لو هاكر أو موظف غيّر جرعة الأنسولين في ملف المريض من 10 وحدات لـ 100 وحدة، ده ضرب للـ Integrity.</p>
+    <p class="lec-bullet">• <strong>Availability (الإتاحة والاستمرارية):</strong> مفتاحها: <em>"هل السيستم شغال وقت ما أحتاجه؟"</em> — لو حصل هجوم فدية (Ransomware) أو عطل خلى دكاترة الطوارئ مش عارفين يفتحوا ملفات المرضى، ده ضرب للـ Availability.</p>
+
+    <!-- 5.4 - 5.5 -->
+    <h4 class="lec-term-heading">5.4 – 5.5 Authentication vs. Authorization — التحقق من الهوية مقابل الصلاحيات</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>4. Authentication (Verification):</strong> The process of <span class="kw">verifying the identity</span> of a user or system (<span class="kw">"Who are you?"</span>) before granting access, using passwords, ID badges, biometrics, or two-factor authentication (2FA).<br>
+      • <strong>5. Authorization:</strong> The process of <span class="kw">determining access rights and permissions</span> (<span class="kw">"What are you allowed to do?"</span>) <span class="kw">after</span> authentication succeeds.
+    </div>
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">أشهر سؤال فخ في الامتحان:</strong><br>
+      • <strong>Authentication (إثبات الهوية):</strong> "أنت مين؟" — لما تكتب الـ Username والـ Password أو تحط بصمة صباعك.<br>
+      • <strong>Authorization (تحديد الصلاحيات):</strong> "مسموحلك تعمل إيه؟" — الممرض مسموحله يسجل العلامات الحيوية، والطبيب مسموحله يكتب الروشتة، ودايماً بيحصل <strong>بعد (After)</strong> الـ Authentication!
+    </div>
+
+    <!-- 5.6 - 5.8 -->
+    <h4 class="lec-term-heading">5.6 – 5.8 Cyber Security, Data Protection, and Cyber Safety</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>6. Cyber security:</strong> The practice of <span class="kw">protecting computer systems, networks, medical devices, and programs</span> from digital attacks, hackers, malware, and unauthorized access.<br>
+      • <strong>7. Data protection:</strong> The process of <span class="kw">safeguarding sensitive personal and medical data</span> from loss, corruption, breach, or misuse through <span class="kw">encryption, regular backups, and privacy regulations</span> (such as HIPAA).<br>
+      • <strong>8. Cyber safety:</strong> The <span class="kw">safe and responsible behavior of users</span> when using technology and the internet to protect themselves and patient data from online risks (such as avoiding phishing links, using strong passwords, and locking workstations).
+    </div>
+    <p class="lec-bullet">• <strong>Cyber Security:</strong> السور والحراس والتكنولوجيا اللي بتحمي الأجهزة والشبكات (زي Firewalls ومكافحة الفيروسات).</p>
+    <p class="lec-bullet">• <strong>Data Protection:</strong> حماية البيانات والمعلومات نفسها من الضياع أو التسريب بالتشفير (<strong>Encryption</strong>) والنسخ الاحتياطي (<strong>Backups</strong>).</p>
+    <p class="lec-bullet">• <strong>Cyber Safety:</strong> سلوك وتصرفات الإنسان/الممرض الواعي (زي قفل الشاشة <strong>Log out</strong> وتجنب روابط التصيد <strong>Phishing</strong>).</p>
+
+    <!-- جدول ملخص القسم 5 -->
+    <div class="lec-table-caption">جدول مقارنة مفاهيم الأمن والخصوصية:</div>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المفهوم (Concept)</th>
+          <th>السؤال المفتاحي / التركيز</th>
+          <th>مثال عملي من واقع المستشفى</th>
+        </tr>
+        <tr>
+          <td><strong>Confidentiality</strong></td>
+          <td>مين مسموح له يشوف؟ (السرية)</td>
+          <td>منع أي موظف غير معالج من فتح ملف المريض</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Integrity</strong></td>
+          <td>هل البيانات سليمة ودقيقة؟</td>
+          <td>منع التلاعب أو الخطأ في جرعة الدواء أو التحاليل</td>
+        </tr>
+        <tr>
+          <td><strong>Availability</strong></td>
+          <td>هل السيستم شغال وقت الحاجة؟</td>
+          <td>فتح ملفات المرضى فوراً في الطوارئ بدون توقف</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Authentication</strong></td>
+          <td>أنت مين؟ (إثبات الهوية)</td>
+          <td>إدخال الباسورد أو البصمة للدخول على السيستم</td>
+        </tr>
+        <tr>
+          <td><strong>Authorization</strong></td>
+          <td>مسموحلك تعمل إيه؟ (الصلاحيات)</td>
+          <td>الطبيب يكتب الدواء، والممرض يسجل إعطاؤه</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Cyber Security</strong></td>
+          <td>حماية الأجهزة والشبكات من الهجمات</td>
+          <td>وجود Firewalls لحماية شبكة المستشفى من الهاكرز</td>
+        </tr>
+        <tr>
+          <td><strong>Data Protection</strong></td>
+          <td>حماية البيانات نفسها من الضياع والتسريب</td>
+          <td>تشفير بيانات المرضى وعمل نسخ احتياطية Backups</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Cyber Safety</strong></td>
+          <td>سلوك المستخدم الآمن والمسؤول</td>
+          <td>قفل الشاشة (Log out) عند مغادرة محطة التمريض</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- القسم 6 -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">القسم 6 | الاتجاهات التكنولوجية الناشئة وتأثيرها على المجتمع (The Emerging Technology Trends and Their Impact on Society)</div>
+
+    <!-- 6.1 -->
+    <h4 class="lec-term-heading">6.1 Cloud Computing — الحوسبة السحابية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Cloud Computing:</strong> The <span class="kw">on-demand delivery of computing services</span> — including servers, storage, databases, networking, and software — <span class="kw">over the internet ("the cloud")</span>, eliminating the need for local physical servers and enabling <span class="kw">anywhere access, scalability, and cost efficiency</span>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> بدل ما المستشفى تشتري أوضة سيرفرات ضخمة وتدفع صيانة، بتستأجر مساحة تخزين وقوة معالجة وبرامج عن طريق الإنترنت (<strong>Over the internet</strong>) حسب احتياجها (<strong>On-demand</strong>)، فالدكتور والممرض يقدروا يفتحوا السيستم من أي مكان وفي أي وقت.</p>
+
+    <!-- 6.2 -->
+    <h4 class="lec-term-heading">6.2 Artificial Intelligence (AI) — الذكاء الاصطناعي</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Artificial Intelligence (AI):</strong> The <span class="kw">simulation of human intelligence processes</span> by computer systems, enabling machines to perform tasks that typically require human intelligence, such as <span class="kw">reasoning, problem-solving, pattern recognition, natural language understanding, and decision-making</span>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ تطبيقات AI في التمريض:</strong> قراءة الأشعة بدقة عالية، فرز المرضى في الطوارئ (<strong>Smart Triage</strong>)، والرد على استفسارات المرضى عبر المساعدات الذكية.</p>
+
+    <!-- 6.3 -->
+    <h4 class="lec-term-heading">6.3 Machine Learning (ML) — تعلّم الآلة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Machine Learning (ML):</strong> A <span class="kw">subset (branch) of Artificial Intelligence</span> that enables systems to <span class="kw">learn automatically from historical data</span> and experience and improve their performance over time <span class="kw">without being explicitly programmed for every rule</span>.
+    </div>
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">العلاقة بين AI و Machine Learning:</strong> الـ <strong>AI</strong> هو الدايرة الكبيرة (الهدف العام إن الآلة تبقى ذكية)، والـ <strong>Machine Learning</strong> هو دايرة جواها (<strong>Subset of AI</strong>) بتركز على إزاي الآلة تتعلم لوحدها من البيانات السابقة (<strong>Historical data</strong>) — زي إنها تتوقع حدوث تسمم الدم (<strong>Sepsis</strong>) في العناية المركزة قبل تدهور الحالة بساعات.
+    </div>
+
+    <!-- 6.4 -->
+    <h4 class="lec-term-heading">6.4 Impact of Emerging Technologies on Society — تأثير التكنولوجيا الناشئة على المجتمع</h4>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ أولاً — التأثيرات الإيجابية (Positive Impacts):</strong></p>
+    <p class="lec-bullet">• <strong>جودة وسرعة الرعاية:</strong> اكتشاف الأمراض بدري جداً، وتقليل الأخطاء البشرية، وتفصيل خطة علاج لكل مريض (<strong>Personalized Medicine</strong>).</p>
+    <p class="lec-bullet">• <strong>وصول أوسع للخدمات (Accessibility):</strong> سواء في التعليم التمريضي عن بُعد أو تقديم الرعاية للمناطق البعيدة عبر السحابة والـ Telemedicine.</p>
+    <p class="lec-bullet">• <strong>تقليل العبء الروتيني على التمريض:</strong> أتمتة التسجيل والمراقبة بتوفر وقت الممرض للرعاية الإنسانية المباشرة للمريض.</p>
+
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ ثانياً — التحديات والمخاطر المجتمعية (Challenges &amp; Ethical Concerns):</strong></p>
+    <p class="lec-bullet">• <strong>مخاطر الخصوصية وأمن البيانات:</strong> تخزين ملايين الملفات على السحابة بيحتاج حماية مشددة ضد الاختراق.</p>
+    <p class="lec-bullet">• <strong>التحيز الخوارزمي (Algorithmic Bias):</strong> لو الذكاء الاصطناعي اتدرب على بيانات ناقصة أو متحيزة، قراراته ممكن تبقى غير عادلة لبعض الفئات.</p>
+    <p class="lec-bullet">• <strong>الحاجة لمحو الأمية الرقمية (Digital Literacy):</strong> ضرورة تدريب طلاب التمريض والفريق الصحي باستمرار علشان يواكبوا الأدوات دي بدون ما يفقدوا اللمسة الإنسانية.</p>
+
+    <!-- =================================================================== -->
+    <!-- القسم 7 -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">القسم 7 | خريطة الاستنتاج السريع: إزاي تحل أي سؤال بالفهم؟ (Quick Exam Deduction Map)</div>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>لو شوفت الفكرة أو الكلمة دي في السؤال...</th>
+          <th>استنتج فوراً إن الإجابة هي...</th>
+        </tr>
+        <tr>
+          <td>تصميم وبناء الأجهزة والبرامج (Hardware &amp; Software architecture)</td>
+          <td><strong>Computer Science</strong></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>التشريح والفسيولوجي والمعرفة اللي بنمارس بيها التمريض والطب</td>
+          <td><strong>Healthcare Science</strong></td>
+        </tr>
+        <tr>
+          <td>نظام يلتقط (Captures) ويعالج (Processes) ويولّد (Generates) بيانات صحية</td>
+          <td><strong>Healthcare Information Technology (HIT)</strong></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>نسخة رقمية من ملف المريض الورقي (Digital version of paper record)</td>
+          <td><strong>Electronic Medical Record (EMR)</strong></td>
+        </tr>
+        <tr>
+          <td>مزيج من التكنولوجيا + البشر + الإجراءات (Technology, people, and processes)</td>
+          <td><strong>Health Information System (HIS)</strong></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>خوارزميات تدمج بيانات المريض بالمعرفة الطبية وتدي تنبيهات فورية (Alerts &amp; reminders)</td>
+          <td><strong>Clinical Decision Support System (CDSS)</strong></td>
+        </tr>
+        <tr>
+          <td>مشاركة وتبادل بيانات المريض إلكترونياً بين مستشفيات وأنظمة مختلفة</td>
+          <td><strong>Health Information Exchange (HIE)</strong></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>تقديم الرعاية والاستشارات عن بُعد للمناطق النائية وتقليل التكلفة</td>
+          <td><strong>Telemedicine</strong></td>
+        </tr>
+        <tr>
+          <td>تحليل بيانات ضخمة لاكتشاف الأنماط (Trends) والتنبؤ بالاحتياجات ووضع السياسات</td>
+          <td><strong>Healthcare Analytics</strong></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>فيديوهات ووسائط تفاعلية تخلي المريض يفهم مرضه ويشارك بنشاط في علاجه</td>
+          <td><strong>Better Patient Education</strong></td>
+        </tr>
+        <tr>
+          <td>القواعد والمعايير اللي بتنظم إرسال واستقبال البيانات بين الأجهزة</td>
+          <td><strong>Network Protocols</strong></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>الكابلات (Fiber optic / Ethernet) والوايفاي اللي بتنقل الإشارة</td>
+          <td><strong>Transmission Media (Guided &amp; Unguided)</strong></td>
+        </tr>
+        <tr>
+          <td>حماية سرية ملف المريض ومنع غير المصرح لهم من الاطلاع عليه</td>
+          <td><strong>Confidentiality</strong></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>التأكد من إن البيانات دقيقة وسليمة ومتلعبش فيها أو اتعدلت بالغلط</td>
+          <td><strong>Integrity</strong></td>
+        </tr>
+        <tr>
+          <td>ضمان إن السيستم والبيانات شغالين وجاهزين وقت ما الفريق الطبي يحتاجهم</td>
+          <td><strong>Availability</strong></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>إثبات هوية المستخدم (أنت مين؟) بالباسورد أو البصمة قبل الدخول</td>
+          <td><strong>Authentication (Verification)</strong></td>
+        </tr>
+        <tr>
+          <td>تحديد صلاحيات المستخدم (مسموحلك تعمل إيه؟) بعد تسجيل الدخول</td>
+          <td><strong>Authorization</strong></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>سلوك الممرض الآمن زي قفل الشاشة وعدم الضغط على روابط مشبوهة</td>
+          <td><strong>Cyber Safety</strong></td>
+        </tr>
+        <tr>
+          <td>تخزين وتشغيل البرامج والسيرفرات عبر الإنترنت من أي مكان</td>
+          <td><strong>Cloud Computing</strong></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>فرع من الذكاء الاصطناعي بيتعلم تلقائياً من البيانات السابقة بدون برمجة كل قاعدة</td>
+          <td><strong>Machine Learning (ML)</strong></td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+  <script>
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+  </script>
+</body>
+</html>
