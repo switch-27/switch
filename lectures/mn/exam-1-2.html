@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراجعة سريعة على محاضرة الدورة الشهرية (Menstrual Cycle)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+    }
+    body.standalone {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 24px;
+      background: #f8fafc;
+    }
+    body.standalone .lecture-wrapper {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lec-section-banner {
+      background: #0F3D5E;
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .lec-section-banner:first-child { margin-top: 4px; }
+    .quiz-score-bar {
+      background: #F0F7FA;
+      border: 1.5px solid #cbd5e1;
+      border-right: 5px solid #16697A;
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 8px;
+      z-index: 10;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .quiz-score-text {
+      font-weight: 700;
+      color: #0F3D5E;
+      font-size: 1.05rem;
+    }
+    .quiz-reset-btn {
+      background: #0F3D5E;
+      color: #ffffff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .quiz-reset-btn:hover { background: #16697A; }
+    .quiz-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s;
+    }
+    .quiz-card.answered-correct { border-color: #10B981; }
+    .quiz-card.answered-wrong { border-color: #EF4444; }
+    .quiz-q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .quiz-q-num {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0F3D5E;
+    }
+    .quiz-q-tag {
+      background: #F0F7FA;
+      color: #16697A;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 20px;
+      border: 1px solid #bae6fd;
+    }
+    .quiz-q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .quiz-option {
+      background: #F8FAFC;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: #1e293b;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .quiz-option:hover:not(.disabled) {
+      background: #F0F7FA;
+      border-color: #16697A;
+    }
+    .quiz-option.disabled {
+      cursor: default;
+    }
+    .opt-letter {
+      background: #ffffff;
+      color: #0F3D5E;
+      border: 1.5px solid #0F3D5E;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .quiz-option.correct {
+      background: #ECFDF5;
+      border-color: #10B981;
+      color: #065F46;
+    }
+    .quiz-option.correct .opt-letter {
+      background: #10B981;
+      border-color: #10B981;
+      color: #ffffff;
+    }
+    .quiz-option.wrong {
+      background: #FEF2F2;
+      border-color: #EF4444;
+      color: #991B1B;
+    }
+    .quiz-option.wrong .opt-letter {
+      background: #EF4444;
+      border-color: #EF4444;
+      color: #ffffff;
+    }
+    .quiz-rationale {
+      display: none;
+      background: #FEF9E7;
+      border: 1.5px solid #F59E0B;
+      border-right: 5px solid #B45309;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 14px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .quiz-rationale.show {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <div class="lec-section-banner">
+      <span>أسئلة مراجعة سريعة على محاضرة الدورة الشهرية (Menstrual Cycle) — 20 سؤالاً</span>
+      <span style="font-size: 0.9rem; font-weight: 600; opacity: 0.9;">تمريض النساء والتوليد (OGN 301)</span>
+    </div>
+
+    <div class="quiz-score-bar">
+      <div class="quiz-score-text">النتيجة الحالية: <span id="score-val">0</span> من <span id="total-val">0</span></div>
+      <button class="quiz-reset-btn" onclick="resetQuiz()">إعادة الاختبار ↺</button>
+    </div>
+
+    <div id="quiz-container" style="display: flex; flex-direction: column; gap: 14px;"></div>
+
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        q: "ما هو اليوم الأول من الدورة الشهرية (Day 1)؟",
+        opts: [
+          "أول يوم لنزول دم الحيض.",
+          "اليوم التالي لانتهاء دم الحيض.",
+          "يوم حدوث التبويض (Ovulation).",
+          "اليوم الرابع عشر من بداية الطمث."
+        ],
+        ans: 0,
+        rat: "يُحتسب اليوم الأول من الدورة الشهرية (Day 1) مع بداية نزول دم الحيض الفعلي، وهو يمثل بداية دورة الرحم ودورة المبيض معاً."
+      },
+      {
+        q: "ما هو المتوسط المعتاد لطول الدورة الشهرية؟",
+        opts: [
+          "14 يوماً (والمدى الطبيعي من 10 إلى 20 يوماً).",
+          "28 يوماً (والمدى الطبيعي يتراوح بين 21 و 35 يوماً).",
+          "35 يوماً (والمدى الطبيعي من 30 إلى 45 يوماً).",
+          "21 يوماً (والمدى الطبيعي من 15 إلى 25 يوماً)."
+        ],
+        ans: 1,
+        rat: "المتوسط القياسي لطول الدورة الشهرية هو 28 يوماً، بينما يتراوح المدى الطبيعي بين 21 و 35 يوماً."
+      },
+      {
+        q: "أي هرمون يفرزه تحت المهاد (Hypothalamus) لبدء سلسلة التحكم الهرموني؟",
+        opts: [
+          "هرمون FSH.",
+          "هرمون LH.",
+          "هرمون GnRH (ويُسمى أيضاً LHRH).",
+          "هرمون Progesterone."
+        ],
+        ans: 2,
+        rat: "يبدأ المحور الهرموني بإفراز هرمون GnRH (Gonadotropin-Releasing Hormone) من تحت المهاد ليحفز الغدة النخامية الأمامية."
+      },
+      {
+        q: "ما الهرمونان الرئيسيان اللذان تفرزهما الغدة النخامية الأمامية (Anterior pituitary) للتحكم في المبيض؟",
+        opts: [
+          "Estrogen و Progesterone.",
+          "FSH و LH.",
+          "Prolactin و Oxytocin.",
+          "GnRH و hCG."
+        ],
+        ans: 1,
+        rat: "تستجيب الغدة النخامية الأمامية لهرمون GnRH بإفراز هرموني FSH و LH اللذين ينظمان عمل المبيض."
+      },
+      {
+        q: "ما الوظيفة الأساسية لهرمون FSH في مرحلة Follicular phase؟",
+        opts: [
+          "تحفيز نمو ونضج الحويصلات (Follicles) في المبيض.",
+          "تفجير الحويصلة الناضجة وإطلاق البويضة.",
+          "تثبيت بطانة الرحم ومنع انقباضاته.",
+          "تحويل الجسم الأصفر إلى Corpus albicans."
+        ],
+        ans: 0,
+        rat: "هرمون FSH (Follicle-Stimulating Hormone) مسؤول عن نمو وتطور الحويصلات المبيضية وإفراز هرمون Estrogen منها."
+      },
+      {
+        q: "حول أي يوم من الدورة يحدث التبويض (Ovulation) عادة؟",
+        opts: [
+          "اليوم 5 من الدورة الشهرية.",
+          "اليوم 14 من الدورة الشهرية.",
+          "اليوم 21 من الدورة الشهرية.",
+          "اليوم 28 من الدورة الشهرية."
+        ],
+        ans: 1,
+        rat: "في الدورة القياسية ذات الـ 28 يوماً، يحدث التبويض في منتصف الدورة تقريباً عند اليوم 14."
+      },
+      {
+        q: "ماذا يحدث للبويضة غير المخصبة بعد خروجها في التبويض إذا لم تُخصب؟",
+        opts: [
+          "تستمر حية في قناة فالوب لمدة 5 أيام.",
+          "تعود مرة أخرى إلى المبيض.",
+          "تعيش 24 ساعة أو أقل ثم تتحلل وتضمر.",
+          "تنغرس في بطانة الرحم مباشرة."
+        ],
+        ans: 2,
+        rat: "العمر الافتراضي للبويضة بعد التبويض قصير جداً (من 12 إلى 24 ساعة فقط)، وبعدها تتحلل وتضمر إذا لم يحدث إخصاب."
+      },
+      {
+        q: "ما التركيب الذي تتكون منه غدة Corpus luteum بعد التبويض؟",
+        opts: [
+          "بقايا الحويصلة المهيمنة (Dominant follicle) بعد إطلاق البويضة.",
+          "بطانة الرحم المتساقطة أثناء الطمث.",
+          "الخلايا المغذية للبويضة المخصبة.",
+          "الطبقة القاعدية من جدار الرحم."
+        ],
+        ans: 0,
+        rat: "بعد خروج البويضة، تتحول بقايا الحويصلة المهيمنة (Graafian follicle) تحت تأثير هرمون LH إلى الجسم الأصفر (Corpus luteum)."
+      },
+      {
+        q: "ماذا يحدث لـ Corpus luteum إذا لم يحدث حمل خلال أسبوعين تقريباً؟",
+        opts: [
+          "يستمر في إفراز البروجسترون طوال الشهر التالي.",
+          "يضمر ويتحول إلى Corpus albicans فتقل هرمونات المبيض.",
+          "ينتقل إلى قناة فالوب ليُخصّب.",
+          "يتحول إلى حويصلة ناضجة جديدة."
+        ],
+        ans: 1,
+        rat: "في غياب هرمون hCG الناتج عن الحمل، يضمر الجسم الأصفر ويتليف ليتحول إلى ندبة بيضاء تسمى Corpus albicans، مما يؤدي لهبوط الهرمونات."
+      },
+      {
+        q: "ما المقصود بـ Negative feedback في التنظيم الهرموني للدورة الشهرية؟",
+        opts: [
+          "زيادة إفراز جميع الهرمونات في وقت واحد.",
+          "تغير مستوى هرمون يؤدي إلى نقص (تثبيط) إفراز هرمون آخر.",
+          "توقف الغدة النخامية عن العمل تماماً.",
+          "تحفيز الإستروجين لإفراز كميات مضاعفة من LH."
+        ],
+        ans: 1,
+        rat: "التغذية الراجعة السلبية (Negative feedback) تعني أن ارتفاع مستوى هرمون معين (مثل الإستروجين أو البروجسترون) يثبط إفراز الهرمونات المحفزة له (GnRH, FSH, LH) للحفاظ على التوازن."
+      },
+      {
+        q: "ما الذي يحفز الغدة النخامية الأمامية لإحداث ارتفاع مفاجئ في LH (LH surge) قبيل التبويض؟",
+        opts: [
+          "انخفاض مستوى البروجسترون إلى الصفر.",
+          "ارتفاع مستوى Estrogen إلى ذروته.",
+          "زيادة إفراز هرمون Prolactin.",
+          "ضمور الجسم الأصفر."
+        ],
+        ans: 1,
+        rat: "وصول هرمون Estrogen إلى ذروته المستمرة قبل التبويض يتحول إلى تغذية راجعة إيجابية (Positive feedback) تحفز الغدة النخامية لإطلاق موجة LH surge."
+      },
+      {
+        q: "ما هي المراحل الثلاث لدورة بطانة الرحم (Uterine / Endometrial cycle)؟",
+        opts: [
+          "Follicular و Ovulatory و Luteal.",
+          "Menstrual و Proliferative و Secretory.",
+          "Menarche و Ovulation و Menopause.",
+          "Basal و Functional و Spiral."
+        ],
+        ans: 1,
+        rat: "تمر بطانة الرحم بثلاث مراحل متتابعة: مرحلة الحيض (Menstrual)، مرحلة التكاثر والنمو (Proliferative)، والمرحلة الإفرازية (Secretory)."
+      },
+      {
+        q: "أي هرمون يقود مرحلة Proliferative phase في بطانة الرحم؟",
+        opts: [
+          "هرمون Progesterone.",
+          "هرمون Estrogen.",
+          "هرمون Prolactin.",
+          "هرمون Oxytocin."
+        ],
+        ans: 1,
+        rat: "يعمل هرمون Estrogen المفرز من الحويصلات النامية على إعادة بناء وتسميك الطبقة الوظيفية لبطانة الرحم خلال مرحلة Proliferative phase."
+      },
+      {
+        q: "ما دور Progesterone في مرحلة Secretory phase؟",
+        opts: [
+          "تفتيت بطانة الرحم وبدء النزيف الشهري.",
+          "جعل بطانة الرحم مهيأة ومستعدة لانغراس الجنين (Implantation).",
+          "ترقيق مخاط عنق الرحم لتسهيل مرور الحيوانات المنوية.",
+          "تحفيز نمو حويصلات مبيضية جديدة."
+        ],
+        ans: 1,
+        rat: "يزيد Progesterone من إفرازات الغدد الرحمية والتروية الدموية ويُهدئ عضلة الرحم لتهيئة بيئة مثالية لانغراس البويضة المخصبة."
+      },
+      {
+        q: "ما السبب المباشر لبدء نزول دم الحيض (Menstruation)؟",
+        opts: [
+          "ارتفاع هرمون LH بشكل مفاجئ.",
+          "انخفاض مستويات Estrogen و Progesterone بعد ضمور الجسم الأصفر.",
+          "زيادة إفراز هرمون hCG.",
+          "ارتفاع مستوى هرمون FSH."
+        ],
+        ans: 1,
+        rat: "هبوط مستويي Estrogen و Progesterone بسبب ضمور الجسم الأصفر يؤدي إلى انقباض الشرايين الحلزونية ونقص التروية وتساقط الطبقة الوظيفية للبطانة."
+      },
+      {
+        q: "ما هو اللون المعتاد لدم الحيض؟",
+        opts: [
+          "أحمر فاتح جداً (Bright red) مع تجلطات كثيرة.",
+          "أحمر داكن (Dark red).",
+          "بني فاتح مائل للصفرة.",
+          "وردي باهت طوال فترة الدورة."
+        ],
+        ans: 1,
+        rat: "يتميز دم الحيض بلونه الأحمر الداكن (Dark red) وعدم تجلطه لاحتوائه على إنزيم Plasmin."
+      },
+      {
+        q: "ما تعريف مصطلح Menarche؟",
+        opts: [
+          "التوقف الدائم للدورة الشهرية عند سن اليأس.",
+          "أول دورة شهرية تحدث للفتاة عند البلوغ.",
+          "الألم المصاحب لنزول دم الحيض.",
+          "انقطاع الدورة الشهرية أثناء الرضاعة."
+        ],
+        ans: 1,
+        rat: "Menarche هو المصطلح الطبي لأول طمث يحدث للفتاة عند البلوغ، ويحدث عادة بين سن 12 و 13 سنة."
+      },
+      {
+        q: "ما الغرض الأساسي من حدوث الحيض (Purpose of menstruation)؟",
+        opts: [
+          "التخلص من السموم الزائدة في الجسم.",
+          "تنظيف وتجديد بطانة الرحم القديمة تمهيداً للدورة التالية.",
+          "تنشيط الغدة الدرقية والبنكرياس.",
+          "خفض ضغط الدم المرتفع."
+        ],
+        ans: 1,
+        rat: "الهدف الفسيولوجي من الحيض هو التخلص من الطبقة الوظيفية القديمة التي لم تستقبل حملاً، لتجديدها وبناء بطانة نضرة في الدورة الجديدة."
+      },
+      {
+        q: "ما أبرز إرشادات العناية الشخصية أثناء الدورة الشهرية (Menstrual hygiene)؟",
+        opts: [
+          "تغيير الفوطة مرة واحدة فقط يومياً.",
+          "تغيير الفوط القطنية بانتظام (كل 4-6 ساعات) والحفاظ على نمط حياة متوازن وتقليل التوتر.",
+          "تجنب الاستحمام طوال أيام نزول الدم.",
+          "الإكثار من المنبهات والسكريات لتعويض الدم."
+        ],
+        ans: 1,
+        rat: "تغيير الفوط القطنية كل 4 إلى 6 ساعات يمنع نمو البكتيريا والالتهابات، مع أهمية الراحة وتقليل التوتر والنظافة الشخصية المنتظمة."
+      },
+      {
+        q: "ما المصطلح الطبي الذي يُطلق على آلام الدورة الشهرية؟",
+        opts: [
+          "Amenorrhea.",
+          "Menorrhagia.",
+          "Dysmenorrhea.",
+          "Menarche."
+        ],
+        ans: 2,
+        rat: "Dysmenorrhea تعني عسر الطمث أو آلام الدورة الشهرية (حيث البادئة Dys- تعني ألم أو صعوبة)."
+      }
+    ];
+
+    const container = document.getElementById('quiz-container');
+    const letters = ['أ', 'ب', 'ج', 'د'];
+
+    quizData.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'quiz-card';
+
+      const optionsHtml = item.opts.map((optText, optIdx) => {
+        const isCorrectAttr = optIdx === item.ans ? 'data-correct="true"' : '';
+        return `
+          <div class="quiz-option" ${isCorrectAttr} onclick="checkAnswer(this)">
+            <span class="opt-letter">${letters[optIdx]}</span>
+            <span>${optText}</span>
+          </div>
+        `;
+      }).join('');
+
+      card.innerHTML = `
+        <div class="quiz-q-header">
+          <span class="quiz-q-num">السؤال ${idx + 1}</span>
+          <span class="quiz-q-tag">مراجعة سريعة</span>
+        </div>
+        <div class="quiz-q-text">${item.q}</div>
+        <div class="quiz-options">${optionsHtml}</div>
+        <div class="quiz-rationale">
+          <strong style="color:#B45309">التوضيح / تِركة السؤال:</strong> ${item.rat}
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    let score = 0;
+    const totalQuestions = document.querySelectorAll('.quiz-card').length;
+    document.getElementById('total-val').textContent = totalQuestions;
+
+    function checkAnswer(selectedOption) {
+      const card = selectedOption.closest('.quiz-card');
+      if (card.dataset.answered === 'true') return;
+      card.dataset.answered = 'true';
+
+      const options = card.querySelectorAll('.quiz-option');
+      const isCorrect = selectedOption.dataset.correct === 'true';
+
+      options.forEach(opt => {
+        opt.classList.add('disabled');
+        if (opt.dataset.correct === 'true') {
+          opt.classList.add('correct');
+        }
+      });
+
+      if (isCorrect) {
+        score++;
+        document.getElementById('score-val').textContent = score;
+        card.classList.add('answered-correct');
+      } else {
+        selectedOption.classList.add('wrong');
+        card.classList.add('answered-wrong');
+      }
+
+      const rationale = card.querySelector('.quiz-rationale');
+      if (rationale) rationale.classList.add('show');
+      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
+    }
+
+    function resetQuiz() {
+      score = 0;
+      document.getElementById('score-val').textContent = '0';
+      document.querySelectorAll('.quiz-card').forEach(card => {
+        card.dataset.answered = 'false';
+        card.classList.remove('answered-correct', 'answered-wrong');
+        card.querySelectorAll('.quiz-option').forEach(opt => {
+          opt.classList.remove('disabled', 'correct', 'wrong');
+        });
+        const rationale = card.querySelector('.quiz-rationale');
+        if (rationale) rationale.classList.remove('show');
+      });
+      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
+    }
+
+    let notifyHeight;
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      notifyHeight = function() {
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      };
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+  </script>
+</body>
+</html>
