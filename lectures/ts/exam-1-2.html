@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنك أسئلة المحاضرة - Introduction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+    }
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 24px;
+      background: #f8fafc;
+    }
+    body.standalone .lecture-wrapper {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* 1. بانر عنوان القسم الرئيسي */
+    .lec-section-banner {
+      background: #0F3D5E;
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    /* شريط النتيجة العلوي */
+    .quiz-score-bar {
+      background: #F0F7FA;
+      border: 1.5px solid #cbd5e1;
+      border-right: 5px solid #16697A;
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .quiz-score-text {
+      font-weight: 700;
+      color: #0F3D5E;
+      font-size: 1.05rem;
+    }
+    .quiz-reset-btn {
+      background: #0F3D5E;
+      color: #ffffff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .quiz-reset-btn:hover { background: #16697A; }
+
+    /* 2. كارت السؤال */
+    .quiz-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s;
+    }
+    .quiz-card.answered-correct { border-color: #10B981; }
+    .quiz-card.answered-wrong { border-color: #EF4444; }
+
+    /* رأس السؤال */
+    .quiz-q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .quiz-q-num {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0F3D5E;
+    }
+    .quiz-q-tag {
+      background: #F0F7FA;
+      color: #16697A;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 20px;
+      border: 1px solid #bae6fd;
+    }
+
+    /* نص السؤال */
+    .quiz-q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+    .quiz-q-text[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+
+    /* قائمة الاختيارات */
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .quiz-options[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+
+    .quiz-option {
+      background: #F8FAFC;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: #1e293b;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .quiz-option:hover:not(.disabled) {
+      background: #F0F7FA;
+      border-color: #16697A;
+    }
+    .quiz-option.disabled {
+      cursor: default;
+    }
+
+    /* دائرة الحرف */
+    .opt-letter {
+      background: #ffffff;
+      color: #0F3D5E;
+      border: 1.5px solid #0F3D5E;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    /* حالات الإجابة */
+    .quiz-option.correct {
+      background: #ECFDF5;
+      border-color: #10B981;
+      color: #065F46;
+    }
+    .quiz-option.correct .opt-letter {
+      background: #10B981;
+      border-color: #10B981;
+      color: #ffffff;
+    }
+
+    .quiz-option.wrong {
+      background: #FEF2F2;
+      border-color: #EF4444;
+      color: #991B1B;
+    }
+    .quiz-option.wrong .opt-letter {
+      background: #EF4444;
+      border-color: #EF4444;
+      color: #ffffff;
+    }
+
+    /* صندوق التفسير */
+    .quiz-rationale {
+      display: none;
+      background: #FEF9E7;
+      border: 1.5px solid #F59E0B;
+      border-right: 5px solid #B45309;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 14px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .quiz-rationale.show {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- 1. عنوان قسم الأسئلة -->
+    <div class="lec-section-banner">
+      <span>بنك أسئلة على محاضرة (Introduction to Learning – Teaching Process)</span>
+      <span style="font-size: 0.9rem; font-weight: 600; opacity: 0.9;">40 MCQ</span>
+    </div>
+
+    <!-- شريط النتيجة التفاعلي -->
+    <div class="quiz-score-bar">
+      <div class="quiz-score-text">النتيجة الحالية: <span id="score-val">0</span> من <span id="total-val">0</span></div>
+      <button class="quiz-reset-btn" onclick="resetQuiz()">إعادة الاختبار ↺</button>
+    </div>
+
+    <!-- السؤال 1 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 1</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Learning is best described as a process that primarily results in:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Temporary memorization of information</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Internal change in behavior</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Teaching effectiveness</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Skill demonstration only</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التعلّم (Learning) هو عملية داخلية تؤدي بشكل أساسي إلى تغيير داخلي مستمر في سلوك المتعلم ومعارفه ومهاراته.
+      </div>
+    </div>
+
+    <!-- السؤال 2 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 2</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Which aspect distinguishes learning from teaching?
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Learning is externally controlled</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Teaching focuses on behavior change only</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Learning is an internal process</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Teaching is learner-centered</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> ما يميز التعلّم (Learning) عن التدريس (Teaching) هو أن التعلّم عملية داخلية تحدث داخل المتعلم نفسه، بينما التدريس نشاط خارجي يهدف لتسهيل هذا التعلّم.
+      </div>
+    </div>
+
+    <!-- السؤال 3 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 3</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Teaching in nursing education mainly aims to:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Deliver maximum information</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Facilitate learning through interaction</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Assess students’ performance</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Control learner behavior</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> يهدف التدريس في التعليم التمريضي بالدرجة الأولى إلى تسهيل عملية التعلّم من خلال التفاعل البناء مع المتعلمين وليس مجرد تلقين المعلومات.
+      </div>
+    </div>
+
+    <!-- السؤال 4 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 4</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Education differs from training because education:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Is skill-based only</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Focuses on short-term objectives</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Develops generic knowledge and abilities</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Is limited to clinical settings</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التعليم (Education) أوسع من التدريب لأنه يركز على بناء وتطوير المعارف والقدرات العامة والشاملة على المدى الطويل.
+      </div>
+    </div>
+
+    <!-- السؤال 5 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 5</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Training is characterized by its emphasis on:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Cognitive development</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Long-term learning outcomes</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Practicing specific skills</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Attitude formation</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التدريب (Training) يتميز بتركيزه المباشر على ممارسة وإتقان مهارات عملية محددة لأداء مهام معينة.
+      </div>
+    </div>
+
+    <!-- السؤال 6 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 6</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Health education primarily focuses on:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Treating diseases</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Enforcing behavior change</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Voluntary behavior adaptation</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Clinical skill development</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التثقيف الصحي (Health education) يهدف إلى توفير تجارب تعليمية تساعد الأفراد على تبني سلوكيات صحية بشكل طوعي (Voluntary) دون إجبار.
+      </div>
+    </div>
+
+    <!-- السؤال 7 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 7</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Patient education aims mainly to help patients:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Depend on healthcare providers</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Follow instructions without understanding</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Achieve optimal health and self-care</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Memorize medical information</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> يهدف تثقيف المريض (Patient education) إلى تمكينه من العناية الذاتية (Self-care) والوصول إلى أفضل مستوى صحي ممكن.
+      </div>
+    </div>
+
+    <!-- السؤال 8 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 8</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Which statement best reflects patient education?
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>It targets healthcare professionals only</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>It emphasizes passive learning</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>It supports health-related behavior incorporation</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>It focuses only on disease prevention</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تثقيف المريض يساعده على دمج السلوكيات الصحية في حياته اليومية للتعامل مع حالته الصحية بفعالية.
+      </div>
+    </div>
+
+    <!-- السؤال 9 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 9</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        The education process is best described as:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>A one-way teaching activity</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>A continuous planned cycle</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>A teacher-centered approach</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>A short-term instructional plan</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> العملية التعليمية (Education process) هي دورة مستمرة ومخططة تشمل التقييم، والتخطيط، والتنفيذ، والتقويم.
+      </div>
+    </div>
+
+    <!-- السؤال 10 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 10</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Teaching and learning in the education process are:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Independent operations</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Competing activities</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Interdependent operations</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Unrelated concepts</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التدريس والتعلّم عمليتان مترابطتان وتعتمد كل منهما على الأخرى (Interdependent operations) داخل العملية التعليمية.
+      </div>
+    </div>
+
+    <!-- السؤال 11 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 11</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        The learning–teaching process emphasizes:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Teacher authority</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Learner responsibility only</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Dual roles of teacher and learner</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Content delivery</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تؤكد عملية التعلّم والتعليم على الأدوار المزدوجة والمتبادلة بين المعلم والمتعلم، حيث يتعلم كل منهما من التفاعل المشترك.
+      </div>
+    </div>
+
+    <!-- السؤال 12 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 12</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        The nurse as educator primarily aims to:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Teach all available information</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Promote learning rather than teaching</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Control learner behavior</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Evaluate learning outcomes only</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> دور الممرض كمُعلّم يركز على تعزيز حدوث التعلّم الفعلي لدى المريض أو الطالب (Promote learning) وليس مجرد إلقاء المحاضرات.
+      </div>
+    </div>
+
+    <!-- السؤال 13 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 13</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Creating a “teachable moment” means:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Waiting for learners to ask</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Forcing learning situations</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Providing a supportive learning environment</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Delivering information quickly</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> خلق "اللحظة التعليمية المناسبة" (Teachable moment) يعني تهيئة بيئة تعليمية داعمة ومحفزة تجعل المتعلم مستعداً للاستيعاب.
+      </div>
+    </div>
+
+    <!-- السؤال 14 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 14</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Teaching–learning is considered participatory because:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Only teachers are active</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Learners receive information passively</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Both teacher and learner are involved</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Content determines interaction</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تُعد العملية تشاركية (Participatory) لأن كلاً من المعلم والمتعلم يشارك بفاعلية ونشاط في إنجاحها.
+      </div>
+    </div>
+
+    <!-- السؤال 15 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 15</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Effective teaching should help students to:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Memorize content only</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Develop lifelong learning habits</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Avoid self-directed learning</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Focus on examinations</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التدريس الفعّال يغرس في الطلاب عادات التعلّم مدى الحياة (Lifelong learning habits) والقدرة على التعلّم الذاتي المستمر.
+      </div>
+    </div>
+
+    <!-- السؤال 16 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 16</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Which is NOT a purpose of teaching?
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Developing attitudes</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Establishing habits</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Encouraging passive learning</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Achieving appropriate skills</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تشجيع التعلّم السلبي (Passive learning) يتعارض تماماً مع أهداف التدريس الحديث الذي يسعى لتفعيل دور المتعلم.
+      </div>
+    </div>
+
+    <!-- السؤال 17 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 17</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        “Talk with students” as a teaching approach implies:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>One-way communication</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Collaborative interaction</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Teacher dominance</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Lecture-based teaching</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> أسلوب "التحدث مع الطلاب" (Talk with students) بدلاً من التحدث إليهم يعكس التفاعل التعاوني والحوار المفتوح.
+      </div>
+    </div>
+
+    <!-- السؤال 18 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 18</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Supervising students during practice mainly helps to:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Reduce learning time</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Ensure correct performance</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Replace independent learning</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Limit learner interaction</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> الإشراف على الطلاب أثناء التدريب العملي يضمن أداءهم للمهارات بالطريقة الصحيحة والآمنة وتصحيح الأخطاء فوراً.
+      </div>
+    </div>
+
+    <!-- السؤال 19 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 19</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Dividing subject matter into must, should, and could know aims to:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Increase content volume</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Save teaching effort</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Organize learning priorities</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Eliminate self-study</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تقسيم المحتوى العلمي إلى (ما يجب معرفته، ما ينبغي معرفته، ما يمكن معرفته) يهدف إلى ترتيب أولويات التعلّم بوضوح.
+      </div>
+    </div>
+
+    <!-- السؤال 20 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 20</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        “Must know” content refers to knowledge that is:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Desirable</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Optional</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Vital</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Advanced</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> محتوى "Must know" يمثل المعلومات الحيوية والأساسية (Vital) التي لا غنى للمتعلم عن إتقانها.
+      </div>
+    </div>
+
+    <!-- السؤال 21 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 21</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        When time is limited, teaching should focus mainly on:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Desirable content</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Essential and vital content</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Self-study materials only</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Advanced topics</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> عند ضيق الوقت، يجب أن يركز المعلم على المحتوى الجوهري والحيوي (Essential and vital / Must know).
+      </div>
+    </div>
+
+    <!-- السؤال 22 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 22</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Learning is considered unique because it is:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Standardized for all learners</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Teacher-dependent</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Individual and personal</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Easily observable</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التعلّم عملية فريدة (Unique) لأنها فردية وشخصية تختلف في سرعتها وأسلوبها من متعلم لآخر.
+      </div>
+    </div>
+
+    <!-- السؤال 23 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 23</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        One reason learning is not directly observable is that it:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Occurs only in classrooms</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Is an internal process</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Depends on teaching style</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Requires evaluation tools</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> لا يمكن ملاحظة التعلّم بشكل مباشر لأنه عملية ذهنية وداخلية (Internal process) نستدل عليها فقط من خلال التغير في السلوك والأداء.
+      </div>
+    </div>
+
+    <!-- السؤال 24 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 24</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Learning is affected by the total state of the learner including:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Environment only</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Physical factors only</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Emotional, physical, and mental factors</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Teaching methods</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> يتأثر التعلّم بالحالة الكلية للمتعلم، والتي تشمل العوامل العاطفية والجسدية والعقلية مجتمعة.
+      </div>
+    </div>
+
+    <!-- السؤال 25 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 25</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Cooperative learning means that learning:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Happens individually only</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Is competitive in nature</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Occurs through collaboration</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Depends on assessment</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التعلّم التعاوني (Cooperative learning) يقوم على حدوث التعلّم من خلال التعاون والعمل الجماعي وتبادل الخبرات بين المتعلمين.
+      </div>
+    </div>
+
+    <!-- السؤال 26 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 26</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Learning as an evolutionary process implies that it:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Happens suddenly</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Is fixed and unchangeable</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Develops over time</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Occurs without experience</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> وصف التعلّم بأنه عملية تطورية (Evolutionary process) يعني أنه ينمو ويتطور تدريجياً بمرور الوقت وليس دفعة واحدة.
+      </div>
+    </div>
+
+    <!-- السؤال 27 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 27</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Experience contributes to learning because learning is:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Independent of practice</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>A consequence of experience</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Always intentional</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Environment-free</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> الخبرة تساهم بفعالية في التعلّم لأن التعلّم في جوهره هو نتيجة وثمرة للتجارب والخبرات التي يمر بها الفرد.
+      </div>
+    </div>
+
+    <!-- السؤال 28 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 28</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Gradual learning change means learning is:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Immediate and complete</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Random</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Adaptable and selective</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Unplanned</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التغير التدريجي في التعلّم يعني أن المتعلم يختار ويتكيف بمرونة (Adaptable and selective) مع الخبرات الجديدة التي تلائم احتياجاته.
+      </div>
+    </div>
+
+    <!-- السؤال 29 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 29</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Which factor enhances learning most effectively?
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Repetition and practice</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Punishment</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Memorization</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Competition</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التكرار والممارسة العملية (Repetition and practice) من أقوى العوامل التي ترسخ المهارات والمعلومات وتجعل التعلّم دائماً.
+      </div>
+    </div>
+
+    <!-- السؤال 30 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 30</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Learning can occur:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Only in educational institutions</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Only through teaching</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>At any time and place</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Only consciously</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التعلّم غير مقيد بفصل دراسي أو وقت محدد، بل يمكن أن يحدث في أي زمان ومكان (At any time and place).
+      </div>
+    </div>
+
+    <!-- السؤال 31 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 31</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Observable learning outcomes are mainly related to:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Feelings only</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Teaching style</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Behavioral change</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Environment</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> نواتج التعلّم القابلة للملاحظة والقياس تظهر بشكل أساسي في صورة تغير سلوكي (Behavioral change) لدى المتعلم.
+      </div>
+    </div>
+
+    <!-- السؤال 32 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 32</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Teaching responsibility includes:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Ignoring learner differences</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Planning instructional activities</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Focusing on assessment only</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Eliminating learner interaction</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> من أهم مسؤوليات المعلم التخطيط الجيد للأنشطة التعليمية (Planning instructional activities) بما يناسب احتياجات المتعلمين.
+      </div>
+    </div>
+
+    <!-- السؤال 33 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 33</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Instructional activities are designed to:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Meet teacher preferences</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Achieve intended learner outcomes</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Reduce learning time</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Increase information load</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تُصمَّم الأنشطة التعليمية خصيصاً لتحقيق نواتج التعلّم المستهدفة (Intended learner outcomes).
+      </div>
+    </div>
+
+    <!-- السؤال 34 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 34</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Learning differs from education because learning:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Is always formal</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Is long-term only</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Can occur unconsciously</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Requires a curriculum</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> يختلف التعلّم عن التعليم الرسمي في أن التعلّم يمكن أن يحدث بشكل تلقائي أو غير واعٍ (Unconsciously) من خلال مواقف الحياة اليومية.
+      </div>
+    </div>
+
+    <!-- السؤال 35 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 35</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        The main goal of meaningful teaching is to:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Cover syllabus content</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Support effective learning</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Control student behavior</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Reduce teacher workload</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> الهدف الأساسي للتدريس الهادف ذي المعنى هو دعم التعلّم الفعّال (Support effective learning) وليس مجرد إنهاء المنهج الدراسي.
+      </div>
+    </div>
+
+    <!-- السؤال 36 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 36</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Teaching that resembles real work situations helps students to:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Memorize examples</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Avoid mistakes</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Solve real problems</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Depend on teachers</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التدريس الذي يحاكي مواقف العمل الحقيقية يدرّب الطلاب على التفكير النقدي وحل المشكلات الواقعية (Solve real problems) في بيئة العمل.
+      </div>
+    </div>
+
+    <!-- السؤال 37 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 37</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Which concept emphasizes shared responsibility?
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Training</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Education process</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Teaching plan</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Evaluation</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> العملية التعليمية (Education process) تؤكد على المسؤولية المشتركة (Shared responsibility) بين المعلم والمتعلم لتحقيق الأهداف.
+      </div>
+    </div>
+
+    <!-- السؤال 38 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 38</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Learning outcomes include changes in:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Knowledge only</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Skills only</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Attitudes only</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Knowledge, skills, and attitudes</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> نواتج التعلّم الشاملة تشمل المجالات الثلاثة: المعارف (Knowledge)، والمهارات (Skills)، والاتجاهات/السلوكيات (Attitudes).
+      </div>
+    </div>
+
+    <!-- السؤال 39 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 39</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        The nurse educator’s role is rooted in:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Authority-based teaching</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Partnership philosophy</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Content delivery</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Examination preparation</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> يرتكز دور الممرض المُعلّم على فلسفة الشراكة (Partnership philosophy) والتعاون مع المتعلم أو المريض وليس التسلط.
+      </div>
+    </div>
+
+    <!-- السؤال 40 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 40</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Teaching–learning interaction is most effective when it is:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Teacher-centered</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Content-focused</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Participatory</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Time-limited</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> يكون التفاعل بين التدريس والتعلّم في أعلى درجات فعاليته عندما يكون تشاركياً (Participatory) يشارك فيه الطرفان بنشاط.
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let score = 0;
+    const totalQuestions = document.querySelectorAll('.quiz-card').length;
+    document.getElementById('total-val').textContent = totalQuestions;
+
+    function checkAnswer(selectedOption) {
+      const card = selectedOption.closest('.quiz-card');
+      // منع إعادة الإجابة على نفس السؤال
+      if (card.dataset.answered === 'true') return;
+      card.dataset.answered = 'true';
+
+      const options = card.querySelectorAll('.quiz-option');
+      const isCorrect = selectedOption.dataset.correct === 'true';
+
+      options.forEach(opt => {
+        opt.classList.add('disabled');
+        if (opt.dataset.correct === 'true') {
+          opt.classList.add('correct');
+        }
+      });
+
+      if (isCorrect) {
+        score++;
+        document.getElementById('score-val').textContent = score;
+        card.classList.add('answered-correct');
+      } else {
+        selectedOption.classList.add('wrong');
+        card.classList.add('answered-wrong');
+      }
+
+      // إظهار صندوق التفسير وتحديث ارتفاع الـ iframe
+      const rationale = card.querySelector('.quiz-rationale');
+      if (rationale) rationale.classList.add('show');
+      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
+    }
+
+    function resetQuiz() {
+      score = 0;
+      document.getElementById('score-val').textContent = '0';
+      document.querySelectorAll('.quiz-card').forEach(card => {
+        card.dataset.answered = 'false';
+        card.classList.remove('answered-correct', 'answered-wrong');
+        card.querySelectorAll('.quiz-option').forEach(opt => {
+          opt.classList.remove('disabled', 'correct', 'wrong');
+        });
+        const rationale = card.querySelector('.quiz-rationale');
+        if (rationale) rationale.classList.remove('show');
+      });
+      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
+    }
+
+    // نفس سكريبت ضبط الارتفاع والوضع المستقل الموجود في قالب المحاضرات
+    let notifyHeight;
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      notifyHeight = function() {
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      };
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+  </script>
+</body>
+</html>

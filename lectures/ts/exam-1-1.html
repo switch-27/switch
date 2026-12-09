@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنك أسئلة المحاضرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+    }
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 24px;
+      background: #f8fafc;
+    }
+    body.standalone .lecture-wrapper {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* 1. بانر عنوان القسم الرئيسي (نفس الهوية) */
+    .lec-section-banner {
+      background: #0F3D5E;
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    /* شريط النتيجة العلوي */
+    .quiz-score-bar {
+      background: #F0F7FA;
+      border: 1.5px solid #cbd5e1;
+      border-right: 5px solid #16697A;
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .quiz-score-text {
+      font-weight: 700;
+      color: #0F3D5E;
+      font-size: 1.05rem;
+    }
+    .quiz-reset-btn {
+      background: #0F3D5E;
+      color: #ffffff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .quiz-reset-btn:hover { background: #16697A; }
+
+    /* 2. كارت السؤال */
+    .quiz-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s;
+    }
+    .quiz-card.answered-correct { border-color: #10B981; }
+    .quiz-card.answered-wrong { border-color: #EF4444; }
+
+    /* رأس السؤال */
+    .quiz-q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .quiz-q-num {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0F3D5E;
+    }
+    .quiz-q-tag {
+      background: #F0F7FA;
+      color: #16697A;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 20px;
+      border: 1px solid #bae6fd;
+    }
+
+    /* نص السؤال (إنجليزي أو عربي) */
+    .quiz-q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+    .quiz-q-text[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+
+    /* قائمة الاختيارات */
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .quiz-options[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+
+    .quiz-option {
+      background: #F8FAFC;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: #1e293b;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .quiz-option:hover:not(.disabled) {
+      background: #F0F7FA;
+      border-color: #16697A;
+    }
+    .quiz-option.disabled {
+      cursor: default;
+    }
+
+    /* دائرة الحرف (A, B, C, D) */
+    .opt-letter {
+      background: #ffffff;
+      color: #0F3D5E;
+      border: 1.5px solid #0F3D5E;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    /* حالات الإجابة (صح / غلط) */
+    .quiz-option.correct {
+      background: #ECFDF5;
+      border-color: #10B981;
+      color: #065F46;
+    }
+    .quiz-option.correct .opt-letter {
+      background: #10B981;
+      border-color: #10B981;
+      color: #ffffff;
+    }
+
+    .quiz-option.wrong {
+      background: #FEF2F2;
+      border-color: #EF4444;
+      color: #991B1B;
+    }
+    .quiz-option.wrong .opt-letter {
+      background: #EF4444;
+      border-color: #EF4444;
+      color: #ffffff;
+    }
+
+    /* صندوق التفسير بعد الإجابة */
+    .quiz-rationale {
+      display: none;
+      background: #FEF9E7;
+      border: 1.5px solid #F59E0B;
+      border-right: 5px solid #B45309;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 14px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .quiz-rationale.show {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- 1. عنوان قسم الأسئلة -->
+    <div class="lec-section-banner">
+      <span>أسئلة مهمة على محاضرة (Introduction to Learning – Teaching Process) </span>
+      <span style="font-size: 0.9rem; font-weight: 600; opacity: 0.9;">42 MCQ</span>
+    </div>
+
+    <!-- شريط النتيجة التفاعلي -->
+    <div class="quiz-score-bar">
+      <div class="quiz-score-text">النتيجة الحالية: <span id="score-val">0</span> من <span id="total-val">0</span></div>
+      <button class="quiz-reset-btn" onclick="resetQuiz()">إعادة الاختبار ↺</button>
+    </div>
+
+    <!-- السؤال 1 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 1</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        The way that devices are arranged on a network.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Networking</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Network protocols</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Network topoligies</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Data communication</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> طوبولوجيا الشبكة (Network topologies) تشير إلى الترتيب الهندسي والفيزيائي أو المنطقي للأجهزة المتصلة على الشبكة.
+      </div>
+    </div>
+
+    <!-- السؤال 2 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 2</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        The use of information technology to manage and analyze healthcare data in a way that improves patient care processes and outcomes.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Health informatics</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Healthcare information technology</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Healthcare science</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Computer science</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> المعلوماتية الصحية (Health informatics) تركز على استخدام تكنولوجيا المعلومات لإدارة وتحليل البيانات الصحية لتحسين رعاية المرضى ونتائجهم العلاجية.
+      </div>
+    </div>
+
+    <!-- السؤال 3 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 3</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Enables healthcare providers to access patient information in real-time, streamlining care delivery and reducing errors.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>HIS</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>HIE</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>CDSS</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>HIT</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تبادل المعلومات الصحية (HIE - Health Information Exchange) يمكّن مقدمي الرعاية الصحية من الوصول الفوري لبيانات المريض ومشاركتها لتقليل الأخطاء.
+      </div>
+    </div>
+
+    <!-- السؤال 4 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 4</span>
+        <span class="quiz-q-tag">True / False</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        By leveraging health informatics tools and techniques, healthcare providers can improve patient care processes, reduce errors, improve quality of care, and enhance patient outcomes.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">T</span>
+          <span>True</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">F</span>
+          <span>False</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> العبارة صحيحة (True)؛ لأن الهدف الأساسي من أدوات المعلوماتية الصحية هو رفع جودة الرعاية وتقليل الأخطاء الطبية وتحسين نتائج المرضى.
+      </div>
+    </div>
+
+    <!-- السؤال 5 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 5</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Consists of billions of web pages that can be accessed using a web browser and a connection to the internet.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Data communication</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Networking</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Internet service provider</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>World wide web</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> الشبكة العنكبوتية العالمية (World Wide Web) هي النظام الذي يضم مليارات صفحات الويب التي يتم تصفحها عبر متصفح الإنترنت.
+      </div>
+    </div>
+
+    <!-- السؤال 6 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 6</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Provides people with access to the internet.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Data communication</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Networking</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Internet service provider</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>World wide web</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> مزود خدمة الإنترنت (ISP - Internet Service Provider) هو الجهة أو الشركة التي توفر للأفراد والمؤسسات إمكانية الاتصال بالإنترنت.
+      </div>
+    </div>
+
+    <!-- السؤال 7 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 7</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        The physical channels that carry data between devices, such as wires, cables, radio signals, and light waves.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Transmission media</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Networking</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Data communication</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Network protocols</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> وسائط النقل (Transmission media) هي القنوات المادية أو اللاسلكية (كالأسلاك والكابلات وموجات الراديو والضوء) التي تنقل البيانات بين الأجهزة.
+      </div>
+    </div>
+
+    <!-- السؤال 8 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 8</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        It uses computer systems and apps to store, analyze, and exchange patient health information with the goal of improving healthcare outcomes.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>HIS</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>CDSS</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>EMRs</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>HIT</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تكنولوجيا المعلومات الصحية (HIT - Health Information Technology) تعتمد على أنظمة الكمبيوتر والتطبيقات لتخزين وتحليل وتبادل المعلومات الصحية للمرضى.
+      </div>
+    </div>
+
+    <!-- السؤال 9 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 9</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Uses technology to enable remote healthcare delivery, including virtual consultations, remote patient monitoring, and video conferencing.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Telemedicine</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>HIS</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>HIT</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>HIE</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التطبيب عن بُعد (Telemedicine) يوظف التكنولوجيا لتقديم الرعاية الصحية عن بُعد عبر الاستشارات الافتراضية ومراقبة المرضى ومكالمات الفيديو.
+      </div>
+    </div>
+
+    <!-- السؤال 10 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 10</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Set of rules and standards that govern the transmission of data between devices.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Transmission media</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Networking</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Data communication</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Network protocols</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> بروتوكولات الشبكة (Network protocols) هي مجموعة القواعد والمعايير التي تنظم عملية تبادل ونقل البيانات بين الأجهزة.
+      </div>
+    </div>
+
+    <!-- السؤال 11 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 11</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Includes EMRs, health information exchange (HIE), practice management systems, and other software applications that support healthcare workflows.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>HIT</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>CDSS</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>HIE</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>HIS</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تكنولوجيا المعلومات الصحية (HIT) تشمل السجلات الطبية الإلكترونية (EMRs) وتبادل المعلومات الصحية وأنظمة إدارة العيادات لدعم سير العمل الصحي.
+      </div>
+    </div>
+
+    <!-- السؤال 12 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 12</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Can be used to identify trends and patterns, anticipate patient needs, and inform policy decisions.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Healthcare information system</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Healthcare science</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Health informatics</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Healthcare analytics</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تحليلات الرعاية الصحية (Healthcare analytics) تُستخدم لاكتشاف الأنماط والاتجاهات وتوقع احتياجات المرضى ودعم اتخاذ القرارات والسياسات.
+      </div>
+    </div>
+
+    <!-- السؤال 13 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 13</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        It uses IT and data analysis to manage health-related information and deliver healthcare services efficiently.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Health information system</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Health informatics</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Healthcare science</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Computer science</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> المعلوماتية الصحية (Health informatics) تجمع بين تكنولوجيا المعلومات وتحليل البيانات لإدارة المعلومات الصحية وتقديم الخدمات بكفاءة.
+      </div>
+    </div>
+
+    <!-- السؤال 14 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 14</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Is an internet service that enables the sharing of multimedia content over the internet.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Data communication</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Networking</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Internet service provider</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>World wide web</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> الشبكة العنكبوتية العالمية (World Wide Web) هي خدمة إنترنت تتيح مشاركة وعرض المحتوى متعدد الوسائط (نصوص، صور، فيديو) عبر الإنترنت.
+      </div>
+    </div>
+
+    <!-- السؤال 15 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 15</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Is the protection of sensitive information from unauthorized access.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Cybersecurity</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Integrity</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Availability</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Confidentiality</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> السرية (Confidentiality) تعني حماية المعلومات الحساسة والخاصة من الوصول غير المصرح به.
+      </div>
+    </div>
+
+    <!-- السؤال 16 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 16</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Essential to the transfer of digital information between devices.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Electronic medical records (EMRs)</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Health information system (HIS)</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Health information exchange (HIE)</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Data communication and networking</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> اتصالات البيانات والشبكات (Data communication and networking) هي الأساس الضروري لنقل المعلومات الرقمية بين الأجهزة المختلفة.
+      </div>
+    </div>
+
+    <!-- السؤال 17 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 17</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Is the process of connecting different devices and enabling them to communicate with each other.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Networking</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Network protocols</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Data communication</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Transmission media</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التشبيك (Networking) هو عملية ربط الأجهزة المختلفة معاً لتمكينها من التواصل ومشاركة الموارد والبيانات.
+      </div>
+    </div>
+
+    <!-- السؤال 18 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 18</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Are digital versions of paper-based patient records. They contain patient medical histories, diagnoses, medications, lab results, and other clinical data.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>HIT</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>EMRs</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>CDSS</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>HIS</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> السجلات الطبية الإلكترونية (EMRs - Electronic Medical Records) هي النسخة الرقمية من الملفات الورقية للمريض وتحتوي على تاريخه المرضي والتشخيص والأدوية والتحاليل.
+      </div>
+    </div>
+
+    <!-- السؤال 19 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 19</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Is the delivery of computing services, including servers, storage, and databases, over the internet.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Artificial intelligence</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Machine learning</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Cloud computing</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> الحوسبة السحابية (Cloud computing) هي تقديم خدمات الحوسبة مثل الخوادم والتخزين وقواعد البيانات عبر الإنترنت.
+      </div>
+    </div>
+
+    <!-- السؤال 20 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 20</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Enable healthcare providers to access patient information quickly and make informed clinical decisions.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>CDSS</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>HIS</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>EMRs</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>HIT</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> السجلات الطبية الإلكترونية (EMRs) تتيح لمقدمي الرعاية الوصول السريع لمعلومات المريض لاتخاذ قرارات سريرية مستنيرة.
+      </div>
+    </div>
+
+    <!-- السؤال 21 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 21</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Involves the creation of intelligent machines that can mimic human intelligence and decision-making processes.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Artificial intelligence</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Machine learning</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Cloud computing</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> الذكاء الاصطناعي (Artificial intelligence) يهتم بتطوير آلات وأنظمة ذكية تحاكي الذكاء البشري وعمليات اتخاذ القرار.
+      </div>
+    </div>
+
+    <!-- السؤال 22 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 22</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Provides a connection to the internet via a phone line, cable, or wireless connection.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>HIT</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>HIE</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Telemedicine</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>ISP</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> مزود خدمة الإنترنت (ISP) يوفّر الاتصال بالإنترنت عبر خطوط الهاتف أو الكابلات أو الاتصال اللاسلكي.
+      </div>
+    </div>
+
+    <!-- السؤال 23 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 23</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Involves determining the level of access a user has to sensitive data and applications.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Confidentiality</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Integrity</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Authorization</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Authentication</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التفويض أو الصلاحيات (Authorization) هو تحديد مستوى الصلاحيات والوصول المسموح به للمستخدم على البيانات والتطبيقات (بعد التحقق من هويته).
+      </div>
+    </div>
+
+    <!-- السؤال 24 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 24</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        The most common network topologies are........
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>star</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>All of them</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>bus</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>ring</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> جميع ما سبق (All of them)؛ فالهيكلية النجمية (Star) والخطية (Bus) والحلقية (Ring) تُعد من أشهر طوبولوجيات الشبكات الشائعة.
+      </div>
+    </div>
+
+    <!-- السؤال 25 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 25</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Ensuring that data remains accurate and complete.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Integrity</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Authentication</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Confidentiality</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Availability</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> السلامة والنزاهة (Integrity) تعني ضمان بقاء البيانات دقيقة وكاملة دون تعديل أو تلاعب غير مصرح به.
+      </div>
+    </div>
+
+    <!-- السؤال 26 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 26</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Involves safeguarding electronic information from unauthorized access, theft, corruption, and deletion.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Data protection</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Cybersecurity</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Cyper safety</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Authorization</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> حماية البيانات (Data protection) تركز على تأمين المعلومات الإلكترونية من الوصول غير المصرح به والسرقة والتلف والحذف.
+      </div>
+    </div>
+
+    <!-- السؤال 27 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 27</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Is the use of data analysis tools and techniques to extract insights from healthcare data, enabling healthcare providers to improve patient care processes and outcomes.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Health informatics</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Healthcare Analytics</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Healthcare information system</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Healthcare science</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تحليلات الرعاية الصحية (Healthcare Analytics) هي استخدام أدوات وتقنيات تحليل البيانات لاستخلاص رؤى تدعم تحسين رعاية المرضى.
+      </div>
+    </div>
+
+    <!-- السؤال 28 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 28</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Improves access to care, reduces healthcare costs, and enables healthcare providers to deliver care to patients in remote or underserved areas.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>HIE</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>HIS</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Telemedicine</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>CDSS</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التطبيب عن بُعد (Telemedicine) يسهل الوصول للرعاية الصحية ويقلل التكاليف ويوصل الخدمة للمناطق النائية والمحرومة.
+      </div>
+    </div>
+
+    <!-- السؤال 29 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 29</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Refers to ensuring that data can be accessed by authorized parties when needed.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Integrity</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Availability</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Confidentiality</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Authentication</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التوافرية (Availability) تعني ضمان إتاحة البيانات وإمكانية الوصول إليها من قِبل الجهات المصرح لها في الوقت المطلوب.
+      </div>
+    </div>
+
+    <!-- السؤال 30 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 30</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Development, configuration, architecture (building) of computer hardware and software.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Computer science</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Healthcare science</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Healthcare information technology</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Health informatics</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> علوم الحاسب (Computer science) تختص بتطوير وتكوين وبناء برمجيات ومكونات الحاسب الآلي.
+      </div>
+    </div>
+
+    <!-- السؤال 31 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 31</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        It provides a framework for the implementation and use of technology in healthcare settings.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Healthcare science</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Healthcare information technology</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Health information system</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Health informatics</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تكنولوجيا المعلومات الصحية (Healthcare information technology) توفر الإطار العملي والتقني لتطبيق واستخدام التكنولوجيا في المؤسسات الصحية.
+      </div>
+    </div>
+
+    <!-- السؤال 32 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 32</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Is the practice of protecting computers, servers, mobile devices, electronic systems, networks, and data from malicious attacks.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Availability</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Cybersecurity</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Data protection</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Cyper safety</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> الأمن السيبراني (Cybersecurity) هو ممارسة حماية أجهزة الكمبيوتر والخوادم والشبكات والبيانات من الهجمات الإلكترونية الخبيثة.
+      </div>
+    </div>
+
+    <!-- السؤال 33 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 33</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Involves verifying the identity of someone accessing information.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Authentication</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Authorization</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Cyper safety</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Cybersecurity</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> المصادقة (Authentication) هي عملية التحقق من هوية الشخص الذي يحاول الوصول إلى النظام أو المعلومات (مثل كلمة المرور أو البصمة).
+      </div>
+    </div>
+
+    <!-- السؤال 34 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 34</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Uses algorithms (processes) to analyze patient data and provide alerts, reminders, and decision support to improve patient safety, reduce errors, and improve clinical outcomes.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>HIT</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Health informatics</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>CDSS</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>HIS</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> نظام دعم القرار السريري (CDSS - Clinical Decision Support System) يستخدم الخوارزميات لتحليل بيانات المريض وتقديم تنبيهات وتوصيات لتقليل الأخطاء الطبية.
+      </div>
+    </div>
+
+    <!-- السؤال 35 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 35</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Is a technology-based system that integrates patient data with clinical knowledge and provides real-time recommendations to healthcare providers.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>HIT</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>CDSS</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>HIE</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>HIS</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> نظام دعم القرار السريري (CDSS) يدمج بيانات المريض مع المعرفة السريرية لتقديم توصيات فورية للطاقم الطبي.
+      </div>
+    </div>
+
+    <!-- السؤال 36 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 36</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Is the exchange of data between two devices via a transmission medium, such as a cable, wireless connection, or a fiber optic connection.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Network protocols</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Data communication</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Transmission media</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Networking</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> اتصال البيانات (Data communication) هو عملية تبادل البيانات بين جهازين عبر وسيط نقل مثل الكابلات أو الألياف الضوئية أو الاتصال اللاسلكي.
+      </div>
+    </div>
+
+    <!-- السؤال 37 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 37</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Is the electronic sharing of patient health information between healthcare providers and systems.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>HIE</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>HIS</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>HIT</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>CDSS</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تبادل المعلومات الصحية (HIE) هو المشاركة الإلكترونية للمعلومات الصحية للمرضى بين مختلف مقدمي الرعاية والأنظمة الصحية.
+      </div>
+    </div>
+
+    <!-- السؤال 38 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 38</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Includes; captures health information, processes health information, and generates health information.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>HIT</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>HIS</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>CDSS</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>EMRs</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> نظام المعلومات الصحية (HIS - Health Information System) يقوم بوظائف التقاط المعلومات الصحية ومعالجتها وإنتاجها لدعم الإدارة واتخاذ القرار.
+      </div>
+    </div>
+
+    <!-- السؤال 39 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 39</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Refers to a combination of technology, people, and processes that enable the management and processing of healthcare-related data.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>HIS</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>CDSS</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>EMRs</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>HIT</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> نظام المعلومات الصحية (HIS) هو منظومة متكاملة تجمع بين التكنولوجيا والأفراد والعمليات لإدارة ومعالجة البيانات المتعلقة بالرعاية الصحية.
+      </div>
+    </div>
+
+    <!-- السؤال 40 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 40</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        The practice of ensuring that internet and computer use does not pose a threat to physical safety, emotional health, or privacy.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Cyper safety</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Data protection</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Cybersecurity</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Availability</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> السلامة السيبرانية (Cyber safety) تركز على الاستخدام الآمن والمسؤول للإنترنت والحاسوب لحماية الفرد جسدياً ونفسياً والحفاظ على خصوصيته.
+      </div>
+    </div>
+
+    <!-- السؤال 41 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 41</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Body of knowledge on which healthcare profession bases their practice. The sciences of anatomy, physiology and knowledge specific to each profession.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Healthcare information system</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Healthcare informatics</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Healthcare science</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Computer science</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> علوم الرعاية الصحية (Healthcare science) هي الأساس المعرفي الذي تستند إليه المهن الصحية مثل علم التشريح وعلم وظائف الأعضاء.
+      </div>
+    </div>
+
+    <!-- السؤال 42 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 42</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Is a subset of AI that enables machines to learn from data and improve their performance over time.
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Cloud computing</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Artificial intelligence</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Machine learning</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تعلم الآلة (Machine learning) هو فرع من فروع الذكاء الاصطناعي يتيح للأنظمة التعلم من البيانات وتحسين أدائها تلقائياً بمرور الوقت.
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let score = 0;
+    const totalQuestions = document.querySelectorAll('.quiz-card').length;
+    document.getElementById('total-val').textContent = totalQuestions;
+
+    function checkAnswer(selectedOption) {
+      const card = selectedOption.closest('.quiz-card');
+      // منع إعادة الإجابة على نفس السؤال
+      if (card.dataset.answered === 'true') return;
+      card.dataset.answered = 'true';
+
+      const options = card.querySelectorAll('.quiz-option');
+      const isCorrect = selectedOption.dataset.correct === 'true';
+
+      options.forEach(opt => {
+        opt.classList.add('disabled');
+        if (opt.dataset.correct === 'true') {
+          opt.classList.add('correct');
+        }
+      });
+
+      if (isCorrect) {
+        score++;
+        document.getElementById('score-val').textContent = score;
+        card.classList.add('answered-correct');
+      } else {
+        selectedOption.classList.add('wrong');
+        card.classList.add('answered-wrong');
+      }
+
+      // إظهار صندوق التفسير وتحديث ارتفاع الـ iframe
+      const rationale = card.querySelector('.quiz-rationale');
+      if (rationale) rationale.classList.add('show');
+      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
+    }
+
+    function resetQuiz() {
+      score = 0;
+      document.getElementById('score-val').textContent = '0';
+      document.querySelectorAll('.quiz-card').forEach(card => {
+        card.dataset.answered = 'false';
+        card.classList.remove('answered-correct', 'answered-wrong');
+        card.querySelectorAll('.quiz-option').forEach(opt => {
+          opt.classList.remove('disabled', 'correct', 'wrong');
+        });
+        const rationale = card.querySelector('.quiz-rationale');
+        if (rationale) rationale.classList.remove('show');
+      });
+      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
+    }
+
+    // نفس سكريبت ضبط الارتفاع والوضع المستقل الموجود في قالب المحاضرات
+    let notifyHeight;
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      notifyHeight = function() {
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      };
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+  </script>
+</body>
+</html>
