@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مراجعة سريعة على محاضرة الدورة الشهرية (Menstrual Cycle)</title>
+  <title>أسئلة مراجعة سريعة على محاضرة الدورة الشهرية (Menstrual Cycle)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -125,10 +125,18 @@
       margin-bottom: 14px;
       line-height: 1.65;
     }
+    .quiz-q-text[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
     .quiz-options {
       display: flex;
       flex-direction: column;
       gap: 9px;
+    }
+    .quiz-options[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
     }
     .quiz-option {
       background: #F8FAFC;
@@ -227,229 +235,229 @@
   <script>
     const quizData = [
       {
-        q: "ما هو اليوم الأول من الدورة الشهرية (Day 1)؟",
+        q: "What is considered Day 1 of the menstrual cycle?",
         opts: [
-          "أول يوم لنزول دم الحيض.",
-          "اليوم التالي لانتهاء دم الحيض.",
-          "يوم حدوث التبويض (Ovulation).",
-          "اليوم الرابع عشر من بداية الطمث."
+          "The first day of menstrual bleeding",
+          "The day ovulation occurs",
+          "The last day of menstrual bleeding",
+          "The day of fertilization"
         ],
         ans: 0,
-        rat: "يُحتسب اليوم الأول من الدورة الشهرية (Day 1) مع بداية نزول دم الحيض الفعلي، وهو يمثل بداية دورة الرحم ودورة المبيض معاً."
+        rat: "يُحتسب اليوم الأول لنزول دم الحيض (First day of menstrual bleeding) كبداية للدورة الشهرية."
       },
       {
-        q: "ما هو المتوسط المعتاد لطول الدورة الشهرية؟",
+        q: "What is the average length of a normal menstrual cycle?",
         opts: [
-          "14 يوماً (والمدى الطبيعي من 10 إلى 20 يوماً).",
-          "28 يوماً (والمدى الطبيعي يتراوح بين 21 و 35 يوماً).",
-          "35 يوماً (والمدى الطبيعي من 30 إلى 45 يوماً).",
-          "21 يوماً (والمدى الطبيعي من 15 إلى 25 يوماً)."
+          "14 days (range 10–20 days)",
+          "28 days (normal range 21–35 days)",
+          "35 days (range 30–45 days)",
+          "21 days (range 14–28 days)"
         ],
         ans: 1,
-        rat: "المتوسط القياسي لطول الدورة الشهرية هو 28 يوماً، بينما يتراوح المدى الطبيعي بين 21 و 35 يوماً."
+        rat: "المتوسط القياسي لطول الدورة الشهرية هو 28 يوماً، ويتراوح المدى الطبيعي بين 21 و 35 يوماً."
       },
       {
-        q: "أي هرمون يفرزه تحت المهاد (Hypothalamus) لبدء سلسلة التحكم الهرموني؟",
+        q: "Which hormone is secreted by the hypothalamus to initiate the hormonal control cascade?",
         opts: [
-          "هرمون FSH.",
-          "هرمون LH.",
-          "هرمون GnRH (ويُسمى أيضاً LHRH).",
-          "هرمون Progesterone."
+          "FSH",
+          "LH",
+          "GnRH (also called LHRH)",
+          "Progesterone"
         ],
         ans: 2,
-        rat: "يبدأ المحور الهرموني بإفراز هرمون GnRH (Gonadotropin-Releasing Hormone) من تحت المهاد ليحفز الغدة النخامية الأمامية."
+        rat: "يفرز تحت المهاد (Hypothalamus) هرمون GnRH (ويُعرف أيضاً باسم LHRH) لبدء سلسلة التحكم الهرموني."
       },
       {
-        q: "ما الهرمونان الرئيسيان اللذان تفرزهما الغدة النخامية الأمامية (Anterior pituitary) للتحكم في المبيض؟",
+        q: "What are the two main hormones secreted by the anterior pituitary gland to regulate the ovary?",
         opts: [
-          "Estrogen و Progesterone.",
-          "FSH و LH.",
-          "Prolactin و Oxytocin.",
-          "GnRH و hCG."
+          "Estrogen and Progesterone",
+          "FSH and LH",
+          "Prolactin and Oxytocin",
+          "GnRH and hCG"
         ],
         ans: 1,
-        rat: "تستجيب الغدة النخامية الأمامية لهرمون GnRH بإفراز هرموني FSH و LH اللذين ينظمان عمل المبيض."
+        rat: "تفرز الغدة النخامية الأمامية (Anterior pituitary) هرموني FSH و LH للتحكم في نشاط المبيض."
       },
       {
-        q: "ما الوظيفة الأساسية لهرمون FSH في مرحلة Follicular phase؟",
+        q: "What is the primary function of FSH during the follicular phase?",
         opts: [
-          "تحفيز نمو ونضج الحويصلات (Follicles) في المبيض.",
-          "تفجير الحويصلة الناضجة وإطلاق البويضة.",
-          "تثبيت بطانة الرحم ومنع انقباضاته.",
-          "تحويل الجسم الأصفر إلى Corpus albicans."
-        ],
-        ans: 0,
-        rat: "هرمون FSH (Follicle-Stimulating Hormone) مسؤول عن نمو وتطور الحويصلات المبيضية وإفراز هرمون Estrogen منها."
-      },
-      {
-        q: "حول أي يوم من الدورة يحدث التبويض (Ovulation) عادة؟",
-        opts: [
-          "اليوم 5 من الدورة الشهرية.",
-          "اليوم 14 من الدورة الشهرية.",
-          "اليوم 21 من الدورة الشهرية.",
-          "اليوم 28 من الدورة الشهرية."
+          "Triggering ovulation",
+          "Stimulating the growth and maturation of ovarian follicles",
+          "Maintaining the endometrium for implantation",
+          "Causing corpus luteum degeneration"
         ],
         ans: 1,
-        rat: "في الدورة القياسية ذات الـ 28 يوماً، يحدث التبويض في منتصف الدورة تقريباً عند اليوم 14."
+        rat: "الوظيفة الأساسية لهرمون FSH هي تحفيز نمو ونضج الحويصلات (Follicles) في المبيض."
       },
       {
-        q: "ماذا يحدث للبويضة غير المخصبة بعد خروجها في التبويض إذا لم تُخصب؟",
+        q: "Around which day of a standard 28-day cycle does ovulation usually occur?",
         opts: [
-          "تستمر حية في قناة فالوب لمدة 5 أيام.",
-          "تعود مرة أخرى إلى المبيض.",
-          "تعيش 24 ساعة أو أقل ثم تتحلل وتضمر.",
-          "تنغرس في بطانة الرحم مباشرة."
+          "Day 1",
+          "Day 7",
+          "Day 14",
+          "Day 28"
         ],
         ans: 2,
-        rat: "العمر الافتراضي للبويضة بعد التبويض قصير جداً (من 12 إلى 24 ساعة فقط)، وبعدها تتحلل وتضمر إذا لم يحدث إخصاب."
+        rat: "يحدث التبويض (Ovulation) عادة في منتصف الدورة القياسية حول اليوم 14."
       },
       {
-        q: "ما التركيب الذي تتكون منه غدة Corpus luteum بعد التبويض؟",
+        q: "What happens to an unfertilized ovum after it is released during ovulation?",
         opts: [
-          "بقايا الحويصلة المهيمنة (Dominant follicle) بعد إطلاق البويضة.",
-          "بطانة الرحم المتساقطة أثناء الطمث.",
-          "الخلايا المغذية للبويضة المخصبة.",
-          "الطبقة القاعدية من جدار الرحم."
-        ],
-        ans: 0,
-        rat: "بعد خروج البويضة، تتحول بقايا الحويصلة المهيمنة (Graafian follicle) تحت تأثير هرمون LH إلى الجسم الأصفر (Corpus luteum)."
-      },
-      {
-        q: "ماذا يحدث لـ Corpus luteum إذا لم يحدث حمل خلال أسبوعين تقريباً؟",
-        opts: [
-          "يستمر في إفراز البروجسترون طوال الشهر التالي.",
-          "يضمر ويتحول إلى Corpus albicans فتقل هرمونات المبيض.",
-          "ينتقل إلى قناة فالوب ليُخصّب.",
-          "يتحول إلى حويصلة ناضجة جديدة."
+          "It implants in the endometrium",
+          "It survives for 24 hours or less and then disintegrates",
+          "It transforms into the corpus luteum",
+          "It remains viable for 7 days"
         ],
         ans: 1,
-        rat: "في غياب هرمون hCG الناتج عن الحمل، يضمر الجسم الأصفر ويتليف ليتحول إلى ندبة بيضاء تسمى Corpus albicans، مما يؤدي لهبوط الهرمونات."
+        rat: "تعيش البويضة غير المخصبة 24 ساعة أو أقل بعد خروجها في التبويض ثم تتحلل وتضمر."
       },
       {
-        q: "ما المقصود بـ Negative feedback في التنظيم الهرموني للدورة الشهرية؟",
+        q: "From which structure is the corpus luteum formed after ovulation?",
         opts: [
-          "زيادة إفراز جميع الهرمونات في وقت واحد.",
-          "تغير مستوى هرمون يؤدي إلى نقص (تثبيط) إفراز هرمون آخر.",
-          "توقف الغدة النخامية عن العمل تماماً.",
-          "تحفيز الإستروجين لإفراز كميات مضاعفة من LH."
+          "Primordial follicle",
+          "The remnants of the dominant (Graafian) follicle after releasing the ovum",
+          "Endometrial basal layer",
+          "Corpus albicans"
         ],
         ans: 1,
-        rat: "التغذية الراجعة السلبية (Negative feedback) تعني أن ارتفاع مستوى هرمون معين (مثل الإستروجين أو البروجسترون) يثبط إفراز الهرمونات المحفزة له (GnRH, FSH, LH) للحفاظ على التوازن."
+        rat: "يتكون الجسم الأصفر (Corpus luteum) من بقايا الحويصلة المهيمنة (Dominant follicle) بعد إطلاق البويضة."
       },
       {
-        q: "ما الذي يحفز الغدة النخامية الأمامية لإحداث ارتفاع مفاجئ في LH (LH surge) قبيل التبويض؟",
+        q: "What happens to the corpus luteum if pregnancy does not occur within about two weeks?",
         opts: [
-          "انخفاض مستوى البروجسترون إلى الصفر.",
-          "ارتفاع مستوى Estrogen إلى ذروته.",
-          "زيادة إفراز هرمون Prolactin.",
-          "ضمور الجسم الأصفر."
+          "It continues secreting high levels of progesterone",
+          "It degenerates into the corpus albicans, causing ovarian hormone levels to drop",
+          "It develops into the placenta",
+          "It triggers a new LH surge"
         ],
         ans: 1,
-        rat: "وصول هرمون Estrogen إلى ذروته المستمرة قبل التبويض يتحول إلى تغذية راجعة إيجابية (Positive feedback) تحفز الغدة النخامية لإطلاق موجة LH surge."
+        rat: "إذا لم يحدث حمل خلال أسبوعين تقريباً، يضمر الجسم الأصفر ويتحول إلى Corpus albicans فتقل هرمونات المبيض."
       },
       {
-        q: "ما هي المراحل الثلاث لدورة بطانة الرحم (Uterine / Endometrial cycle)؟",
+        q: "What is meant by negative feedback in the hormonal regulation of the menstrual cycle?",
         opts: [
-          "Follicular و Ovulatory و Luteal.",
-          "Menstrual و Proliferative و Secretory.",
-          "Menarche و Ovulation و Menopause.",
-          "Basal و Functional و Spiral."
+          "A rise in one hormone stimulates the surge of another hormone",
+          "A change in the level of one hormone inhibits (decreases) the secretion of another hormone",
+          "Complete cessation of all pituitary hormones",
+          "Direct stimulation of uterine contractions"
         ],
         ans: 1,
-        rat: "تمر بطانة الرحم بثلاث مراحل متتابعة: مرحلة الحيض (Menstrual)، مرحلة التكاثر والنمو (Proliferative)، والمرحلة الإفرازية (Secretory)."
+        rat: "التغذية الراجعة السلبية (Negative feedback) تعني أن تغير مستوى هرمون يؤدي إلى نقص (تثبيط) إفراز هرمون آخر."
       },
       {
-        q: "أي هرمون يقود مرحلة Proliferative phase في بطانة الرحم؟",
+        q: "What stimulates the anterior pituitary gland to produce a sudden LH surge just before ovulation?",
         opts: [
-          "هرمون Progesterone.",
-          "هرمون Estrogen.",
-          "هرمون Prolactin.",
-          "هرمون Oxytocin."
+          "A sharp drop in progesterone",
+          "Estrogen reaching its peak level (positive feedback)",
+          "High prolactin secretion",
+          "Degeneration of the corpus luteum"
         ],
         ans: 1,
-        rat: "يعمل هرمون Estrogen المفرز من الحويصلات النامية على إعادة بناء وتسميك الطبقة الوظيفية لبطانة الرحم خلال مرحلة Proliferative phase."
+        rat: "ارتفاع مستوى Estrogen إلى ذروته قبيل التبويض يمارس تغذية راجعة إيجابية تحفز الغدة النخامية لإحداث LH surge."
       },
       {
-        q: "ما دور Progesterone في مرحلة Secretory phase؟",
+        q: "What are the three phases of the uterine (endometrial) cycle?",
         opts: [
-          "تفتيت بطانة الرحم وبدء النزيف الشهري.",
-          "جعل بطانة الرحم مهيأة ومستعدة لانغراس الجنين (Implantation).",
-          "ترقيق مخاط عنق الرحم لتسهيل مرور الحيوانات المنوية.",
-          "تحفيز نمو حويصلات مبيضية جديدة."
+          "Follicular, Ovulatory, and Luteal phases",
+          "Menstrual, Proliferative, and Secretory phases",
+          "Menarche, Ovulation, and Menopause",
+          "Basal, Functional, and Spiral phases"
         ],
         ans: 1,
-        rat: "يزيد Progesterone من إفرازات الغدد الرحمية والتروية الدموية ويُهدئ عضلة الرحم لتهيئة بيئة مثالية لانغراس البويضة المخصبة."
+        rat: "تتكون دورة بطانة الرحم (Uterine / Endometrial cycle) من ثلاث مراحل: Menstrual و Proliferative و Secretory."
       },
       {
-        q: "ما السبب المباشر لبدء نزول دم الحيض (Menstruation)؟",
+        q: "Which hormone drives the proliferative phase of the endometrium?",
         opts: [
-          "ارتفاع هرمون LH بشكل مفاجئ.",
-          "انخفاض مستويات Estrogen و Progesterone بعد ضمور الجسم الأصفر.",
-          "زيادة إفراز هرمون hCG.",
-          "ارتفاع مستوى هرمون FSH."
+          "Progesterone",
+          "Estrogen",
+          "FSH",
+          "Prolactin"
         ],
         ans: 1,
-        rat: "هبوط مستويي Estrogen و Progesterone بسبب ضمور الجسم الأصفر يؤدي إلى انقباض الشرايين الحلزونية ونقص التروية وتساقط الطبقة الوظيفية للبطانة."
+        rat: "يقود هرمون Estrogen مرحلة التكاثر (Proliferative phase) لإعادة بناء بطانة الرحم."
       },
       {
-        q: "ما هو اللون المعتاد لدم الحيض؟",
+        q: "What is the role of progesterone during the secretory phase?",
         opts: [
-          "أحمر فاتح جداً (Bright red) مع تجلطات كثيرة.",
-          "أحمر داكن (Dark red).",
-          "بني فاتح مائل للصفرة.",
-          "وردي باهت طوال فترة الدورة."
+          "Causing shedding of the endometrium",
+          "Preparing the endometrium to become receptive for embryo implantation",
+          "Triggering follicle maturation",
+          "Making cervical mucus thin and watery"
         ],
         ans: 1,
-        rat: "يتميز دم الحيض بلونه الأحمر الداكن (Dark red) وعدم تجلطه لاحتوائه على إنزيم Plasmin."
+        rat: "دور Progesterone في المرحلة الإفرازية هو جعل بطانة الرحم مهيأة ومستعدة لانغراس الجنين (Implantation)."
       },
       {
-        q: "ما تعريف مصطلح Menarche؟",
+        q: "What is the direct cause of the onset of menstrual bleeding (menstruation)?",
         opts: [
-          "التوقف الدائم للدورة الشهرية عند سن اليأس.",
-          "أول دورة شهرية تحدث للفتاة عند البلوغ.",
-          "الألم المصاحب لنزول دم الحيض.",
-          "انقطاع الدورة الشهرية أثناء الرضاعة."
+          "A sudden surge in LH and FSH",
+          "A sharp drop in estrogen and progesterone levels following corpus luteum degeneration",
+          "Peak estrogen levels",
+          "Increased uterine blood flow"
         ],
         ans: 1,
-        rat: "Menarche هو المصطلح الطبي لأول طمث يحدث للفتاة عند البلوغ، ويحدث عادة بين سن 12 و 13 سنة."
+        rat: "السبب المباشر لبدء نزول دم الحيض هو انخفاض مستويات Estrogen و Progesterone بعد ضمور الجسم الأصفر."
       },
       {
-        q: "ما الغرض الأساسي من حدوث الحيض (Purpose of menstruation)؟",
+        q: "What is the usual color of normal menstrual blood?",
         opts: [
-          "التخلص من السموم الزائدة في الجسم.",
-          "تنظيف وتجديد بطانة الرحم القديمة تمهيداً للدورة التالية.",
-          "تنشيط الغدة الدرقية والبنكرياس.",
-          "خفض ضغط الدم المرتفع."
+          "Bright red",
+          "Dark red",
+          "Pale pink",
+          "Yellowish brown"
         ],
         ans: 1,
-        rat: "الهدف الفسيولوجي من الحيض هو التخلص من الطبقة الوظيفية القديمة التي لم تستقبل حملاً، لتجديدها وبناء بطانة نضرة في الدورة الجديدة."
+        rat: "اللون المعتاد لدم الحيض هو الأحمر الداكن (Dark red)."
       },
       {
-        q: "ما أبرز إرشادات العناية الشخصية أثناء الدورة الشهرية (Menstrual hygiene)؟",
+        q: "How is the term 'Menarche' defined?",
         opts: [
-          "تغيير الفوطة مرة واحدة فقط يومياً.",
-          "تغيير الفوط القطنية بانتظام (كل 4-6 ساعات) والحفاظ على نمط حياة متوازن وتقليل التوتر.",
-          "تجنب الاستحمام طوال أيام نزول الدم.",
-          "الإكثار من المنبهات والسكريات لتعويض الدم."
+          "The permanent cessation of menstruation",
+          "The first menstrual cycle experienced by a girl at puberty",
+          "Painful menstrual cramps",
+          "The release of a mature ovum"
         ],
         ans: 1,
-        rat: "تغيير الفوط القطنية كل 4 إلى 6 ساعات يمنع نمو البكتيريا والالتهابات، مع أهمية الراحة وتقليل التوتر والنظافة الشخصية المنتظمة."
+        rat: "مصطلح Menarche يُعرّف بأنه أول دورة شهرية تحدث للفتاة عند البلوغ."
       },
       {
-        q: "ما المصطلح الطبي الذي يُطلق على آلام الدورة الشهرية؟",
+        q: "What is the primary purpose of menstruation?",
         opts: [
-          "Amenorrhea.",
-          "Menorrhagia.",
-          "Dysmenorrhea.",
-          "Menarche."
+          "To trigger ovulation",
+          "To shed and renew the old endometrial lining in preparation for the next cycle",
+          "To stimulate milk production",
+          "To prevent fertilization"
+        ],
+        ans: 1,
+        rat: "الغرض الأساسي من حدوث الحيض هو تنظيف وتجديد بطانة الرحم القديمة تمهيداً للدورة التالية."
+      },
+      {
+        q: "Which of the following is a key guideline for menstrual hygiene?",
+        opts: [
+          "Changing pads only once every 24 hours",
+          "Changing cotton sanitary pads regularly (every 4–6 hours), maintaining a balanced lifestyle, and reducing stress",
+          "Avoiding bathing during menstruation",
+          "Using scented internal douches daily"
+        ],
+        ans: 1,
+        rat: "من أبرز إرشادات العناية الشخصية أثناء الدورة الشهرية تغيير الفوط القطنية بانتظام (كل 4-6 ساعات) والحفاظ على نمط حياة متوازن وتقليل التوتر."
+      },
+      {
+        q: "What is the medical term used for painful menstrual cramps?",
+        opts: [
+          "Amenorrhea",
+          "Menorrhagia",
+          "Dysmenorrhea",
+          "Menarche"
         ],
         ans: 2,
-        rat: "Dysmenorrhea تعني عسر الطمث أو آلام الدورة الشهرية (حيث البادئة Dys- تعني ألم أو صعوبة)."
+        rat: "المصطلح الطبي الذي يُطلق على آلام الدورة الشهرية هو Dysmenorrhea."
       }
     ];
 
     const container = document.getElementById('quiz-container');
-    const letters = ['أ', 'ب', 'ج', 'د'];
+    const letters = ['A', 'B', 'C', 'D'];
 
     quizData.forEach((item, idx) => {
       const card = document.createElement('div');
@@ -468,12 +476,12 @@
       card.innerHTML = `
         <div class="quiz-q-header">
           <span class="quiz-q-num">السؤال ${idx + 1}</span>
-          <span class="quiz-q-tag">مراجعة سريعة</span>
+          <span class="quiz-q-tag">MCQ</span>
         </div>
-        <div class="quiz-q-text">${item.q}</div>
-        <div class="quiz-options">${optionsHtml}</div>
+        <div class="quiz-q-text" dir="ltr">${item.q}</div>
+        <div class="quiz-options" dir="ltr">${optionsHtml}</div>
         <div class="quiz-rationale">
-          <strong style="color:#B45309">التوضيح / تِركة السؤال:</strong> ${item.rat}
+          <strong style="color:#B45309">التفسير / تِركة السؤال:</strong> ${item.rat}
         </div>
       `;
       container.appendChild(card);
