@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>امتحان 2 — Preconceptual Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+    }
+    body.standalone {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 24px;
+      background: #f8fafc;
+    }
+    body.standalone .lecture-wrapper {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lec-section-banner {
+      background: #0F3D5E;
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .lec-section-banner:first-child { margin-top: 4px; }
+    .quiz-score-bar {
+      background: #F0F7FA;
+      border: 1.5px solid #cbd5e1;
+      border-right: 5px solid #16697A;
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 8px;
+      z-index: 10;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .quiz-score-text {
+      font-weight: 700;
+      color: #0F3D5E;
+      font-size: 1.05rem;
+    }
+    .quiz-reset-btn {
+      background: #0F3D5E;
+      color: #ffffff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .quiz-reset-btn:hover { background: #16697A; }
+    .quiz-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s;
+    }
+    .quiz-card.answered-correct { border-color: #10B981; }
+    .quiz-card.answered-wrong { border-color: #EF4444; }
+    .quiz-q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .quiz-q-num {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0F3D5E;
+    }
+    .quiz-q-tag {
+      background: #F0F7FA;
+      color: #16697A;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 20px;
+      border: 1px solid #bae6fd;
+    }
+    .quiz-q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+    .quiz-q-text[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .quiz-options[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+    .quiz-option {
+      background: #F8FAFC;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: #1e293b;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .quiz-option:hover:not(.disabled) {
+      background: #F0F7FA;
+      border-color: #16697A;
+    }
+    .quiz-option.disabled {
+      cursor: default;
+    }
+    .opt-letter {
+      background: #ffffff;
+      color: #0F3D5E;
+      border: 1.5px solid #0F3D5E;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .quiz-option.correct {
+      background: #ECFDF5;
+      border-color: #10B981;
+      color: #065F46;
+    }
+    .quiz-option.correct .opt-letter {
+      background: #10B981;
+      border-color: #10B981;
+      color: #ffffff;
+    }
+    .quiz-option.wrong {
+      background: #FEF2F2;
+      border-color: #EF4444;
+      color: #991B1B;
+    }
+    .quiz-option.wrong .opt-letter {
+      background: #EF4444;
+      border-color: #EF4444;
+      color: #ffffff;
+    }
+    .quiz-rationale {
+      display: none;
+      background: #FEF9E7;
+      border: 1.5px solid #F59E0B;
+      border-right: 5px solid #B45309;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 14px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .quiz-rationale.show {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <div class="lec-section-banner">
+      <span>امتحان 2 | Preconceptual Care — 30 سؤالاً</span>
+      <span style="font-size: 0.9rem; font-weight: 600; opacity: 0.9;">تمريض النساء والتوليد (OGN 301)</span>
+    </div>
+
+    <div class="quiz-score-bar">
+      <div class="quiz-score-text">النتيجة الحالية: <span id="score-val">0</span> من <span id="total-val">0</span></div>
+      <button class="quiz-reset-btn" onclick="resetQuiz()">إعادة الاختبار ↺</button>
+    </div>
+
+    <div id="quiz-container" style="display: flex; flex-direction: column; gap: 14px;"></div>
+
+  </div>
+
+  <script>
+    const quizData = [
+  {
+    "q": "Preconception health care is best defined as:",
+    "opts": [
+      "Care given to a couple before pregnancy to manage conditions and behaviours that could be a risk to the mother or her baby",
+      "Care given to the mother during the first trimester of pregnancy",
+      "Care given only after a complication appears in labour",
+      "Care given to the newborn in the first month of life"
+    ],
+    "ans": 0,
+    "rat": "الرعاية قبل الحمل (Preconception care) تُقدم للزوجين معاً قبل حدوث الحمل لإدارة الحالات المرضية والسلوكيات التي قد تشكل خطراً على الأم أو الجنين."
+  },
+  {
+    "q": "Preconception care is given to:",
+    "opts": [
+      "Both partners, not the woman alone",
+      "The woman only",
+      "The woman and her mother",
+      "The baby after birth"
+    ],
+    "ans": 0,
+    "rat": "تُقدم رعاية ما قبل الحمل لكلا الزوجين معاً (Both partners) وليس للمرأة وحدها، لأن صحة الأب ونمط حياته يؤثران مباشرة على الخصوبة وجودة الحيوانات المنوية."
+  },
+  {
+    "q": "Ideally, preconception care starts at least how long before the couple plans to conceive?",
+    "opts": [
+      "Three months",
+      "Two weeks",
+      "One year",
+      "Only after a positive pregnancy test"
+    ],
+    "ans": 0,
+    "rat": "تبدأ الرعاية المثالية قبل الحمل بثلاثة أشهر على الأقل (Three months) لإتاحة الوقت الكافي لتحسين الصحة العامة وتراكم المغذيات ونضج الحيوانات المنوية."
+  },
+  {
+    "q": "Why must sperm formation be considered in preconception care?",
+    "opts": [
+      "Sperm take about three months to mature, so a change made today affects the sperm used at conception later",
+      "Sperm are formed in one day",
+      "Sperm are produced only during intercourse",
+      "Sperm quality cannot be affected by lifestyle"
+    ],
+    "ans": 0,
+    "rat": "تستغرق عملية تكوّن ونضج الحيوانات المنوية نحو ثلاثة أشهر (3 months)، لذا فإن أي تغيير إيجابي في نمط الحياة اليوم ينعكس على جودة الحيوانات المنوية عند الإخصاب لاحقاً."
+  },
+  {
+    "q": "Folic acid must build up in the body before pregnancy mainly because:",
+    "opts": [
+      "The neural tube closes in the first weeks of pregnancy, often before the woman knows she is pregnant",
+      "It prevents gestational diabetes",
+      "It replaces iron in the diet",
+      "It stops ovulation"
+    ],
+    "ans": 0,
+    "rat": "يجب أن يتراكم حمض الفوليك (Folic acid) في الجسم قبل الحمل لأن الأنبوب العصبي للجنين يُغلق في الأسابيع الأولى من الحمل، غالباً قبل أن تكتشف المرأة حملها."
+  },
+  {
+    "q": "Which of the following is NOT one of the outcomes of good preconception health listed in the lecture?",
+    "opts": [
+      "Guaranteeing a male baby",
+      "Reducing the risk of birth defects",
+      "Reducing the chances of recurrent spontaneous abortion",
+      "Reducing the risk of premature birth"
+    ],
+    "ans": 0,
+    "rat": "تساعد الرعاية الجيدة قبل الحمل على تقليل التشوهات الخلقية والإجهاض المتكرر والولادة المبكرة، لكنها لا تضمن تحديد جنس الجنين."
+  },
+  {
+    "q": "Good preconception health improves fertility mainly because:",
+    "opts": [
+      "It produces good quality sperm and ova",
+      "It increases the number of eggs released every month",
+      "It changes the sex of the baby",
+      "It shortens the menstrual cycle"
+    ],
+    "ans": 0,
+    "rat": "تحسّن الصحة الجيدة قبل الحمل من الخصوبة لأنها تساعد الجسم على إنتاج بويضات وحيوانات منوية ذات جودة عالية."
+  },
+  {
+    "q": "Which condition is named in the lecture as one that must be detected and treated before pregnancy because thyroid hormone is needed for the baby's brain development?",
+    "opts": [
+      "Hypothyroidism",
+      "Hyperparathyroidism",
+      "Diabetes insipidus",
+      "Cushing's syndrome"
+    ],
+    "ans": 0,
+    "rat": "يجب اكتشاف وعلاج قصور الغدة الدرقية (Hypothyroidism) قبل الحمل لأن هرمون الثيروكسين ضروري جداً للتطور العقلي والدماغي السليم للجنين."
+  },
+  {
+    "q": "Why must HIV/AIDS be known before pregnancy?",
+    "opts": [
+      "So that treatment can protect the baby",
+      "Because it causes pre-eclampsia",
+      "Because it stops ovulation",
+      "Because it prevents implantation"
+    ],
+    "ans": 0,
+    "rat": "معرفة الإصابة بفيروس نقص المناعة البشرية (HIV/AIDS) قبل الحمل تتيح بدء العلاج الوقائي المناسب لحماية الجنين من انتقال العدوى."
+  },
+  {
+    "q": "Screening for hepatitis B before pregnancy allows:",
+    "opts": [
+      "The newborn to be protected at birth",
+      "The mother to stop all medication",
+      "The baby to be born by caesarean section",
+      "The father to be treated instead"
+    ],
+    "ans": 0,
+    "rat": "الفحص المبكر لالتهاب الكبد الوبائي ب (Hepatitis B) قبل الحمل يسمح بإعطاء المولود اللقاح والغلوبولين المناعي فور الولادة لحمايته."
+  },
+  {
+    "q": "Chronic hypertension before pregnancy increases the risk of:",
+    "opts": [
+      "Pre-eclampsia",
+      "Placenta praevia",
+      "Gestational diabetes only",
+      "Ectopic pregnancy"
+    ],
+    "ans": 0,
+    "rat": "ارتفاع ضغط الدم المزمن قبل الحمل يزيد بشكل ملحوظ من خطر الإصابة بتسمم الحمل (Pre-eclampsia) أثناء الحمل."
+  },
+  {
+    "q": "Which group of medicines is given as the named example under medication review before pregnancy?",
+    "opts": [
+      "Epilepsy medicine",
+      "Antibiotics for a sore throat",
+      "Vitamin C supplements",
+      "Iron tablets"
+    ],
+    "ans": 0,
+    "rat": "أدوية الصرع (Epilepsy medicine) هي المثال المذكور في المحاضرة للأدوية التي تستلزم مراجعة وتعديلاً طبياً قبل الحمل لتجنب تشوهات الجنين."
+  },
+  {
+    "q": "Folic acid supplements before and in early pregnancy are given to prevent:",
+    "opts": [
+      "Neural tube defects",
+      "Congenital rubella syndrome",
+      "Gestational diabetes",
+      "Pre-eclampsia"
+    ],
+    "ans": 0,
+    "rat": "يُعطى حمض الفوليك (Folic acid) قبل الحمل وفي بدايته للوقاية من عيوب الأنبوب العصبي (Neural tube defects) مثل السنسنة المشقوقة."
+  },
+  {
+    "q": "The rubella vaccine is given before pregnancy to prevent:",
+    "opts": [
+      "Congenital rubella syndrome",
+      "Spina bifida",
+      "Neonatal jaundice",
+      "Down syndrome"
+    ],
+    "ans": 0,
+    "rat": "يُعطى لقاح الحصبة الألمانية (Rubella vaccine) قبل الحمل بمدة كافية للوقاية من متلازمة الحصبة الألمانية الخلقية (Congenital rubella syndrome)."
+  },
+  {
+    "q": "Component 6 of preconception care, family planning counselling, is aimed mainly at:",
+    "opts": [
+      "Avoiding unplanned pregnancies",
+      "Limiting the number of children to two",
+      "Choosing the sex of the baby",
+      "Delaying the first pregnancy until age 30"
+    ],
+    "ans": 0,
+    "rat": "تهدف استشارات تنظيم الأسرة (Family planning counselling) ضمن رعاية ما قبل الحمل بشكل رئيسي إلى تجنب الحمل غير المخطط له."
+  },
+  {
+    "q": "Which two examples of inherited disorders are named in the lecture as reasons for genetic counselling?",
+    "opts": [
+      "Cystic fibrosis and muscular dystrophy",
+      "Diabetes and hypertension",
+      "Anaemia and thalassaemia",
+      "Rubella and toxoplasmosis"
+    ],
+    "ans": 0,
+    "rat": "التليف الكيسي (Cystic fibrosis) وضمور العضلات (Muscular dystrophy) هما المثالان المذكوران للأمراض الوراثية التي تستدعي الاستشارة الوراثية."
+  },
+  {
+    "q": "Which of the following nutrients should be INCREASED in the diet before pregnancy?",
+    "opts": [
+      "Magnesium, zinc, vitamin B6 and vitamin E",
+      "Saturated fats and hydrogenated oils",
+      "Vitamin A supplements",
+      "Red meat and cheese"
+    ],
+    "ans": 0,
+    "rat": "يُنصح بزيادة تناول المغنيسيوم والزنك وفيتامين B6 وفيتامين E في النظام الغذائي قبل الحمل لدعم الخصوبة وصحة الإنجاب."
+  },
+  {
+    "q": "Why should shark and tuna be avoided before pregnancy?",
+    "opts": [
+      "They are high in the heavy metal mercury",
+      "They contain too much folic acid",
+      "They cause constipation",
+      "They are high in vitamin B6"
+    ],
+    "ans": 0,
+    "rat": "يجب تجنب أسماك القرش والتونة قبل الحمل لاحتوائها على نسب مرتفعة من الزئبق (Mercury) وهو معدن ثقيل سام للجهاز العصبي للجنين."
+  },
+  {
+    "q": "Why should liver and vitamin A supplements be avoided before pregnancy?",
+    "opts": [
+      "Excess vitamin A is a teratogen",
+      "They cause anaemia",
+      "They reduce fertility in men only",
+      "They increase the risk of rubella"
+    ],
+    "ans": 0,
+    "rat": "يجب تجنب تناول الكبد ومكملات فيتامين أ قبل الحمل لأن الجرعات الزائدة من فيتامين أ تُعد مادة مشوهة للأجنة (Teratogen)."
+  },
+  {
+    "q": "Saturated fats and hydrogenated oils are limited because they:",
+    "opts": [
+      "Increase inflammation and disrupt hormone production",
+      "Provide too much magnesium",
+      "Prevent ovulation completely",
+      "Cause neural tube defects"
+    ],
+    "ans": 0,
+    "rat": "يُنصح بالحد من الدهون المشبعة والزيوت المهدرجة لأنها تزيد الالتهابات في الجسم وتُحدث خللاً في إنتاج الهرمونات."
+  },
+  {
+    "q": "Being underweight before pregnancy is linked to:",
+    "opts": [
+      "Infertility and reduced birth weight or abnormalities in the baby",
+      "A higher risk of pre-eclampsia only",
+      "Gestational diabetes only",
+      "A shorter labour"
+    ],
+    "ans": 0,
+    "rat": "يرتبط نقص الوزن (Underweight) قبل الحمل بمشاكل العقم وانخفاض وزن المولود عند الولادة أو حدوث تشوهات."
+  },
+  {
+    "q": "Being overweight before pregnancy is linked to:",
+    "opts": [
+      "An increased risk of pregnancy complications",
+      "A guaranteed normal delivery",
+      "A lower risk of hypertension",
+      "A larger placenta"
+    ],
+    "ans": 0,
+    "rat": "ترتبط السمنة أو زيادة الوزن (Overweight) قبل الحمل بزيادة خطر التعرض لمضاعفات الحمل المختلفة."
+  },
+  {
+    "q": "Which form of exercise does the lecture suggest as enough to improve fitness?",
+    "opts": [
+      "Some regular exercise or simply walking",
+      "High-intensity daily weight lifting",
+      "No exercise at all before pregnancy",
+      "Exercise only after conception"
+    ],
+    "ans": 0,
+    "rat": "تذكر المحاضرة أن ممارسة بعض التمارين الرياضية المنتظمة أو مجرد المشي (Walking) كافية لتحسين اللياقة البدنية قبل الحمل."
+  },
+  {
+    "q": "Regarding medication before pregnancy, the lecture advises:",
+    "opts": [
+      "Only essential medication, after medical prescription, and checked as safe in pregnancy",
+      "Stopping all medication without asking any doctor",
+      "Taking any over-the-counter medicine freely",
+      "Doubling the usual dose of prescribed drugs"
+    ],
+    "ans": 0,
+    "rat": "تُشدد الإرشادات على تناول الأدوية الضرورية فقط، وبعد وصفة طبية، وبعد التأكد من أمانها التام أثناء الحمل."
+  },
+  {
+    "q": "Smoking before and during pregnancy can cause which effects?",
+    "opts": [
+      "Worsening of high blood pressure in the mother, and low birth weight and prematurity in the baby",
+      "A larger baby with no other effect",
+      "Protection from pre-eclampsia",
+      "No effect on the baby at all"
+    ],
+    "ans": 0,
+    "rat": "يؤدي التدخين قبل وأثناء الحمل إلى تفاقم ارتفاع ضغط الدم لدى الأم، وانخفاض وزن المولود والولادة المبكرة."
+  },
+  {
+    "q": "Passive smoking should be avoided because:",
+    "opts": [
+      "It can cause the same problems as active smoking",
+      "It is safe as long as the mother does not smoke",
+      "It only affects the father's sperm",
+      "It protects the baby from infection"
+    ],
+    "ans": 0,
+    "rat": "يجب تجنب التدخين السلبي (Passive smoking) لأنه يسبب نفس الأضرار والمخاطر الصحية الناتجة عن التدخين المباشر."
+  },
+  {
+    "q": "The contraceptive pill and progesterone injections should be stopped how long before planning a pregnancy?",
+    "opts": [
+      "At least three months",
+      "One week",
+      "Twenty-four hours",
+      "They do not need to be stopped"
+    ],
+    "ans": 0,
+    "rat": "يجب إيقاف حبوب منع الحمل وحقن البروجسترون قبل التخطيط للحمل بثلاثة أشهر على الأقل (At least three months) لعودة التوازن الهرموني والتبويض."
+  },
+  {
+    "q": "Which set of tests is recommended before pregnancy?",
+    "opts": [
+      "Rubella, anaemia, toxoplasmosis and CMV, and sexually transmitted diseases",
+      "Only a pregnancy test",
+      "Only a blood sugar test",
+      "Only a chest X-ray"
+    ],
+    "ans": 0,
+    "rat": "تشمل الفحوصات الموصى بها قبل الحمل: الحصبة الألمانية، الأنيميا، التوكسوبلازما والفيروس المضخم للخلايا (CMV)، والأمراض المنقولة جنسياً."
+  },
+  {
+    "q": "For the man, the lecture advises:",
+    "opts": [
+      "Promoting general health and fitness, and checking the quantity and quality of sperms",
+      "Taking folic acid daily",
+      "Stopping exercise completely",
+      "Avoiding all dairy products"
+    ],
+    "ans": 0,
+    "rat": "يُنصح الرجل بتعزيز صحته العامة ولياقته البدنية مع فحص كمية وجودة الحيوانات المنوية قبل التخطيط للإنجاب."
+  },
+  {
+    "q": "To time pregnancy, the couple is advised to:",
+    "opts": [
+      "Abstain from intercourse for at least 3 days before the expected day of ovulation, then have intercourse at ovulation",
+      "Have intercourse daily from the first day of the period",
+      "Have intercourse only in the middle of the period",
+      "Avoid intercourse for the whole cycle"
+    ],
+    "ans": 0,
+    "rat": "لتحديد التوقيت الأنسب للحمل، يُنصح الزوجان بالامتناع عن الجماع لمدة 3 أيام على الأقل قبل يوم التبويض المتوقع، ثم الجماع وقت التبويض."
+  }
+];
+
+    const container = document.getElementById('quiz-container');
+    const letters = ['A', 'B', 'C', 'D'];
+
+    quizData.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'quiz-card';
+
+      const optionsHtml = item.opts.map((optText, optIdx) => {
+        const isCorrectAttr = optIdx === item.ans ? 'data-correct="true"' : '';
+        return `
+          <div class="quiz-option" ${isCorrectAttr} onclick="checkAnswer(this)">
+            <span class="opt-letter">${letters[optIdx]}</span>
+            <span>${optText}</span>
+          </div>
+        `;
+      }).join('');
+
+      card.innerHTML = `
+        <div class="quiz-q-header">
+          <span class="quiz-q-num">السؤال ${idx + 1}</span>
+          <span class="quiz-q-tag">MCQ</span>
+        </div>
+        <div class="quiz-q-text" dir="ltr">${item.q}</div>
+        <div class="quiz-options" dir="ltr">${optionsHtml}</div>
+        <div class="quiz-rationale">
+          <strong style="color:#B45309">التفسير / تِركة السؤال:</strong> ${item.rat}
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    let score = 0;
+    const totalQuestions = document.querySelectorAll('.quiz-card').length;
+    document.getElementById('total-val').textContent = totalQuestions;
+
+    function checkAnswer(selectedOption) {
+      const card = selectedOption.closest('.quiz-card');
+      if (card.dataset.answered === 'true') return;
+      card.dataset.answered = 'true';
+
+      const options = card.querySelectorAll('.quiz-option');
+      const isCorrect = selectedOption.dataset.correct === 'true';
+
+      options.forEach(opt => {
+        opt.classList.add('disabled');
+        if (opt.dataset.correct === 'true') {
+          opt.classList.add('correct');
+        }
+      });
+
+      if (isCorrect) {
+        score++;
+        document.getElementById('score-val').textContent = score;
+        card.classList.add('answered-correct');
+      } else {
+        selectedOption.classList.add('wrong');
+        card.classList.add('answered-wrong');
+      }
+
+      const rationale = card.querySelector('.quiz-rationale');
+      if (rationale) rationale.classList.add('show');
+      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
+    }
+
+    function resetQuiz() {
+      score = 0;
+      document.getElementById('score-val').textContent = '0';
+      document.querySelectorAll('.quiz-card').forEach(card => {
+        card.dataset.answered = 'false';
+        card.classList.remove('answered-correct', 'answered-wrong');
+        card.querySelectorAll('.quiz-option').forEach(opt => {
+          opt.classList.remove('disabled', 'correct', 'wrong');
+        });
+        const rationale = card.querySelector('.quiz-rationale');
+        if (rationale) rationale.classList.remove('show');
+      });
+      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
+    }
+
+    let notifyHeight;
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      notifyHeight = function() {
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      };
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+  </script>
+</body>
+</html>
