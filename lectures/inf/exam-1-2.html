@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنك أسئلة المحاضرة - Introduction to IT in Nursing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+    }
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 24px;
+      background: #f8fafc;
+    }
+    body.standalone .lecture-wrapper {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* 1. بانر عنوان القسم الرئيسي */
+    .lec-section-banner {
+      background: #0F3D5E;
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    /* شريط النتيجة العلوي */
+    .quiz-score-bar {
+      background: #F0F7FA;
+      border: 1.5px solid #cbd5e1;
+      border-right: 5px solid #16697A;
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .quiz-score-text {
+      font-weight: 700;
+      color: #0F3D5E;
+      font-size: 1.05rem;
+    }
+    .quiz-reset-btn {
+      background: #0F3D5E;
+      color: #ffffff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .quiz-reset-btn:hover { background: #16697A; }
+
+    /* 2. كارت السؤال */
+    .quiz-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s;
+    }
+    .quiz-card.answered-correct { border-color: #10B981; }
+    .quiz-card.answered-wrong { border-color: #EF4444; }
+
+    /* رأس السؤال */
+    .quiz-q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .quiz-q-num {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0F3D5E;
+    }
+    .quiz-q-tag {
+      background: #F0F7FA;
+      color: #16697A;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 20px;
+      border: 1px solid #bae6fd;
+    }
+
+    /* نص السؤال */
+    .quiz-q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+    .quiz-q-text[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+
+    /* قائمة الاختيارات */
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .quiz-options[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+
+    .quiz-option {
+      background: #F8FAFC;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: #1e293b;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .quiz-option:hover:not(.disabled) {
+      background: #F0F7FA;
+      border-color: #16697A;
+    }
+    .quiz-option.disabled {
+      cursor: default;
+    }
+
+    /* دائرة الحرف */
+    .opt-letter {
+      background: #ffffff;
+      color: #0F3D5E;
+      border: 1.5px solid #0F3D5E;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    /* حالات الإجابة */
+    .quiz-option.correct {
+      background: #ECFDF5;
+      border-color: #10B981;
+      color: #065F46;
+    }
+    .quiz-option.correct .opt-letter {
+      background: #10B981;
+      border-color: #10B981;
+      color: #ffffff;
+    }
+
+    .quiz-option.wrong {
+      background: #FEF2F2;
+      border-color: #EF4444;
+      color: #991B1B;
+    }
+    .quiz-option.wrong .opt-letter {
+      background: #EF4444;
+      border-color: #EF4444;
+      color: #ffffff;
+    }
+
+    /* صندوق التفسير */
+    .quiz-rationale {
+      display: none;
+      background: #FEF9E7;
+      border: 1.5px solid #F59E0B;
+      border-right: 5px solid #B45309;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 14px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .quiz-rationale.show {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- 1. عنوان قسم الأسئلة -->
+    <div class="lec-section-banner">
+      <span>بنك أسئلة على محاضرة (Introduction to Information Technology in Nursing Education & Practice)</span>
+      <span style="font-size: 0.9rem; font-weight: 600; opacity: 0.9;">40 MCQ</span>
+    </div>
+
+    <!-- شريط النتيجة التفاعلي -->
+    <div class="quiz-score-bar">
+      <div class="quiz-score-text">النتيجة الحالية: <span id="score-val">0</span> من <span id="total-val">0</span></div>
+      <button class="quiz-reset-btn" onclick="resetQuiz()">إعادة الاختبار ↺</button>
+    </div>
+
+    <!-- السؤال 1 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 1</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        IT improves quality of nursing education by:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Limiting resources</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Providing multimedia learning tools</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Reducing interaction</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Increasing errors</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> ترفع تكنولوجيا المعلومات جودة التعليم التمريضي بتوفير أدوات تعلّم متعددة الوسائط (Multimedia) تسهل الفهم.
+      </div>
+    </div>
+
+    <!-- السؤال 2 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 2</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        IT supports collaborative learning through:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Isolation</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Online discussion forums</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Paper exams</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Manual notes</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تدعم تكنولوجيا المعلومات التعلّم التعاوني بين الطلاب من خلال منتديات النقاش الإلكترونية (Online discussion forums).
+      </div>
+    </div>
+
+    <!-- السؤال 3 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 3</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Simulation labs are important because they:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Replace all clinical practice</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Improve clinical skills safely</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Increase risk</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Reduce learning</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تكمن أهمية معامل المحاكاة (Simulation labs) في قدرتها على تطوير المهارات السريرية بأمان تام.
+      </div>
+    </div>
+
+    <!-- السؤال 4 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 4</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Ethical use of IT requires:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Ignoring confidentiality</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Protecting patient information</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Sharing passwords</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Open access</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> يتطلب الاستخدام الأخلاقي لتكنولوجيا المعلومات الحفاظ على سرية وخصوصية معلومات المرضى وحمايتها.
+      </div>
+    </div>
+
+    <!-- السؤال 5 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 5</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Effective use of IT requires:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>No training</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>User competence</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Paper documentation</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Manual systems</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> يتطلب الاستخدام الفعّال لتكنولوجيا المعلومات توافر الكفاءة والمهارة لدى المستخدم (User competence).
+      </div>
+    </div>
+
+    <!-- السؤال 6 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 6</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        IT promotes student engagement through:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Passive lectures</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Interactive digital tools</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Reduced participation</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Isolation</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تعزز تكنولوجيا المعلومات مشاركة الطلاب وتفاعلهم من خلال الأدوات الرقمية التفاعلية.
+      </div>
+    </div>
+
+    <!-- السؤال 7 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 7</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Computer-assisted learning helps students to:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Learn passively</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Learn at their own pace</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Avoid technology</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Reduce skills</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التعلّم بمساعدة الحاسب (Computer-assisted learning) يمكّن الطلاب من التعلّم وفق سرعتهم الخاصة (At their own pace).
+      </div>
+    </div>
+
+    <!-- السؤال 8 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 8</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Nursing educators use IT to:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Avoid teaching</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Develop digital learning materials</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Reduce evaluation</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Limit feedback</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> يستخدم أعضاء هيئة التدريس في التمريض تكنولوجيا المعلومات لتطوير مواد تعليمية رقمية حديثة.
+      </div>
+    </div>
+
+    <!-- السؤال 9 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 9</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        One challenge of using IT in nursing education is:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Better access</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Technical difficulties</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Improved learning</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Flexibility</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> من التحديات التي قد تواجه استخدام تكنولوجيا المعلومات في التعليم التمريضي حدوث أعطال أو صعوبات تقنية (Technical difficulties).
+      </div>
+    </div>
+
+    <!-- السؤال 10 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 10</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        The use of IT in nursing education helps to:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Reduce learning opportunities</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Enhance teaching and learning</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Eliminate training</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Increase confusion</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> يساعد استخدام تكنولوجيا المعلومات في التعليم التمريضي على تعزيز عمليتي التدريس والتعلّم ورفع جودتهما.
+      </div>
+    </div>
+
+    <!-- السؤال 11 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 11</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        One example of IT tools in nursing practice is:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Electronic Health Records (EHRs)</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Paper charts</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Whiteboards</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Fax machines only</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تُعد السجلات الصحية الإلكترونية (EHRs) من أهم أدوات تكنولوجيا المعلومات المستخدمة في الممارسة التمريضية.
+      </div>
+    </div>
+
+    <!-- السؤال 12 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 12</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Virtual classrooms allow:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>No interaction</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Real-time interaction between students and instructors</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Only recorded lectures</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Manual learning</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تتيح الفصول الافتراضية (Virtual classrooms) تفاعلاً مباشراً في الوقت الفعلي (Real-time interaction) بين الطلاب والمحاضرين.
+      </div>
+    </div>
+
+    <!-- السؤال 13 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 13</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        IT enhances lifelong learning by:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Limiting resources</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Providing continuous access to information</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Reducing education</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Increasing workload</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تعزز تكنولوجيا المعلومات التعلّم مدى الحياة (Lifelong learning) عبر توفير وصول مستمر ومتجدد للمصادر العلمية.
+      </div>
+    </div>
+
+    <!-- السؤال 14 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 14</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Simulation technology in nursing education is used to:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Replace clinical training</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Practice skills in a safe environment</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Increase errors</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Avoid patient care</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تُستخدم تقنية المحاكاة (Simulation technology) للتدرب على المهارات السريرية في بيئة آمنة دون تعريض المرضى للخطر.
+      </div>
+    </div>
+
+    <!-- السؤال 15 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 15</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        One disadvantage of IT use is:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Improved efficiency</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Dependence on technology</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Better access</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Enhanced learning</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> من سلبيات أو عيوب الاعتماد المفرط على تكنولوجيا المعلومات التبعية للتكنولوجيا (Dependence on technology) عند تعطلها.
+      </div>
+    </div>
+
+    <!-- السؤال 16 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 16</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Nursing informatics focuses on:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Patient treatment only</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Integrating nursing science with IT</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Financial management</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Hardware maintenance</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تركز المعلوماتية التمريضية (Nursing informatics) على دمج علوم التمريض مع تكنولوجيا المعلومات لإدارة البيانات الصحية.
+      </div>
+    </div>
+
+    <!-- السؤال 17 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 17</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        One benefit of IT in nursing education is:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Limited access to resources</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Interactive learning</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Reduced collaboration</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Increased costs only</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> من فوائد تكنولوجيا المعلومات في التعليم التمريضي توفير بيئة تعلّم تفاعلية (Interactive learning) تجذب الطلاب.
+      </div>
+    </div>
+
+    <!-- السؤال 18 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 18</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        IT improves communication among healthcare professionals by:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Isolating staff</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Using electronic communication tools</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Reducing information flow</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Increasing delays</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تحسّن تكنولوجيا المعلومات التواصل بين مقدمي الرعاية الصحية من خلال أدوات الاتصال الإلكترونية الفورية.
+      </div>
+    </div>
+
+    <!-- السؤال 19 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 19</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        IT improves accessibility in nursing education for:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Few students</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>All learners</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Only instructors</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Administrators only</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تحسّن تكنولوجيا المعلومات إمكانية الوصول إلى التعليم التمريضي لجميع المتعلمين (All learners) بمختلف ظروفهم.
+      </div>
+    </div>
+
+    <!-- السؤال 20 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 20</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Online learning allows students to:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Learn only in classrooms</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Access materials anytime and anywhere</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Avoid self-study</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Reduce flexibility</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التعلّم عبر الإنترنت (Online learning) يتيح للطلاب الوصول إلى المواد التعليمية في أي وقت ومن أي مكان.
+      </div>
+    </div>
+
+    <!-- السؤال 21 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 21</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Distance learning in nursing education depends on:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Paper materials</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Information technology</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Face-to-face teaching only</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Manual systems</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> يعتمد التعلّم عن بُعد (Distance learning) في التعليم التمريضي بشكل أساسي على تكنولوجيا المعلومات وشبكات الاتصال.
+      </div>
+    </div>
+
+    <!-- السؤال 22 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 22</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Mobile technology in nursing practice allows:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Restricted access</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Point-of-care information access</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Increased delays</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Reduced communication</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تتيح التقنيات المحمولة (Mobile technology) الوصول الفوري للمعلومات عند نقطة تقديم الرعاية للمريض (Point-of-care).
+      </div>
+    </div>
+
+    <!-- السؤال 23 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 23</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        IT supports research in nursing by:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Limiting data access</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Providing access to online journals</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Reducing analysis</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Avoiding evidence</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تدعم تكنولوجيا المعلومات البحث العلمي في التمريض من خلال إتاحة الوصول للمجلات العلمية الإلكترونية (Online journals).
+      </div>
+    </div>
+
+    <!-- السؤال 24 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 24</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        IT enhances student assessment by:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Limiting evaluation</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Using online exams and quizzes</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Reducing feedback</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Avoiding grading</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تعزز تكنولوجيا المعلومات تقييم الطلاب من خلال الاختبارات والاختبارات القصيرة الإلكترونية (Online exams and quizzes).
+      </div>
+    </div>
+
+    <!-- السؤال 25 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 25</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        IT helps standardize nursing care through:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Verbal orders</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Clinical guidelines and protocols</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Manual notes</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Informal practices</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تساعد تكنولوجيا المعلومات في توحيد معايير الرعاية التمريضية من خلال إتاحة الأدلة الإرشادية والبروتوكولات السريرية.
+      </div>
+    </div>
+
+    <!-- السؤال 26 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 26</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        IT enables evidence-based practice by:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Ignoring research</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Providing access to research databases</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Reducing data</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Eliminating guidelines</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تُمكّن تكنولوجيا المعلومات الممارسة المبنية على البراهين (EBP) عبر إتاحة الوصول السريع لقواعد بيانات الأبحاث العلمية.
+      </div>
+    </div>
+
+    <!-- السؤال 27 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 27</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        IT supports nursing practice by:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Increasing workload</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Improving documentation and communication</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Reducing accuracy</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Limiting access to data</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تدعم تكنولوجيا المعلومات الممارسة التمريضية من خلال تحسين جودة التوثيق وسرعة التواصل بين الفريق الصحي.
+      </div>
+    </div>
+
+    <!-- السؤال 28 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 28</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        One example of IT used in nursing education is:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Chalkboard</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>E-learning platforms</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Paper notes</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Handwritten exams</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تُعد منصات التعلّم الإلكتروني (E-learning platforms) من أبرز أمثلة تكنولوجيا المعلومات المستخدمة في التعليم التمريضي.
+      </div>
+    </div>
+
+    <!-- السؤال 29 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 29</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        IT improves patient safety by:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Increasing errors</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Providing alerts and reminders</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Reducing documentation</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Delaying care</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تحسّن تكنولوجيا المعلومات سلامة المرضى من خلال أنظمة التنبيه والتذكير (Alerts and reminders) لتجنب الأخطاء الدوائية.
+      </div>
+    </div>
+
+    <!-- السؤال 30 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 30</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Information Technology (IT) in nursing refers to:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Manual documentation</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Use of computers and technology in nursing practice</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Paper-based records</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Verbal communication only</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تكنولوجيا المعلومات (IT) في التمريض تشير إلى استخدام أجهزة الحاسب والتكنولوجيا الحديثة في الممارسة التمريضية.
+      </div>
+    </div>
+
+    <!-- السؤال 31 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 31</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        The main goal of IT in nursing education and practice is to:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Replace nurses</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Improve quality of education and patient care</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Reduce learning</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Increase workload</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> الهدف الرئيسي لتكنولوجيا المعلومات في التعليم والممارسة التمريضية هو تحسين جودة التعليم ورعاية المرضى.
+      </div>
+    </div>
+
+    <!-- السؤال 32 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 32</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        IT improves documentation by making it:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Illegible</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Standardized and accurate</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Delayed</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Incomplete</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تحسّن تكنولوجيا المعلومات التوثيق التمريضي بجعله موحداً ودقيقاً (Standardized and accurate).
+      </div>
+    </div>
+
+    <!-- السؤال 33 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 33</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        IT in nursing practice improves time management by:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Increasing workload</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Automating tasks</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Delaying care</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Increasing paperwork</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تحسّن تكنولوجيا المعلومات إدارة الوقت في الممارسة التمريضية عن طريق أتمتة المهام الروتينية (Automating tasks).
+      </div>
+    </div>
+
+    <!-- السؤال 34 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 34</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        IT supports professional development by:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Reducing training</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Offering online courses and webinars</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Limiting education</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Increasing workload</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تدعم تكنولوجيا المعلومات التطوير المهني المستمر للممرضين عبر إتاحة الدورات التدريبية والندوات الإلكترونية (Webinars).
+      </div>
+    </div>
+
+    <!-- السؤال 35 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 35</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        IT in nursing practice supports clinical decision-making by:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Ignoring data</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Providing timely information</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Reducing accuracy</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Delaying care</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تدعم تكنولوجيا المعلومات اتخاذ القرار السريري من خلال توفير المعلومات اللازمة في الوقت المناسب (Timely information).
+      </div>
+    </div>
+
+    <!-- السؤال 36 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 36</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        IT in nursing practice improves patient care by:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Delaying decisions</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Providing accurate information</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Increasing paperwork</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Reducing communication</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تحسّن تكنولوجيا المعلومات رعاية المرضى عبر توفير معلومات دقيقة وموثوقة تدعم القرارات الطبية.
+      </div>
+    </div>
+
+    <!-- السؤال 37 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 37</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        IT helps prepare nursing students for:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Manual systems</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Modern healthcare environments</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Outdated practices</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Paper-based work</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تساعد تكنولوجيا المعلومات في إعداد طلاب التمريض للعمل بكفاءة في بيئات الرعاية الصحية الحديثة.
+      </div>
+    </div>
+
+    <!-- السؤال 38 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 38</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Nursing informatics supports:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Decision-making and patient care</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Manual records</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Paper systems</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Verbal reporting</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> تدعم المعلوماتية التمريضية عملية اتخاذ القرار السريري والارتقاء بجودة رعاية المرضى.
+      </div>
+    </div>
+
+    <!-- السؤال 39 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 39</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Nursing students benefit from IT by:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Reduced knowledge</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Enhanced critical thinking</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Limited skills</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Reduced confidence</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> يستفيد طلاب التمريض من تكنولوجيا المعلومات في تعزيز مهارات التفكير النقدي (Critical thinking) وحل المشكلات.
+      </div>
+    </div>
+
+    <!-- السؤال 40 -->
+    <div class="quiz-card">
+      <div class="quiz-q-header">
+        <span class="quiz-q-num">السؤال 40</span>
+        <span class="quiz-q-tag">MCQ</span>
+      </div>
+      <div class="quiz-q-text" dir="ltr">
+        Electronic documentation helps to:
+      </div>
+      <div class="quiz-options" dir="ltr">
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">A</span>
+          <span>Increase errors</span>
+        </div>
+        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
+          <span class="opt-letter">B</span>
+          <span>Improve accuracy and legibility</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">C</span>
+          <span>Reduce efficiency</span>
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this)">
+          <span class="opt-letter">D</span>
+          <span>Delay care</span>
+        </div>
+      </div>
+      <div class="quiz-rationale">
+        <strong style="color:#B45309">التفسير:</strong> التوثيق الإلكتروني (Electronic documentation) يقلل أخطاء الكتابة اليدوية ويحسّن الدقة ووضوح القراءة (Legibility).
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let score = 0;
+    const totalQuestions = document.querySelectorAll('.quiz-card').length;
+    document.getElementById('total-val').textContent = totalQuestions;
+
+    function checkAnswer(selectedOption) {
+      const card = selectedOption.closest('.quiz-card');
+      // منع إعادة الإجابة على نفس السؤال
+      if (card.dataset.answered === 'true') return;
+      card.dataset.answered = 'true';
+
+      const options = card.querySelectorAll('.quiz-option');
+      const isCorrect = selectedOption.dataset.correct === 'true';
+
+      options.forEach(opt => {
+        opt.classList.add('disabled');
+        if (opt.dataset.correct === 'true') {
+          opt.classList.add('correct');
+        }
+      });
+
+      if (isCorrect) {
+        score++;
+        document.getElementById('score-val').textContent = score;
+        card.classList.add('answered-correct');
+      } else {
+        selectedOption.classList.add('wrong');
+        card.classList.add('answered-wrong');
+      }
+
+      // إظهار صندوق التفسير وتحديث ارتفاع الـ iframe
+      const rationale = card.querySelector('.quiz-rationale');
+      if (rationale) rationale.classList.add('show');
+      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
+    }
+
+    function resetQuiz() {
+      score = 0;
+      document.getElementById('score-val').textContent = '0';
+      document.querySelectorAll('.quiz-card').forEach(card => {
+        card.dataset.answered = 'false';
+        card.classList.remove('answered-correct', 'answered-wrong');
+        card.querySelectorAll('.quiz-option').forEach(opt => {
+          opt.classList.remove('disabled', 'correct', 'wrong');
+        });
+        const rationale = card.querySelector('.quiz-rationale');
+        if (rationale) rationale.classList.remove('show');
+      });
+      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
+    }
+
+    // نفس سكريبت ضبط الارتفاع والوضع المستقل الموجود في قالب المحاضرات
+    let notifyHeight;
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      notifyHeight = function() {
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      };
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+  </script>
+</body>
+</html>
