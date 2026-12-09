@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>السرية وأمن المعلومات في تكنولوجيا التمريض | Confidentiality and Information Security in Nursing IT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+    }
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 24px;
+      background: #f8fafc;
+    }
+    body.standalone .lecture-wrapper {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: #0F3D5E;
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
+    }
+    .lec-section-banner:first-child { margin-top: 4px; }
+    .lec-term-heading {
+      font-size: 1.15rem;
+      color: #0F3D5E;
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .lec-def-box {
+      background: #F0F7FA;
+      border-left: 4px solid #16697A;
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      text-align: left;
+    }
+    .lec-exam-trick {
+      background: #FEF9E7;
+      border: 1.5px solid #F59E0B;
+      border-right: 5px solid #B45309;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 10px 0;
+    }
+    .lec-subpoint { padding-right: 6px; }
+    .lec-bullet { padding-right: 18px; }
+    .lec-table-caption { font-weight: 700; color: #0F3D5E; margin-top: 14px; }
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+    }
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+    .lec-table th {
+      background: #0F3D5E;
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid #e2e8f0;
+      vertical-align: top;
+      background: #ffffff;
+    }
+    .lec-table tr.lec-tr-alt td { background: #F8FAFC; }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- ==================== أولاً: المقدمة وأهمية الموضوع ==================== -->
+    <div class="lec-section-banner">أولاً: المقدمة وأهمية الموضوع | 1. Introduction</div>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong style="color:#C0392B">Confidentiality</strong> and keeping information safe are very important in nursing.<br>
+      • Nurses take care of patients and have access to their <strong style="color:#C0392B">private health details</strong>.<br>
+      • With the use of computers and technology in healthcare, it's crucial to make sure this information stays <strong style="color:#C0392B">private and secure</strong>.
+    </div>
+
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">🧠 طب ده معناه إيه وليه بنهتم بيه أصلاً؟</strong> بص يا سيدي، أنت كممرض بتكون أقرب حد للمريض، وبتعرف عنه أدق تفاصيله الصحية والشخصية. زمان كانت الملفات ورق ومقفول عليها في دولاب، لكن دلوقتي مع دخول الكمبيوتر والأنظمة الإلكترونية في المستشفيات، بقت بيانات المريض متسجلة على سيستم وشبكات. هنا بقى بتظهر خطورة إن أي حد مش مسموح له يطلع عليها أو يسرقها، فعلشان كده الحفاظ على السرية (Confidentiality) وأمان البيانات بقى جزء أساسي من شغلك لحماية المريض.</p>
+
+    <!-- ==================== ثانياً: المبادئ الأساسية للسرية وأمن المعلومات ==================== -->
+    <div class="lec-section-banner">ثانياً: المبادئ الأساسية للسرية وأمن المعلومات | 2. The Principles of Confidentiality &amp; Information Security</div>
+
+    <div class="lec-def-box" dir="ltr">
+      The principles involve protecting sensitive and personal information from <strong style="color:#C0392B">unauthorized access</strong>, <strong style="color:#C0392B">disclosure</strong>, <strong style="color:#C0392B">alteration</strong>, and <strong style="color:#C0392B">destruction</strong>.
+    </div>
+
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 خلي بالك من الـ 4 حاجات اللي بنحمي البيانات منهم:</strong> الدخول غير المصرح بيه (Unauthorized access)، أو إفشاء الأسرار (Disclosure)، أو التعديل واللعب في البيانات (Alteration)، أو تدميرها ومسحها (Destruction). وعشان نحقق ده عندنا 7 مبادئ أساسية لازم تفرق بينهم زي اسمك:</p>
+
+    <!-- 1. Confidentiality -->
+    <h4 class="lec-term-heading">1. Confidentiality — السرية والكتمان</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Confidentiality:</strong> The assurance that protected health information is kept <strong style="color:#C0392B">private and secure</strong> (<strong style="color:#C0392B">protection from unauthorized access</strong>).
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">👈 طب ده معناه إيه؟</strong> يعني الخصوصية والكتمان. مفيش حد يشوف بيانات المريض غير الأشخاص المسموح لهم بس. بنحققها إزاي؟ بباسوردات قوية (Strong passwords)، وتشفير البيانات (Encrypting data)، وإننا نقفل الأجهزة ومحدش يقدر يوصلها بسهولة.</p>
+
+    <!-- 2. Integrity -->
+    <h4 class="lec-term-heading">2. Integrity — نزاهة ودقة البيانات</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Integrity:</strong> Maintaining the <strong style="color:#C0392B">accuracy, completeness, and consistency</strong> of information.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">👈 بص كدا على الفرق:</strong> هنا بنتكلم عن نزاهة ودقة البيانات. يعني البيانات تفضل سليمة وكاملة ومحدش يلعب فيها أو يغيرها لا بقصد ولا بالغلط (مثلاً ممرض يغير جرعة دواء بالغلط أو حد يمسح تحليل). بنحافظ عليها بإننا نحدد مين ليه صلاحية يعدل أو يمسح (Access controls)، وكمان نعمل نسخ احتياطية (Data backups).</p>
+
+    <!-- 3. Availability -->
+    <h4 class="lec-term-heading">3. Availability — إتاحة المعلومات وقت الحاجة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Availability:</strong> Ensuring <strong style="color:#C0392B">timely and reliable access</strong> to information when needed by authorized parties.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">👈 فهمها ببساطة:</strong> يعني الإتاحة في الوقت المناسب. تخيل مريض داخل الطوارئ في حالة حرجة والسيستم واقع ومش عارفين نفتح ملفه نشوف عنده حساسية من إيه! كده مفيش Availability. بنضمنها بوجود أنظمة بديلة (Redundant systems) ونسخ احتياطية (Backups) عشان السيستم ميقعش أبداً وقت الحاجة.</p>
+
+    <!-- 4. Privacy -->
+    <h4 class="lec-term-heading">4. Privacy — خصوصية المريض</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Privacy:</strong> The <strong style="color:#C0392B">right to control access</strong> to one's personal information.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">👈 خلي بالك من الفرق بين Privacy و Confidentiality:</strong> الـ Privacy هي حق المريض نفسه في إنه يقرر مين يعرف معلوماته الشخصية ومين لأ (يعني ملكية المعلومة وحق التحكم فيها للمريض). أما الـ Confidentiality فهي واجبك أنت كممرض والمستشفى إنكم تحافظوا على المعلومات دي لما المريض يأتمنكم عليها.</p>
+
+    <!-- 5. Security -->
+    <h4 class="lec-term-heading">5. Security — أمن المعلومات والأنظمة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Security:</strong> The <strong style="color:#C0392B">protection of information and information systems</strong> against unauthorized access, use, disclosure, disruption, modification, or destruction.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">👈 طب ده معناه إيه؟</strong> ده الدرع والحماية التقنية والمادية للسيستم نفسه والبيانات اللي جواه (برامج حماية، تشفير، أقفال) عشان نمنع أي اختراق أو تعطيل أو تخريب.</p>
+
+    <!-- 6. Accountability -->
+    <h4 class="lec-term-heading">6. Accountability — المساءلة وتحمل المسؤولية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Accountability:</strong> <strong style="color:#C0392B">Taking responsibility</strong> for maintaining the confidentiality and security of information.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">👈 لخصها في كلمة:</strong> يعني المساءلة وتحمل المسؤولية. كل واحد على السيستم ليه يوزر وباسورد باسمه، فأي حركة بتتعمل بتتسجل باسمك وأنت مسؤول قدام القانون والإدارة عن حماية البيانات اللي تحت إيدك.</p>
+
+    <!-- 7. Compliance -->
+    <h4 class="lec-term-heading">7. Compliance — الالتزام بالقوانين واللوائح</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Compliance:</strong> <strong style="color:#C0392B">Adhering to regulatory and legal requirements</strong>, such as <strong style="color:#C0392B">HIPAA</strong> regulations.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">👈 خلي بالك من المصطلح ده:</strong> يعني الالتزام بالقوانين واللوائح اللي حطتها الدولة أو المؤسسات الصحية، وأشهر قانون في العالم في الحتة دي هو قانون HIPAA (Health Insurance Portability and Accountability Act of 1996).</p>
+
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">📌 ملاحظة مهمة جداً في الامتحانات (قانون HIPAA ومفاهيم مكملة):</strong>
+      <p class="lec-bullet">• <strong>1. قانون HIPAA (1996):</strong> ده قانون فيدرالي أمريكي اتعمل عشان يحط معايير قومية تحمي بيانات المريض الصحية الحساسة من إنها تتكشف أو تتنشر من غير موافقة المريض أو معرفته (<span dir="ltr">without the patient's consent or knowledge</span>).</p>
+      <p class="lec-bullet">• <strong>2. مصطلح Data Protection:</strong> معناه حماية البيانات الإلكترونية (<span dir="ltr">safeguarding electronic information</span>) من السرقة أو التلف أو المسح باستخدام التشفير والنسخ الاحتياطي.</p>
+      <p class="lec-bullet">• <strong>3. مصطلح Cyber Safety:</strong> معناه الاستخدام الآمن للإنترنت والكمبيوتر بحيث ميهددش سلامتك أو خصوصيتك (زي إنك متفتحش إيميلات أو مواقع مشبوهة <span dir="ltr">suspicious emails/websites</span> وتستخدم باسوردات قوية).</p>
+    </div>
+
+    <!-- ==================== ثالثاً: أنواع المعلومات اللي لازم نحميها في التمريض ==================== -->
+    <div class="lec-section-banner">ثالثاً: أنواع المعلومات اللي لازم نحميها في التمريض | 3. Types of Information Requiring Confidentiality &amp; Security</div>
+
+    <!-- 1. PHI -->
+    <h4 class="lec-term-heading">1. Personal Health Information (PHI) — المعلومات الصحية الشخصية</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Personal Health Information (PHI):</strong> Contains individual patient <strong style="color:#C0392B">medical histories, diagnoses, procedures, allergies, and medications</strong>, among other sensitive information.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 بص كدا:</strong> دي أي معلومة صحية تخص المريض بعينه: تاريخه المرضي، تشخيصه، العمليات اللي عملها، عنده حساسية من إيه، والأدوية اللي بياخدها.</p>
+
+    <!-- 2. Patient Records -->
+    <h4 class="lec-term-heading">2. Patient Records — سجلات وملفات المرضى</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Patient Records:</strong> Include <strong style="color:#C0392B">demographics, medical history, lab reports, radiology images, nursing notes, and treatment plans</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 فرق بينها وبين اللي فوق:</strong> ده الملف الكامل للمريض جوه المستشفى، وبيشمل بياناته الشخصية (السن، العنوان، الرقم القومي = Demographics) مع تقارير المعمل، الأشعة، ملاحظات التمريض (Nursing notes)، وخطط العلاج.</p>
+
+    <!-- 3. Financial Information -->
+    <h4 class="lec-term-heading">3. Financial Information — البيانات المالية</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Financial Information:</strong> Such as <strong style="color:#C0392B">billing records, insurance information, and credit card information</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> البيانات المالية: فواتير المستشفى، بيانات التأمين الصحي بتاع المريض، أو أرقام الفيزا والكريدت كارد اللي دفع بيها.</p>
+
+    <!-- 4. Research Data -->
+    <h4 class="lec-term-heading">4. Research Data — بيانات الأبحاث العلمية</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Research Data:</strong> Research data or findings that may be confidential or have <strong style="color:#C0392B">intellectual property rights</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 فهمها:</strong> بيانات الأبحاث العلمية والنتائج السريرية اللي لسه منشرتش أو ليها حقوق ملكية فكرية، وكمان بيانات المرضى المشاركين في الأبحاث.</p>
+
+    <!-- 5. Administrative and Operational Data -->
+    <h4 class="lec-term-heading">5. Administrative and Operational Data — البيانات الإدارية والتشغيلية</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Administrative and Operational Data:</strong> Includes <strong style="color:#C0392B">employment contracts, personnel records, and performance evaluations</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 خلي بالك من النقطة دي:</strong> السرية مش للمرضى بس! دي كمان تشمل بيانات الموظفين والتمريض نفسه جوه المستشفى، زي عقود العمل، ملفات شؤون العاملين، وتقييمات الأداء السنوية.</p>
+
+    <div class="lec-exam-trick">
+      <strong style="color:#B45309">🔑 قاعدة ذهبية في مشاركة بيانات المريض (Need-to-Know Basis):</strong>
+      بيانات المريض حساسة جداً، ومينفعش تتشارك إلا على أساس <strong>"الحاجة إلى المعرفة" (<span dir="ltr">Need-to-know basis</span>)</strong>؛ يعني فقط الأشخاص المشاركين بشكل مباشر في علاج المريض أو رعايته هما اللي يشوفوها. لو زميلك في قسم تاني ملوش علاقة بالمريض سألك عليه، ممنوع تقول له!
+    </div>
+
+    <!-- ==================== رابعاً: المخاطر والعواقب لو البيانات اتسربت أو اتسرقت ==================== -->
+    <div class="lec-section-banner">رابعاً: المخاطر والعواقب لو البيانات اتسربت أو اتسرقت | 4. Potential Risks &amp; Consequences of Unauthorized Access</div>
+
+    <!-- 1. Violation of Privacy -->
+    <h4 class="lec-term-heading">1. Violation of Privacy — انتهاك الخصوصية</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Violation of Privacy:</strong> Can cause <strong style="color:#C0392B">emotional and psychological distress</strong> to patients or their family members.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 تخيل الموقف:</strong> انتهاك الخصوصية بيسبب أذى نفسي وعاطفي رهيب للمريض وأهله (مثلاً مريض عنده مرض نفسي أو معدي وخبره انتشر بين الناس).</p>
+
+    <!-- 2. Legal Repercussions -->
+    <h4 class="lec-term-heading">2. Legal Repercussions — العواقب القانونية</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Legal Repercussions:</strong> Can lead to <strong style="color:#C0392B">lawsuits, legal penalties, financial loss</strong>, and damage to reputation.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 يعني إيه؟</strong> عواقب قانونية: المريض يرفع قضية (Lawsuits) على المستشفى والممرض، ويتفرض عليهم غرامات مالية كبيرة وعقوبات قانونية تصل لسحب الرخصة.</p>
+
+    <!-- 3. Identity Theft -->
+    <h4 class="lec-term-heading">3. Identity Theft — سرقة الهوية</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Identity Theft:</strong> If <strong style="color:#C0392B">personal identifiable information (PII)</strong> is released, an unauthorized person can use it for illegal activities such as <strong style="color:#C0392B">identity theft or financial fraud</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 بص كدا:</strong> سرقة الهوية: لو بيانات المريض الشخصية (اسمه، رقمه القومي، عنوانه = PII) اتسرقت، المجرمين ممكن ينتحلوا شخصيته وياخدوا قروض أو يعملوا جرائم مالية باسمه.</p>
+
+    <!-- 4. Medical Fraud -->
+    <h4 class="lec-term-heading">4. Medical Fraud — الاحتيال الطبي والتلاعب بالملفات</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Medical Fraud:</strong> Patient records can be <strong style="color:#C0392B">tampered with</strong> by unauthorized persons causing intentional or unintentional <strong style="color:#C0392B">medical errors, diagnoses, and treatments</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 خلي بالك دي أخطر واحدة على حياة المريض:</strong> الاحتيال الطبي أو التلاعب في الملفات: حد يلعب في ملف المريض (Tampered with)، سواء عشان يسرق تأمين صحي باسمه، أو يعدل في بياناته فيتسبب في تشخيص غلط أو علاج غلط يموت المريض!</p>
+
+    <!-- 5. Damage to Reputation -->
+    <h4 class="lec-term-heading">5. Damage to Reputation — تدمير سمعة المؤسسة الصحية</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Damage to Reputation:</strong> Healthcare organizations responsible for unauthorized disclosure experience <strong style="color:#C0392B">damage to reputation</strong> and loss of patient trust.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 النتيجة للمستشفى:</strong> سمعة المستشفى أو المؤسسة الصحية بتتضرب في الأرض والناس بتخاف تروح تتعالج فيها.</p>
+
+    <!-- 6. Loss of Trust -->
+    <h4 class="lec-term-heading">6. Loss of Trust — فقدان الثقة</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Loss of Trust:</strong> Patients may <strong style="color:#C0392B">lose confidence</strong> in healthcare providers, healthcare organizations, and electronic health record systems.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> فقدان الثقة: المريض يفقد ثقته في التمريض والدكاترة وفي السجلات الإلكترونية نفسها، فممكن يخبي معلومات مهمة عن مرضه خوفاً من الفضيحة، وده يضر بعلاجه.</p>
+
+    <!-- ==================== خامساً: أفضل الممارسات والطرق عشان نحمي البيانات ==================== -->
+    <div class="lec-section-banner">خامساً: أفضل الممارسات والطرق عشان نحمي البيانات | 5. Best Practices for Maintaining Confidentiality &amp; Security</div>
+
+    <!-- 1. Implementing Access Controls -->
+    <h4 class="lec-term-heading">1. Implementing Access Controls — التحكم في الدخول والمصادقة الثنائية</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Implementing Access Controls:</strong> Authorized access and proper authentication methods such as <strong style="color:#C0392B">dual authentication</strong> ensure only authorized individuals access confidential information.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 يعني إيه Dual Authentication؟</strong> التحكم في الدخول والمصادقة الثنائية: مش أي حد يدخل على أي حاجة. بنعمل تحقق مزدوج (زي إنك تدخل الباسورد وبعدين يجيلك كود على موبايلك أو بصمة صباعك) عشان نتأكد إنك فعلاً الشخص المصرح ليه.</p>
+
+    <!-- 2. Data Encryption -->
+    <h4 class="lec-term-heading">2. Data Encryption — تشفير البيانات</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Data Encryption:</strong> Protects confidential information by converting data into a <strong style="color:#C0392B">cipher format</strong> that can only be read using a <strong style="color:#C0392B">cryptographic key</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 ببساطة:</strong> التشفير: بنحول الكلام والبيانات لرموز وشفرات (Cipher) محدش يفهمها لو اعترضها في الطريق، ومبتتفكش غير بمفتاح التشفير (Cryptographic key) عند الطرف الصح.</p>
+
+    <!-- 3. Password Management -->
+    <h4 class="lec-term-heading">3. Password Management — إدارة كلمات المرور</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Password Management:</strong> Using <strong style="color:#C0392B">strong passwords</strong> and <strong style="color:#C0392B">changing them on a regular basis</strong> reduce the chances of unauthorized access.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 خلي بالك:</strong> إدارة كلمات المرور: تستخدم باسوردات قوية (حروف كبيرة وصغيرة وأرقام ورموز)، وتغيرها بانتظام، وطبعاً ممنوع تكتبها على ورقة وتلزقها على الشاشة!</p>
+
+    <!-- 4. Regular System Risk Assessment -->
+    <h4 class="lec-term-heading">4. Regular System Risk Assessment — تقييم مخاطر النظام بانتظام</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Regular System Risk Assessment:</strong> Conducting regular security and risk assessments help determine <strong style="color:#C0392B">potential vulnerabilities</strong> and strengthen system security.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> تقييم المخاطر بانتظام: فريق الـ IT بيعمل فحص دوري للسيستم عشان يكتشف أي ثغرات أمنية (Vulnerabilities) ويقفلها قبل ما الهاكرز يستغلوها.</p>
+
+    <!-- 5. Training Employees -->
+    <h4 class="lec-term-heading">5. Training Employees — تدريب الموظفين</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Training Employees:</strong> <strong style="color:#C0392B">Regular training</strong> on confidentiality and information security helps maintain best practices and provides nurses with necessary guidelines.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 فهمها:</strong> تدريب الموظفين: مهما كان السيستم قوي، لو الممرض مش متدرب ممكن يغلط ويسرب بيانات، فعشان كده التدريب المستمر للتمريض أساسي.</p>
+
+    <!-- 6. Developing A Security Policy -->
+    <h4 class="lec-term-heading">6. Developing A Security Policy — وضع سياسة أمنية واضحة</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Developing A Security Policy:</strong> Organizations should develop policies and procedures to protect patient information, comply with regulations, and define the organization's <strong style="color:#C0392B">response in the event of a security breach</strong>.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 بص كدا على آخر جزء:</strong> وضع سياسة أمنية واضحة: المستشفى بتحط قواعد مكتوبة وإجراءات الكل يمشي عليها، والأهم إنها بتحدد خطة الطوارئ: هنعمل إيه ونتصرف إزاي لو حصل اختراق أمني (Security breach) بالفعل؟</p>
+
+    <!-- ==================== سادساً: ليه مهم نلتزم بالجوانب القانونية والأخلاقية؟ ==================== -->
+    <div class="lec-section-banner">سادساً: ليه مهم نلتزم بالجوانب القانونية والأخلاقية؟ | 6. Importance of Adhering to Legal &amp; Ethical Considerations</div>
+
+    <!-- 1. Legal Compliance -->
+    <h4 class="lec-term-heading">1. Legal Compliance — الامتثال القانوني</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Legal Compliance:</strong> Ensures compliance with regulatory requirements, such as <strong style="color:#C0392B">HIPAA regulations</strong>, which protects patient information.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 السبب الأول:</strong> عشان نكون ماشيين صح قانوناً ومطابقين للوائح زي قانون HIPAA، فالمستشفى متتعرضش للإغلاق أو الغرامات.</p>
+
+    <!-- 2. Patient Trust -->
+    <h4 class="lec-term-heading">2. Patient Trust — ثقة المريض</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Patient Trust:</strong> Helps establish <strong style="color:#C0392B">patient trust</strong> in healthcare providers and organizations and ensures they feel secure while sharing confidential information.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 السبب الثاني:</strong> عشان المريض يحس بالأمان ويثق فيك فيحكيلك كل حاجة بصراحة من غير خوف، وده بيساعد في التشخيص والعلاج الصح.</p>
+
+    <!-- 3. Professional Code of Ethics -->
+    <h4 class="lec-term-heading">3. Professional Code of Ethics — ميثاق أخلاقيات المهنة</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Professional Code of Ethics:</strong> Healthcare providers should adhere to professional codes of ethics, such as the <strong style="color:#C0392B">American Nurses Association (ANA) Code of Ethics</strong>, which sets principles ensuring confidence, trust, and confidentiality.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 خلي بالك من اسم المنظمة دي:</strong> ميثاق أخلاقيات المهنة: التمريض مهنة إنسانية ليها ميثاق أخلاقي زي ميثاق جمعية الممرضين الأمريكية (ANA Code of Ethics) اللي بيلزمك بالحفاظ على سرية المريض والثقة في الرعاية التمريضية والأبحاث.</p>
+
+    <!-- 4. Avoidance of Legal and Ethical Issues -->
+    <h4 class="lec-term-heading">4. Avoidance of Legal and Ethical Issues — تجنب المشاكل القانونية والأخلاقية</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Avoidance of Legal and Ethical Issues:</strong> Reduces the risk of legal and ethical issues, such as <strong style="color:#C0392B">lawsuits, damage to reputation, and loss of trust</strong> with patients.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 الخلاصة:</strong> بتحمي نفسك ومستقبلك المهني والمستشفى من القضايا والشكاوى (Lawsuits) وتدمير السمعة وفقدان ثقة المرضى.</p>
+
+    <!-- ==================== سابعاً: إزاي نشارك المعلومات السرية بطريقة آمنة ومظبوطة؟ ==================== -->
+    <div class="lec-section-banner">سابعاً: إزاي نشارك المعلومات السرية بطريقة آمنة ومظبوطة؟ | 7. Effective Communication Strategies for Sharing Confidential Info</div>
+
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب في الشغل إحنا مضطرين نشارك بيانات المريض مع الدكاترة والمعمل والتمريض، نعمل ده إزاي من غير ما نكسر السرية؟ امشي على الـ 7 استراتيجيات دول:</strong></p>
+
+    <!-- 1. Secure Methods of Communication -->
+    <h4 class="lec-term-heading">1. Secure Methods of Communication — وسائل التواصل الآمنة</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Secure Methods of Communication:</strong> Using secure communication channels, such as <strong style="color:#C0392B">encrypted email, secure messaging, or data encryption</strong> during transfer.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 بلاش واتساب العادي!</strong> استخدم قنوات تواصل آمنة ومشفرة (Encrypted email / Secure messaging) تابعة للمستشفى، بلاش تبعت تحاليل أو صور مرضى على شات عادي غير مشفر.</p>
+
+    <!-- 2. Limiting the Sharing of Information -->
+    <h4 class="lec-term-heading">2. Limiting the Sharing of Information — تقليل مشاركة المعلومات للحد الأدنى</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Limiting the Sharing of Information:</strong> Only authorized persons get access, and details should be limited to the <strong style="color:#C0392B">minimum required information</strong> necessary to carry out any authorized sharing.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 قاعدة الحد الأدنى:</strong> ابعت على قد المطلوب بالظبط (Minimum required information). مثلاً موظف الحسابات محتاج يعرف تكلفة العملية، مش محتاج يعرف تفاصيل التاريخ النفسي للمريض.</p>
+
+    <!-- 3. Obtaining Consent -->
+    <h4 class="lec-term-heading">3. Obtaining Consent — الحصول على موافقة المريض</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Obtaining Consent:</strong> Prior to sharing any sensitive information, <strong style="color:#C0392B">permission should be obtained</strong> from the patient or their legal representative.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 الاستئذان أولاً:</strong> لازم تاخد موافقة المريض (Consent) أو الوصي القانوني عليه (لو طفل أو في غيبوبة) قبل ما تشارك بياناته الحساسة مع أي جهة خارجية.</p>
+
+    <!-- 4. Verifying the Recipient of the Information -->
+    <h4 class="lec-term-heading">4. Verifying the Recipient of the Information — التحقق من هوية المستلم</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Verifying the Recipient of the Information:</strong> Prior to sharing, <strong style="color:#C0392B">confirm the identity</strong> of the intended recipient, and verify the person has a <strong style="color:#C0392B">legitimate right</strong> to access this information.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 اتأكد بتكلم مين:</strong> قبل ما تبعت أو تقول معلومة (خصوصاً في التليفون)، اتأكد من هوية الشخص اللي قدامك وإنه فعلاً ليه حق قانوني وطبي (Legitimate right) ياخد المعلومة دي.</p>
+
+    <!-- 5. Documenting Communication -->
+    <h4 class="lec-term-heading">5. Documenting Communication — توثيق عملية المشاركة</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Documenting Communication:</strong> Maintain <strong style="color:#C0392B">clear records</strong> of who was permitted access to sensitive information to avoid future unauthorized access.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 سجل كل حاجة:</strong> التوثيق: سجل في ملف المريض مين اطلع على البيانات أو استلمها وإمتى، عشان لو حصل أي تسريب نعرف نوصل للسبب.</p>
+
+    <!-- 6. Conducting Security and Privacy Awareness Training -->
+    <h4 class="lec-term-heading">6. Conducting Security and Privacy Awareness Training — التوعية والتدريب المستمر</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Conducting Security and Privacy Awareness Training:</strong> Employees should be <strong style="color:#C0392B">trained</strong> on the importance of confidential information and proper communication.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 التوعية المستمرة:</strong> تدريب وتوعية الفريق الطبي باستمرار على قواعد التواصل الآمن وأهمية الحفاظ على السرية.</p>
+
+    <!-- 7. Urgency and Priority -->
+    <h4 class="lec-term-heading">7. Urgency and Priority — السرعة والأولوية في الحالات الطارئة</h4>
+    <div class="lec-def-box" dir="ltr">
+      ▪ <strong>Urgency and Priority:</strong> Considering the importance and urgency, healthcare providers should be <strong style="color:#C0392B">timely and prioritized</strong> in the delivery of reports to avoid delays in patient treatment.
+    </div>
+    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 خلي بالك من التوازن هنا!</strong> السرعة والأولوية: إجراءات الأمان والسرية مينفعش تعطل علاج المريض! في الحالات الطارئة لازم نوصل التقارير والنتائج بسرعة وبأولوية عشان منأخرش علاج المريض وننقذ حياته.</p>
+
+    <!-- ==================== جدول المقارنات السريعة للامتحان ==================== -->
+    <div class="lec-section-banner">مقارنات سريعة عشان متتلخبطش في أسئلة الـ MCQ | Quick Exam Cheat-Sheet</div>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المصطلح (Term)</th>
+          <th>الكلمة المفتاحية (Keyword)</th>
+          <th>الزتونة بالفهم</th>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">Confidentiality</strong></td>
+          <td dir="ltr">Private &amp; secure / Unauthorized access</td>
+          <td>حماية الأسرار من أي حد مش مسموح له يشوفها.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong dir="ltr">Integrity</strong></td>
+          <td dir="ltr">Accuracy, completeness, consistency</td>
+          <td>البيانات سليمة ودقيقة ومحدش لعب فيها أو غيرها.</td>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">Availability</strong></td>
+          <td dir="ltr">Timely &amp; reliable access when needed</td>
+          <td>البيانات موجودة وجاهزة وقت ما نحتاجها (بالـ Backups).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong dir="ltr">Privacy</strong></td>
+          <td dir="ltr">Right to control access</td>
+          <td>حق المريض نفسه يتحكم مين يشوف بياناته.</td>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">Accountability</strong></td>
+          <td dir="ltr">Taking responsibility</td>
+          <td>كل واحد مسؤول ويتحاسب على استخدامه للبيانات.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong dir="ltr">Compliance</strong></td>
+          <td dir="ltr">Regulatory &amp; legal (HIPAA)</td>
+          <td>الالتزام بالقوانين واللوائح المنظمة زي HIPAA.</td>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">Identity Theft</strong></td>
+          <td dir="ltr">PII / Financial fraud</td>
+          <td>سرقة الهوية الشخصية واستغلالها في جرائم مالية.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong dir="ltr">Medical Fraud</strong></td>
+          <td dir="ltr">Tampered with / Medical errors</td>
+          <td>التلاعب في الملف الطبي فيسبب أخطاء طبية أو سرقة تأمين.</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+  <script>
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+  </script>
+
+</body>
+</html>
