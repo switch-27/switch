@@ -31,6 +31,10 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
       background-color: var(--bg-main);
@@ -653,6 +657,54 @@
       box-shadow: 0 12px 26px rgba(13, 148, 136, 0.34);
     }
 
+    /* زر السهم العائم للرجوع للأعلى */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary) 65%, var(--accent));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(9, 76, 99, 0.26);
+      z-index: 50;
+      opacity: 0;
+      transform: translateY(14px) scale(0.92);
+      pointer-events: none;
+      transition: opacity 0.32s var(--ease-smooth), transform 0.35s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth);
+    }
+
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .scroll-top-btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 14px 28px rgba(13, 148, 136, 0.34);
+    }
+
+    .scroll-top-btn:active {
+      transform: scale(0.96);
+    }
+
+    .scroll-top-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     footer {
       text-align: center;
       padding: 18px;
@@ -683,6 +735,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
@@ -701,6 +754,7 @@
       .lecture-card { flex-direction: column; align-items: flex-start; }
       .open-badge { align-self: flex-end; }
       .lecture-detail-page { padding: 20px 14px; }
+      .scroll-top-btn { bottom: 18px; left: 18px; width: 42px; height: 42px; }
     }
   </style>
 </head>
@@ -718,11 +772,24 @@
         </span>
         <span class="brand-title">Switch</span>
       </a>
-      <p>اختر المادة اللي هتذاكرها وشوف المحاضرات والاختبارات</p>
+      <p>اختر المادة من قسم مواد ترم نسا لفتح قائمتها واستعراض المحاضرات والاختبارات</p>
     </div>
   </header>
 
   <main class="container" id="app-root"></main>
+
+  <button
+    type="button"
+    id="scroll-top-btn"
+    class="scroll-top-btn"
+    aria-label="العودة إلى الأعلى"
+    title="العودة إلى الأعلى"
+    onclick="scrollToTop()"
+  >
+    <svg viewBox="0 0 24 24">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
 
   <footer>
     جميع الحقوق محفوظة &copy; 2026 - Switch
@@ -815,6 +882,7 @@
     ];
 
     const appRoot = document.getElementById("app-root");
+    const scrollTopBtn = document.getElementById("scroll-top-btn");
     let openSubjectId = null;
     let searchQuery = "";
     let currentViewMode = null; // "home" | "detail"
@@ -1018,9 +1086,9 @@
             ></iframe>
 
             <div class="quiz-cta-section">
-              <p>خلصت المحاضرة؟ شوف مستوى فهمك دلوقتي عن طريق حل الأسئلة</p>
+              <p>انتهيت من مراجعة المحاضرة؟ قيّم فهمك الآن من خلال الأسئلة التدريبية</p>
               <a href="${lecture.quizUrl}" target="_blank" rel="noopener noreferrer" class="quiz-btn">
-                 📝 يلا نحل يا شطور
+                📝 اختبر نفسك
               </a>
             </div>
           </article>
@@ -1068,6 +1136,19 @@
       }
     }
 
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateScrollTopVisibility() {
+      if (!scrollTopBtn) return;
+      if (window.scrollY > 220) {
+        scrollTopBtn.classList.add("is-visible");
+      } else {
+        scrollTopBtn.classList.remove("is-visible");
+      }
+    }
+
     function initApp() {
       const lectureRoute = getLectureFromHash();
       if (lectureRoute) {
@@ -1075,8 +1156,10 @@
       } else {
         renderHomePage();
       }
+      updateScrollTopVisibility();
     }
 
+    window.addEventListener("scroll", updateScrollTopVisibility, { passive: true });
     window.addEventListener("hashchange", initApp);
     initApp();
   </script>
