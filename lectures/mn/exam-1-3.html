@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار شامل على محاضرة الدورة الشهرية (Menstrual Cycle) — 40 سؤالاً</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+    }
+    body.standalone {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 24px;
+      background: #f8fafc;
+    }
+    body.standalone .lecture-wrapper {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lec-section-banner {
+      background: #0F3D5E;
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .lec-section-banner:first-child { margin-top: 4px; }
+    .quiz-score-bar {
+      background: #F0F7FA;
+      border: 1.5px solid #cbd5e1;
+      border-right: 5px solid #16697A;
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 8px;
+      z-index: 10;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .quiz-score-text {
+      font-weight: 700;
+      color: #0F3D5E;
+      font-size: 1.05rem;
+    }
+    .quiz-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .quiz-reset-btn {
+      background: #0F3D5E;
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .quiz-reset-btn:hover { background: #16697A; }
+    .quiz-shuffle-btn {
+      background: #16697A;
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .quiz-shuffle-btn:hover { background: #0F3D5E; }
+    .quiz-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s;
+    }
+    .quiz-card.answered-correct { border-color: #10B981; }
+    .quiz-card.answered-wrong { border-color: #EF4444; }
+    .quiz-q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .quiz-q-num {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0F3D5E;
+    }
+    .quiz-q-tag {
+      background: #F0F7FA;
+      color: #16697A;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 20px;
+      border: 1px solid #bae6fd;
+    }
+    .quiz-q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+    .quiz-q-text[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .quiz-options[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+    .quiz-option {
+      background: #F8FAFC;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: #1e293b;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .quiz-option:hover:not(.disabled) {
+      background: #F0F7FA;
+      border-color: #16697A;
+    }
+    .quiz-option.disabled {
+      cursor: default;
+    }
+    .opt-letter {
+      background: #ffffff;
+      color: #0F3D5E;
+      border: 1.5px solid #0F3D5E;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .quiz-option.correct {
+      background: #ECFDF5;
+      border-color: #10B981;
+      color: #065F46;
+    }
+    .quiz-option.correct .opt-letter {
+      background: #10B981;
+      border-color: #10B981;
+      color: #ffffff;
+    }
+    .quiz-option.wrong {
+      background: #FEF2F2;
+      border-color: #EF4444;
+      color: #991B1B;
+    }
+    .quiz-option.wrong .opt-letter {
+      background: #EF4444;
+      border-color: #EF4444;
+      color: #ffffff;
+    }
+    .quiz-rationale {
+      display: none;
+      background: #FEF9E7;
+      border: 1.5px solid #F59E0B;
+      border-right: 5px solid #B45309;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 14px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .quiz-rationale.show {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <div class="lec-section-banner">
+      <span>امتحان شامل على محاضرة الدورة الشهرية (Menstrual Cycle) — 40 سؤالاً</span>
+      <span style="font-size: 0.9rem; font-weight: 600; opacity: 0.9;">تمريض النساء والتوليد (OGN 301)</span>
+    </div>
+
+    <div class="quiz-score-bar">
+      <div class="quiz-score-text">النتيجة الحالية: <span id="score-val">0</span> من <span id="total-val">0</span></div>
+      <div class="quiz-controls">
+        <button class="quiz-shuffle-btn" onclick="shuffleAndRestart()">لخبطة الأسئلة من جديد 🔀</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz()">إعادة الاختبار ↺</button>
+      </div>
+    </div>
+
+    <div id="quiz-container" style="display: flex; flex-direction: column; gap: 14px;"></div>
+
+  </div>
+
+  <script>
+    let quizData = [
+  {
+    "q": "What is the main use of a menses calendar?",
+    "opts": [
+      "Deciding the sex of the baby",
+      "Calculating the exact day of ovulation only",
+      "Measuring the amount of blood loss",
+      "Recording the first day of each period to know the length and regularity of the cycle"
+    ],
+    "ans": 3,
+    "rat": "تُستخدم مفكرة الحيض (Menses calendar) لتسجيل اليوم الأول لكل دورة لمعرفة طول الدورة ومدى انتظامها."
+  },
+  {
+    "q": "Which of these is a benefit of menstruation mentioned in the lecture?",
+    "opts": [
+      "Increasing the muscle mass of the uterus",
+      "Raising the level of progesterone permanently",
+      "Cleansing (sloughing) of the old uterine lining to make way for the next lining",
+      "Producing the cervical mucous plug"
+    ],
+    "ans": 2,
+    "rat": "من فوائد الحيض تنظيف وتجديد بطانة الرحم القديمة لإفساح المجال لبناء بطانة جديدة صحية في الدورة التالية."
+  },
+  {
+    "q": "Where does fertilization of the mature ovum usually take place?",
+    "opts": [
+      "Inside the uterine cavity",
+      "In the ampulla of the fallopian tube",
+      "In the cervical canal",
+      "On the surface of the ovary"
+    ],
+    "ans": 1,
+    "rat": "يحدث الإخصاب غالباً في الجزء الأوسع من قناة فالوب وهو (Ampulla of the fallopian tube)."
+  },
+  {
+    "q": "Which of the following is the correct sequence of the endometrial cycle?",
+    "opts": [
+      "Proliferative, menstrual, secretory",
+      "Menstrual, secretory, proliferative",
+      "Secretory, menstrual, proliferative",
+      "Menstrual, proliferative, secretory"
+    ],
+    "ans": 3,
+    "rat": "الترتيب الزمني الصحيح لمراحل دورة بطانة الرحم هو: الحيض (Menstrual) ثم التكاثر (Proliferative) ثم الإفراز (Secretory)."
+  },
+  {
+    "q": "The follicular phase of the ovarian cycle extends from the first day of menstruation to which day?",
+    "opts": [
+      "The 7th day",
+      "The 14th day",
+      "The 28th day",
+      "The 21st day"
+    ],
+    "ans": 1,
+    "rat": "تمتد المرحلة الحويصلية (Follicular phase) من اليوم الأول للحيض وحتى يوم التبويض (اليوم 14)."
+  },
+  {
+    "q": "What is the normal average age range for the onset of menopause?",
+    "opts": [
+      "35 to 40 years",
+      "30 to 35 years",
+      "60 to 70 years",
+      "45 to 55 years (average 51-52 years)"
+    ],
+    "ans": 3,
+    "rat": "يحدث سن اليأس (Menopause) طبيعياً بين عمر 45 و 55 سنة بمتوسط يبلغ 51-52 سنة."
+  },
+  {
+    "q": "Irregular menstruation means that:",
+    "opts": [
+      "The first period comes after age 15",
+      "The bleeding lasts more than 7 days",
+      "The cycle does not come at regular intervals",
+      "The blood loss is more than 80 ml"
+    ],
+    "ans": 2,
+    "rat": "عدم انتظام الدورة الشهرية (Irregular menstruation) يعني عدم قدومها على فترات زمنية منتظمة."
+  },
+  {
+    "q": "How often during work is a girl advised to take rest periods while menstruating?",
+    "opts": [
+      "Only if the pain is severe",
+      "Never, work should continue without breaks",
+      "Frequently, with rest periods during work",
+      "Only once at the end of the day"
+    ],
+    "ans": 2,
+    "rat": "يُنصح بأخذ فترات راحة متكررة أثناء العمل خلال أيام الطمث لتقليل الإجهاد البدني."
+  },
+  {
+    "q": "Why should strenuous exercise and long trips be avoided during menstruation?",
+    "opts": [
+      "Because they increase blood loss to over 80 ml",
+      "Because they stop ovulation permanently",
+      "Because they cause the uterus to shrink",
+      "Because they change the biological rhythms"
+    ],
+    "ans": 0,
+    "rat": "يُفضل تجنب التمارين العنيفة والرحلات الطويلة أثناء الدورة لأنها قد تزيد تدفق الدم ليتجاوز المعدل الطبيعي (80 مل)."
+  },
+  {
+    "q": "Which two ovarian hormones are secreted by the corpus luteum?",
+    "opts": [
+      "GnRH and LHRH",
+      "Estrogen and progesterone",
+      "Only progesterone",
+      "FSH and LH"
+    ],
+    "ans": 1,
+    "rat": "يفرز الجسم الأصفر (Corpus luteum) كلاً من Estrogen و Progesterone لدعم بطانة الرحم."
+  },
+  {
+    "q": "What happens to the impulse rate of GnRH when estrogen levels increase?",
+    "opts": [
+      "It stops completely for 14 days",
+      "It stays exactly the same",
+      "It decreases, which inhibits FSH secretion",
+      "It increases, which increases FSH secretion"
+    ],
+    "ans": 2,
+    "rat": "ارتفاع مستوى Estrogen يقلل معدل نبضات GnRH (تغذية راجعة سلبية) مما يثبط إفراز FSH."
+  },
+  {
+    "q": "Apart from showing hormone balance, a regular period also tells the woman that:",
+    "opts": [
+      "She is definitely fertile that month",
+      "Her uterus is free of fibroids",
+      "She is not pregnant and not in menopause",
+      "Her iron stores are normal"
+    ],
+    "ans": 2,
+    "rat": "انتظام نزول الدورة الشهرية مؤشر على التوازن الهرموني ويؤكد عدم وجود حمل وعدم الوصول لسن انقطاع الطمث."
+  },
+  {
+    "q": "What is the usual color of normal menstrual blood?",
+    "opts": [
+      "Dark red",
+      "Bright arterial red",
+      "Pale yellow",
+      "Greenish brown"
+    ],
+    "ans": 0,
+    "rat": "يتميز دم الحيض الطبيعي بلونه الأحمر الداكن (Dark red)."
+  },
+  {
+    "q": "Menarche does not occur until:",
+    "opts": [
+      "The endometrium reaches 6 mm",
+      "All parts of the reproductive system have matured and are working together",
+      "The corpus luteum is formed for the first time",
+      "The girl reaches exactly 16 years of age"
+    ],
+    "ans": 1,
+    "rat": "لا يحدث أول طمث (Menarche) إلا بعد نضج جميع أجزاء الجهاز التناسلي وعملها بتناسق معاً."
+  },
+  {
+    "q": "How often should cotton sanitary pads be changed during menstruation for proper hygiene?",
+    "opts": [
+      "Every 12 hours",
+      "Once every 24 hours",
+      "Every 4 to 6 hours",
+      "Only when bleeding stops"
+    ],
+    "ans": 2,
+    "rat": "للحفاظ على النظافة الشخصية ومنع العدوى، يجب تغيير الفوط القطنية بانتظام كل 4 إلى 6 ساعات."
+  },
+  {
+    "q": "Estrogen at high levels does which of the following?",
+    "opts": [
+      "Directly causes shedding of the endometrium",
+      "Is secreted only by the corpus luteum",
+      "Triggers the LH surge and also exerts negative feedback on FSH",
+      "Prevents ovulation"
+    ],
+    "ans": 2,
+    "rat": "ارتفاع Estrogen قبيل التبويض يحفز طفرة LH (تغذية إيجابية) بينما يثبط FSH (تغذية سلبية)."
+  },
+  {
+    "q": "Which hormones are secreted by the anterior pituitary under the effect of GnRH?",
+    "opts": [
+      "FSH and LH",
+      "Estrogen and progesterone",
+      "GnRH and LHRH",
+      "Prolactin and oxytocin"
+    ],
+    "ans": 0,
+    "rat": "يحفز هرمون GnRH الفص الأمامي للغدة النخامية لإفراز هرموني FSH و LH."
+  },
+  {
+    "q": "What is the medical term for painful menstruation (menstrual cramps)?",
+    "opts": [
+      "Menorrhagia",
+      "Amenorrhea",
+      "Dysmenorrhea",
+      "Menarche"
+    ],
+    "ans": 2,
+    "rat": "عسر الطمث أو آلام الدورة الشهرية يُعرف طبياً باسم Dysmenorrhea."
+  },
+  {
+    "q": "A woman who wants a smoother menstrual cycle should:",
+    "opts": [
+      "Take high doses of painkillers daily before menstruation",
+      "Keep a balanced lifestyle with mental and emotional stability",
+      "Sleep at a different time every night",
+      "Avoid all fluids during the period"
+    ],
+    "ans": 1,
+    "rat": "الحفاظ على نمط حياة متوازن والاستقرار النفسي والعاطفي يساعد على انتظام وسلاسة الدورة الشهرية."
+  },
+  {
+    "q": "What happens to cervical mucus just before ovulation under the influence of high estrogen?",
+    "opts": [
+      "It becomes thick, dry, and impenetrable",
+      "It turns into a solid fibrin plug",
+      "It becomes thin, watery, and stretchable to facilitate sperm passage",
+      "It completely disappears"
+    ],
+    "ans": 2,
+    "rat": "قبيل التبويض، يجعل ارتفاع Estrogen مخاط عنق الرحم رقيقاً ومائياً وقابلاً للمط لتسهيل مرور الحيوانات المنوية."
+  },
+  {
+    "q": "Which change in the endometrium characterises the proliferative phase?",
+    "opts": [
+      "The endometrium becomes thin and bare",
+      "The endometrium thickens, with development of glands and blood vessels and an increase in protein content",
+      "The glands secrete and the spiral arteries develop",
+      "The endometrium is shed together with blood"
+    ],
+    "ans": 1,
+    "rat": "خلال مرحلة التكاثر (Proliferative phase) يتضاعف سمك بطانة الرحم وتنمو الغدد والأوعية الدموية ويزداد المحتوى البروتيني تحت تأثير Estrogen."
+  },
+  {
+    "q": "Which statement about the amount of menstrual blood loss is correct?",
+    "opts": [
+      "100-150 ml is normal",
+      "10-30 ml is normal",
+      "50-80 ml is normal, and more than that is called menorrhagia",
+      "The amount is not measurable"
+    ],
+    "ans": 2,
+    "rat": "الكمية الطبيعية لدم الحيض تتراوح بين 50 و 80 مل، وإذا زادت عن ذلك تُسمى طبياً Menorrhagia."
+  },
+  {
+    "q": "During menstruation, how does the uterus help to expel the lining?",
+    "opts": [
+      "It absorbs the lining back into the muscle",
+      "It secretes more progesterone",
+      "It contracts to push the lining out",
+      "It relaxes completely without tone"
+    ],
+    "ans": 2,
+    "rat": "تنقبض عضلة الرحم (Uterine contractions) للمساعدة في طرد ودفع الطبقة المنسلخة من بطانة الرحم إلى الخارج."
+  },
+  {
+    "q": "Besides the primary follicles, which structure also secretes estrogen?",
+    "opts": [
+      "The endometrium",
+      "The corpus luteum",
+      "The hypothalamus",
+      "The anterior pituitary"
+    ],
+    "ans": 1,
+    "rat": "إلى جانب الحويصلات النامية، يفرز الجسم الأصفر (Corpus luteum) هرمون Estrogen."
+  },
+  {
+    "q": "The menstrual cycle is controlled mainly by which axis?",
+    "opts": [
+      "The hypothalamic-pituitary-ovarian axis",
+      "The hypothalamic-adrenal-thyroid axis",
+      "The pituitary-pancreatic axis",
+      "The renin-angiotensin-aldosterone axis"
+    ],
+    "ans": 0,
+    "rat": "يُدار التنظيم الهرموني للدورة الشهرية عبر المحور الثلاثي (Hypothalamic-Pituitary-Ovarian Axis)."
+  },
+  {
+    "q": "During which phase do the endometrial spiral arteries develop?",
+    "opts": [
+      "During pregnancy only",
+      "The secretory phase",
+      "The phase immediately after menstruation",
+      "The menstrual phase"
+    ],
+    "ans": 1,
+    "rat": "تتطور وتلتف الشرايين الحلزونية (Spiral arteries) في بطانة الرحم خلال المرحلة الإفرازية (Secretory phase)."
+  },
+  {
+    "q": "Which layer of the endometrium is shed during menstruation while the basal layer remains?",
+    "opts": [
+      "Perimetrium",
+      "Stratum basalis (basal layer)",
+      "Myometrium",
+      "Stratum functionalis (functional layer)"
+    ],
+    "ans": 3,
+    "rat": "تنسلخ الطبقة الوظيفية (Stratum functionalis) أثناء الحيض، بينما تبقى الطبقة القاعدية (Stratum basalis) لتعيد بناء البطانة."
+  },
+  {
+    "q": "How long does a released ovum remain viable for fertilization after ovulation?",
+    "opts": [
+      "24 hours or less",
+      "14 days",
+      "5 to 7 days",
+      "72 hours"
+    ],
+    "ans": 0,
+    "rat": "تظل البويضة صالحة للإخصاب لمدة 24 ساعة أو أقل بعد التبويض، ثم تتحلل إذا لم تُخصب."
+  },
+  {
+    "q": "Which statement about menstrual blood clotting is correct?",
+    "opts": [
+      "Clotting happens only in the first two days",
+      "The blood clots heavily because of fibrinogen",
+      "Anti-clotting substances are released, so the blood does not clot",
+      "Clotting is prevented by the cervical mucous only"
+    ],
+    "ans": 2,
+    "rat": "تُفرز مواد مضادة للتجلط (مثل Plasmin) تمنع تجلط دم الحيض الطبيعي."
+  },
+  {
+    "q": "Which clothing is advised during menstruation?",
+    "opts": [
+      "Heavy woollen clothes",
+      "Comfortable cotton clothes",
+      "Tight synthetic clothes",
+      "Any clothing, it makes no difference"
+    ],
+    "ans": 1,
+    "rat": "يُنصح بارتداء الملابس القطنية المريحة (Comfortable cotton clothes) للتهوية ومنع التهيج والعدوى أثناء الحيض."
+  },
+  {
+    "q": "The first day of menstruation is also considered:",
+    "opts": [
+      "The first day of the ovarian cycle",
+      "The middle of the luteal phase",
+      "The last day of the endometrial cycle",
+      "The day of ovulation"
+    ],
+    "ans": 0,
+    "rat": "اليوم الأول لنزول دم الحيض يمثل في الوقت نفسه اليوم الأول لدورة المبيض (Ovarian cycle)."
+  },
+  {
+    "q": "Which hormone secreted by the trophoblast maintains the corpus luteum if pregnancy occurs?",
+    "opts": [
+      "Oxytocin",
+      "Follicle-stimulating hormone (FSH)",
+      "Gonadotropin-releasing hormone (GnRH)",
+      "Human chorionic gonadotropin (hCG)"
+    ],
+    "ans": 3,
+    "rat": "تفرز الخلايا المغذية للبويضة المخصبة هرمون hCG الذي يحافظ على استمرار عمل الجسم الأصفر خلال الأشهر الأولى من الحمل."
+  },
+  {
+    "q": "What do the endometrial glands do during the secretory phase?",
+    "opts": [
+      "They secrete, preparing the endometrium for implantation",
+      "They stop working completely",
+      "They shrink and lose blood supply",
+      "They degenerate and are shed"
+    ],
+    "ans": 0,
+    "rat": "تنشط الغدد الرحمية في إفراز المغذيات والجليكوجين لتهيئة بطانة الرحم لاستقبال وانغراس البويضة المخصبة."
+  },
+  {
+    "q": "Puberty usually takes about how long to complete?",
+    "opts": [
+      "2-3 years",
+      "5-7 years",
+      "6 months",
+      "10 years"
+    ],
+    "ans": 0,
+    "rat": "تستغرق مرحلة البلوغ (Puberty) عادة نحو سنتين إلى ثلاث سنوات (2-3 years) لتكتمل."
+  },
+  {
+    "q": "What is the normal duration of menstrual bleeding (menstrual flow)?",
+    "opts": [
+      "1 day only",
+      "10 to 14 days",
+      "2 to 7 days",
+      "14 to 21 days"
+    ],
+    "ans": 2,
+    "rat": "تستمر فترة نزول دم الحيض الطبيعي في المتوسط من 2 إلى 7 أيام."
+  },
+  {
+    "q": "Menorrhagia is best defined as:",
+    "opts": [
+      "Absence of menstruation",
+      "Heavy menstrual bleeding, more than the normal 50-80 ml",
+      "Irregular spotting between cycles",
+      "Painful menstruation"
+    ],
+    "ans": 1,
+    "rat": "غزارة الطمث (Menorrhagia) تعني نزيفاً حاداً تتجاوز فيه كمية الدم المفقودة المعدل الطبيعي (50-80 مل)."
+  },
+  {
+    "q": "Premenstrual syndrome (PMS) refers to:",
+    "opts": [
+      "Symptoms that appear before the period and disappear with it",
+      "Bleeding between periods",
+      "Pain during ovulation only",
+      "Absence of menstruation for six months"
+    ],
+    "ans": 0,
+    "rat": "متلازمة ما قبل الحيض (PMS) هي مجموعة أعراض جسدية ونفسية تظهر قبل نزول الدورة وتختفي مع بدايتها."
+  },
+  {
+    "q": "If pregnancy does not occur, what happens to the corpus luteum?",
+    "opts": [
+      "It becomes the placenta",
+      "It degenerates",
+      "It turns into a primary follicle",
+      "It keeps secreting hormones for 40 weeks"
+    ],
+    "ans": 1,
+    "rat": "في حال عدم حدوث حمل، يضمر الجسم الأصفر ويتحلل (Degenerates) متحولاً إلى Corpus albicans."
+  },
+  {
+    "q": "Menstruation is directly caused by which change?",
+    "opts": [
+      "A decrease in ovarian hormones",
+      "A rise in FSH only",
+      "An increase in GnRH impulses",
+      "A rise in progesterone only"
+    ],
+    "ans": 0,
+    "rat": "يحدث الطمث نتيجة الانخفاض المفاجئ في مستويات هرمونات المبيض (Estrogen و Progesterone) بعد ضمور الجسم الأصفر."
+  },
+  {
+    "q": "Menstruation normally stops in which two situations?",
+    "opts": [
+      "Pregnancy and menopause",
+      "Menopause and lactation",
+      "Pregnancy and puberty",
+      "Puberty and lactation"
+    ],
+    "ans": 0,
+    "rat": "يتوقف الطمث بشكل طبيعي تماماً في حالتي الحمل (Pregnancy) وسن اليأس (Menopause)."
+  }
+];
+
+    const container = document.getElementById('quiz-container');
+    const letters = ['A', 'B', 'C', 'D'];
+    let score = 0;
+
+    function renderQuiz() {
+      container.innerHTML = '';
+      score = 0;
+      document.getElementById('score-val').textContent = '0';
+      document.getElementById('total-val').textContent = quizData.length;
+
+      quizData.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'quiz-card';
+
+        const optionsHtml = item.opts.map((optText, optIdx) => {
+          const isCorrectAttr = optIdx === item.ans ? 'data-correct="true"' : '';
+          return `
+            <div class="quiz-option" ${isCorrectAttr} onclick="checkAnswer(this)">
+              <span class="opt-letter">${letters[optIdx]}</span>
+              <span>${optText}</span>
+            </div>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="quiz-q-header">
+            <span class="quiz-q-num">السؤال ${idx + 1}</span>
+            <span class="quiz-q-tag">MCQ</span>
+          </div>
+          <div class="quiz-q-text" dir="ltr">${item.q}</div>
+          <div class="quiz-options" dir="ltr">${optionsHtml}</div>
+          <div class="quiz-rationale">
+            <strong style="color:#B45309">التفسير / تِركة السؤال:</strong> ${item.rat}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
+    }
+
+    function checkAnswer(selectedOption) {
+      const card = selectedOption.closest('.quiz-card');
+      if (card.dataset.answered === 'true') return;
+      card.dataset.answered = 'true';
+
+      const options = card.querySelectorAll('.quiz-option');
+      const isCorrect = selectedOption.dataset.correct === 'true';
+
+      options.forEach(opt => {
+        opt.classList.add('disabled');
+        if (opt.dataset.correct === 'true') {
+          opt.classList.add('correct');
+        }
+      });
+
+      if (isCorrect) {
+        score++;
+        document.getElementById('score-val').textContent = score;
+        card.classList.add('answered-correct');
+      } else {
+        selectedOption.classList.add('wrong');
+        card.classList.add('answered-wrong');
+      }
+
+      const rationale = card.querySelector('.quiz-rationale');
+      if (rationale) rationale.classList.add('show');
+      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
+    }
+
+    function resetQuiz() {
+      score = 0;
+      document.getElementById('score-val').textContent = '0';
+      document.querySelectorAll('.quiz-card').forEach(card => {
+        card.dataset.answered = 'false';
+        card.classList.remove('answered-correct', 'answered-wrong');
+        card.querySelectorAll('.quiz-option').forEach(opt => {
+          opt.classList.remove('disabled', 'correct', 'wrong');
+        });
+        const rationale = card.querySelector('.quiz-rationale');
+        if (rationale) rationale.classList.remove('show');
+      });
+      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
+    }
+
+    function shuffleAndRestart() {
+      for (let i = quizData.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [quizData[i], quizData[j]] = [quizData[j], quizData[i]];
+      }
+      quizData.forEach(item => {
+        const correctText = item.opts[item.ans];
+        for (let i = item.opts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [item.opts[i], item.opts[j]] = [item.opts[j], item.opts[i]];
+        }
+        item.ans = item.opts.indexOf(correctText);
+      });
+      renderQuiz();
+    }
+
+    renderQuiz();
+
+    let notifyHeight;
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      notifyHeight = function() {
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      };
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+  </script>
+</body>
+</html>
