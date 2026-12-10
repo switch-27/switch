@@ -3,186 +3,258 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Principles of Learning &amp; Conditions Facilitate Learning</title>
+  <title>Principles of Learning &amp; Conditions Facilitate Learning - Switch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
-      color: #1e293b;
-      background: #ffffff;
-      line-height: 1.75;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
       font-size: 1.02rem;
       padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
     }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
     body.standalone {
-      max-width: 960px;
-      margin: 24px auto;
-      padding: 24px;
-      background: #f8fafc;
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
     }
+
     body.standalone .lecture-wrapper {
-      background: #ffffff;
-      padding: 28px;
-      border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
     }
+
     .lecture-wrapper {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-    .lec-header-card {
-      background: linear-gradient(135deg, #0F3D5E 0%, #16697A 100%);
-      color: #ffffff;
-      padding: 22px 24px;
-      border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(15, 61, 94, 0.16);
-      margin-bottom: 6px;
-    }
-    .lec-header-card h1 {
-      font-size: 1.4rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-      line-height: 1.45;
-    }
-    .lec-header-card .lec-subtitle {
-      font-size: 0.96rem;
-      color: #e0f2fe;
-      margin-bottom: 10px;
-    }
-    .lec-header-card .lec-meta {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
+
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
     .lec-section-banner {
-      background: #0F3D5E;
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
       color: #ffffff;
       padding: 13px 18px;
-      border-radius: 12px;
-      font-size: 1.15rem;
-      font-weight: 700;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
       margin-top: 22px;
       margin-bottom: 6px;
-      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
+
     .lec-section-banner:first-child { margin-top: 4px; }
+
     .lec-term-heading {
-      font-size: 1.15rem;
-      color: #0F3D5E;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
       margin-top: 16px;
       margin-bottom: 4px;
-      padding-bottom: 4px;
-      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
     }
+
     .lec-def-box {
-      background: #F0F7FA;
-      border-left: 4px solid #16697A;
-      border-radius: 10px;
-      padding: 13px 16px;
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
       margin: 4px 0 8px;
       font-family: 'Segoe UI', Tahoma, sans-serif;
       font-size: 0.98rem;
-      line-height: 1.65;
+      line-height: 1.68;
       text-align: left;
+      color: var(--text-main);
     }
-    .lec-def-box .key-terms-line {
-      margin-top: 8px;
-      padding-top: 6px;
-      border-top: 1px dashed #cbd5e1;
-      font-size: 0.92rem;
-      color: #0F3D5E;
-      font-weight: 600;
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
     }
+
     .lec-exam-trick {
-      background: #FEF9E7;
-      border: 1.5px solid #F59E0B;
-      border-right: 5px solid #B45309;
-      border-radius: 10px;
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
       padding: 14px 16px;
-      margin: 6px 0 10px;
+      margin: 10px 0;
+      color: var(--text-main);
     }
-    .lec-clinical-box {
-      background: #F0FDF4;
-      border: 1px solid #BBF7D0;
-      border-right: 4px solid #15803D;
-      border-radius: 10px;
-      padding: 12px 16px;
-      margin: 4px 0;
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
     }
-    .lec-subpoint { padding-right: 6px; }
-    .lec-bullet { padding-right: 18px; }
-    .lec-table-caption { font-weight: 700; color: #0F3D5E; margin-top: 14px; }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
     .lec-table-wrap {
       width: 100%;
       overflow-x: auto;
       margin: 8px 0 14px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
+
     .lec-table {
       width: 100%;
       border-collapse: collapse;
       min-width: 540px;
       font-size: 0.95rem;
     }
+
     .lec-table th {
-      background: #0F3D5E;
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
       color: #ffffff;
       padding: 12px 14px;
       text-align: right;
       font-weight: 700;
     }
+
     .lec-table td {
       padding: 11px 14px;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--border);
       vertical-align: top;
-      background: #ffffff;
+      background: var(--bg-card);
+      color: var(--text-main);
     }
-    .lec-table tr.lec-tr-alt td { background: #F8FAFC; }
-    .lec-quiz-card {
-      background: #F8FAFC;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 6px;
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
     }
-    .lec-quiz-q {
-      font-family: 'Segoe UI', Tahoma, sans-serif;
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {
+        padding: 20px 16px;
+      }
+      .lec-section-banner {
+        font-size: 1.02rem;
+        padding: 12px 14px;
+      }
+      .lec-term-heading {
+        font-size: 1.02rem;
+      }
+    }
+  
+    .kw {
+      color: var(--keyword-color);
       font-weight: 700;
-      color: #0F3D5E;
-      margin-bottom: 8px;
-      text-align: left;
     }
-    .lec-quiz-opts {
-      font-family: 'Segoe UI', Tahoma, sans-serif;
-      font-size: 0.95rem;
-      line-height: 1.65;
-      padding-left: 16px;
-      margin-bottom: 10px;
-      text-align: left;
+    .lec-def-box .key-terms-line {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+      font-weight: 600;
     }
-    .lec-quiz-ans {
-      background: #ECFDF5;
-      border-right: 4px solid #059669;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      color: #065F46;
+    .lec-clinical-box {
+      background: var(--accent-light);
+      border: 1px solid rgba(13, 148, 136, 0.25);
+      border-right: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin: 4px 0;
+      color: var(--text-main);
     }
-    .kw { color: #C0392B; font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="lecture-wrapper">
-    <!-- =================================================================== -->
+
+<!-- =================================================================== -->
     <!-- أولاً: قاعدة التعلُّم الأساسية -->
     <!-- =================================================================== -->
     <div class="lec-section-banner">أولاً | قاعدة التعلُّم الأساسية — 1. Learning Rule</div>
@@ -196,16 +268,16 @@
       <div class="key-terms-line">🔑 Key Terms: Ability to learn &nbsp;|&nbsp; Teaching effectiveness</div>
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ ركز وافهم:</strong> القاعدة الذهبية دي بتحط الأساس لأي عملية تعليمية أو تثقيف صحي: مفيش إنسان «مبيفهمش» أو «مخه مقفول»؛ كل البشر عندهم القدرة على التعلُّم (<strong>Ability to learn</strong>). لكن خد بالك من نقطتين في منتهى الأهمية:</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ ركز وافهم:</strong> القاعدة الذهبية دي بتحط الأساس لأي عملية تعليمية أو تثقيف صحي: مفيش إنسان «مبيفهمش» أو «مخه مقفول»؛ كل البشر عندهم القدرة على التعلُّم (<strong>Ability to learn</strong>). لكن خد بالك من نقطتين في منتهى الأهمية:</p>
     <p class="lec-bullet">• <strong>أولاً:</strong> القدرة دي بتختلف من شخص للتاني (بسبب الفروق الفردية في الذكاء والتركيز والخبرة) وكمان بتختلف من موقف للتاني (نفس الطالب ممكن يستوعب بسرعة وهو فايق ومبسوط، وميستوعبش حاجة خالص لو تعبان أو قلقان أو القاعة حر ودوشة).</p>
     <p class="lec-bullet">• <strong>ثانياً:</strong> إيمان المعلم بالقاعدة دي هو الافتراض الأساسي لفاعلية التدريس (<strong>Basic assumption for teaching effectiveness</strong>). لو الدكتور أو الممرض داخل يشرح وهو مقتنع إن اللي قدامه مش هيفهموا، مش هيحاول يبسط المعلومة وتدريسه هيفشل. إنما لما يؤمن إن الكل يقدر يتعلم بس محتاج الطريقة والظروف المناسبة، تدريسه هيبقى فعّال 100%.</p>
 
     <div class="lec-clinical-box">
-      <strong style="color:#15803D">🏥 مثال عملي يثبّت الفهم:</strong> مريض سكر كبير في السن بيقولك «أنا مبفهمش في الحقن وجهاز السكر». لو الممرض استسلم لكلامه يبقى خالف الـ Learning Rule. الصح إن الممرض يؤمن إن المريض يقدر يتعلم (Capable of learning)، بس يراعي سنه (Person) ويختار وقت يكون فيه المريض هادي ومرتاح (Situation) عشان تدريسه يبقى فعّال (Teaching effectiveness).
+      <strong style="color:var(--accent)">🏥 مثال عملي يثبّت الفهم:</strong> مريض سكر كبير في السن بيقولك «أنا مبفهمش في الحقن وجهاز السكر». لو الممرض استسلم لكلامه يبقى خالف الـ Learning Rule. الصح إن الممرض يؤمن إن المريض يقدر يتعلم (Capable of learning)، بس يراعي سنه (Person) ويختار وقت يكون فيه المريض هادي ومرتاح (Situation) عشان تدريسه يبقى فعّال (Teaching effectiveness).
     </div>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تركة الاستنتاج في الامتحان:</strong> لو جالك سؤال: <span dir="ltr"><em>What is the basic assumption for teaching effectiveness?</em></span> أو جملة <span dir="ltr"><em>Ability to learn varies from person to person and situation to situation</em></span> ← الإجابة علطول هي <strong>Learning Rule</strong>.
+      <strong style="color:var(--trick-accent)">🎯 تركة الاستنتاج في الامتحان:</strong> لو جالك سؤال: <span dir="ltr"><em>What is the basic assumption for teaching effectiveness?</em></span> أو جملة <span dir="ltr"><em>Ability to learn varies from person to person and situation to situation</em></span> ← الإجابة علطول هي <strong>Learning Rule</strong>.
     </div>
 
     <!-- =================================================================== -->
@@ -220,17 +292,17 @@
       <div class="key-terms-line">🔑 Key Terms: Individualized learning &nbsp;|&nbsp; Learning styles &nbsp;|&nbsp; Preferences &nbsp;|&nbsp; Paces &nbsp;|&nbsp; Achievement levels</div>
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ ركز وافهم يا غبي:</strong> التعليم مش «مقاس واحد يناسب الجميع»! كل طالب ليه بصمة خاصة بيه في طريقة استقبال المعلومة:</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ ركز وافهم يا غبي:</strong> التعليم مش «مقاس واحد يناسب الجميع»! كل طالب ليه بصمة خاصة بيه في طريقة استقبال المعلومة:</p>
     <p class="lec-bullet">• <strong>Learning styles &amp; Preferences (أساليب وتفضيلات التعلُّم):</strong> واحد بيفهم من الرسومات والخرائط الذهنية، واحد بيفهم لما يسمع شرح، وواحد لازم يكتب بإيده أو يطبق عملي.</p>
     <p class="lec-bullet">• <strong>Paces (وتيرة أو سرعة التعلُّم):</strong> واحد بيلقط المعلومة من أول مرة، وواحد تاني محتاج يقرأها مرتين وتلاتة عشان يربطها في دماغه.</p>
     <p class="lec-bullet">• <strong>ليه الدرجات ومستويات التحصيل بتختلف (Achievement levels vary)؟</strong> ركز في الحتة دي عشان بتيجي في الامتحان! المحاضرة بتقول إن نظرياً أي حد يقدر يتعلم لو اديناله وقت كفاية وموارد كفاية (<span dir="ltr">enough time and resources</span>)، لكن على أرض الواقع إحنا محكومين بـ <strong>قيود عملية (Practical limitations)</strong> زي مدة الترم، عدد ساعات المحاضرة، وعدد أجهزة التدريب في المعمل؛ وده اللي بيخلي مستويات التحصيل تتفاوت بين الطلبة.</p>
 
     <div class="lec-clinical-box">
-      <strong style="color:#15803D">🏥 مثال عملي يثبّت الفهم:</strong> في سكشن العملي، طالب ركّب القسطرة البولية صح من أول محاولة، وطالب تاني احتاج يعيد الخطوات 3 مرات عشان يتقنها. الاتنين اتعلموا، بس كل واحد ليه Pace مختلف، وبسبب ضيق وقت السكشن (Practical limitations) تقييمهم في النهاية (Achievement levels) طلع متفاوت.
+      <strong style="color:var(--accent)">🏥 مثال عملي يثبّت الفهم:</strong> في سكشن العملي، طالب ركّب القسطرة البولية صح من أول محاولة، وطالب تاني احتاج يعيد الخطوات 3 مرات عشان يتقنها. الاتنين اتعلموا، بس كل واحد ليه Pace مختلف، وبسبب ضيق وقت السكشن (Practical limitations) تقييمهم في النهاية (Achievement levels) طلع متفاوت.
     </div>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تريكة الاستنتاج في الامتحان:</strong> لو سألك: ليه <strong>Achievement levels vary among learners</strong> رغم إن الكل يقدر يتعلم؟ الإجابة السبب هو <strong>Practical limitations</strong> (قيود الوقت والموارد المتاحة).
+      <strong style="color:var(--trick-accent)">🎯 تريكة الاستنتاج في الامتحان:</strong> لو سألك: ليه <strong>Achievement levels vary among learners</strong> رغم إن الكل يقدر يتعلم؟ الإجابة السبب هو <strong>Practical limitations</strong> (قيود الوقت والموارد المتاحة).
     </div>
 
     <!-- Principle 2 -->
@@ -240,17 +312,17 @@
       <div class="key-terms-line">🔑 Key Terms: Readiness &nbsp;|&nbsp; Willingness &nbsp;|&nbsp; Personal attributes (physical, developmental, psychological) &nbsp;|&nbsp; Environmental conditions (climate, attitudes) &nbsp;|&nbsp; Relationship systems (family, community, teacher-learner interactions)</div>
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ ركز وافهم:</strong> الدافعية هي البنزين اللي بيحرّك العربية! من غير دافع، الطالب قاعد بجسمه بس وعقله بره القاعة. الدافعية بتخلق حاجتين جوا المتعلم: الاستعداد (<strong>Readiness</strong>) والرغبة في المشاركة (<strong>Willingness to engage</strong>). وبتتأثر بـ 3 مجموعات عوامل أساسية (لازم تحفظ تقسيمتهم بالظبط):</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ ركز وافهم:</strong> الدافعية هي البنزين اللي بيحرّك العربية! من غير دافع، الطالب قاعد بجسمه بس وعقله بره القاعة. الدافعية بتخلق حاجتين جوا المتعلم: الاستعداد (<strong>Readiness</strong>) والرغبة في المشاركة (<strong>Willingness to engage</strong>). وبتتأثر بـ 3 مجموعات عوامل أساسية (لازم تحفظ تقسيمتهم بالظبط):</p>
     <p class="lec-bullet">• <strong>1. Personal attributes (الصفات الشخصية جوا المتعلم):</strong> تشمل حالته الجسدية (<strong>Physical</strong> — زي صحته، نومه، وجود ألم أو إرهاق)، ومرحلته العمرية والنضج (<strong>Developmental</strong>)، وحالته النفسية ومستوى قلقه وثقته بنفسه (<strong>Psychological</strong>).</p>
     <p class="lec-bullet">• <strong>2. Environmental conditions (الظروف البيئية المحيطة):</strong> تشمل المناخ العام (<strong>Climate</strong> — سواء الجو المادي زي الإضاءة والتهوية، أو المناخ النفسي المريح) والاتجاهات السائدة في المكان (<strong>Attitudes</strong> — هل الجو مشجع وإيجابي ولا محبط؟).</p>
     <p class="lec-bullet">• <strong>3. Relationship systems (منظومة العلاقات):</strong> تشمل دعم الأسرة (<strong>Family</strong>)، وثقافة المجتمع (<strong>Community</strong>)، وأهم حاجة التفاعل بين المدرس والطالب (<strong>Teacher-learner interactions</strong>).</p>
 
     <div class="lec-clinical-box">
-      <strong style="color:#15803D">🏥 مثال عملي يثبّت الفهم:</strong> طالب داخل محاضرة الساعة 8 الصبح مطبّق ومنامش (Physical attribute) والقاعة حر وتكييفها بايظ (Environmental climate) والدكتور بيزعق وبيهدد بالغياب (Teacher-learner interaction) ← مستحيل يبقى عنده Readiness أو Willingness يتعلم!
+      <strong style="color:var(--accent)">🏥 مثال عملي يثبّت الفهم:</strong> طالب داخل محاضرة الساعة 8 الصبح مطبّق ومنامش (Physical attribute) والقاعة حر وتكييفها بايظ (Environmental climate) والدكتور بيزعق وبيهدد بالغياب (Teacher-learner interaction) ← مستحيل يبقى عنده Readiness أو Willingness يتعلم!
     </div>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تريكة الاستنتاج في الامتحان:</strong> ركز في تصنيف العوامل التلاتة! لو جابلك <span dir="ltr">Family / Teacher-learner interactions</span> تبع إيه؟ ← <strong>Relationship systems</strong>. ولو جابلك <span dir="ltr">Climate and attitudes</span> ← <strong>Environmental conditions</strong>.
+      <strong style="color:var(--trick-accent)">🎯 تريكة الاستنتاج في الامتحان:</strong> ركز في تصنيف العوامل التلاتة! لو جابلك <span dir="ltr">Family / Teacher-learner interactions</span> تبع إيه؟ ← <strong>Relationship systems</strong>. ولو جابلك <span dir="ltr">Climate and attitudes</span> ← <strong>Environmental conditions</strong>.
     </div>
 
     <!-- Principle 3 -->
@@ -260,16 +332,16 @@
       <div class="key-terms-line">🔑 Key Terms: Knowledge and skills acquisition &nbsp;|&nbsp; Performance feedback</div>
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ ركز وافهم:</strong> السلايد دي فيها تعريفين مستخبيين جوا بعض!</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ ركز وافهم:</strong> السلايد دي فيها تعريفين مستخبيين جوا بعض!</p>
     <p class="lec-bullet">• <strong>أول حاجة بتعرفلك يعني إيه تعلُّم أصلاً:</strong> هو عملية اكتساب معارف ومهارات جديدة (<span dir="ltr">acquiring new knowledge and skills</span>) تخلي الطالب يقدر يعمل حاجة مكنش بيعرف يعملها قبل كده (<span dir="ltr">do something that they could not do before</span>).</p>
     <p class="lec-bullet">• <strong>تاني حاجة:</strong> عشان الطالب يتقن المهارة الجديدة دي، لازم تديله تغذية راجعة عن أدائه (<strong>Performance feedback</strong>) فوراً وبوضوح (سواء بكلام تشجيعي وتوجيه شفوي أو ملاحظات مكتوبة). الفيدباك بيعرّف الطالب إيه اللي عمله صح فيثبته (Strengths)، وإيه اللي غلط فيه فيصلحه فوراً قبل ما الغلط يثبت عنده (Weaknesses)، وكمان بيساعد المدرس يعدل طريقة شرحه.</p>
 
     <div class="lec-clinical-box">
-      <strong style="color:#15803D">🏥 مثال عملي يثبّت الفهم:</strong> طالب تمريض بيقيس ضغط الدم لأول مرة؛ المعيدة تقوله: «برافو إنك حطيت الكف في المكان الصح، بس محتاج تفتح الصمام أبطأ شوية عشان تسمع النبض بدقة». التوجيه الفوري ده خلاه يتعلم أسرع وأدق.
+      <strong style="color:var(--accent)">🏥 مثال عملي يثبّت الفهم:</strong> طالب تمريض بيقيس ضغط الدم لأول مرة؛ المعيدة تقوله: «برافو إنك حطيت الكف في المكان الصح، بس محتاج تفتح الصمام أبطأ شوية عشان تسمع النبض بدقة». التوجيه الفوري ده خلاه يتعلم أسرع وأدق.
     </div>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تريكة الاستنتاج في الامتحان:</strong> لو جالك تعريف: <span dir="ltr"><em>Process of acquiring new knowledge and skills which enable students to do something they could not do before</em></span> ← ده تعريف <strong>Learning</strong> المذكور جوا مبدأ الـ Feedback.
+      <strong style="color:var(--trick-accent)">🎯 تريكة الاستنتاج في الامتحان:</strong> لو جالك تعريف: <span dir="ltr"><em>Process of acquiring new knowledge and skills which enable students to do something they could not do before</em></span> ← ده تعريف <strong>Learning</strong> المذكور جوا مبدأ الـ Feedback.
     </div>
 
     <!-- Principle 4 -->
@@ -279,16 +351,16 @@
       <div class="key-terms-line">🔑 Key Terms: Future goals &nbsp;|&nbsp; Clinical practice &nbsp;|&nbsp; Essential principles</div>
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ ركز وافهم:</strong> عقل الإنسان البالغ بيسأل دايماً: «أنا بستفيد إيه من الكلام النظري ده في حياتي وشغلي؟». لو الطالب مش شايف رابط واضح (<strong>Relevance</strong>) بين المحاضرة ومستقبله، بيحس بملل ومبيحفظش. لما الدكتور يوضح للطالب إزاي المحاضرة دي مرتبطة بـ أهدافه المستقبلية (<strong>Future goals</strong>) وخصوصاً التطبيق الإكلينيكي في المستشفى (<strong>Clinical practice</strong>)، ده بيحقق ميزتين:</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ ركز وافهم:</strong> عقل الإنسان البالغ بيسأل دايماً: «أنا بستفيد إيه من الكلام النظري ده في حياتي وشغلي؟». لو الطالب مش شايف رابط واضح (<strong>Relevance</strong>) بين المحاضرة ومستقبله، بيحس بملل ومبيحفظش. لما الدكتور يوضح للطالب إزاي المحاضرة دي مرتبطة بـ أهدافه المستقبلية (<strong>Future goals</strong>) وخصوصاً التطبيق الإكلينيكي في المستشفى (<strong>Clinical practice</strong>)، ده بيحقق ميزتين:</p>
     <p class="lec-bullet">• <strong>1.</strong> بيزود دافعية الطالب وحماسه للمادة.</p>
     <p class="lec-bullet">• <strong>2.</strong> بيساعد الطالب يرتب أولوياته: يركز دلوقتي على المبادئ الأساسية الجوهرية (<strong>Essential principles</strong>) ويسيب التفاصيل الدقيقة الفرعية (<strong>Finer details</strong>) لوقت التطبيق العملي قدام لما يحتاجها.</p>
 
     <div class="lec-clinical-box">
-      <strong style="color:#15803D">🏥 مثال عملي يثبّت الفهم:</strong> دكتور بيشرح محاضرة «توازن السوائل والأملاح» فيقول للطلبة: «فهمك للمبادئ الأساسية هنا هو اللي هيخليك تنقذ مريض جفاف أو فشل كلوي في الطوارئ لما تحسب له المحاليل صح». ساعتها الطلبة كلهم هيركزوا في الأساسيات فوراً.
+      <strong style="color:var(--accent)">🏥 مثال عملي يثبّت الفهم:</strong> دكتور بيشرح محاضرة «توازن السوائل والأملاح» فيقول للطلبة: «فهمك للمبادئ الأساسية هنا هو اللي هيخليك تنقذ مريض جفاف أو فشل كلوي في الطوارئ لما تحسب له المحاليل صح». ساعتها الطلبة كلهم هيركزوا في الأساسيات فوراً.
     </div>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تريكة الاستنتاج في الامتحان:</strong> توضيح الـ <span dir="ltr">Relevance to clinical practice</span> بيخلي الطالب يركز على <strong>Essential principles now</strong> ويسيب <strong>Finer details for later application</strong> (موضع سؤال صح وغلط مشهور جداً!).
+      <strong style="color:var(--trick-accent)">🎯 تريكة الاستنتاج في الامتحان:</strong> توضيح الـ <span dir="ltr">Relevance to clinical practice</span> بيخلي الطالب يركز على <strong>Essential principles now</strong> ويسيب <strong>Finer details for later application</strong> (موضع سؤال صح وغلط مشهور جداً!).
     </div>
 
     <!-- Principle 5 -->
@@ -298,18 +370,18 @@
       <div class="key-terms-line">🔑 Key Terms: Information acquisition &nbsp;|&nbsp; Retention &nbsp;|&nbsp; Application &nbsp;|&nbsp; Active vs. passive approaches &nbsp;|&nbsp; Group discussions</div>
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ ركز وافهم:</strong> المثل الصيني بيقول: «قل لي وسوف أنسى، أرني ولعلي أتذكر، أشركني وسوف أفهم». المشاركة النشطة للطالب بتحسّن 3 حاجات متتالية:</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ ركز وافهم:</strong> المثل الصيني بيقول: «قل لي وسوف أنسى، أرني ولعلي أتذكر، أشركني وسوف أفهم». المشاركة النشطة للطالب بتحسّن 3 حاجات متتالية:</p>
     <p class="lec-bullet">• <strong>1. Information acquisition (اكتساب المعلومة):</strong> يفهمها صح وقت الشرح.</p>
     <p class="lec-bullet">• <strong>2. Retention (الاحتفاظ بالمعلومة):</strong> تثبت في ذاكرته فترة طويلة ومتتبخرش.</p>
     <p class="lec-bullet">• <strong>3. Application (تطبيق المعلومة):</strong> يعرف ينفذها في المواقف الحقيقية.</p>
     <p class="lec-subpoint">وعشان كده الطرق النشطة (<strong>Active approaches</strong>) زي المناقشات الجماعية (<strong>Group discussions</strong>) أكثر فاعلية بكتير من الطرق السلبية (<strong>Passive approaches</strong>) زي المحاضرات التلقينية (<strong>Lectures</strong>).</p>
 
     <div class="lec-clinical-box">
-      <strong style="color:#15803D">🏥 مثال عملي يثبّت الفهم:</strong> بدل ما الدكتور يقرأ السلايدز ساعة كاملة والطلبة سرحانين (Passive lecture)، يقسمهم مجموعات يناقشوا حالة مريض (Group discussion) ويطلعوا خطة الرعاية التمريضية بنفسهم.
+      <strong style="color:var(--accent)">🏥 مثال عملي يثبّت الفهم:</strong> بدل ما الدكتور يقرأ السلايدز ساعة كاملة والطلبة سرحانين (Passive lecture)، يقسمهم مجموعات يناقشوا حالة مريض (Group discussion) ويطلعوا خطة الرعاية التمريضية بنفسهم.
     </div>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تريكة الاستنتاج في الامتحان:</strong> احفظ الثلاثية بالترتيب: <strong>Information acquisition → Retention → Application</strong>. وقارن دايماً بين Active (Group discussions) و Passive (Lectures).
+      <strong style="color:var(--trick-accent)">🎯 تريكة الاستنتاج في الامتحان:</strong> احفظ الثلاثية بالترتيب: <strong>Information acquisition → Retention → Application</strong>. وقارن دايماً بين Active (Group discussions) و Passive (Lectures).
     </div>
 
     <!-- =================================================================== -->
@@ -323,12 +395,12 @@
       <span class="kw">Active engagement</span> helps learners acquire, retain, and apply knowledge more effectively. Participation transforms learning from a <span class="kw">passive process</span> into an <span class="kw">energizing and meaningful experience</span>.
       <div class="key-terms-line">🔑 Key Terms: Active engagement &nbsp;|&nbsp; Passive process</div>
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الفهم بالعامية:</strong> البيئة التعليمية الناجحة هي اللي بتكسر الملل وتخلي الطالب طرف فاعل مش مجرد مستمع. المشاركة النشطة (<strong>Active engagement</strong>) بتحوّل التعلُّم من مجرد عملية سلبية مملة (<strong>Passive process</strong>) لتجربة مليانة طاقة ومعنى (<strong>Energizing and meaningful experience</strong>)، وده بيخلينا نكتسب ونحفظ ونطبق المعلومة بكفاءة أعلى.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ الفهم بالعامية:</strong> البيئة التعليمية الناجحة هي اللي بتكسر الملل وتخلي الطالب طرف فاعل مش مجرد مستمع. المشاركة النشطة (<strong>Active engagement</strong>) بتحوّل التعلُّم من مجرد عملية سلبية مملة (<strong>Passive process</strong>) لتجربة مليانة طاقة ومعنى (<strong>Energizing and meaningful experience</strong>)، وده بيخلينا نكتسب ونحفظ ونطبق المعلومة بكفاءة أعلى.</p>
     <div class="lec-clinical-box">
-      <strong style="color:#15803D">🏥 مثال عملي:</strong> المعيد يسأل أسئلة مفتوحة ويخلي الطلبة يمثلوا دور الممرض والمريض (Role-play) بدل ما يقفوا يتفرجوا عليه.
+      <strong style="color:var(--accent)">🏥 مثال عملي:</strong> المعيد يسأل أسئلة مفتوحة ويخلي الطلبة يمثلوا دور الممرض والمريض (Role-play) بدل ما يقفوا يتفرجوا عليه.
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تريكة الاستنتاج في الامتحان:</strong> ركز في التحول اللي بتعمله المشاركة: من <strong>Passive process</strong> إلى <strong>Energizing and meaningful experience</strong>.
+      <strong style="color:var(--trick-accent)">🎯 تريكة الاستنتاج في الامتحان:</strong> ركز في التحول اللي بتعمله المشاركة: من <strong>Passive process</strong> إلى <strong>Energizing and meaningful experience</strong>.
     </div>
 
     <!-- Condition 2 -->
@@ -337,16 +409,16 @@
       Learning is shaped by each individual’s experiences, goals, and preferences. Recognizing this <span class="kw">personal dimension</span> makes education more relevant and motivating. (Catering to <span class="kw">Visual</span>, <span class="kw">Auditory</span>, and <span class="kw">Kinesthetic</span> learners).
       <div class="key-terms-line">🔑 Key Terms: Personal dimension &nbsp;|&nbsp; Visual &nbsp;|&nbsp; Auditory &nbsp;|&nbsp; Kinesthetic</div>
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الفهم بالعامية:</strong> كل متعلم بيتشكل تعليمه بناءً على خبراته السابقة وأهدافه وتفضيلاته الشخصية (<strong>Personal dimension</strong>). وعشان نحترم الطبيعة الشخصية دي، السلايد موضحة إننا لازم نراعي أنماط المتعلمين التلاتة:</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ الفهم بالعامية:</strong> كل متعلم بيتشكل تعليمه بناءً على خبراته السابقة وأهدافه وتفضيلاته الشخصية (<strong>Personal dimension</strong>). وعشان نحترم الطبيعة الشخصية دي، السلايد موضحة إننا لازم نراعي أنماط المتعلمين التلاتة:</p>
     <p class="lec-bullet">• <strong>Visual (بصري):</strong> بيتعلم بالعين (صور، رسومات توضيحية، ألوان).</p>
     <p class="lec-bullet">• <strong>Auditory (سمعي):</strong> بيتعلم بالسمع (شرح صوتي، نقاش، محاضرات مسموعة).</p>
     <p class="lec-bullet">• <strong>Kinesthetic (حركي/عملي):</strong> بيتعلم بالحركة والتطبيق بإيده (تدريب عملي، نماذج محاكاة).</p>
     <p class="lec-subpoint">الاعتراف بالبُعد الشخصي ده بيخلي التعليم أكثر صلة وتحفيزاً (<strong>More relevant and motivating</strong>).</p>
     <div class="lec-clinical-box">
-      <strong style="color:#15803D">🏥 مثال عملي:</strong> في شرح تشريح القلب: نعرض صورة ملونة (Visual)، ونشرح الدورة الدموية بصوت واضح (Auditory)، ونخلي الطالب يمسك مجسم القلب ويفكه ويركبه بإيده (Kinesthetic).
+      <strong style="color:var(--accent)">🏥 مثال عملي:</strong> في شرح تشريح القلب: نعرض صورة ملونة (Visual)، ونشرح الدورة الدموية بصوت واضح (Auditory)، ونخلي الطالب يمسك مجسم القلب ويفكه ويركبه بإيده (Kinesthetic).
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تريكة الاستنتاج في الامتحان:</strong> مراعاة <strong>Personal dimension</strong> (Visual, Auditory, Kinesthetic) بتخلي التعليم <strong>more relevant and motivating</strong>.
+      <strong style="color:var(--trick-accent)">🎯 تريكة الاستنتاج في الامتحان:</strong> مراعاة <strong>Personal dimension</strong> (Visual, Auditory, Kinesthetic) بتخلي التعليم <strong>more relevant and motivating</strong>.
     </div>
 
     <!-- Condition 3 -->
@@ -355,12 +427,12 @@
       <span class="kw">Diversity in learning styles</span>, <span class="kw">perspectives</span>, and ideas enriches the educational process. Valuing these differences fosters creativity and deeper understanding.
       <div class="key-terms-line">🔑 Key Terms: Diversity in learning styles &nbsp;|&nbsp; Perspectives</div>
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الفهم بالعامية:</strong> البيئة التعليمية المتطورة مش بتحاول تخلي الطلبة نسخ كربونية من بعض، بالعكس بتعتبر إن الاختلاف ميزة مرغوبة (<strong>Desirable</strong>)! التنوع في أساليب التعلُّم (<strong>Diversity in learning styles</strong>) ووجهات النظر (<strong>Perspectives</strong>) والأفكار بيغني العملية التعليمية، وبيخلق إبداع (<strong>Creativity</strong>) وفهم أعمق (<strong>Deeper understanding</strong>) للموضوع لأن كل طالب بيبص للمشكلة من زاوية مختلفة.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ الفهم بالعامية:</strong> البيئة التعليمية المتطورة مش بتحاول تخلي الطلبة نسخ كربونية من بعض، بالعكس بتعتبر إن الاختلاف ميزة مرغوبة (<strong>Desirable</strong>)! التنوع في أساليب التعلُّم (<strong>Diversity in learning styles</strong>) ووجهات النظر (<strong>Perspectives</strong>) والأفكار بيغني العملية التعليمية، وبيخلق إبداع (<strong>Creativity</strong>) وفهم أعمق (<strong>Deeper understanding</strong>) للموضوع لأن كل طالب بيبص للمشكلة من زاوية مختلفة.</p>
     <div class="lec-clinical-box">
-      <strong style="color:#15803D">🏥 مثال عملي:</strong> في مناقشة حالة مريض، طالب بيبص للجانب الجسدي، وطالب تاني بيلفت النظر للحالة النفسية للمريض، وطالب تالت بيفكر في دعم أسرته — اختلاف وجهات نظرهم (Perspectives) بيطلع خطة رعاية متكاملة ومبدعة.
+      <strong style="color:var(--accent)">🏥 مثال عملي:</strong> في مناقشة حالة مريض، طالب بيبص للجانب الجسدي، وطالب تاني بيلفت النظر للحالة النفسية للمريض، وطالب تالت بيفكر في دعم أسرته — اختلاف وجهات نظرهم (Perspectives) بيطلع خطة رعاية متكاملة ومبدعة.
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تريكة الاستنتاج في الامتحان:</strong> تقدير التنوع (<span dir="ltr">Valuing differences / Diversity</span>) بيؤدي لنتيجتين محددتين: <strong>Creativity &amp; Deeper understanding</strong>.
+      <strong style="color:var(--trick-accent)">🎯 تريكة الاستنتاج في الامتحان:</strong> تقدير التنوع (<span dir="ltr">Valuing differences / Diversity</span>) بيؤدي لنتيجتين محددتين: <strong>Creativity &amp; Deeper understanding</strong>.
     </div>
 
     <!-- Condition 4 -->
@@ -369,14 +441,14 @@
       Errors are a natural part of learning and provide valuable opportunities for growth. Allowing mistakes without fear promotes <span class="kw">experimentation</span> and <span class="kw">resilience</span>.
       <div class="key-terms-line">🔑 Key Terms: Experimentation &nbsp;|&nbsp; Resilience</div>
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الفهم بالعامية:</strong> محدش بيتولد خبير! الأخطاء جزء طبيعي من التعلُّم وفرصة ذهبية للنمو (<strong>Opportunities for growth</strong>). لما الطالب يحس إن مسموح له يغلط من غير خوف أو سخرية أو عقاب قاسي (<strong>Without fear</strong>)، ده بيشجعه على حاجتين:</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ الفهم بالعامية:</strong> محدش بيتولد خبير! الأخطاء جزء طبيعي من التعلُّم وفرصة ذهبية للنمو (<strong>Opportunities for growth</strong>). لما الطالب يحس إن مسموح له يغلط من غير خوف أو سخرية أو عقاب قاسي (<strong>Without fear</strong>)، ده بيشجعه على حاجتين:</p>
     <p class="lec-bullet">• <strong>1. Experimentation (التجربة والمحاولة):</strong> يتشجع يمد إيده ويجرب المهارة بدل ما يقف خايف يغلط.</p>
     <p class="lec-bullet">• <strong>2. Resilience (المرونة النفسية والصمود):</strong> لو غلط، ميحبطش ويستسلم، لأ يقوم تاني ويتعلم من غلطته ويكمل.</p>
     <div class="lec-clinical-box">
-      <strong style="color:#15803D">🏥 مثال عملي:</strong> في معمل المهارات (على المانيكان)، الطالب ركّب الكانيولا غلط أول مرة. المعيدة مبتزعقش فيه، فبيجرب تاني وتالت (Experimentation) لحد ما يتقنها قبل ما يتعامل مع مريض حقيقي.
+      <strong style="color:var(--accent)">🏥 مثال عملي:</strong> في معمل المهارات (على المانيكان)، الطالب ركّب الكانيولا غلط أول مرة. المعيدة مبتزعقش فيه، فبيجرب تاني وتالت (Experimentation) لحد ما يتقنها قبل ما يتعامل مع مريض حقيقي.
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تريكة الاستنتاج في الامتحان:</strong> السماح بالأخطاء بدون خوف (<span dir="ltr">Allowing mistakes without fear</span>) بيعزز حاجتين: <strong>Experimentation &amp; Resilience</strong>.
+      <strong style="color:var(--trick-accent)">🎯 تريكة الاستنتاج في الامتحان:</strong> السماح بالأخطاء بدون خوف (<span dir="ltr">Allowing mistakes without fear</span>) بيعزز حاجتين: <strong>Experimentation &amp; Resilience</strong>.
     </div>
 
     <!-- Condition 5 -->
@@ -385,12 +457,12 @@
       Learning is a gradual journey rather than an instant state of perfection; tolerating imperfection during practice reduces anxiety and encourages <span class="kw">continuous improvement</span>.
       <div class="key-terms-line">🔑 Key Terms: Continuous improvement</div>
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الفهم بالعامية:</strong> الشرط ده مكمل للي قبله بذكاء: الطالب اللي لسه في مرحلة التعلُّم مستحيل يطلع أداء مثالي 100% من أول يوم! لو المدرس حاسب المبتدئ بمعايير الخبير وطلب منه الكمال الفوري، الطالب هيجيله توتر وشلل نفسي. التسامح مع عدم الكمال (<strong>Tolerating imperfection</strong>) في البدايات بيخلي التركيز على التحسن المستمر (<strong>Continuous improvement</strong>) — المهم إن مستواك النهاردة أحسن من إمبارح، وبكرة هيبقى أحسن من النهاردة.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ الفهم بالعامية:</strong> الشرط ده مكمل للي قبله بذكاء: الطالب اللي لسه في مرحلة التعلُّم مستحيل يطلع أداء مثالي 100% من أول يوم! لو المدرس حاسب المبتدئ بمعايير الخبير وطلب منه الكمال الفوري، الطالب هيجيله توتر وشلل نفسي. التسامح مع عدم الكمال (<strong>Tolerating imperfection</strong>) في البدايات بيخلي التركيز على التحسن المستمر (<strong>Continuous improvement</strong>) — المهم إن مستواك النهاردة أحسن من إمبارح، وبكرة هيبقى أحسن من النهاردة.</p>
     <div class="lec-clinical-box">
-      <strong style="color:#15803D">🏥 مثال عملي:</strong> طالب بيكتب خطة رعاية تمريضية (Nursing Care Plan) لأول مرة وطلع فيها شوية نواقص بسيطة؛ الدكتور يشجعه على الجزء الصح ويطلب منه يطوّر الباقي بالتدريج (Continuous improvement).
+      <strong style="color:var(--accent)">🏥 مثال عملي:</strong> طالب بيكتب خطة رعاية تمريضية (Nursing Care Plan) لأول مرة وطلع فيها شوية نواقص بسيطة؛ الدكتور يشجعه على الجزء الصح ويطلب منه يطوّر الباقي بالتدريج (Continuous improvement).
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تريكة الاستنتاج في الامتحان:</strong> الهدف من <strong>Tolerates imperfection</strong> هو تشجيع <strong>Continuous improvement</strong> (التحسن المستمر خطوة بخطوة).
+      <strong style="color:var(--trick-accent)">🎯 تريكة الاستنتاج في الامتحان:</strong> الهدف من <strong>Tolerates imperfection</strong> هو تشجيع <strong>Continuous improvement</strong> (التحسن المستمر خطوة بخطوة).
     </div>
 
     <!-- Condition 6 -->
@@ -399,15 +471,15 @@
       Creating a supportive learning climate builds <span class="kw">self-trust</span>, stimulates <span class="kw">critical thinking</span>, and empowers learners to take <span class="kw">ownership of learning</span> with an open mind.
       <div class="key-terms-line">🔑 Key Terms: Self-trust &nbsp;|&nbsp; Critical thinking &nbsp;|&nbsp; Ownership of learning</div>
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الفهم بالعامية:</strong> التعلُّم الحقيقي مش إن الطالب يحفظ الكلام وهو مغمض زي الببغاء! البيئة التعليمية الصح بتفتح عقل الطالب (<strong>Openness of mind</strong>) وبتبني جواه 3 حاجات:</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ الفهم بالعامية:</strong> التعلُّم الحقيقي مش إن الطالب يحفظ الكلام وهو مغمض زي الببغاء! البيئة التعليمية الصح بتفتح عقل الطالب (<strong>Openness of mind</strong>) وبتبني جواه 3 حاجات:</p>
     <p class="lec-bullet">• <strong>1. Self-trust (الثقة بالنفس):</strong> يثق في عقله وقدرته على الفهم والاستنتاج.</p>
     <p class="lec-bullet">• <strong>2. Critical thinking (التفكير النقدي):</strong> يسأل «ليه بنعمل الخطوة دي؟» ويحلل المعلومة بعقله.</p>
     <p class="lec-bullet">• <strong>3. Ownership of learning (ملكية التعلُّم):</strong> يحس إن تعليمه ده مسؤوليته الشخصية ومشروعه الخاص، مش مجرد واجب بيعمله عشان يرضي الدكتور.</p>
     <div class="lec-clinical-box">
-      <strong style="color:#15803D">🏥 مثال عملي:</strong> طالب لاحظ إن مريض ضغطه واطي قبل معاد دواء الضغط، فبدل ما يدي الدواء أوتوماتيك، فكر بعقله (Critical thinking) ووثق في تقييمه (Self-trust) وراجع الدكتور فوراً.
+      <strong style="color:var(--accent)">🏥 مثال عملي:</strong> طالب لاحظ إن مريض ضغطه واطي قبل معاد دواء الضغط، فبدل ما يدي الدواء أوتوماتيك، فكر بعقله (Critical thinking) ووثق في تقييمه (Self-trust) وراجع الدكتور فوراً.
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تريكة الاستنتاج في الامتحان:</strong> اربط الشرط السادس بالتلات مصطلحات دول: <strong>Self-trust + Critical thinking + Ownership of learning</strong>.
+      <strong style="color:var(--trick-accent)">🎯 تريكة الاستنتاج في الامتحان:</strong> اربط الشرط السادس بالتلات مصطلحات دول: <strong>Self-trust + Critical thinking + Ownership of learning</strong>.
     </div>
 
     <!-- Condition 7 -->
@@ -416,14 +488,14 @@
       Valuing every learner’s <span class="kw">dignity</span> and fostering a genuine <span class="kw">sense of belonging</span> removes psychological barriers and creates an emotionally safe space for learning.
       <div class="key-terms-line">🔑 Key Terms: Dignity &nbsp;|&nbsp; Sense of belonging</div>
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الفهم بالعامية:</strong> مفيش إنسان بيتعلم وهو حاسس بالإهانة أو الرفض! الإحساس بالإحراج أو التقليل من الشأن بيقفل المخ فوراً. عشان التعلُّم يحصل بسلاسة، لازم كل طالب يحس بحاجتين أساسيتين:</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ الفهم بالعامية:</strong> مفيش إنسان بيتعلم وهو حاسس بالإهانة أو الرفض! الإحساس بالإحراج أو التقليل من الشأن بيقفل المخ فوراً. عشان التعلُّم يحصل بسلاسة، لازم كل طالب يحس بحاجتين أساسيتين:</p>
     <p class="lec-bullet">• <strong>1. Dignity (الكرامة الإنسانية):</strong> إن كرامته محفوظة ومحدش بيسخر من سؤاله مهما كان بسيط.</p>
     <p class="lec-bullet">• <strong>2. Sense of belonging (الشعور بالانتماء والتقبُّل):</strong> إنه متقبل وسط زمايله وليه مكان ودور في القاعة أو الفريق.</p>
     <div class="lec-clinical-box">
-      <strong style="color:#15803D">🏥 مثال عملي:</strong> لما طالب يسأل سؤال بسيط، الدكتور يبتسم ويقوله «سؤال مهم جداً وفي ناس كتير بتتلخبط فيه» بدل ما يحرجه قدام الدفعة — كده صان كرامته (Dignity) وحسسه بالانتماء (Sense of belonging).
+      <strong style="color:var(--accent)">🏥 مثال عملي:</strong> لما طالب يسأل سؤال بسيط، الدكتور يبتسم ويقوله «سؤال مهم جداً وفي ناس كتير بتتلخبط فيه» بدل ما يحرجه قدام الدفعة — كده صان كرامته (Dignity) وحسسه بالانتماء (Sense of belonging).
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تريكة الاستنتاج في الامتحان:</strong> الاحترام والتقبل (<span dir="ltr">Respected and accepted</span>) معناهم المباشر في المصطلحات: <strong>Dignity &amp; Sense of belonging</strong>.
+      <strong style="color:var(--trick-accent)">🎯 تريكة الاستنتاج في الامتحان:</strong> الاحترام والتقبل (<span dir="ltr">Respected and accepted</span>) معناهم المباشر في المصطلحات: <strong>Dignity &amp; Sense of belonging</strong>.
     </div>
 
     <!-- Condition 8 -->
@@ -432,15 +504,15 @@
       Instead of spoon-feeding all answers, effective environments promote <span class="kw">inquiry</span>, <span class="kw">exploration</span>, and <span class="kw">discovery-based approaches</span> so learners construct meaning themselves.
       <div class="key-terms-line">🔑 Key Terms: Inquiry &nbsp;|&nbsp; Exploration &nbsp;|&nbsp; Discovery-based approaches</div>
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الفهم بالعامية:</strong> المعلومة اللي بتتعب عشان تكتشفها بنفسك مستحيل تنساها، عكس المعلومة اللي بتاخدها جاهزة بالتلقين! البيئة التعليمية الصح بتشجع الطالب على:</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ الفهم بالعامية:</strong> المعلومة اللي بتتعب عشان تكتشفها بنفسك مستحيل تنساها، عكس المعلومة اللي بتاخدها جاهزة بالتلقين! البيئة التعليمية الصح بتشجع الطالب على:</p>
     <p class="lec-bullet">• <strong>Inquiry (التساؤل والبحث المنهجي):</strong> يطرح أسئلة ويدور على إجابات علمية.</p>
     <p class="lec-bullet">• <strong>Exploration (الاستكشاف):</strong> يجرب ويبحث في المصادر والحالات.</p>
     <p class="lec-bullet">• <strong>Discovery-based approaches (التعلُّم القائم على الاكتشاف):</strong> إن المدرس يدي الطالب خيط المشكلة ويسيبه يستنتج الحل بنفسه بدل ما يقوله الإجابة جاهزة.</p>
     <div class="lec-clinical-box">
-      <strong style="color:#15803D">🏥 مثال عملي:</strong> بدل ما الدكتور يقول للطلبة «المريض ده عنده نقص بوتاسيوم»، يوريهم رسم القلب والتحاليل ويسألهم: «تفتكروا إيه المشكلة هنا وإيه السبب؟» فيكتشفوا التشخيص بنفسهم.
+      <strong style="color:var(--accent)">🏥 مثال عملي:</strong> بدل ما الدكتور يقول للطلبة «المريض ده عنده نقص بوتاسيوم»، يوريهم رسم القلب والتحاليل ويسألهم: «تفتكروا إيه المشكلة هنا وإيه السبب؟» فيكتشفوا التشخيص بنفسهم.
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تريكة الاستنتاج في الامتحان:</strong> عكس التلقين (<strong>Spoon-feeding</strong>) هو تسهيل الاكتشاف عن طريق: <strong>Inquiry, Exploration, and Discovery-based approaches</strong>.
+      <strong style="color:var(--trick-accent)">🎯 تريكة الاستنتاج في الامتحان:</strong> عكس التلقين (<strong>Spoon-feeding</strong>) هو تسهيل الاكتشاف عن طريق: <strong>Inquiry, Exploration, and Discovery-based approaches</strong>.
     </div>
 
     <!-- Condition 9 -->
@@ -449,14 +521,14 @@
       Emphasizing <span class="kw">self-assessment</span> builds learner <span class="kw">independence</span>, while fostering <span class="kw">teamwork</span> develops collaborative skills essential for healthcare and lifelong learning.
       <div class="key-terms-line">🔑 Key Terms: Self-assessment &nbsp;|&nbsp; Independence &nbsp;|&nbsp; Teamwork</div>
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الفهم بالعامية:</strong> الشرط ده بيجمع بين مهارتين لا غنى عنهم لأي ممرض أو طالب علم:</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ الفهم بالعامية:</strong> الشرط ده بيجمع بين مهارتين لا غنى عنهم لأي ممرض أو طالب علم:</p>
     <p class="lec-bullet">• <strong>1. Self-evaluation / Self-assessment (التقييم الذاتي):</strong> إن الطالب يتعلم يراجع نفسه ويقيّم أداءه بصدق («أنا أتقنت إيه؟ وناقصني إيه؟»)، وده بيوصله لـ <strong>الاستقلالية (Independence)</strong> بدل ما يفضل طول عمره معتمد على حد يصحح له.</p>
     <p class="lec-bullet">• <strong>2. Cooperation / Teamwork (التعاون والعمل الجماعي):</strong> إن الطلبة يتعاونوا مع بعض ويكملوا بعض بدل المنافسة السلبية، لأن الشغل في المستشفى مبني أساساً على الفريق الطبي المتعاون.</p>
     <div class="lec-clinical-box">
-      <strong style="color:#15803D">🏥 مثال عملي:</strong> بعد التدريب العملي، كل طالب يملى استمارة تقييم ذاتي لأدائه (Self-assessment) وبعدين يتناقش مع زمايله في الفريق إزاي يساعدوا بعض يحسنوا الأداء (Teamwork).
+      <strong style="color:var(--accent)">🏥 مثال عملي:</strong> بعد التدريب العملي، كل طالب يملى استمارة تقييم ذاتي لأدائه (Self-assessment) وبعدين يتناقش مع زمايله في الفريق إزاي يساعدوا بعض يحسنوا الأداء (Teamwork).
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تريكة الاستنتاج في الامتحان:</strong> احفظ المعادلة دي: <strong>Self-assessment → Independence &nbsp;|&nbsp; Cooperation → Teamwork</strong>.
+      <strong style="color:var(--trick-accent)">🎯 تريكة الاستنتاج في الامتحان:</strong> احفظ المعادلة دي: <strong>Self-assessment → Independence &nbsp;|&nbsp; Cooperation → Teamwork</strong>.
     </div>
 
     <!-- Condition 10 -->
@@ -465,12 +537,12 @@
       Allowing <span class="kw">constructive confrontation</span> of differing viewpoints encourages <span class="kw">critical reflection</span>, refines reasoning, and leads to stronger, evidence-based conclusions.
       <div class="key-terms-line">🔑 Key Terms: Constructive confrontation &nbsp;|&nbsp; Critical reflection</div>
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الفهم بالعامية:</strong> خد بالك من الفرق الجوهري: إحنا بنواجه الأفكار (Ideas) مش بنخانق الأشخاص! في الصورة اللي في المحاضرة (راسين في وش بعض وبينهم علامة VS)، المعنى إن القاعة لازم تسمح بـ <strong>المواجهة البنّاءة للأفكار (Constructive confrontation)</strong> — يعني لو طالب عنده رأي مختلف عن زميله أو عن المألوف، يطرحه ويناقشه بالدليل العلمي. الصدام الفكري المحترم ده بيخلي كل واحد يعمل تأمل نقدي (<strong>Critical reflection</strong>) ويراجع قناعاته، فنوصل في الآخر لأقوى وأصح نتيجة علمية.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ الفهم بالعامية:</strong> خد بالك من الفرق الجوهري: إحنا بنواجه الأفكار (Ideas) مش بنخانق الأشخاص! في الصورة اللي في المحاضرة (راسين في وش بعض وبينهم علامة VS)، المعنى إن القاعة لازم تسمح بـ <strong>المواجهة البنّاءة للأفكار (Constructive confrontation)</strong> — يعني لو طالب عنده رأي مختلف عن زميله أو عن المألوف، يطرحه ويناقشه بالدليل العلمي. الصدام الفكري المحترم ده بيخلي كل واحد يعمل تأمل نقدي (<strong>Critical reflection</strong>) ويراجع قناعاته، فنوصل في الآخر لأقوى وأصح نتيجة علمية.</p>
     <div class="lec-clinical-box">
-      <strong style="color:#15803D">🏥 مثال عملي:</strong> طالبين اختلفوا في أولوية التدخل التمريضي لمريض ضيق تنفس؛ الدكتور يسمح لهم يناقشوا حجج كل رأي بالدليل العلمي (Constructive confrontation) لحد ما يوصلوا للقرار الصح (Critical reflection).
+      <strong style="color:var(--accent)">🏥 مثال عملي:</strong> طالبين اختلفوا في أولوية التدخل التمريضي لمريض ضيق تنفس؛ الدكتور يسمح لهم يناقشوا حجج كل رأي بالدليل العلمي (Constructive confrontation) لحد ما يوصلوا للقرار الصح (Critical reflection).
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تريكة الاستنتاج في الامتحان:</strong> مواجهة الأفكار (<strong>Constructive confrontation of ideas</strong>) بتشجع على <strong>Critical reflection</strong> (التأمل النقدي).
+      <strong style="color:var(--trick-accent)">🎯 تريكة الاستنتاج في الامتحان:</strong> مواجهة الأفكار (<strong>Constructive confrontation of ideas</strong>) بتشجع على <strong>Critical reflection</strong> (التأمل النقدي).
     </div>
 
     <!-- =================================================================== -->
@@ -484,16 +556,16 @@
       <div class="key-terms-line">🔑 Key Terms: Core elements &nbsp;|&nbsp; Environmental and psychological factors</div>
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الفهم بالعامية (عشان متتلخبطش بينهم أبداً في أي سؤال):</strong> تخيل إنك بتزرع شجرة مثمرة:</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ الفهم بالعامية (عشان متتلخبطش بينهم أبداً في أي سؤال):</strong> تخيل إنك بتزرع شجرة مثمرة:</p>
     <p class="lec-bullet">• <strong>1. Principles of Learning (مبادئ التعلُّم):</strong> هي البذرة والجذور الأساسية (<strong>Core elements for effective learning</strong>) — يعني القواعد الجوهرية اللي بتحكم عملية التعلم نفسها (زي إن التعلم فردي، الدافعية، التغذية الراجعة، وضوح الأهمية، والمشاركة النشطة).</p>
     <p class="lec-bullet">• <strong>2. Conditions Facilitate Learning (الشروط المسهّلة للتعلُّم):</strong> هي التربة الخصبة والمية والهواء والجو المناسب (<strong>Environmental and psychological factors</strong>) اللي لازم نوفرهم حوالين البذرة عشان تدعمها وتعظّم نتيجتها (<span dir="ltr">support and maximize these principles</span>).</p>
 
     <div class="lec-clinical-box">
-      <strong style="color:#15803D">🏥 مثال عملي يثبّت الفهم:</strong> مبدأ الدافعية (Motivation — Principle 2) مش هيشتغل لوحده في الهوا؛ محتاج شروط مسهّلة (Conditions) زي إن الطالب يحس بالاحترام والتقبل (Condition 7) وإن مسموح له يغلط من غير خوف (Condition 4) عشان دافعيته تزيد لأقصى درجة.
+      <strong style="color:var(--accent)">🏥 مثال عملي يثبّت الفهم:</strong> مبدأ الدافعية (Motivation — Principle 2) مش هيشتغل لوحده في الهوا؛ محتاج شروط مسهّلة (Conditions) زي إن الطالب يحس بالاحترام والتقبل (Condition 7) وإن مسموح له يغلط من غير خوف (Condition 4) عشان دافعيته تزيد لأقصى درجة.
     </div>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تريكة الاستنتاج في الامتحان:</strong> سؤال امتحان مضمون 100%: لو جاب في التعريف <strong>Core elements for effective learning</strong> ← تختار <strong>Principles of learning</strong>. ولو جاب <strong>Environmental and psychological factors that support and maximize these principles</strong> ← تختار <strong>Conditions that facilitate learning</strong>.
+      <strong style="color:var(--trick-accent)">🎯 تريكة الاستنتاج في الامتحان:</strong> سؤال امتحان مضمون 100%: لو جاب في التعريف <strong>Core elements for effective learning</strong> ← تختار <strong>Principles of learning</strong>. ولو جاب <strong>Environmental and psychological factors that support and maximize these principles</strong> ← تختار <strong>Conditions that facilitate learning</strong>.
     </div>
 
     <div class="lec-table-caption">جدول مقارنة سريع بين Principles of Learning و Conditions Facilitate Learning:</div>
@@ -536,14 +608,31 @@
 
     <h4 class="lec-term-heading">3. ربط Essential Principles vs. Finer Details (Principle 4) بالمصدر الخامس</h4>
     <p class="lec-bullet">• لأن مستحيل نتعلم كل حاجة في المجال الصحي في عمر واحد، المحتوى العلمي بيتقسم 3 مستويات: <strong>Must know (Vital)</strong> و <strong>Should know (Essential)</strong> و <strong>Could know (Desirable)</strong>. وكمان التعلُّم بيشمل 3 مجالات متكاملة: <strong>Cognitive</strong> (Knowledge / Think)، و <strong>Affective</strong> (Attitude / Feel)، و <strong>Psychomotor</strong> (Skills / Do).</p>
+
   </div>
   <script>
+    function syncParentTheme() {
+      try {
+        if (window.parent && window.parent !== window && window.parent.document) {
+          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+          if (parentTheme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+          }
+        }
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
     if (window.self === window.top) {
       document.body.classList.add('standalone');
     } else {
       let lastSentHeight = 0;
       const wrapper = document.querySelector('.lecture-wrapper');
       function notifyHeight() {
+        syncParentTheme();
         const h = wrapper
           ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
           : document.body.offsetHeight;
@@ -555,6 +644,14 @@
       window.addEventListener('load', notifyHeight);
       if (typeof ResizeObserver !== 'undefined' && wrapper) {
         new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+          });
+        } catch (e) {}
       }
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);

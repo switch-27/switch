@@ -3,115 +3,236 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Educational Spiral &amp; Educational Objectives</title>
+  <title>Educational Spiral &amp; Educational Objectives - Switch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
-      color: #1e293b;
-      background: #ffffff;
-      line-height: 1.75;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
       font-size: 1.02rem;
       padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
     }
+
     /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
     body.standalone {
-      max-width: 960px;
-      margin: 24px auto;
-      padding: 24px;
-      background: #f8fafc;
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
     }
+
     body.standalone .lecture-wrapper {
-      background: #ffffff;
-      padding: 28px;
-      border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
     }
+
     .lecture-wrapper {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
+
     /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
     .lec-section-banner {
-      background: #0F3D5E;
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
       color: #ffffff;
       padding: 13px 18px;
-      border-radius: 12px;
-      font-size: 1.15rem;
-      font-weight: 700;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
       margin-top: 22px;
       margin-bottom: 6px;
-      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
+
     .lec-section-banner:first-child { margin-top: 4px; }
+
     .lec-term-heading {
-      font-size: 1.15rem;
-      color: #0F3D5E;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
       margin-top: 16px;
       margin-bottom: 4px;
-      padding-bottom: 4px;
-      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
     }
+
     .lec-def-box {
-      background: #F0F7FA;
-      border-left: 4px solid #16697A;
-      border-radius: 10px;
-      padding: 13px 16px;
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
       margin: 4px 0 8px;
       font-family: 'Segoe UI', Tahoma, sans-serif;
       font-size: 0.98rem;
-      line-height: 1.65;
+      line-height: 1.68;
       text-align: left;
+      color: var(--text-main);
     }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
     .lec-exam-trick {
-      background: #FEF9E7;
-      border: 1.5px solid #F59E0B;
-      border-right: 5px solid #B45309;
-      border-radius: 10px;
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
       padding: 14px 16px;
       margin: 10px 0;
+      color: var(--text-main);
     }
-    .lec-subpoint { padding-right: 6px; }
-    .lec-bullet { padding-right: 18px; }
-    .lec-table-caption { font-weight: 700; color: #0F3D5E; margin-top: 14px; }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
     .lec-table-wrap {
       width: 100%;
       overflow-x: auto;
       margin: 8px 0 14px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
+
     .lec-table {
       width: 100%;
       border-collapse: collapse;
       min-width: 540px;
       font-size: 0.95rem;
     }
+
     .lec-table th {
-      background: #0F3D5E;
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
       color: #ffffff;
       padding: 12px 14px;
       text-align: right;
       font-weight: 700;
     }
+
     .lec-table td {
       padding: 11px 14px;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--border);
       vertical-align: top;
-      background: #ffffff;
+      background: var(--bg-card);
+      color: var(--text-main);
     }
-    .lec-table tr.lec-tr-alt td { background: #F8FAFC; }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {
+        padding: 20px 16px;
+      }
+      .lec-section-banner {
+        font-size: 1.02rem;
+        padding: 12px 14px;
+      }
+      .lec-term-heading {
+        font-size: 1.02rem;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="lecture-wrapper">
 
-    <!-- =================================================================== -->
+<!-- =================================================================== -->
     <!-- أولاً: فكرة الـ Educational Spiral ومعناها -->
     <!-- =================================================================== -->
     <div class="lec-section-banner">أولاً | فكرة الـ Educational Spiral ومعناها (Meaning of Educational Spiral)</div>
@@ -120,10 +241,10 @@
 
     <h4 class="lec-term-heading">المصطلح الرسمي (Educational Spiral) — الحلزون التعليمي</h4>
     <div class="lec-def-box" dir="ltr">
-      • <strong>Educational Spiral</strong> is a systematic approach that illustrates the <strong style="color:#C0392B">interactive and continuous relationship</strong> between all components of the educational process, where each step leads to the next and feeds back into developing the starting point again (<strong style="color:#C0392B">Dynamic &amp; Continuous</strong>).
+      • <strong>Educational Spiral</strong> is a systematic approach that illustrates the <strong style="color:var(--keyword-color)">interactive and continuous relationship</strong> between all components of the educational process, where each step leads to the next and feeds back into developing the starting point again (<strong style="color:var(--keyword-color)">Dynamic &amp; Continuous</strong>).
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه في الواقع؟</strong></p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ طب ده معناه إيه في الواقع؟</strong></p>
     <p class="lec-bullet">• <strong>1. التعلم مش عشوائي:</strong> إحنا بنبدأ بتحديد إحنا عايزين نوصل لإيه (الأهداف)، وبعدين نخطط إزاي نوصله، وبعدين نقيس هل وصلنا فعلاً ولا لأ.</p>
     <p class="lec-bullet">• <strong>2. التغذية الراجعة (Feedback) هي سر الحلزون:</strong> نتيجة التقييم في الآخر مش مجرد درجة وخلاص، دي بترجع تاني لنقطة البداية عشان نعدل ونطور الأهداف وطرق التدريس في الدورة اللي بعدها، وهكذا في حركة ديناميكية مستمرة (Dynamic &amp; Continuous).</p>
 
@@ -140,7 +261,7 @@
     <p class="lec-bullet">• <strong>4. التغذية الراجعة والتطوير (Feedback &amp; Revision):</strong> نتائج التقييم بترجع تاني لأول خطوة (الأهداف والتخطيط) عشان نصلح نقاط الضعف، نحدث الأهداف، ونحسن طرق التدريس في الدورة الجاية.</p>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">خلي بالك / الربط بين المكونات:</strong> في العملية التعليمية ككل، فيه <strong>4 أركان</strong> بتخدم على الحلزون ده:
+      <strong style="color:var(--trick-accent)">خلي بالك / الربط بين المكونات:</strong> في العملية التعليمية ككل، فيه <strong>4 أركان</strong> بتخدم على الحلزون ده:
       <br>• <strong>Curriculum Development:</strong> تصميم المنهج حسب احتياجات المتعلم.
       <br>• <strong>Instructional Design:</strong> تصميم المواد التعليمية.
       <br>• <strong>Instructional Delivery:</strong> تقديم الشرح والمحاضرات والمناقشات.
@@ -154,10 +275,10 @@
 
     <h4 class="lec-term-heading">1. Educational Objective — الهدف التعليمي</h4>
     <div class="lec-def-box" dir="ltr">
-      • <strong>Educational Objective</strong> is a <strong style="color:#C0392B">clear statement</strong> that describes the <strong style="color:#C0392B">expected change in learner's behavior</strong> or the <strong style="color:#C0392B">intended learner outcome</strong> that the student should be able to <strong style="color:#C0392B">demonstrate / perform</strong> successfully after completing a specific learning experience (lecture, clinical training, or full course).
+      • <strong>Educational Objective</strong> is a <strong style="color:var(--keyword-color)">clear statement</strong> that describes the <strong style="color:var(--keyword-color)">expected change in learner's behavior</strong> or the <strong style="color:var(--keyword-color)">intended learner outcome</strong> that the student should be able to <strong style="color:var(--keyword-color)">demonstrate / perform</strong> successfully after completing a specific learning experience (lecture, clinical training, or full course).
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong></p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ طب ده معناه إيه؟</strong></p>
     <p class="lec-bullet">• يعني الهدف التعليمي مش بيوصف المدرس هيعمل إيه في المحاضرة (مش بنقول: المدرس هيشرح كذا)، لأ! الهدف بيوصف <strong>الطالب نفسه</strong> هيعرف يعمل إيه بعد ما المحاضرة تخلص، ولازم يكون حاجة نقدر نشوفها ونقيسها بعنينا.</p>
 
     <!-- =================================================================== -->
@@ -172,7 +293,7 @@
     <p class="lec-bullet">• <strong>3. المجال المهاري / النفسحركي (Psychomotor Domain - Skills / Hands):</strong> ده خاص بالمهارات اليدوية والحركية والتنسيق بين العقل والعضلات. <em>(مثال: إن الطالب يقيس ضغط الدم بدقة أو يركب كانيولا بطريقة معقمة).</em></p>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">خلي بالك من التركة دي!</strong> التعليم الفعال (<strong>Effective Teaching</strong>) مش بيركز على المعلومات وبس، ده بيساعد الطالب إنه: يكتسب المعرفة ويحتفظ بيها ويستخدمها (<strong>Cognitive</strong>)، ويطور عادات واتجاهات إيجابية للتعلم مدى الحياة (<strong>Affective</strong>)، ويتقن المهارات ويطبقها بثقة (<strong>Psychomotor</strong>).
+      <strong style="color:var(--trick-accent)">خلي بالك من التركة دي!</strong> التعليم الفعال (<strong>Effective Teaching</strong>) مش بيركز على المعلومات وبس، ده بيساعد الطالب إنه: يكتسب المعرفة ويحتفظ بيها ويستخدمها (<strong>Cognitive</strong>)، ويطور عادات واتجاهات إيجابية للتعلم مدى الحياة (<strong>Affective</strong>)، ويتقن المهارات ويطبقها بثقة (<strong>Psychomotor</strong>).
     </div>
 
     <!-- =================================================================== -->
@@ -190,7 +311,7 @@
     <p class="lec-bullet">• <strong>6. الابتكار / التركيب (Creating / Synthesis):</strong> أعلى قمة في الهرم! تجميع عناصر وأفكار مختلفة مع بعض لإنتاج حاجة جديدة ومبتكرة (خطة، تصميم، حل جديد). <em>(مثال: تصمم خطة رعاية متكاملة أو برنامج تثقيف صحي جديد لمجموعة مرضى).</em></p>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">خلي بالك في الامتحان!</strong> المستويات التلاتة الأولى (<strong>Remembering, Understanding, Applying</strong>) بنسميهم مهارات التفكير الدنيا (<strong>Lower-Order Thinking Skills - LOTS</strong>). أما التلاتة اللي فوق (<strong>Analyzing, Evaluating, Creating</strong>) فدول مهارات التفكير العليا (<strong>Higher-Order Thinking Skills - HOTS</strong>).
+      <strong style="color:var(--trick-accent)">خلي بالك في الامتحان!</strong> المستويات التلاتة الأولى (<strong>Remembering, Understanding, Applying</strong>) بنسميهم مهارات التفكير الدنيا (<strong>Lower-Order Thinking Skills - LOTS</strong>). أما التلاتة اللي فوق (<strong>Analyzing, Evaluating, Creating</strong>) فدول مهارات التفكير العليا (<strong>Higher-Order Thinking Skills - HOTS</strong>).
     </div>
 
     <!-- =================================================================== -->
@@ -241,7 +362,7 @@
     </div>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">تحذير هام جداً! أفعال ممنوعة (Forbidden / Non-measurable Verbs):</strong> إياك تستخدم أفعال عايمة جوه دماغ الطالب ومش بنعرف نقيسها بعنينا، زي: <strong>Know</strong> (يعرف), <strong>Understand</strong> (يفهم), <strong>Learn</strong> (يتعلم), <strong>Appreciate</strong> (يقدر), <strong>Be aware of</strong> (يكون واعياً بـ). دي أفعال غلط في صياغة الأهداف السلوكية لأنك متقدرش تدخل جوه مخ الطالب تشوفه "فهم" إزاي إلا لما يعمل فعل ظاهر زي <strong>Explain</strong> أو <strong>List</strong>.
+      <strong style="color:var(--trick-accent)">تحذير هام جداً! أفعال ممنوعة (Forbidden / Non-measurable Verbs):</strong> إياك تستخدم أفعال عايمة جوه دماغ الطالب ومش بنعرف نقيسها بعنينا، زي: <strong>Know</strong> (يعرف), <strong>Understand</strong> (يفهم), <strong>Learn</strong> (يتعلم), <strong>Appreciate</strong> (يقدر), <strong>Be aware of</strong> (يكون واعياً بـ). دي أفعال غلط في صياغة الأهداف السلوكية لأنك متقدرش تدخل جوه مخ الطالب تشوفه "فهم" إزاي إلا لما يعمل فعل ظاهر زي <strong>Explain</strong> أو <strong>List</strong>.
     </div>
 
     <!-- =================================================================== -->
@@ -258,7 +379,7 @@
 
     <h4 class="lec-term-heading">مثال تطبيقي متكامل (ABCD Model)</h4>
     <div class="lec-def-box" dir="ltr">
-      • <strong style="color:#C0392B">After attending the lecture</strong> (Condition), <strong style="color:#C0392B">the nursing student</strong> (Audience) will be able to <strong style="color:#C0392B">measure blood pressure</strong> (Behavior) <strong style="color:#C0392B">accurately within 3 minutes</strong> (Degree).
+      • <strong style="color:var(--keyword-color)">After attending the lecture</strong> (Condition), <strong style="color:var(--keyword-color)">the nursing student</strong> (Audience) will be able to <strong style="color:var(--keyword-color)">measure blood pressure</strong> (Behavior) <strong style="color:var(--keyword-color)">accurately within 3 minutes</strong> (Degree).
     </div>
 
     <!-- =================================================================== -->
@@ -286,14 +407,14 @@
 
     <p class="lec-bullet">• <strong>هدف خاطئ 1:</strong> <span dir="ltr">"To teach the students how to administer insulin injection."</span></p>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">الغلط فين؟</strong> الهدف ده متمركز حوالين المدرس (To teach)، مش الطالب!
-      <br><strong style="color:#0F3D5E">التصحيح:</strong> <span dir="ltr">"By the end of the clinical lab, the student will be able to administer subcutaneous insulin injection safely and accurately."</span>
+      <strong style="color:var(--trick-accent)">الغلط فين؟</strong> الهدف ده متمركز حوالين المدرس (To teach)، مش الطالب!
+      <br><strong style="color:var(--primary-dark)">التصحيح:</strong> <span dir="ltr">"By the end of the clinical lab, the student will be able to administer subcutaneous insulin injection safely and accurately."</span>
     </div>
 
     <p class="lec-bullet">• <strong>هدف خاطئ 2:</strong> <span dir="ltr">"The student will understand the signs of hypoglycemia."</span></p>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">الغلط فين؟</strong> كلمة (Understand) فعل غير قابل للقياس!
-      <br><strong style="color:#0F3D5E">التصحيح:</strong> <span dir="ltr">"The student will be able to list at least 5 clinical signs of hypoglycemia accurately."</span>
+      <strong style="color:var(--trick-accent)">الغلط فين؟</strong> كلمة (Understand) فعل غير قابل للقياس!
+      <br><strong style="color:var(--primary-dark)">التصحيح:</strong> <span dir="ltr">"The student will be able to list at least 5 clinical signs of hypoglycemia accurately."</span>
     </div>
 
     <h4 class="lec-term-heading">التدريب الثاني: حدد المجال (Domain) ومستوى بلوم (Bloom's Level)</h4>
@@ -330,12 +451,28 @@
 
   </div>
   <script>
+    function syncParentTheme() {
+      try {
+        if (window.parent && window.parent !== window && window.parent.document) {
+          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+          if (parentTheme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+          }
+        }
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
     if (window.self === window.top) {
       document.body.classList.add('standalone');
     } else {
       let lastSentHeight = 0;
       const wrapper = document.querySelector('.lecture-wrapper');
       function notifyHeight() {
+        syncParentTheme();
         const h = wrapper
           ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
           : document.body.offsetHeight;
@@ -347,6 +484,14 @@
       window.addEventListener('load', notifyHeight);
       if (typeof ResizeObserver !== 'undefined' && wrapper) {
         new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+          });
+        } catch (e) {}
       }
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);
