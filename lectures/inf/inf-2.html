@@ -3,47 +3,244 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الفهم الشامل لمحاضرة التعليم القائم على الويب - Web-Based Education (WBE) &amp; Educational Tools</title>
+  <title>الفهم الشامل لمحاضرة التعليم القائم على الويب - Web-Based Education (WBE) &amp; Educational Tools - Switch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
-      color: #1e293b;
-      background: #ffffff;
-      line-height: 1.75;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
       font-size: 1.02rem;
       padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
     }
+
     /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
     body.standalone {
-      max-width: 960px;
-      margin: 24px auto;
-      padding: 24px;
-      background: #f8fafc;
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
     }
+
     body.standalone .lecture-wrapper {
-      background: #ffffff;
-      padding: 28px;
-      border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
     }
+
     .lecture-wrapper {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
+
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {
+        padding: 20px 16px;
+      }
+      .lec-section-banner {
+        font-size: 1.02rem;
+        padding: 12px 14px;
+      }
+      .lec-term-heading {
+        font-size: 1.02rem;
+      }
+    }
+  
+    .kw {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
     .lec-main-header {
-      background: linear-gradient(135deg, #0F3D5E 0%, #16697A 100%);
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
       color: #ffffff;
       padding: 20px 22px;
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       text-align: center;
       margin-bottom: 6px;
-      box-shadow: 0 4px 14px rgba(15, 61, 94, 0.18);
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
     .lec-main-header h1 {
       font-size: 1.45rem;
@@ -56,83 +253,12 @@
       opacity: 0.92;
       direction: ltr;
     }
-    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
-    .lec-section-banner {
-      background: #0F3D5E;
-      color: #ffffff;
-      padding: 13px 18px;
-      border-radius: 12px;
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-top: 22px;
-      margin-bottom: 6px;
-      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
-    }
-    .lec-section-banner:first-child { margin-top: 4px; }
-    .lec-term-heading {
-      font-size: 1.15rem;
-      color: #0F3D5E;
-      margin-top: 16px;
-      margin-bottom: 4px;
-      padding-bottom: 4px;
-      border-bottom: 1.5px solid #e2e8f0;
-    }
-    .lec-def-box {
-      background: #F0F7FA;
-      border-left: 4px solid #16697A;
-      border-radius: 10px;
-      padding: 13px 16px;
-      margin: 4px 0 8px;
-      font-family: 'Segoe UI', Tahoma, sans-serif;
-      font-size: 0.98rem;
-      line-height: 1.65;
-      text-align: left;
-    }
-    .lec-exam-trick {
-      background: #FEF9E7;
-      border: 1.5px solid #F59E0B;
-      border-right: 5px solid #B45309;
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin: 10px 0;
-    }
-    .lec-subpoint { padding-right: 6px; }
-    .lec-bullet { padding-right: 18px; }
-    .lec-table-caption { font-weight: 700; color: #0F3D5E; margin-top: 14px; }
-    .lec-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      margin: 8px 0 14px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-    }
-    .lec-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 540px;
-      font-size: 0.95rem;
-    }
-    .lec-table th {
-      background: #0F3D5E;
-      color: #ffffff;
-      padding: 12px 14px;
-      text-align: right;
-      font-weight: 700;
-    }
-    .lec-table td {
-      padding: 11px 14px;
-      border-top: 1px solid #e2e8f0;
-      vertical-align: top;
-      background: #ffffff;
-    }
-    .lec-table tr.lec-tr-alt td { background: #F8FAFC; }
-    .kw { color: #C0392B; font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="lecture-wrapper">
 
-    <div class="lec-main-header">
+<div class="lec-main-header">
       <h1>الفهم الشامل لمحاضرة التعليم القائم على الويب</h1>
       <p>Web-Based Education (WBE) &amp; Educational Tools</p>
     </div>
@@ -148,10 +274,10 @@
       • <strong>Web-based education (WBE)</strong> encompasses all aspects and processes of education that use <span class="kw">World Wide Web as a communication medium and supporting technology</span>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه ببساطة؟</strong> تخيل إن الإنترنت (World Wide Web) بقى هو <strong>"وسيلة التوصيل" (Instructional delivery tool)</strong> اللي بتنقل العلم من الدكتور للطالب، وهو كمان <strong>"الوسط" (Communication medium)</strong> اللي بنتواصل من خلاله والتكنولوجيا اللي بتدعم كل خطوة في العملية التعليمية. يعني أي نشاط تعليمي بيتم باستخدام شبكة الويب يدخل تحت المظلة دي.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه ببساطة؟</strong> تخيل إن الإنترنت (World Wide Web) بقى هو <strong>"وسيلة التوصيل" (Instructional delivery tool)</strong> اللي بتنقل العلم من الدكتور للطالب، وهو كمان <strong>"الوسط" (Communication medium)</strong> اللي بنتواصل من خلاله والتكنولوجيا اللي بتدعم كل خطوة في العملية التعليمية. يعني أي نشاط تعليمي بيتم باستخدام شبكة الويب يدخل تحت المظلة دي.</p>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">👀 خلي بالك من المسميات التانية (Other terms for WBE):</strong> في الامتحان ممكن مايجيبش اسم Web-based education صريح، ويجيبلك أي اسم من الأسماء المرادفة دي، فاعرف إنهم كلهم نفس المعنى:
+      <strong style="color:var(--trick-accent)">👀 خلي بالك من المسميات التانية (Other terms for WBE):</strong> في الامتحان ممكن مايجيبش اسم Web-based education صريح، ويجيبلك أي اسم من الأسماء المرادفة دي، فاعرف إنهم كلهم نفس المعنى:
       <p class="lec-bullet" style="margin-top:6px;">• <strong dir="ltr">Online education</strong> ← (التعليم عبر الإنترنت)</p>
       <p class="lec-bullet">• <strong dir="ltr">Virtual education</strong> ← (التعليم الافتراضي)</p>
       <p class="lec-bullet">• <strong dir="ltr">Internet-based education</strong> ← (التعليم القائم على الإنترنت)</p>
@@ -163,7 +289,7 @@
     <!-- =================================================================== -->
     <div class="lec-section-banner">ثانياً | خصائص التعليم القائم على الويب (Characteristics of Web-Based Education)</div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">🎯 بص كدا على الأربع خصائص دول..</strong> كل خاصية فيهم بتجاوب على سؤال: <em>"إيه اللي يفرق التعليم ده عن غيره؟"</em> لو فهمت الفرق هتحل أي سؤال صح وغلط أو اختياري بسهولة:</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">🎯 بص كدا على الأربع خصائص دول..</strong> كل خاصية فيهم بتجاوب على سؤال: <em>"إيه اللي يفرق التعليم ده عن غيره؟"</em> لو فهمت الفرق هتحل أي سؤال صح وغلط أو اختياري بسهولة:</p>
 
     <h4 class="lec-term-heading">1. Separation of teachers and learners — انفصال المعلمين عن المتعلمين في المكان/الزمان</h4>
     <div class="lec-def-box" dir="ltr">
@@ -194,7 +320,7 @@
     <!-- =================================================================== -->
     <div class="lec-section-banner">ثالثاً | أنواع أنشطة التعلم القائمة على الويب (Types of Web-Based Learning Activities)</div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">📈 بص كدا على التدرج ده..</strong> الأنشطة دي متدرجة من <strong>"أقل اعتماد على الإنترنت"</strong> لحد <strong>"اعتماد كامل 100% على الإنترنت"</strong>. ركز في الكلمة المفتاحية لكل نوع:</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">📈 بص كدا على التدرج ده..</strong> الأنشطة دي متدرجة من <strong>"أقل اعتماد على الإنترنت"</strong> لحد <strong>"اعتماد كامل 100% على الإنترنت"</strong>. ركز في الكلمة المفتاحية لكل نوع:</p>
 
     <div class="lec-table-wrap">
       <table class="lec-table">
@@ -245,7 +371,7 @@
 
     <h4 class="lec-term-heading">◆ ثانياً: المميزات الخاصة بالطلاب في بيئة الويب [Learners' Advantages]</h4>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎓 احفظ الـ 6 مميزات كقصة:</strong> طالب قاعد مرتاح في بيته، فبيوفر وقته وفلوسه، وبيشير الحاجات بسهولة، وبيشوف صور وفيديوهات واضحة وخط مقروء مش خط إيد مش مفهوم!
+      <strong style="color:var(--trick-accent)">🎓 احفظ الـ 6 مميزات كقصة:</strong> طالب قاعد مرتاح في بيته، فبيوفر وقته وفلوسه، وبيشير الحاجات بسهولة، وبيشوف صور وفيديوهات واضحة وخط مقروء مش خط إيد مش مفهوم!
     </div>
     <p class="lec-bullet">• <strong dir="ltr">Comfort</strong> ← الراحة (بتتعلم من مكانك وفي الوقت اللي يريحك)</p>
     <p class="lec-bullet">• <strong dir="ltr">Time-saving</strong> ← توفير الوقت (مفيش وقت ضايع في المواصلات)</p>
@@ -260,7 +386,7 @@
     <div class="lec-section-banner">خامساً | الفئات المشاركة في نظام التعليم القائم على الويب (Categories of People Involved in WBE System)</div>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">⚠️ خلي بالك من التقسيمة دي في الأسئلة:</strong> الناس اللي ليهم علاقة بالنظام بيتقسموا لنوعين:
+      <strong style="color:var(--trick-accent)">⚠️ خلي بالك من التقسيمة دي في الأسئلة:</strong> الناس اللي ليهم علاقة بالنظام بيتقسموا لنوعين:
       <p class="lec-bullet" style="margin-top:6px;"><strong>1. الفئات الأساسية (Four major categories of users):</strong> Students, Instructors, Authors, and System developers.</p>
       <p class="lec-bullet"><strong>2. فئات تانية مهتمة بالنظام (Other interested categories):</strong> أولياء أمور الطلاب (Parents of the students)، أصحاب العمل لطلاب التعليم المستمر والكبار (Employers of continuing and adult education students)، الإداريين التعليميين (Educational administrators)، والمسؤولين الحكوميين (Government officials).</p>
     </div>
@@ -288,7 +414,7 @@
     <!-- =================================================================== -->
     <div class="lec-section-banner">سادساً | جودة الخدمة في التعليم القائم على الويب (Quality-of-Service (QoS) in WBE)</div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">🏆 طب إزاي نحكم إن نظام التعليم الأونلاين ده "جودته عالية"؟</strong> في الأنظمة المتمركزة حول المتعلم (learner-centered WBE systems)، بنقيس جودة الخدمة (QoS) من خلال 3 محاور رئيسية:</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">🏆 طب إزاي نحكم إن نظام التعليم الأونلاين ده "جودته عالية"؟</strong> في الأنظمة المتمركزة حول المتعلم (learner-centered WBE systems)، بنقيس جودة الخدمة (QoS) من خلال 3 محاور رئيسية:</p>
 
     <h4 class="lec-term-heading">◆ 1. جودة المحتوى التعليمي [Quality of Educational Content]</h4>
     <p class="lec-bullet">• <strong>التقييم والتحديث المستمر:</strong> الطلاب بيقبلوا أكتر على المحتوى الجيد وبيفهموه أحسن من المحتوى الضعيف. وعشان نضمن قبول واسع للمحتوى من مختلف الطلاب، لازم تقييم مستمر للمحتوى (constantly evaluate the material) وإلزام المعلمين والمؤلفين إنهم يحدثوا المحتوى باستمرار بناءً على نتائج التقييم دي (constantly update the material according to evaluation results).</p>
@@ -302,14 +428,14 @@
     <p class="lec-bullet">• <strong>التحديث السريع (Rapid integration):</strong> النظام عالي الجودة لازم يدعم الدمج السريع للاكتشافات ونتائج الأبحاث الجديدة في المناهج. وعشان ده يحصل، المعلمين لازم يتابعوا أحدث التطورات في المجالات سريعة التغير ويتعاونوا بشكل مكثف مع المؤلفين ومطوري النظام لتحديث المقررات في الوقت المناسب (update the courseware in a timely way).</p>
 
     <h4 class="lec-term-heading">◆ 2. جودة أسلوب التدريس والتربية [Quality of Pedagogy]</h4>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 يعني إيه Pedagogy؟</strong> يعني "فن وطريقة التدريس". مش كفاية تحط منهج حلو، لازم طريقة تدريسه تكون ذكية!</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 يعني إيه Pedagogy؟</strong> يعني "فن وطريقة التدريس". مش كفاية تحط منهج حلو، لازم طريقة تدريسه تكون ذكية!</p>
     <p class="lec-bullet">• <strong>التكيف مع احتياجات المتعلم (Adaptation):</strong> التدريس الجيد معناه التكيف مع احتياجات الطلاب الفردية والجماعية (individual and group needs)، وأهدافهم التعليمية (learning goals)، وأساليب التعلم المفضلة ليهم (preferred learning styles) لزيادة كفاءة التعلم.</p>
     <p class="lec-bullet">• <strong>القياس والتغذية الراجعة التكيفية (Adaptive feedback):</strong> النظام لازم يكون عنده وسائل يقيس بيها التعلم ويدي تغذية راجعة تكيفية (adaptive feedback) من حيث سرعة وعمق المادة المقدمة (pace and depth of the presented material) — يعني لو طالب مستواه سريع يزودله العمق، ولو محتاج وقت يبسطله ويمشي معاه بالراحة.</p>
     <p class="lec-bullet">• <strong>إزاي النظام بيراقب تفاعل الطالب؟</strong> النظام بيلاحظ تفاعل المتعلم أثناء: الاختبارات (tests)، حل المشكلات (problem-solving)، جلسات الأسئلة والأجوبة (question/answer sessions)، وطلبات الشرح أو إنتاجه (explanation requests/generation).</p>
     <p class="lec-bullet">• <strong>معايير ومقاييس التقييم (Benchmarks and measurements):</strong> النظام لازم يدعم استخدام مقاييس مختلفة لتقييم فعالية التدريس والتعلم من حيث: نقل المعرفة (knowledge transfer)، معدلات الاحتفاظ بالمعلومات/الطلاب (retention rates)، إحصائيات التقييم (assessment statistics)، ومعدلات التخرج (graduation rates).</p>
 
     <h4 class="lec-term-heading">◆ 3. جودة الإطار التكنولوجي [Quality of Technological Framework]</h4>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💻 ده الجانب التقني والفني للسيستم (شامل دعم النموذج التعليمي والشبكات):</strong></p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💻 ده الجانب التقني والفني للسيستم (شامل دعم النموذج التعليمي والشبكات):</strong></p>
     <p class="lec-bullet">• <strong>الانطباع الأول والأداء:</strong> التكنولوجيا الجذابة بتكون دافع لقبول النظام في البداية، والعكس صحيح: التكنولوجيا الضعيفة والأداء البطيء بيحبطوا الطلاب ويطفشوهم (frustrate the learners and drive them away). ومعظم مقاييس جودة الإطار التكنولوجي بتكون مرتبطة بـ <span class="kw">الشبكة (Network)</span>.</p>
     <p class="lec-bullet">• <strong>قنوات تواصل مباشرة للدعم:</strong> ضروري جداً لنجاح النظام وجود خطوط اتصال مباشرة لتلقي ملاحظات الطلاب والإبلاغ عن الأعطال (learners' feedback and error reporting)، مع تقديم ردود سريعة وفي الوقت المناسب.</p>
     <p class="lec-bullet">• <strong>الصيانة المركزية والمزامنة:</strong> وجود صيانة مركزية ومزامنة شاملة على مستوى النظام كله للمحتوى والبرمجيات (centralized maintenance and system-wide synchronization of content and software).</p>
@@ -326,7 +452,7 @@
     </div>
     <p class="lec-subpoint"><strong>يعني:</strong> هي أهم المصادر الإلكترونية التي لا غنى عنها للطلاب والمعلمين، وبتساعد المعلمين يشركوا الطلاب في العملية التعليمية ويعززوا تعلمهم.</p>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">🎯 بص كدا على الـ 9 أدوات دول..</strong> في الامتحان بيجيبلك وصف الأداة أو وظيفتها ويسألك دي أداة إيه، فركز على <span class="kw">الكلمة المميزة</span> لكل أداة:</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">🎯 بص كدا على الـ 9 أدوات دول..</strong> في الامتحان بيجيبلك وصف الأداة أو وظيفتها ويسألك دي أداة إيه، فركز على <span class="kw">الكلمة المميزة</span> لكل أداة:</p>
 
     <div class="lec-table-wrap">
       <table class="lec-table">
@@ -389,7 +515,7 @@
     <div class="lec-section-banner">ثامناً | مميزات استخدام أدوات الويب في التعليم (Advantages of Using Web Tools)</div>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🚀 خلي بالك من الفرق:</strong> في <strong>رابعاً</strong> اتكلمنا عن مميزات أنشطة التعلم (Web-based learning activities)، أما هنا بنتكلم عن مميزات استخدام أدوات الويب نفسها (Web tools) في بناء شخصية ومهارات الطالب:
+      <strong style="color:var(--trick-accent)">🚀 خلي بالك من الفرق:</strong> في <strong>رابعاً</strong> اتكلمنا عن مميزات أنشطة التعلم (Web-based learning activities)، أما هنا بنتكلم عن مميزات استخدام أدوات الويب نفسها (Web tools) في بناء شخصية ومهارات الطالب:
     </div>
 
     <p class="lec-bullet">• <strong dir="ltr">1. Engage students and promote learning</strong> ← بتشد انتباه الطلاب وتخليهم مندمجين ومشاركين بدل الملل، وده بيعزز عملية التعلم.</p>
@@ -399,14 +525,29 @@
     <p class="lec-bullet">• <strong dir="ltr">5. Develop critical thinking skills</strong> ← بتنمي مهارات التفكير النقدي اللازمة للمنافسة في الاقتصاد العالمي النهارده (<span class="kw">necessary for competing in today's global economy</span>).</p>
 
   </div>
-
   <script>
+    function syncParentTheme() {
+      try {
+        if (window.parent && window.parent !== window && window.parent.document) {
+          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+          if (parentTheme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+          }
+        }
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
     if (window.self === window.top) {
       document.body.classList.add('standalone');
     } else {
       let lastSentHeight = 0;
       const wrapper = document.querySelector('.lecture-wrapper');
       function notifyHeight() {
+        syncParentTheme();
         const h = wrapper
           ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
           : document.body.offsetHeight;
@@ -418,6 +559,14 @@
       window.addEventListener('load', notifyHeight);
       if (typeof ResizeObserver !== 'undefined' && wrapper) {
         new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+          });
+        } catch (e) {}
       }
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);

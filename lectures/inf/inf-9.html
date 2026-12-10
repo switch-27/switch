@@ -3,126 +3,251 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الدليل الشامل لفهم التعلم الهجين (المُدمج) — Blended Learning</title>
+  <title>الدليل الشامل لفهم التعلم الهجين (المُدمج) — Blended Learning - Switch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
-      color: #1e293b;
-      background: #ffffff;
-      line-height: 1.75;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
       font-size: 1.02rem;
       padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
     }
+
     /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
     body.standalone {
-      max-width: 960px;
-      margin: 24px auto;
-      padding: 24px;
-      background: #f8fafc;
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
     }
+
     body.standalone .lecture-wrapper {
-      background: #ffffff;
-      padding: 28px;
-      border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
     }
+
     .lecture-wrapper {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
+
     /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
     .lec-section-banner {
-      background: #0F3D5E;
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
       color: #ffffff;
       padding: 13px 18px;
-      border-radius: 12px;
-      font-size: 1.15rem;
-      font-weight: 700;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
       margin-top: 22px;
       margin-bottom: 6px;
-      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
+
     .lec-section-banner:first-child { margin-top: 4px; }
+
     .lec-term-heading {
-      font-size: 1.15rem;
-      color: #0F3D5E;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
       margin-top: 16px;
       margin-bottom: 4px;
-      padding-bottom: 4px;
-      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
     }
+
     .lec-def-box {
-      background: #F0F7FA;
-      border-left: 4px solid #16697A;
-      border-radius: 10px;
-      padding: 13px 16px;
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
       margin: 4px 0 8px;
       font-family: 'Segoe UI', Tahoma, sans-serif;
       font-size: 0.98rem;
-      line-height: 1.65;
+      line-height: 1.68;
       text-align: left;
+      color: var(--text-main);
     }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
     .lec-exam-trick {
-      background: #FEF9E7;
-      border: 1.5px solid #F59E0B;
-      border-right: 5px solid #B45309;
-      border-radius: 10px;
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
       padding: 14px 16px;
       margin: 10px 0;
+      color: var(--text-main);
     }
-    .lec-subpoint { padding-right: 6px; }
-    .lec-bullet { padding-right: 18px; }
-    .lec-table-caption { font-weight: 700; color: #0F3D5E; margin-top: 14px; }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
     .lec-table-wrap {
       width: 100%;
       overflow-x: auto;
       margin: 8px 0 14px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
+
     .lec-table {
       width: 100%;
       border-collapse: collapse;
       min-width: 540px;
       font-size: 0.95rem;
     }
+
     .lec-table th {
-      background: #0F3D5E;
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
       color: #ffffff;
       padding: 12px 14px;
       text-align: right;
       font-weight: 700;
     }
+
     .lec-table td {
       padding: 11px 14px;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--border);
       vertical-align: top;
-      background: #ffffff;
+      background: var(--bg-card);
+      color: var(--text-main);
     }
-    .lec-table tr.lec-tr-alt td { background: #F8FAFC; }
-    .kw { color: #C0392B; font-weight: 700; }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {
+        padding: 20px 16px;
+      }
+      .lec-section-banner {
+        font-size: 1.02rem;
+        padding: 12px 14px;
+      }
+      .lec-term-heading {
+        font-size: 1.02rem;
+      }
+    }
+  
+    .kw {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
   <div class="lecture-wrapper">
 
-    <!-- ترويسة الدليل -->
+<!-- ترويسة الدليل -->
     <div class="lec-section-banner" style="text-align:center; font-size:1.28rem;">
       الدليل الشامل لفهم التعلم الهجين (المُدمج)<br>
       <span style="font-size:0.95rem; font-weight:600; opacity:0.92;" dir="ltr">Blended Learning — Complete Concept &amp; Exam Deduction Guide</span>
     </div>
-    <p class="lec-subpoint" style="text-align:center; color:#475569; font-weight:600;">
+    <p class="lec-subpoint" style="text-align:center; color:var(--text-muted); font-weight:600;">
       فهم عميق لكل نقطة في المحاضرة يخليك تستنتج إجابة أي سؤال من غير ما تحتاج تبصم حرف
     </p>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🔑 مفتاح القراءة السريعة في الملف ده:</strong> أي كلمة جوه التعريفات متلونة باللون الأحمر الغامق (<span class="kw">Highlighted Keyword</span>) هي دي الكلمة المفتاحية اللي أول ما تشوفها في سؤال اختياري (MCQ) أو صح وغلط (True/False) هتعرف الإجابة فوراً من غير تفكير كتير!
+      <strong style="color:var(--trick-accent)">🔑 مفتاح القراءة السريعة في الملف ده:</strong> أي كلمة جوه التعريفات متلونة باللون الأحمر الغامق (<span class="kw">Highlighted Keyword</span>) هي دي الكلمة المفتاحية اللي أول ما تشوفها في سؤال اختياري (MCQ) أو صح وغلط (True/False) هتعرف الإجابة فوراً من غير تفكير كتير!
     </div>
 
     <!-- =================================================================== -->
@@ -137,10 +262,10 @@
       2. It is the <span class="kw">combination</span> of <span class="kw">face-to-face instruction</span> with <span class="kw">computer-mediated instruction</span>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> كلمة Blended معناها "مخلوط" أو "هجين"، يعني لا هو تعليم تقليدي 100% جوه القاعة بس، ولا هو تعليم أونلاين 100% من البيت بس! ده خلطة ذكية بتجمع بين ميزتين: إنك تقابل الدكتور وزمايلك وجهاً لوجه في الكلية (Face-to-face instruction)، وفي نفس الوقت تتعلم وتذاكر وتتفاعل عن طريق الكمبيوتر والإنترنت (Computer-mediated instruction / Educational technology). المعادلة الذهبية اللي تلخصه: <strong>Traditional Classroom + Educational Technology = Blended Learning</strong>.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه؟</strong> كلمة Blended معناها "مخلوط" أو "هجين"، يعني لا هو تعليم تقليدي 100% جوه القاعة بس، ولا هو تعليم أونلاين 100% من البيت بس! ده خلطة ذكية بتجمع بين ميزتين: إنك تقابل الدكتور وزمايلك وجهاً لوجه في الكلية (Face-to-face instruction)، وفي نفس الوقت تتعلم وتذاكر وتتفاعل عن طريق الكمبيوتر والإنترنت (Computer-mediated instruction / Educational technology). المعادلة الذهبية اللي تلخصه: <strong>Traditional Classroom + Educational Technology = Blended Learning</strong>.</p>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 خلي بالك في الامتحان!</strong> لو جالك سؤال صح وغلط بيقول إن Blended learning relies ONLY on online instruction أو replaces face-to-face instruction completely ← الإجابة طبعاً غلط (<strong>False</strong>)! لأن الكلمة المفتاحية هي <span class="kw">Combination</span> (الدمج والجمع بين الاتنين مع بعض).
+      <strong style="color:var(--trick-accent)">🎯 خلي بالك في الامتحان!</strong> لو جالك سؤال صح وغلط بيقول إن Blended learning relies ONLY on online instruction أو replaces face-to-face instruction completely ← الإجابة طبعاً غلط (<strong>False</strong>)! لأن الكلمة المفتاحية هي <span class="kw">Combination</span> (الدمج والجمع بين الاتنين مع بعض).
     </div>
 
     <!-- =================================================================== -->
@@ -154,13 +279,13 @@
     <div class="lec-def-box" dir="ltr">
       The <span class="kw">online part</span> is <span class="kw">concept training</span> and meant for <span class="kw">individual use</span> (e.g., <span class="kw">self-paced e-learning</span>), and the <span class="kw">face-to-face part</span> is <span class="kw">collaborative learning</span> (e.g., scenario simulation, work groups, small seminars).
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> هنا أنت بتاخد المفاهيم النظرية (Concept training) في البيت أونلاين لوحدك (Individual use) بالسرعة اللي تناسبك (Self-paced e-learning)، ولما تروح الكلية وتقابل زمايلك وجهاً لوجه (Face-to-face) بتشتغلوا في مجموعات وتعاون (Collaborative learning) عشان تطبقوا اللي فهمتوه زي محاكاة المواقف (Scenario simulation) ومجموعات العمل (Work groups) والندوات الصغيرة (Small seminars).</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه؟</strong> هنا أنت بتاخد المفاهيم النظرية (Concept training) في البيت أونلاين لوحدك (Individual use) بالسرعة اللي تناسبك (Self-paced e-learning)، ولما تروح الكلية وتقابل زمايلك وجهاً لوجه (Face-to-face) بتشتغلوا في مجموعات وتعاون (Collaborative learning) عشان تطبقوا اللي فهمتوه زي محاكاة المواقف (Scenario simulation) ومجموعات العمل (Work groups) والندوات الصغيرة (Small seminars).</p>
 
     <h4 class="lec-term-heading">◆ النوع الثاني: التعلم الهجين القائم على التعاون (Collaboration-oriented Blended Learning)</h4>
     <div class="lec-def-box" dir="ltr">
       The <span class="kw">online part</span> is <span class="kw">computer-supported collaborative learning</span> (e.g., <span class="kw">virtual communities</span>), and the <span class="kw">face-to-face part</span> is <span class="kw">individual-oriented</span> (e.g., conventional classroom instruction, PowerPoint presentation, mentoring).
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> اعكس الآية بالظبط! هنا الشغل الجماعي والتعاوني بيحصل أونلاين من خلال مجتمعات افتراضية وجروبات نقاش على النت (Computer-supported collaborative learning / Virtual communities)، أما لما تروح المحاضرة (Face-to-face) بيكون التركيز فردي (Individual-oriented) زي شرح المحاضرة التقليدي وعرض الباوربوينت والتوجيه الفردي من الدكتور للطالب (Conventional classroom instruction, PowerPoint presentation, mentoring).</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه؟</strong> اعكس الآية بالظبط! هنا الشغل الجماعي والتعاوني بيحصل أونلاين من خلال مجتمعات افتراضية وجروبات نقاش على النت (Computer-supported collaborative learning / Virtual communities)، أما لما تروح المحاضرة (Face-to-face) بيكون التركيز فردي (Individual-oriented) زي شرح المحاضرة التقليدي وعرض الباوربوينت والتوجيه الفردي من الدكتور للطالب (Conventional classroom instruction, PowerPoint presentation, mentoring).</p>
 
     <p class="lec-table-caption">👀 بص كده على المقارنة العكسية دي عشان عمرك ما تتلخبط بينهم (النوعين عكس بعض بالمراية):</p>
     <div class="lec-table-wrap">
@@ -194,21 +319,21 @@
     <div class="lec-def-box" dir="ltr">
       <span class="kw">Based in the classroom</span>, although a significant amount of classroom time has been replaced by online activities. <span class="kw">Seat time is required</span> for this model, while <span class="kw">online activities are used to supplement</span> the in-person classes; readings, quizzes or other assessments are done online at home. Allows students and faculty to share more <span class="kw">high-value instructional time</span> because class time is used for <span class="kw">higher-order learning activities</span> such as discussions and group projects.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> هنا القاعة هي الأساس ("السواق" أو الـ Driver) والحضور الفعلي في الكلية إجباري (Seat time is required). أمال فين الأونلاين؟ الأونلاين هنا عامل مساعد بيكمّل الحصة (Supplement)؛ يعني القرايات والـ Quizzes والواجبات بتتعمل أونلاين في البيت، فبالتالي وقت المحاضرة في الكلية مبيضعش في التلقين، لأ، بيتوفر للأنشطة العميقة عالية القيمة (Higher-order learning activities) زي المناقشات والمشاريع الجماعية (Discussions and group projects).</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه؟</strong> هنا القاعة هي الأساس ("السواق" أو الـ Driver) والحضور الفعلي في الكلية إجباري (Seat time is required). أمال فين الأونلاين؟ الأونلاين هنا عامل مساعد بيكمّل الحصة (Supplement)؛ يعني القرايات والـ Quizzes والواجبات بتتعمل أونلاين في البيت، فبالتالي وقت المحاضرة في الكلية مبيضعش في التلقين، لأ، بيتوفر للأنشطة العميقة عالية القيمة (Higher-order learning activities) زي المناقشات والمشاريع الجماعية (Discussions and group projects).</p>
 
     <h4 class="lec-term-heading">◆ 2. نموذج الفصل الأونلاين المُدمج / القيادة الأونلاين (Blended Online Class / Online Driver Model)</h4>
     <div class="lec-def-box" dir="ltr">
       The course is <span class="kw">primarily conducted online</span>, where students complete lectures, readings, and assignments remotely via a digital platform, while <span class="kw">in-person / face-to-face meetings are optional or limited</span> (used mainly for check-ins, lab work, tutoring, or final exams).
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">👀 بص كده على الفرق بين Model 1 و Model 2:</strong> الاثنين عكس بعض تماماً! في <strong>Face-to-Face Driver</strong> الأساس هو الحضور في القاعة والأونلاين مجرد عامل مساعد. أما في <strong>Online Driver</strong> الأساس هو الأونلاين من البيت، واللقاءات الحضورية في الكلية بتكون اختيارية أو محدودة جداً للمتابعة أو المعامل أو الامتحان النهائي فقط.
+      <strong style="color:var(--trick-accent)">👀 بص كده على الفرق بين Model 1 و Model 2:</strong> الاثنين عكس بعض تماماً! في <strong>Face-to-Face Driver</strong> الأساس هو الحضور في القاعة والأونلاين مجرد عامل مساعد. أما في <strong>Online Driver</strong> الأساس هو الأونلاين من البيت، واللقاءات الحضورية في الكلية بتكون اختيارية أو محدودة جداً للمتابعة أو المعامل أو الامتحان النهائي فقط.
     </div>
 
     <h4 class="lec-term-heading">◆ 3. نموذج الفصل المقلوب (The Flipped Classroom)</h4>
     <div class="lec-def-box" dir="ltr">
       A model that <span class="kw">reverses traditional teaching</span>: students access instructional content <span class="kw">online outside of class</span> (watching pre-recorded lectures and reading materials at home), while <span class="kw">class time is dedicated to active learning</span>, problem-solving, discussions, and applying concepts with the teacher’s guidance.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> زمان في التعليم التقليدي: كنت بتروح الكلية تسمع الشرح، وتروح البيت تحل الواجب لوحدك (وتعطل ومحدش يساعدك). الفصل المقلوب (Flipped Classroom) شقلب الآية: بتسمع فيديو الشرح وتفهم الدرس في البيت أونلاين الأول، ولما تروح الكلية تقعد مع الدكتور وزمايلك تحل مسائل وتطبق وتناقش (Active learning &amp; problem-solving) وإيد الدكتور في إيدك!</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه؟</strong> زمان في التعليم التقليدي: كنت بتروح الكلية تسمع الشرح، وتروح البيت تحل الواجب لوحدك (وتعطل ومحدش يساعدك). الفصل المقلوب (Flipped Classroom) شقلب الآية: بتسمع فيديو الشرح وتفهم الدرس في البيت أونلاين الأول، ولما تروح الكلية تقعد مع الدكتور وزمايلك تحل مسائل وتطبق وتناقش (Active learning &amp; problem-solving) وإيد الدكتور في إيدك!</p>
 
     <h4 class="lec-term-heading">◆ 4. نموذج التناوب / التدوير (The Rotation Model)</h4>
     <div class="lec-def-box" dir="ltr">
@@ -217,7 +342,7 @@
       • <span class="kw">Lab Rotation:</span> Works well on a college campus; requires students in a course to rotate among <span class="kw">locations on campus</span> (at least one of which is an <span class="kw">online learning lab</span>).<br>
       • <span class="kw">Individual Rotation:</span> A student rotates through learning modalities on a <span class="kw">customized schedule</span>.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> كلمة Rotation يعني الطلاب بيلفّوا ويتنقلوا بين محطات أو طرق تعلم مختلفة، لازم واحدة منهم تكون أونلاين. وركز في الفرق بين الـ 3 أنواع الفرعية عشان بتيجي في الاختياري:</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه؟</strong> كلمة Rotation يعني الطلاب بيلفّوا ويتنقلوا بين محطات أو طرق تعلم مختلفة، لازم واحدة منهم تكون أونلاين. وركز في الفرق بين الـ 3 أنواع الفرعية عشان بتيجي في الاختياري:</p>
     <p class="lec-bullet">• <strong>1. Station Rotation:</strong> الطلاب بيلفوا على محطات جوه نفس الفصل الواحد (مثلاً: محطة شرح مع الدكتور، محطة شغل جماعي، محطة كمبيوتر) بأمر وتوجيه الدكتور (at instructor’s discretion).</p>
     <p class="lec-bullet">• <strong>2. Lab Rotation:</strong> الطلاب بيتنقلوا بين أماكن مختلفة جوه الحرم الجامعي (locations on campus)، واحد من الأماكن دي لازم يكون معمل كمبيوتر للتعلم الأونلاين (online learning lab).</p>
     <p class="lec-bullet">• <strong>3. Individual Rotation:</strong> كل طالب له جدول متفصّل على مقاسه لوحده (customized schedule) حسب مستواه واحتياجاته، ومش شرط يلف على كل المحطات زي باقي الدفعة!</p>
@@ -227,14 +352,14 @@
       While many blended learning models are at the course level, self-blending is a <span class="kw">programme-level model</span> familiar to college students. Learners are enrolled in a school but <span class="kw">take online courses in addition to their traditional face-to-face courses</span>. They are <span class="kw">not directed by a faculty member</span> and <span class="kw">choose which courses</span> to take online and which in person.
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تريكة الامتحان هنا!</strong> كل النماذج اللي فاتت كانت بتتكلم عن الدمج جوه المادة الواحدة (Course-level). النموذج الوحيد اللي شغال على مستوى البرنامج الدراسي كله (<span class="kw">Programme-level model</span>) هو <strong>The Self-Blend Model</strong>! هنا الطالب مقيد في الجامعة عادي، وبيختار بمزاجه (من غير توجيه عضو هيئة تدريس) مواد معينة ياخدها أونلاين بجانب مواده الحضورية في الكلية.
+      <strong style="color:var(--trick-accent)">🎯 تريكة الامتحان هنا!</strong> كل النماذج اللي فاتت كانت بتتكلم عن الدمج جوه المادة الواحدة (Course-level). النموذج الوحيد اللي شغال على مستوى البرنامج الدراسي كله (<span class="kw">Programme-level model</span>) هو <strong>The Self-Blend Model</strong>! هنا الطالب مقيد في الجامعة عادي، وبيختار بمزاجه (من غير توجيه عضو هيئة تدريس) مواد معينة ياخدها أونلاين بجانب مواده الحضورية في الكلية.
     </div>
 
     <h4 class="lec-term-heading">◆ 6. نموذج المساقات المفتوحة المُدمجة (The Blended MOOC)</h4>
     <div class="lec-def-box" dir="ltr">
       A form of <span class="kw">flipped classroom</span> using in-person class meetings to supplement a <span class="kw">Massive Open Online Course (MOOC)</span>. Students access MOOC materials — perhaps from <span class="kw">another institution or instructor</span> if openly accessible — outside of class and then come to a class meeting for discussions or in-class activities.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> كلمة MOOC اختصار لـ <strong>Massive Open Online Course</strong> (يعني كورس أونلاين ضخم ومفتوح للجميع على منصات زي Coursera أو edX). في النموذج ده — اللي بيعتبر صورة من صور الـ Flipped Classroom — الطالب بيذاكر محتوى كورس MOOC بره القاعة (حتى لو الكورس ده من جامعة تانية أو دكتور تاني طالما متاح مجاناً)، وبعدين ييجي اللقاء الحضوري في كليته عشان يناقش ويطبق مع دكتوره وزمايله!</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه؟</strong> كلمة MOOC اختصار لـ <strong>Massive Open Online Course</strong> (يعني كورس أونلاين ضخم ومفتوح للجميع على منصات زي Coursera أو edX). في النموذج ده — اللي بيعتبر صورة من صور الـ Flipped Classroom — الطالب بيذاكر محتوى كورس MOOC بره القاعة (حتى لو الكورس ده من جامعة تانية أو دكتور تاني طالما متاح مجاناً)، وبعدين ييجي اللقاء الحضوري في كليته عشان يناقش ويطبق مع دكتوره وزمايله!</p>
 
     <p class="lec-table-caption">📊 جدول تلخيص النماذج الستة (Models Summary):</p>
     <div class="lec-table-wrap">
@@ -288,32 +413,32 @@
     <div class="lec-def-box" dir="ltr">
       Students get ample time to interact with other students pursuing the same course. They can interact with them <span class="kw">inside college campus</span> and also in <span class="kw">virtual space</span>.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> الطالب مش معزول! عنده مساحة وقت كبيرة يتواصل فيها مع زمايله اللي بيدرسوا نفس المادة، سواء جوه حرم الكلية وجهاً لوجه (Inside college campus) أو أونلاين في المنتديات والجروبات الافتراضية (Virtual space).</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه؟</strong> الطالب مش معزول! عنده مساحة وقت كبيرة يتواصل فيها مع زمايله اللي بيدرسوا نفس المادة، سواء جوه حرم الكلية وجهاً لوجه (Inside college campus) أو أونلاين في المنتديات والجروبات الافتراضية (Virtual space).</p>
 
     <h4 class="lec-term-heading">◆ 2. المعلمون متمكنون من كلا النمطين: التقليدي والتكنولوجي (Teachers are well versed with both the modes)</h4>
     <div class="lec-def-box" dir="ltr">
       Teachers are very <span class="kw">dynamic, techno-savvy</span>, and fully trained to work efficiently in <span class="kw">both formats</span>: traditional classroom format and ICT-supported format. They are well equipped in using traditional methods and modern technologies.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> الدكتور أو المعلم هنا شاطر في الاتنين: بيعرف يشرح في القاعة بالطرق التقليدية بامتياز، وفي نفس الوقت Techno-savvy (فاهم تكنولوجيا كويس ومدرَّب) على استخدام أدوات تكنولوجيا المعلومات والاتصالات (ICT-supported format).</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه؟</strong> الدكتور أو المعلم هنا شاطر في الاتنين: بيعرف يشرح في القاعة بالطرق التقليدية بامتياز، وفي نفس الوقت Techno-savvy (فاهم تكنولوجيا كويس ومدرَّب) على استخدام أدوات تكنولوجيا المعلومات والاتصالات (ICT-supported format).</p>
 
     <h4 class="lec-term-heading">◆ 3. حصول الطلاب على خبرة كاملة في استخدام التكنولوجيا الحديثة (Students get full experience in using new technology)</h4>
     <div class="lec-def-box" dir="ltr">
       Students get <span class="kw">hands-on, full experience</span> in using modern ICT tools, digital platforms, and educational technologies as an integral part of their learning process.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> التكنولوجيا هنا مش رفاهية، دي جزء من مذاكرة الطالب اليومية (منصات تعليمية، اختبارات إلكترونية، أبحاث رقمية)، فبيطلع من الكلية متمكّن عملياً من الأدوات الرقمية الحديثة.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه؟</strong> التكنولوجيا هنا مش رفاهية، دي جزء من مذاكرة الطالب اليومية (منصات تعليمية، اختبارات إلكترونية، أبحاث رقمية)، فبيطلع من الكلية متمكّن عملياً من الأدوات الرقمية الحديثة.</p>
 
     <h4 class="lec-term-heading">◆ 4. تدريب الطلاب على مهارات حياتية مختلفة (Students get training in different life skills)</h4>
     <div class="lec-def-box" dir="ltr">
       Blended learning trains students in essential <span class="kw">21st-century life skills</span> such as communication, collaboration, time management, self-discipline, critical thinking, and problem-solving.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> غير المنهج العلمي، النظام ده بيعوّد الطالب يعتمد على نفسه، ينظّم وقته، يتواصل بفعالية، ويشتغل في فريق—ودي المهارات الحياتية المطلوبة في سوق العمل.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه؟</strong> غير المنهج العلمي، النظام ده بيعوّد الطالب يعتمد على نفسه، ينظّم وقته، يتواصل بفعالية، ويشتغل في فريق—ودي المهارات الحياتية المطلوبة في سوق العمل.</p>
 
     <h4 class="lec-term-heading">◆ 5. تعدد وتنوع أدوار المعلم (Diverse role of teacher)</h4>
     <div class="lec-def-box" dir="ltr">
       The teacher plays <span class="kw">diverse roles</span> beyond the traditional lecturer: <span class="kw">motivator, resource person, organizer, developer</span> (when developing content to be provided through ICT), and <span class="kw">guide on the side</span>. Thus the teacher gets freedom from monotonous traditional roles and achieves <span class="kw">professional growth</span>.
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">👀 بص كده على الـ 5 أدوار الجديدة للمعلم (مهمة جداً في أسئلة MCQ):</strong><br>
+      <strong style="color:var(--trick-accent)">👀 بص كده على الـ 5 أدوار الجديدة للمعلم (مهمة جداً في أسئلة MCQ):</strong><br>
       1. <strong>Motivator:</strong> محفّز ومشجع للطلاب.<br>
       2. <strong>Resource person:</strong> مرجع ومصدر للمعلومات والمصادر.<br>
       3. <strong>Organizer:</strong> منظّم للأنشطة والمجموعات.<br>
@@ -325,7 +450,7 @@
     <div class="lec-def-box" dir="ltr">
       Blended learning includes <span class="kw">constructivism</span>. Students <span class="kw">construct their own knowledge</span> rather than just consuming it or depending on others to design teaching-learning strategies for them.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> فاكر النظرية البنائية (Constructivism)؟ معناها إن الطالب مش "حصّالة" الدكتور بيحط فيها المعلومات وهو يستهلكها وخلاص، لأ! الطالب بيبحث ويجرّب ويسأل ويبني فهمه ومعرفته بنفسه.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه؟</strong> فاكر النظرية البنائية (Constructivism)؟ معناها إن الطالب مش "حصّالة" الدكتور بيحط فيها المعلومات وهو يستهلكها وخلاص، لأ! الطالب بيبحث ويجرّب ويسأل ويبني فهمه ومعرفته بنفسه.</p>
 
     <!-- =================================================================== -->
     <!-- 5. متطلبات وشروط نجاح التعلم الهجين -->
@@ -346,38 +471,38 @@
     <div class="lec-def-box" dir="ltr">
       Teachers must possess a <span class="kw">scientific attitude</span> — meaning they are <span class="kw">objective, logical, analytical</span>, open to experimentation, and able to solve technical or pedagogical problems rationally without bias or panic.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> المعلم لازم يكون عنده تفكير علمي منطقي وموضوعي، يجرب الأدوات الجديدة ويقيّم نتائجها بعقلانية، ولو حصلت مشكلة تقنية يتعامل معاها بهدوء ومنطق.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه؟</strong> المعلم لازم يكون عنده تفكير علمي منطقي وموضوعي، يجرب الأدوات الجديدة ويقيّم نتائجها بعقلانية، ولو حصلت مشكلة تقنية يتعامل معاها بهدوء ومنطق.</p>
 
     <h4 class="lec-term-heading">◆ 3. معلمون ذوو أفق واسع وتوجه إيجابي نحو التغيير (Teachers with wider outlook and positive approach towards change)</h4>
     <div class="lec-def-box" dir="ltr">
       Teachers need a <span class="kw">wider outlook</span> (broad vision) and a <span class="kw">positive approach towards change</span> and innovation, accepting educational evolution rather than clinging rigidly to old methods.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> مهما درّبت المعلم على التكنولوجيا، لو هو رافض التغيير ومتعصب للطريقة القديمة ومش شايف الصورة الكبيرة، التجربة هتفشل! فلازم يكون منفتح ومتقبّل للتطوير.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه؟</strong> مهما درّبت المعلم على التكنولوجيا، لو هو رافض التغيير ومتعصب للطريقة القديمة ومش شايف الصورة الكبيرة، التجربة هتفشل! فلازم يكون منفتح ومتقبّل للتطوير.</p>
 
     <h4 class="lec-term-heading">◆ 4. تجهيزات وبنية تحتية متكاملة (Complete facilities)</h4>
     <div class="lec-def-box" dir="ltr">
       It is a <span class="kw">compulsory factor</span> of blended learning. Infrastructure must include good classrooms, <span class="kw">well-furnished computer laboratories</span> with a sufficient number of computers to cater to all students of one class, <span class="kw">strong internet connection</span>, provision for video chatting, and a <span class="kw">Wi-Fi campus</span> if possible.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 خلي بالك!</strong> ده عامل إجباري (Compulsory factor): مينفعش تطبق تعلم هجين من غير معامل كمبيوتر مجهزة تكفي كل طلاب الدفعة الواحدة، وإنترنت قوي، وواي فاي في الكلية، وإمكانية مكالمات الفيديو.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 خلي بالك!</strong> ده عامل إجباري (Compulsory factor): مينفعش تطبق تعلم هجين من غير معامل كمبيوتر مجهزة تكفي كل طلاب الدفعة الواحدة، وإنترنت قوي، وواي فاي في الكلية، وإمكانية مكالمات الفيديو.</p>
 
     <h4 class="lec-term-heading">◆ 5. وصول الطلاب للإنترنت على أجهزتهم الخاصة في المنزل (Students have access to internet at their private computers)</h4>
     <div class="lec-def-box" dir="ltr">
       In addition to an ICT-friendly campus, students should have <span class="kw">basic hardware support</span> to learn online and offline <span class="kw">at their residence</span> as well. This requires a positive attitude and <span class="kw">good investment schemes from the government</span>.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> مش كفاية إن الجامعة يكون فيها نت وأجهزة! لازم الطالب كمان يكون عنده جهاز وإنترنت في بيته (at their residence) عشان يقدر يذاكر أونلاين وأوفلاين، وده محتاج دعم وخطط استثمار من الحكومة لتوفير الأجهزة والإنترنت للطلاب.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه؟</strong> مش كفاية إن الجامعة يكون فيها نت وأجهزة! لازم الطالب كمان يكون عنده جهاز وإنترنت في بيته (at their residence) عشان يقدر يذاكر أونلاين وأوفلاين، وده محتاج دعم وخطط استثمار من الحكومة لتوفير الأجهزة والإنترنت للطلاب.</p>
 
     <h4 class="lec-term-heading">◆ 6. المرونة في النظام التعليمي (Flexibility in the system)</h4>
     <div class="lec-def-box" dir="ltr">
       The system should be <span class="kw">flexible</span> — having a <span class="kw">flexible timetable</span> and a <span class="kw">flexible examination system</span> is crucial for implementing blended learning.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> مينفعش نطبق نظام حديث بقوانين جامدة! لازم الجداول الدراسية (Timetable) ونظام الامتحانات (Examination system) يكونوا مرنين عشان يستوعبوا الأجزاء الحضورية والأجزاء الأونلاين.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه؟</strong> مينفعش نطبق نظام حديث بقوانين جامدة! لازم الجداول الدراسية (Timetable) ونظام الامتحانات (Examination system) يكونوا مرنين عشان يستوعبوا الأجزاء الحضورية والأجزاء الأونلاين.</p>
 
     <h4 class="lec-term-heading">◆ 7. التقييم التكويني والتقييم الداخلي المستمر (Formative evaluation and continuous internal assessment)</h4>
     <div class="lec-def-box" dir="ltr">
       Higher educational bodies should completely implement <span class="kw">Continuous Internal Assessment (CIA)</span> and other tools of <span class="kw">formative evaluation</span>, as <span class="kw">summative evaluation is NOT supported</span> in blended learning. Provision should also be made for <span class="kw">online examination</span> to make the system more flexible.
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 تريكة الامتحان هنا (مهمة جداً في الصح والغلط):</strong> ركز في الفرق بين المصطلحين دول:<br>
+      <strong style="color:var(--trick-accent)">🎯 تريكة الامتحان هنا (مهمة جداً في الصح والغلط):</strong> ركز في الفرق بين المصطلحين دول:<br>
       • <strong>Formative evaluation &amp; Continuous Internal Assessment (CIA):</strong> ده التقييم المستمر خطوة بخطوة طول الترم (كويزات، مشاريع، أنشطة أونلاين) ← وده الأساس <strong>المدعوم</strong> في التعلم الهجين.<br>
       • <strong>Summative evaluation:</strong> ده التقييم الختامي (امتحان واحد في آخر السنة يحدد مصير الطالب كله) ← المحاضرة بتنص صراحةً إن <span class="kw">Summative evaluation is NOT supported in blended learning</span>! وكمان لازم نوفر امتحانات أونلاين (Online examination) لزيادة المرونة.
     </div>
@@ -387,43 +512,43 @@
     <!-- =================================================================== -->
     <div class="lec-section-banner">6. النظام التكيّفي المعقد للتعلم الهجين — The Complex Adaptive Blended Learning System (CABLS)</div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> ليه سمّوه Complex Adaptive System (نظام تكيّفي معقد)؟ تخيّل التعلم الهجين كأنه "كائن حي" أو "منظومة متكاملة" بتتكون من <strong>6 عناصر</strong> بيتفاعلوا مع بعض باستمرار. كلمة <strong>Adaptive</strong> معناها إن كل عنصر بيتغيّر وبيتكيّف مع العناصر التانية! لو التكنولوجيا اتطورت، المعلم والطالب والمحتوى بيتكيّفوا معاها. والعناصر الستة هما:</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه؟</strong> ليه سمّوه Complex Adaptive System (نظام تكيّفي معقد)؟ تخيّل التعلم الهجين كأنه "كائن حي" أو "منظومة متكاملة" بتتكون من <strong>6 عناصر</strong> بيتفاعلوا مع بعض باستمرار. كلمة <strong>Adaptive</strong> معناها إن كل عنصر بيتغيّر وبيتكيّف مع العناصر التانية! لو التكنولوجيا اتطورت، المعلم والطالب والمحتوى بيتكيّفوا معاها. والعناصر الستة هما:</p>
 
     <h4 class="lec-term-heading">◆ 1. المتعلمون / الطلاب (Learners)</h4>
     <div class="lec-def-box" dir="ltr">
       The role of learners changes, or adapts, as learners engage for the first time or in new ways with the elements in the system. Most important is the change from <span class="kw">passive to active learner</span>. This is key to the support and training of <span class="kw">lifelong learners</span>, a characteristic identified as important in <span class="kw">21st-century society</span>.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">الخلاصة:</strong> أهم تحول بيحصل للطالب هو إنه بيتحول من متعلم سلبي بيسمع وبس (Passive learner) إلى متعلم نشط ومشارك (Active learner)، وده اللي بيأهله يكون متعلم مدى الحياة (Lifelong learner)—وهي أهم صفة مطلوبة في مجتمع القرن الـ 21.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">الخلاصة:</strong> أهم تحول بيحصل للطالب هو إنه بيتحول من متعلم سلبي بيسمع وبس (Passive learner) إلى متعلم نشط ومشارك (Active learner)، وده اللي بيأهله يكون متعلم مدى الحياة (Lifelong learner)—وهي أهم صفة مطلوبة في مجتمع القرن الـ 21.</p>
 
     <h4 class="lec-term-heading">◆ 2. المعلمون (Teachers)</h4>
     <div class="lec-def-box" dir="ltr">
       The role of teachers is also new in blended environments and will <span class="kw">co-evolve with students</span> as both engage with and adapt to each other and the other four elements in the system. These teachers will be identified by new labels, such as <span class="kw">facilitators, mentors, advisors, and moderator</span>.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">خلي بالك من المصطلحات دي!</strong> المعلم بيتطور بالتوازي مع الطالب (Co-evolve with students)، وبتظهر له ألقاب جديدة غير "الملقّن"، وهي: ميسّر (<strong>Facilitator</strong>)، مرشد/موجّه (<strong>Mentor</strong>)، مستشار (<strong>Advisor</strong>)، ومدير للنقاش (<strong>Moderator</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">خلي بالك من المصطلحات دي!</strong> المعلم بيتطور بالتوازي مع الطالب (Co-evolve with students)، وبتظهر له ألقاب جديدة غير "الملقّن"، وهي: ميسّر (<strong>Facilitator</strong>)، مرشد/موجّه (<strong>Mentor</strong>)، مستشار (<strong>Advisor</strong>)، ومدير للنقاش (<strong>Moderator</strong>).</p>
 
     <h4 class="lec-term-heading">◆ 3. المحتوى التعليمي (Content)</h4>
     <div class="lec-def-box" dir="ltr">
       Content refers to the subject matter and learning materials which become <span class="kw">dynamic, interactive, and multi-modal</span> (combining traditional texts with digital videos, simulations, and online resources) to support both face-to-face and online engagement.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">الخلاصة:</strong> المحتوى مبقاش مجرد كتاب ورقي جامد؛ بقى محتوى ديناميكي وتفاعلي متعدد الوسائط (نصوص، فيديوهات، محاكاة، اختبارات تفاعلية) بيتكيف مع طريقة العرض في القاعة والأونلاين.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">الخلاصة:</strong> المحتوى مبقاش مجرد كتاب ورقي جامد؛ بقى محتوى ديناميكي وتفاعلي متعدد الوسائط (نصوص، فيديوهات، محاكاة، اختبارات تفاعلية) بيتكيف مع طريقة العرض في القاعة والأونلاين.</p>
 
     <h4 class="lec-term-heading">◆ 4. التكنولوجيا (Technology)</h4>
     <div class="lec-def-box" dir="ltr">
       Technology includes the <span class="kw">hardware, software, internet connectivity, and Learning Management Systems (LMS)</span> that <span class="kw">mediate learning</span> and continuously evolve, requiring ongoing adaptation from learners, teachers, and institutions.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">الخلاصة:</strong> التكنولوجيا هي الوسيط (Mediate learning) اللي بيربط الطالب بالمحتوى والمعلم (أجهزة، إنترنت، منصات إدارة التعلم LMS)، ولأنها بتتطور بسرعة الصاروخ، باقي عناصر النظام لازم تتكيف معاها باستمرار.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">الخلاصة:</strong> التكنولوجيا هي الوسيط (Mediate learning) اللي بيربط الطالب بالمحتوى والمعلم (أجهزة، إنترنت، منصات إدارة التعلم LMS)، ولأنها بتتطور بسرعة الصاروخ، باقي عناصر النظام لازم تتكيف معاها باستمرار.</p>
 
     <h4 class="lec-term-heading">◆ 5. دعم المتعلم (Learner Support)</h4>
     <div class="lec-def-box" dir="ltr">
       Learner support encompasses the <span class="kw">academic, technical, and administrative assistance</span> (such as <span class="kw">IT helpdesks, tutoring, orientation, and study guidance</span>) provided to help students navigate online tools and succeed in a blended environment.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">💡 طب ده معناه إيه؟</strong> الطالب وهو بيستخدم منصات أونلاين لأول مرة ممكن يواجه مشاكل تقنية أو يحتاج إرشاد أكاديمي. عنصر Learner Support هو شبكة الأمان (دعم فني IT helpdesk، دروس تقوية Tutoring، وإرشاد أكاديمي) اللي بتضمن إن الطالب ميتوهش.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">💡 طب ده معناه إيه؟</strong> الطالب وهو بيستخدم منصات أونلاين لأول مرة ممكن يواجه مشاكل تقنية أو يحتاج إرشاد أكاديمي. عنصر Learner Support هو شبكة الأمان (دعم فني IT helpdesk، دروس تقوية Tutoring، وإرشاد أكاديمي) اللي بتضمن إن الطالب ميتوهش.</p>
 
     <h4 class="lec-term-heading">◆ 6. المؤسسة التعليمية (Institution)</h4>
     <div class="lec-def-box" dir="ltr">
       The institution represents the <span class="kw">organizational leadership, policies, funding, infrastructure, and scheduling</span> (universities/schools) that must adapt its rules and resources to sustain effective blended learning.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">الخلاصة:</strong> المؤسسة (الجامعة أو المدرسة) هي المظلة اللي بتوفر التمويل، المعامل، الواي فاي، تدريب الدكاترة، واللوائح المرنة عشان الـ 5 عناصر التانيين يشتغلوا بنجاح.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">الخلاصة:</strong> المؤسسة (الجامعة أو المدرسة) هي المظلة اللي بتوفر التمويل، المعامل، الواي فاي، تدريب الدكاترة، واللوائح المرنة عشان الـ 5 عناصر التانيين يشتغلوا بنجاح.</p>
 
     <p class="lec-table-caption">📊 ملخص عناصر نظام CABLS الستة:</p>
     <div class="lec-table-wrap">
@@ -503,7 +628,7 @@
     <!-- الخلاصة الذهبية -->
     <!-- =================================================================== -->
     <div class="lec-exam-trick" style="margin-top:16px;">
-      <strong style="color:#B45309; font-size:1.08rem;">🏆 الخلاصة الذهبية اللي هتحل بيها أي سؤال في الامتحان:</strong><br>
+      <strong style="color:var(--trick-accent); font-size:1.08rem;">🏆 الخلاصة الذهبية اللي هتحل بيها أي سؤال في الامتحان:</strong><br>
       • شفت كلمة <span class="kw">Combination</span> بين <span class="kw">Face-to-face</span> و <span class="kw">Computer-mediated / Educational technology</span> ← ده تعريف <strong>Blended Learning</strong>.<br>
       • الأونلاين <strong>Individual (concept training)</strong> + الحضور <strong>Collaborative</strong> ← ده <strong>Concept-based</strong>. والعكس ← <strong>Collaboration-oriented</strong>.<br>
       • الحضور إجباري (<span class="kw">Seat time required</span>) والأونلاين عامل مساعد ← <strong>Face-to-Face Driver</strong>. الكورس أونلاين والحضور اختياري ← <strong>Online Driver</strong>.<br>
@@ -515,12 +640,28 @@
 
   </div>
   <script>
+    function syncParentTheme() {
+      try {
+        if (window.parent && window.parent !== window && window.parent.document) {
+          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+          if (parentTheme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+          }
+        }
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
     if (window.self === window.top) {
       document.body.classList.add('standalone');
     } else {
       let lastSentHeight = 0;
       const wrapper = document.querySelector('.lecture-wrapper');
       function notifyHeight() {
+        syncParentTheme();
         const h = wrapper
           ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
           : document.body.offsetHeight;
@@ -532,6 +673,14 @@
       window.addEventListener('load', notifyHeight);
       if (typeof ResizeObserver !== 'undefined' && wrapper) {
         new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+          });
+        } catch (e) {}
       }
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);

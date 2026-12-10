@@ -3,186 +3,307 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Issues and Trends in Instructional Technology | القضايا والاتجاهات الحديثة في تكنولوجيا التعليم التمريضي</title>
+  <title>Issues and Trends in Instructional Technology | القضايا والاتجاهات الحديثة في تكنولوجيا التعليم التمريضي - Switch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
-      color: #1e293b;
-      background: #ffffff;
-      line-height: 1.75;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
       font-size: 1.02rem;
       padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
     }
+
     /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
     body.standalone {
-      max-width: 960px;
-      margin: 24px auto;
-      padding: 24px;
-      background: #f8fafc;
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
     }
+
     body.standalone .lecture-wrapper {
-      background: #ffffff;
-      padding: 28px;
-      border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
     }
+
     .lecture-wrapper {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
+
     /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
     .lec-section-banner {
-      background: #0F3D5E;
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
       color: #ffffff;
       padding: 13px 18px;
-      border-radius: 12px;
-      font-size: 1.15rem;
-      font-weight: 700;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
       margin-top: 22px;
       margin-bottom: 6px;
-      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
+
     .lec-section-banner:first-child { margin-top: 4px; }
+
     .lec-term-heading {
-      font-size: 1.15rem;
-      color: #0F3D5E;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
       margin-top: 16px;
       margin-bottom: 4px;
-      padding-bottom: 4px;
-      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
     }
+
     .lec-def-box {
-      background: #F0F7FA;
-      border-left: 4px solid #16697A;
-      border-radius: 10px;
-      padding: 13px 16px;
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
       margin: 4px 0 8px;
       font-family: 'Segoe UI', Tahoma, sans-serif;
       font-size: 0.98rem;
-      line-height: 1.65;
+      line-height: 1.68;
       text-align: left;
+      color: var(--text-main);
     }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
     .lec-exam-trick {
-      background: #FEF9E7;
-      border: 1.5px solid #F59E0B;
-      border-right: 5px solid #B45309;
-      border-radius: 10px;
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
       padding: 14px 16px;
       margin: 10px 0;
+      color: var(--text-main);
     }
-    .lec-subpoint { padding-right: 6px; }
-    .lec-bullet { padding-right: 18px; }
-    .lec-table-caption { font-weight: 700; color: #0F3D5E; margin-top: 14px; }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
     .lec-table-wrap {
       width: 100%;
       overflow-x: auto;
       margin: 8px 0 14px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
+
     .lec-table {
       width: 100%;
       border-collapse: collapse;
       min-width: 540px;
       font-size: 0.95rem;
     }
+
     .lec-table th {
-      background: #0F3D5E;
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
       color: #ffffff;
       padding: 12px 14px;
       text-align: right;
       font-weight: 700;
     }
+
     .lec-table td {
       padding: 11px 14px;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--border);
       vertical-align: top;
-      background: #ffffff;
+      background: var(--bg-card);
+      color: var(--text-main);
     }
-    .lec-table tr.lec-tr-alt td { background: #F8FAFC; }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {
+        padding: 20px 16px;
+      }
+      .lec-section-banner {
+        font-size: 1.02rem;
+        padding: 12px 14px;
+      }
+      .lec-term-heading {
+        font-size: 1.02rem;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="lecture-wrapper">
 
-    <div class="lec-exam-trick">
-      <strong style="color:#0F3D5E">دليل الألوان في الملف: </strong>داخل كل تعريف أو نص إنجليزي من المحاضرة، هتلاقي <strong style="color:#C0392B">الكلمات المفتاحية (Keywords)</strong> متميزة باللون الأحمر القاني العريض؛ دي الكلمات اللي بتربطلك المعنى ببعضه وتخليك تلقط إجابة أي سؤال <strong style="color:#16697A">MCQ</strong> أو <strong style="color:#16697A">True/False</strong> من غير ما تتلخبط.
+<div class="lec-exam-trick">
+      <strong style="color:var(--primary-dark)">دليل الألوان في الملف: </strong>داخل كل تعريف أو نص إنجليزي من المحاضرة، هتلاقي <strong style="color:var(--keyword-color)">الكلمات المفتاحية (Keywords)</strong> متميزة باللون الأحمر القاني العريض؛ دي الكلمات اللي بتربطلك المعنى ببعضه وتخليك تلقط إجابة أي سؤال <strong style="color:var(--accent)">MCQ</strong> أو <strong style="color:var(--accent)">True/False</strong> من غير ما تتلخبط.
     </div>
 
     <div class="lec-section-banner">أولاً | المقدمة — Introduction</div>
 
     <div class="lec-def-box" dir="ltr">
-      Emerging technologies hold great promise for <strong style="color:#C0392B">revolutionizing nursing education and practice</strong>. They offer <strong style="color:#C0392B">innovative ways to teach and improve patient care</strong>, addressing clinical challenges. Effective utilization of these technologies is vital for enhancing nursing education and practice. By <strong style="color:#C0392B">fostering collaboration between healthcare professionals and technologists</strong>, nursing educators can integrate these innovations into standard care practices, advancing the healthcare industry.<br>
-      Incorporating instructional technology into nursing education yields numerous benefits, such as <strong style="color:#C0392B">improved clinical skills and collaboration, greater flexibility, and increased accessibility</strong>.<br>
-      This ensures that nursing students benefit from technology integration <strong style="color:#C0392B">without becoming overly reliant on it</strong>.
+      Emerging technologies hold great promise for <strong style="color:var(--keyword-color)">revolutionizing nursing education and practice</strong>. They offer <strong style="color:var(--keyword-color)">innovative ways to teach and improve patient care</strong>, addressing clinical challenges. Effective utilization of these technologies is vital for enhancing nursing education and practice. By <strong style="color:var(--keyword-color)">fostering collaboration between healthcare professionals and technologists</strong>, nursing educators can integrate these innovations into standard care practices, advancing the healthcare industry.<br>
+      Incorporating instructional technology into nursing education yields numerous benefits, such as <strong style="color:var(--keyword-color)">improved clinical skills and collaboration, greater flexibility, and increased accessibility</strong>.<br>
+      This ensures that nursing students benefit from technology integration <strong style="color:var(--keyword-color)">without becoming overly reliant on it</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">طب ده معناه إيه؟ </strong>المقدمة هنا بترسملك الخريطة الكبيرة للمحاضرة كلها في 3 أفكار رئيسية لازم يفضلوا في دماغك:</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">طب ده معناه إيه؟ </strong>المقدمة هنا بترسملك الخريطة الكبيرة للمحاضرة كلها في 3 أفكار رئيسية لازم يفضلوا في دماغك:</p>
 
-    <p class="lec-bullet"><strong style="color:#0F3D5E">1. التكنولوجيا الناشئة (</strong><strong style="color:#16697A">Emerging Technologies</strong><strong style="color:#0F3D5E">): </strong>مش مجرد أدوات ترفيه، دي بتعمل ثورة حقيقية (<strong style="color:#C0392B">revolutionizing</strong>) في حاجتين مع بعض: تعليم التمريض (<strong style="color:#16697A">nursing education</strong>) وممارسة المهنة نفسها في المستشفيات (<strong style="color:#16697A">nursing practice</strong>)، لأنها بتقدم طرق مبتكرة تحل المشاكل الإكلينيكية وترفع جودة رعاية المريض.</p>
+    <p class="lec-bullet"><strong style="color:var(--primary-dark)">1. التكنولوجيا الناشئة (</strong><strong style="color:var(--accent)">Emerging Technologies</strong><strong style="color:var(--primary-dark)">): </strong>مش مجرد أدوات ترفيه، دي بتعمل ثورة حقيقية (<strong style="color:var(--keyword-color)">revolutionizing</strong>) في حاجتين مع بعض: تعليم التمريض (<strong style="color:var(--accent)">nursing education</strong>) وممارسة المهنة نفسها في المستشفيات (<strong style="color:var(--accent)">nursing practice</strong>)، لأنها بتقدم طرق مبتكرة تحل المشاكل الإكلينيكية وترفع جودة رعاية المريض.</p>
 
-    <p class="lec-bullet"><strong style="color:#0F3D5E">2. التعاون بين التمريض وخبراء التكنولوجيا: </strong>عشان التكنولوجيا دي تتطبق صح وتبقى جزء أساسي من الرعاية القياسية (<strong style="color:#16697A">standard care practices</strong>)، لازم يحصل تعاون مشترك بين الطاقم الطبي (<strong style="color:#16697A">healthcare professionals</strong>) والمهندسين أو خبراء التكنولوجيا (<strong style="color:#16697A">technologists</strong>) — لأن المبرمج فاهم تقنية بس مش فاهم احتياجات المريض، والممرض فاهم المريض بس محتاج اللي يصممله الأداة.</p>
+    <p class="lec-bullet"><strong style="color:var(--primary-dark)">2. التعاون بين التمريض وخبراء التكنولوجيا: </strong>عشان التكنولوجيا دي تتطبق صح وتبقى جزء أساسي من الرعاية القياسية (<strong style="color:var(--accent)">standard care practices</strong>)، لازم يحصل تعاون مشترك بين الطاقم الطبي (<strong style="color:var(--accent)">healthcare professionals</strong>) والمهندسين أو خبراء التكنولوجيا (<strong style="color:var(--accent)">technologists</strong>) — لأن المبرمج فاهم تقنية بس مش فاهم احتياجات المريض، والممرض فاهم المريض بس محتاج اللي يصممله الأداة.</p>
 
-    <p class="lec-bullet"><strong style="color:#0F3D5E">3. ملخص الفوائد الأربعة (احفظهم ككتلة واحدة): </strong>دمج تكنولوجيا التعليم بيدينا 4 مكاسب أساسية: تحسين المهارات الإكلينيكية (<strong style="color:#16697A">improved clinical skills</strong>)، التعاون (<strong style="color:#16697A">collaboration</strong>)، المرونة (<strong style="color:#16697A">greater flexibility</strong>)، وسهولة الوصول للمعلومة (<strong style="color:#16697A">increased accessibility</strong>).</p>
+    <p class="lec-bullet"><strong style="color:var(--primary-dark)">3. ملخص الفوائد الأربعة (احفظهم ككتلة واحدة): </strong>دمج تكنولوجيا التعليم بيدينا 4 مكاسب أساسية: تحسين المهارات الإكلينيكية (<strong style="color:var(--accent)">improved clinical skills</strong>)، التعاون (<strong style="color:var(--accent)">collaboration</strong>)، المرونة (<strong style="color:var(--accent)">greater flexibility</strong>)، وسهولة الوصول للمعلومة (<strong style="color:var(--accent)">increased accessibility</strong>).</p>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">⚠️ خلي بالك هنا! (تريكة امتحانات): </strong>آخر جملة في المقدمة بتقول: <strong style="color:#C0392B">without becoming overly reliant on it</strong> — يعني إحنا بنستخدم التكنولوجيا عشان نستفيد منها، <strong style="color:#0F3D5E">مش عشان نعتمد عليها اعتماد أعمى</strong> ونلغي دور الممرض البشري أو مهاراته اليدوية! لو جالك سؤال بيقول إن الهدف هو الاعتماد الكلي على التكنولوجيا، الإجابة طبعاً غلط.
+      <strong style="color:var(--trick-accent)">⚠️ خلي بالك هنا! (تريكة امتحانات): </strong>آخر جملة في المقدمة بتقول: <strong style="color:var(--keyword-color)">without becoming overly reliant on it</strong> — يعني إحنا بنستخدم التكنولوجيا عشان نستفيد منها، <strong style="color:var(--primary-dark)">مش عشان نعتمد عليها اعتماد أعمى</strong> ونلغي دور الممرض البشري أو مهاراته اليدوية! لو جالك سؤال بيقول إن الهدف هو الاعتماد الكلي على التكنولوجيا، الإجابة طبعاً غلط.
     </div>
 
     <div class="lec-section-banner">ثانياً | الاتجاهات الحالية وأفضل الممارسات في تكنولوجيا التعليم التمريضي — The Current Trends and Best Practices in Instructional Technology for Nursing Education</div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">بص كده على الفكرة العامة: </strong>تعليم التمريض اتطور على مدار السنين بسبب التقدم في تكنولوجيا التعليم (Nursing education has been evolving over the years due to advances in instructional technology). ودلوقتي عندنا 5 اتجاهات وأساليب حديثة هما الأساس في التعليم التمريضي:</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">بص كده على الفكرة العامة: </strong>تعليم التمريض اتطور على مدار السنين بسبب التقدم في تكنولوجيا التعليم (Nursing education has been evolving over the years due to advances in instructional technology). ودلوقتي عندنا 5 اتجاهات وأساليب حديثة هما الأساس في التعليم التمريضي:</p>
 
     <h4 class="lec-term-heading">1. التدريب القائم على المحاكاة (Simulation-based training)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Nursing simulations involve the use of <strong style="color:#C0392B">life-like mannequins, standardized patients, and virtual reality</strong> to provide a <strong style="color:#C0392B">safe and controlled environment</strong> for students to practice nursing skills. Simulation-based training prepares nursing students for <strong style="color:#C0392B">real-world scenarios</strong> while also providing an opportunity to improve <strong style="color:#C0392B">critical thinking skills and team communication</strong>.
+      Nursing simulations involve the use of <strong style="color:var(--keyword-color)">life-like mannequins, standardized patients, and virtual reality</strong> to provide a <strong style="color:var(--keyword-color)">safe and controlled environment</strong> for students to practice nursing skills. Simulation-based training prepares nursing students for <strong style="color:var(--keyword-color)">real-world scenarios</strong> while also providing an opportunity to improve <strong style="color:var(--keyword-color)">critical thinking skills and team communication</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">طب ده معناه إيه؟ </strong>قبل ما طالب التمريض ينزل المستشفى ويتعامل مع مريض حقيقي ممكن يغلط معاه ويضره، بنعمله بروفة طبق الأصل من الواقع! البروفة دي بتتم بـ 3 أدوات ذكرهم النص: <strong style="color:#0F3D5E">مانيكانات شبه الإنسان الحقيقي (</strong><strong style="color:#C0392B">life-like mannequins</strong>) بتتنفس وليها نبض، أو <strong style="color:#0F3D5E">مرضى معياريين (</strong><strong style="color:#C0392B">standardized patients</strong> — ودول ممثلين متدربين يمثلوا أعراض مرض معين بدقة)، أو <strong style="color:#0F3D5E">الواقع الافتراضي (</strong><strong style="color:#C0392B">virtual reality</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">طب ده معناه إيه؟ </strong>قبل ما طالب التمريض ينزل المستشفى ويتعامل مع مريض حقيقي ممكن يغلط معاه ويضره، بنعمله بروفة طبق الأصل من الواقع! البروفة دي بتتم بـ 3 أدوات ذكرهم النص: <strong style="color:var(--primary-dark)">مانيكانات شبه الإنسان الحقيقي (</strong><strong style="color:var(--keyword-color)">life-like mannequins</strong>) بتتنفس وليها نبض، أو <strong style="color:var(--primary-dark)">مرضى معياريين (</strong><strong style="color:var(--keyword-color)">standardized patients</strong> — ودول ممثلين متدربين يمثلوا أعراض مرض معين بدقة)، أو <strong style="color:var(--primary-dark)">الواقع الافتراضي (</strong><strong style="color:var(--keyword-color)">virtual reality</strong>).</p>
 
-    <p class="lec-bullet"><strong style="color:#B45309">خلي بالك من الفايدة الثلاثية هنا: </strong>البيئة الآمنة المتحكم فيها (<strong style="color:#16697A">safe and controlled environment</strong>) دي بتجهز الطالب لسيناريوهات العالم الحقيقي (<strong style="color:#16697A">real-world scenarios</strong>)، وبتنمي عنده التفكير النقدي (<strong style="color:#16697A">critical thinking skills</strong>)، والتواصل مع الفريق الطبي (<strong style="color:#16697A">team communication</strong>).</p>
+    <p class="lec-bullet"><strong style="color:var(--trick-accent)">خلي بالك من الفايدة الثلاثية هنا: </strong>البيئة الآمنة المتحكم فيها (<strong style="color:var(--accent)">safe and controlled environment</strong>) دي بتجهز الطالب لسيناريوهات العالم الحقيقي (<strong style="color:var(--accent)">real-world scenarios</strong>)، وبتنمي عنده التفكير النقدي (<strong style="color:var(--accent)">critical thinking skills</strong>)، والتواصل مع الفريق الطبي (<strong style="color:var(--accent)">team communication</strong>).</p>
 
     <h4 class="lec-term-heading">2. التلعيب — دمج عناصر الألعاب في التعليم (Gamification)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Gamification in nursing education involves the use of <strong style="color:#C0392B">game design elements</strong>, such as <strong style="color:#C0392B">points, badges (symbols), and leaderboards</strong>, to <strong style="color:#C0392B">motivate and engage</strong> nursing students.<br>
-      Gamification can be used to teach nursing concepts, such as <strong style="color:#C0392B">medication dosages, patient assessments, and care planning</strong>.
+      Gamification in nursing education involves the use of <strong style="color:var(--keyword-color)">game design elements</strong>, such as <strong style="color:var(--keyword-color)">points, badges (symbols), and leaderboards</strong>, to <strong style="color:var(--keyword-color)">motivate and engage</strong> nursing students.<br>
+      Gamification can be used to teach nursing concepts, such as <strong style="color:var(--keyword-color)">medication dosages, patient assessments, and care planning</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">طب ده معناه إيه؟ </strong>إحنا مش بنخلي الطلبة يلعبوا ببجي! إحنا بناخد &quot;روح اللعبة&quot; وعناصرها — زي النقط (<strong style="color:#C0392B">points</strong>)، والشارات أو الأوسمة (<strong style="color:#C0392B">badges / symbols</strong>)، ولوحة المتصدرين (<strong style="color:#C0392B">leaderboards</strong>) — ونحطهم جوه المذاكرة عشان نحفز الطالب ونخليه مندمج (<strong style="color:#16697A">motivate and engage</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">طب ده معناه إيه؟ </strong>إحنا مش بنخلي الطلبة يلعبوا ببجي! إحنا بناخد &quot;روح اللعبة&quot; وعناصرها — زي النقط (<strong style="color:var(--keyword-color)">points</strong>)، والشارات أو الأوسمة (<strong style="color:var(--keyword-color)">badges / symbols</strong>)، ولوحة المتصدرين (<strong style="color:var(--keyword-color)">leaderboards</strong>) — ونحطهم جوه المذاكرة عشان نحفز الطالب ونخليه مندمج (<strong style="color:var(--accent)">motivate and engage</strong>).</p>
 
-    <p class="lec-bullet"><strong style="color:#0F3D5E">بص كده على الأمثلة اللي المحاضرة حددتها بالاسم: </strong>بنستخدم الـ <strong style="color:#16697A">Gamification</strong> في تعليم حساب جرعات الأدوية (<strong style="color:#C0392B">medication dosages</strong>)، وتقييم حالة المريض (<strong style="color:#C0392B">patient assessments</strong>)، ووضع خطة الرعاية التمريضية (<strong style="color:#C0392B">care planning</strong>). لو شوفت أي مثال من التلاتة دول في سؤال، افتكر الـ <strong style="color:#16697A">Gamification</strong> على طول!</p>
+    <p class="lec-bullet"><strong style="color:var(--primary-dark)">بص كده على الأمثلة اللي المحاضرة حددتها بالاسم: </strong>بنستخدم الـ <strong style="color:var(--accent)">Gamification</strong> في تعليم حساب جرعات الأدوية (<strong style="color:var(--keyword-color)">medication dosages</strong>)، وتقييم حالة المريض (<strong style="color:var(--keyword-color)">patient assessments</strong>)، ووضع خطة الرعاية التمريضية (<strong style="color:var(--keyword-color)">care planning</strong>). لو شوفت أي مثال من التلاتة دول في سؤال، افتكر الـ <strong style="color:var(--accent)">Gamification</strong> على طول!</p>
 
     <h4 class="lec-term-heading">3. التعلم عن بُعد (Remote Learning)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      The <strong style="color:#C0392B">COVID-19 pandemic</strong> has transformed the way nursing education is delivered. Remote learning allows nursing students to access <strong style="color:#C0392B">online courses, videos, webinars, and other digital resources, such as e-books and online libraries, from anywhere</strong>.
+      The <strong style="color:var(--keyword-color)">COVID-19 pandemic</strong> has transformed the way nursing education is delivered. Remote learning allows nursing students to access <strong style="color:var(--keyword-color)">online courses, videos, webinars, and other digital resources, such as e-books and online libraries, from anywhere</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">طب ده معناه إيه؟ </strong>نقطة التحول الكبيرة في الموضوع ده كانت جائحة كورونا (<strong style="color:#C0392B">COVID-19 pandemic</strong>)، اللي غيرت شكل تقديم التعليم التمريضي. التعلم عن بعد معناه إن الطالب يقدر يوصل للكورسات الأونلاين، الفيديوهات، الندوات التفاعلية على النت (<strong style="color:#16697A">webinars</strong>)، والكتب الإلكترونية (<strong style="color:#16697A">e-books</strong>) والمكتبات الرقمية (<strong style="color:#16697A">online libraries</strong>) من أي مكان في العالم (<strong style="color:#C0392B">from anywhere</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">طب ده معناه إيه؟ </strong>نقطة التحول الكبيرة في الموضوع ده كانت جائحة كورونا (<strong style="color:var(--keyword-color)">COVID-19 pandemic</strong>)، اللي غيرت شكل تقديم التعليم التمريضي. التعلم عن بعد معناه إن الطالب يقدر يوصل للكورسات الأونلاين، الفيديوهات، الندوات التفاعلية على النت (<strong style="color:var(--accent)">webinars</strong>)، والكتب الإلكترونية (<strong style="color:var(--accent)">e-books</strong>) والمكتبات الرقمية (<strong style="color:var(--accent)">online libraries</strong>) من أي مكان في العالم (<strong style="color:var(--keyword-color)">from anywhere</strong>).</p>
 
     <h4 class="lec-term-heading">4. التعلم التكيفي — المُفصَّل على مقاس كل طالب (Adaptive learning)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Adaptive learning involves the use of technology to <strong style="color:#C0392B">tailor (adapt) instruction to individual learners&#x27; needs and preferences</strong>. Learning platforms with an adaptive learning feature <strong style="color:#C0392B">identify students&#x27; strengths and weaknesses</strong> and provide <strong style="color:#C0392B">personalized feedback</strong>, allowing students to <strong style="color:#C0392B">learn at their own pace</strong>.
+      Adaptive learning involves the use of technology to <strong style="color:var(--keyword-color)">tailor (adapt) instruction to individual learners&#x27; needs and preferences</strong>. Learning platforms with an adaptive learning feature <strong style="color:var(--keyword-color)">identify students&#x27; strengths and weaknesses</strong> and provide <strong style="color:var(--keyword-color)">personalized feedback</strong>, allowing students to <strong style="color:var(--keyword-color)">learn at their own pace</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">طب ده معناه إيه؟ </strong>كلمة <strong style="color:#C0392B">tailor</strong> معناها &quot;يفصّل&quot; زي الترزي! يعني بدل ما المنهج يبقى قالب واحد ثابت لكل الطلبة، المنصة الذكية بتراقب أداء كل طالب لوحده، وتعرف هو شاطر في إيه وضعيف في إيه (<strong style="color:#C0392B">strengths and weaknesses</strong>)، وتديله تقييم وتوجيه مخصص ليه هو بالذات (<strong style="color:#C0392B">personalized feedback</strong>)، وبكده كل طالب يتعلم بالسرعة اللي تناسبه (<strong style="color:#C0392B">at their own pace</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">طب ده معناه إيه؟ </strong>كلمة <strong style="color:var(--keyword-color)">tailor</strong> معناها &quot;يفصّل&quot; زي الترزي! يعني بدل ما المنهج يبقى قالب واحد ثابت لكل الطلبة، المنصة الذكية بتراقب أداء كل طالب لوحده، وتعرف هو شاطر في إيه وضعيف في إيه (<strong style="color:var(--keyword-color)">strengths and weaknesses</strong>)، وتديله تقييم وتوجيه مخصص ليه هو بالذات (<strong style="color:var(--keyword-color)">personalized feedback</strong>)، وبكده كل طالب يتعلم بالسرعة اللي تناسبه (<strong style="color:var(--keyword-color)">at their own pace</strong>).</p>
 
     <h4 class="lec-term-heading">5. الواقع الافتراضي والواقع المعزز (Virtual reality and augmented reality)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      These technologies are increasingly being used in nursing education, providing students with <strong style="color:#C0392B">immersive learning environments</strong>. Virtual reality technology especially provides a <strong style="color:#C0392B">cost-effective way</strong> of simulating experiences such as <strong style="color:#C0392B">emergency situations</strong> that students may not often encounter in training, both in terms of <strong style="color:#C0392B">exposure to emergencies</strong> and the <strong style="color:#C0392B">ability to practice the required skills</strong>.
+      These technologies are increasingly being used in nursing education, providing students with <strong style="color:var(--keyword-color)">immersive learning environments</strong>. Virtual reality technology especially provides a <strong style="color:var(--keyword-color)">cost-effective way</strong> of simulating experiences such as <strong style="color:var(--keyword-color)">emergency situations</strong> that students may not often encounter in training, both in terms of <strong style="color:var(--keyword-color)">exposure to emergencies</strong> and the <strong style="color:var(--keyword-color)">ability to practice the required skills</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">بص كده على الكلمة السحرية هنا: </strong><strong style="color:#C0392B">immersive learning environments</strong> يعني بيئة تعليمية غامرة بتحسسك إنك جوه الحدث فعلاً! وبالأخص <strong style="color:#0F3D5E">الواقع الافتراضي (VR)</strong> بيحل أزمة كبيرة في تدريب التمريض: في حالات طوارئ خطيرة ونادرة (<strong style="color:#C0392B">emergency situations</strong>) الطالب ممكن يخلص تدريبه في المستشفى من غير ما يشوفها بعينه، ولو حصلت مفيش مجال إنه يجرب فيها! فالـ <strong style="color:#16697A">VR</strong> بيوفر طريقة غير مكلفة (<strong style="color:#C0392B">cost-effective way</strong>) تخليه يتعرض لحالات الطوارئ دي ويتدرب على مهاراتها عملياً.</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">بص كده على الكلمة السحرية هنا: </strong><strong style="color:var(--keyword-color)">immersive learning environments</strong> يعني بيئة تعليمية غامرة بتحسسك إنك جوه الحدث فعلاً! وبالأخص <strong style="color:var(--primary-dark)">الواقع الافتراضي (VR)</strong> بيحل أزمة كبيرة في تدريب التمريض: في حالات طوارئ خطيرة ونادرة (<strong style="color:var(--keyword-color)">emergency situations</strong>) الطالب ممكن يخلص تدريبه في المستشفى من غير ما يشوفها بعينه، ولو حصلت مفيش مجال إنه يجرب فيها! فالـ <strong style="color:var(--accent)">VR</strong> بيوفر طريقة غير مكلفة (<strong style="color:var(--keyword-color)">cost-effective way</strong>) تخليه يتعرض لحالات الطوارئ دي ويتدرب على مهاراتها عملياً.</p>
 
     <p class="lec-table-caption">📊 ملخص مقارنة الاتجاهات الخمسة في تكنولوجيا التعليم التمريضي:</p>
 
@@ -223,239 +344,239 @@
 
     <div class="lec-section-banner">ثالثاً | الفوائد والتحديات المحتملة لدمج تكنولوجيا التعليم — The Potential Benefits and Challenges of Incorporating Instructional Technology into Nursing Education</div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">خلي بالك: </strong>أي تقنية جديدة بتدخل المنهج التمريضي ليها وش حلو (<strong style="color:#16697A">Benefits</strong>) ووش فيه عقبات (<strong style="color:#C0392B">Challenges</strong>). لازم نفهم الاتنين عشان نعرف نستخدم التكنولوجيا بفاعلية في المنهج (use instructional technology effectively in the nursing curriculum).</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">خلي بالك: </strong>أي تقنية جديدة بتدخل المنهج التمريضي ليها وش حلو (<strong style="color:var(--accent)">Benefits</strong>) ووش فيه عقبات (<strong style="color:var(--keyword-color)">Challenges</strong>). لازم نفهم الاتنين عشان نعرف نستخدم التكنولوجيا بفاعلية في المنهج (use instructional technology effectively in the nursing curriculum).</p>
 
-    <h4 class="lec-term-heading" style="color:#16697A; border-bottom-color:#16697A;">أولاً: الفوائد (Benefits of Incorporating Instructional Technology in Nursing Education)</h4>
+    <h4 class="lec-term-heading" style="color:var(--accent); border-bottom-color:var(--accent);">أولاً: الفوائد (Benefits of Incorporating Instructional Technology in Nursing Education)</h4>
 
     <h4 class="lec-term-heading">1. تحسين التفكير والتعليل الإكلينيكي (Enhanced Clinical Reasoning)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Instructional technology enables nursing students to practice <strong style="color:#C0392B">clinical reasoning</strong> skills in <strong style="color:#C0392B">simulated environments</strong>, preparing them for real-world scenarios. Through <strong style="color:#C0392B">feedback and guidance</strong> from technology-based tools and resources, nursing students can develop <strong style="color:#C0392B">critical thinking and analytical skills</strong>, <strong style="color:#C0392B">improve their efficiency</strong>, and ultimately <strong style="color:#C0392B">enhance their patient care delivery</strong>.
+      Instructional technology enables nursing students to practice <strong style="color:var(--keyword-color)">clinical reasoning</strong> skills in <strong style="color:var(--keyword-color)">simulated environments</strong>, preparing them for real-world scenarios. Through <strong style="color:var(--keyword-color)">feedback and guidance</strong> from technology-based tools and resources, nursing students can develop <strong style="color:var(--keyword-color)">critical thinking and analytical skills</strong>, <strong style="color:var(--keyword-color)">improve their efficiency</strong>, and ultimately <strong style="color:var(--keyword-color)">enhance their patient care delivery</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">طب ده معناه إيه؟ </strong>الـ <strong style="color:#0F3D5E">Clinical Reasoning</strong> هو إن دماغك كممرض تربط الأعراض ببعض وتستنتج المشكلة وتاخد القرار الصح. التكنولوجيا بتخليك تتمرن على المهارة العقلية دي في بيئة محاكاة (<strong style="color:#C0392B">simulated environments</strong>)، ومع التوجيه والتصحيح الفوري (<strong style="color:#C0392B">feedback and guidance</strong>) بتطور تفكيرك التحليلي والنقدي، فتزيد كفاءتك وتقدم رعاية أفضل للمريض.</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">طب ده معناه إيه؟ </strong>الـ <strong style="color:var(--primary-dark)">Clinical Reasoning</strong> هو إن دماغك كممرض تربط الأعراض ببعض وتستنتج المشكلة وتاخد القرار الصح. التكنولوجيا بتخليك تتمرن على المهارة العقلية دي في بيئة محاكاة (<strong style="color:var(--keyword-color)">simulated environments</strong>)، ومع التوجيه والتصحيح الفوري (<strong style="color:var(--keyword-color)">feedback and guidance</strong>) بتطور تفكيرك التحليلي والنقدي، فتزيد كفاءتك وتقدم رعاية أفضل للمريض.</p>
 
     <h4 class="lec-term-heading">2. تطوير مهارات العمل الجماعي والتعاون (Improved Collaborative Skills)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Technology-based education is an excellent tool for nursing students to develop collaborative skills, <strong style="color:#C0392B">sharing data, information, and knowledge</strong> with <strong style="color:#C0392B">other healthcare professionals and interdisciplinary teams</strong>. This approach builds a <strong style="color:#C0392B">culture of collaboration</strong> and may positively impact <strong style="color:#C0392B">patient care outcomes</strong>.
+      Technology-based education is an excellent tool for nursing students to develop collaborative skills, <strong style="color:var(--keyword-color)">sharing data, information, and knowledge</strong> with <strong style="color:var(--keyword-color)">other healthcare professionals and interdisciplinary teams</strong>. This approach builds a <strong style="color:var(--keyword-color)">culture of collaboration</strong> and may positively impact <strong style="color:var(--keyword-color)">patient care outcomes</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">طب ده معناه إيه؟ </strong>الممرض في المستشفى مش شغال في جزيرة منعزلة؛ ده بيتعامل مع دكاترة وصيادلة وأخصائيين علاج طبيعي (<strong style="color:#C0392B">interdisciplinary teams</strong> — فرق متعددة التخصصات). التعليم التكنولوجي بيعود الطالب من بدري إزاي يشارك البيانات والمعلومات والمعرفة (<strong style="color:#C0392B">sharing data, information, and knowledge</strong>) مع باقي الفريق، وده بيبني ثقافة تعاون تنعكس بالإيجاب على نتائج شفاء المريض (<strong style="color:#16697A">patient care outcomes</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">طب ده معناه إيه؟ </strong>الممرض في المستشفى مش شغال في جزيرة منعزلة؛ ده بيتعامل مع دكاترة وصيادلة وأخصائيين علاج طبيعي (<strong style="color:var(--keyword-color)">interdisciplinary teams</strong> — فرق متعددة التخصصات). التعليم التكنولوجي بيعود الطالب من بدري إزاي يشارك البيانات والمعلومات والمعرفة (<strong style="color:var(--keyword-color)">sharing data, information, and knowledge</strong>) مع باقي الفريق، وده بيبني ثقافة تعاون تنعكس بالإيجاب على نتائج شفاء المريض (<strong style="color:var(--accent)">patient care outcomes</strong>).</p>
 
     <h4 class="lec-term-heading">3. زيادة المرونة في الوقت والمكان (Increased Flexibility)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Instructional technology provides students with flexibility in terms of <strong style="color:#C0392B">course delivery and timing</strong>. Nursing students can <strong style="color:#C0392B">learn at their own pace and schedule</strong>, participate in <strong style="color:#C0392B">online discussions and webinars</strong>, and <strong style="color:#C0392B">access learning materials from anywhere</strong>, making the learning process more accessible and <strong style="color:#C0392B">accommodating to students with different lifestyles</strong>.
+      Instructional technology provides students with flexibility in terms of <strong style="color:var(--keyword-color)">course delivery and timing</strong>. Nursing students can <strong style="color:var(--keyword-color)">learn at their own pace and schedule</strong>, participate in <strong style="color:var(--keyword-color)">online discussions and webinars</strong>, and <strong style="color:var(--keyword-color)">access learning materials from anywhere</strong>, making the learning process more accessible and <strong style="color:var(--keyword-color)">accommodating to students with different lifestyles</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#B45309">بص كده على الفرق بين النقطة دي والنقطة اللي جاية عشان متلخبطش بينهم أبداً: </strong>المرونة (<strong style="color:#0F3D5E">Increased Flexibility</strong>) معناها إنك تتعلم حسب جدولك وظروف حياتك (<strong style="color:#C0392B">different lifestyles</strong>) — تذاكر الصبح أو بالليل، من البيت أو المواصلات، وتحضر نقاشات وندوات أونلاين حسب وقتك.</p>
+    <p class="lec-subpoint"><strong style="color:var(--trick-accent)">بص كده على الفرق بين النقطة دي والنقطة اللي جاية عشان متلخبطش بينهم أبداً: </strong>المرونة (<strong style="color:var(--primary-dark)">Increased Flexibility</strong>) معناها إنك تتعلم حسب جدولك وظروف حياتك (<strong style="color:var(--keyword-color)">different lifestyles</strong>) — تذاكر الصبح أو بالليل، من البيت أو المواصلات، وتحضر نقاشات وندوات أونلاين حسب وقتك.</p>
 
     <h4 class="lec-term-heading">4. تسهيل الوصول لذوي الاحتياجات الخاصة (Enhanced Accessibility)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Technology-based education can be especially impactful for <strong style="color:#C0392B">students with disabilities and special needs</strong>. It can provide the necessary accommodations, such as <strong style="color:#C0392B">closed captions, enlarged font options, and assistive technologies</strong> that facilitate learning and engagement.
+      Technology-based education can be especially impactful for <strong style="color:var(--keyword-color)">students with disabilities and special needs</strong>. It can provide the necessary accommodations, such as <strong style="color:var(--keyword-color)">closed captions, enlarged font options, and assistive technologies</strong> that facilitate learning and engagement.
     </div>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 مفتاح الاستنتاج في الامتحان (فرق جوهري!): </strong>لو السؤال جاب سيرة <strong style="color:#16697A">الوقت والمكان وظروف الحياة (schedule / pace / lifestyles)</strong> ⬅️ يبقى الإجابة <strong style="color:#0F3D5E">Increased Flexibility</strong>.<br>
-      أما لو السؤال جاب سيرة <strong style="color:#C0392B">الطلبة ذوي الإعاقة والاحتياجات الخاصة (disabilities and special needs)</strong> وتوفير ترجمة نصية على الفيديو (<strong style="color:#C0392B">closed captions</strong>) أو تكبير الخط (<strong style="color:#C0392B">enlarged font options</strong>) أو تقنيات مساعدة (<strong style="color:#C0392B">assistive technologies</strong>) ⬅️ يبقى الإجابة <strong style="color:#0F3D5E">Enhanced Accessibility</strong><strong> بدون تفكير!</strong>
+      <strong style="color:var(--trick-accent)">🎯 مفتاح الاستنتاج في الامتحان (فرق جوهري!): </strong>لو السؤال جاب سيرة <strong style="color:var(--accent)">الوقت والمكان وظروف الحياة (schedule / pace / lifestyles)</strong> ⬅️ يبقى الإجابة <strong style="color:var(--primary-dark)">Increased Flexibility</strong>.<br>
+      أما لو السؤال جاب سيرة <strong style="color:var(--keyword-color)">الطلبة ذوي الإعاقة والاحتياجات الخاصة (disabilities and special needs)</strong> وتوفير ترجمة نصية على الفيديو (<strong style="color:var(--keyword-color)">closed captions</strong>) أو تكبير الخط (<strong style="color:var(--keyword-color)">enlarged font options</strong>) أو تقنيات مساعدة (<strong style="color:var(--keyword-color)">assistive technologies</strong>) ⬅️ يبقى الإجابة <strong style="color:var(--primary-dark)">Enhanced Accessibility</strong><strong> بدون تفكير!</strong>
     </div>
 
-    <h4 class="lec-term-heading" style="color:#C0392B; border-bottom-color:#C0392B;">ثانياً: التحديات والعقبات (Challenges of Incorporating Instructional Technology in Nursing Education)</h4>
+    <h4 class="lec-term-heading" style="color:var(--keyword-color); border-bottom-color:var(--keyword-color);">ثانياً: التحديات والعقبات (Challenges of Incorporating Instructional Technology in Nursing Education)</h4>
 
     <h4 class="lec-term-heading">1. التكلفة المادية العالية (Costs)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Cost is often a <strong style="color:#C0392B">barrier</strong> for many nursing faculties and institutions in adopting instructional technology. The expenses associated with <strong style="color:#C0392B">purchasing and maintaining technological infrastructure, equipment, and software licenses</strong> can be <strong style="color:#C0392B">prohibitively costly</strong>.
+      Cost is often a <strong style="color:var(--keyword-color)">barrier</strong> for many nursing faculties and institutions in adopting instructional technology. The expenses associated with <strong style="color:var(--keyword-color)">purchasing and maintaining technological infrastructure, equipment, and software licenses</strong> can be <strong style="color:var(--keyword-color)">prohibitively costly</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">طب ده معناه إيه؟ </strong>التكلفة هنا مش بس ثمن شراء الأجهزة في الأول؛ دي بتشمل 3 حاجات: شراء وصيانة البنية التحتية التكنولوجية (<strong style="color:#C0392B">purchasing and maintaining technological infrastructure</strong>)، والمعدات (<strong style="color:#C0392B">equipment</strong>)، وتراخيص البرامج (<strong style="color:#C0392B">software licenses</strong>) اللي بتتجدد بفلوس، وده بيمثل عائق مادي ضخم (<strong style="color:#C0392B">prohibitively costly</strong>) قدام كليات التمريض.</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">طب ده معناه إيه؟ </strong>التكلفة هنا مش بس ثمن شراء الأجهزة في الأول؛ دي بتشمل 3 حاجات: شراء وصيانة البنية التحتية التكنولوجية (<strong style="color:var(--keyword-color)">purchasing and maintaining technological infrastructure</strong>)، والمعدات (<strong style="color:var(--keyword-color)">equipment</strong>)، وتراخيص البرامج (<strong style="color:var(--keyword-color)">software licenses</strong>) اللي بتتجدد بفلوس، وده بيمثل عائق مادي ضخم (<strong style="color:var(--keyword-color)">prohibitively costly</strong>) قدام كليات التمريض.</p>
 
     <h4 class="lec-term-heading">2. نقص الخبرة والمعرفة التقنية (Lack of Technical Know-how)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      A <strong style="color:#C0392B">student or faculty&#x27;s lack of technical expertise or familiarity</strong> with modern teaching tools is another challenge in adopting instructional technology. It may <strong style="color:#C0392B">hinder effective integration</strong> and the ability to maximize the benefits of technology-based education.
+      A <strong style="color:var(--keyword-color)">student or faculty&#x27;s lack of technical expertise or familiarity</strong> with modern teaching tools is another challenge in adopting instructional technology. It may <strong style="color:var(--keyword-color)">hinder effective integration</strong> and the ability to maximize the benefits of technology-based education.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#B45309">خلي بالك هنا: </strong>نقص الخبرة التقنية (<strong style="color:#C0392B">lack of technical expertise or familiarity</strong>) مش عند الطلبة بس، ده عند <strong style="color:#0F3D5E">الطلبة وأعضاء هيئة التدريس الاتنين مع بعض (student or faculty)</strong>! يعني لو الكلية اشترت أغلى أجهزة محاكاة ومحدش من الدكاترة أو الطلبة بيعرف يشغلها، مش هنقدر نستفيد منها صح.</p>
+    <p class="lec-subpoint"><strong style="color:var(--trick-accent)">خلي بالك هنا: </strong>نقص الخبرة التقنية (<strong style="color:var(--keyword-color)">lack of technical expertise or familiarity</strong>) مش عند الطلبة بس، ده عند <strong style="color:var(--primary-dark)">الطلبة وأعضاء هيئة التدريس الاتنين مع بعض (student or faculty)</strong>! يعني لو الكلية اشترت أغلى أجهزة محاكاة ومحدش من الدكاترة أو الطلبة بيعرف يشغلها، مش هنقدر نستفيد منها صح.</p>
 
     <h4 class="lec-term-heading">3. مقاومة التغيير (Resistance to change)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Integrating instructional technology into nursing curriculum requires a <strong style="color:#C0392B">cultural shift</strong> towards technology-based education. Nursing faculties and students may be <strong style="color:#C0392B">hesitant to adopt newer technological systems and tools</strong>, limiting their impact and efficacy.
+      Integrating instructional technology into nursing curriculum requires a <strong style="color:var(--keyword-color)">cultural shift</strong> towards technology-based education. Nursing faculties and students may be <strong style="color:var(--keyword-color)">hesitant to adopt newer technological systems and tools</strong>, limiting their impact and efficacy.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">طب ده معناه إيه؟ </strong>طبيعة البشر إنهم متعودين على الطريقة القديمة (الورقة والقلم والمحاضرة التقليدية). التحول للتكنولوجيا محتاج تغيير في الثقافة (<strong style="color:#C0392B">cultural shift</strong>). فلما الدكاترة أو الطلبة يبقوا مترددين أو خايفين يجربوا الأنظمة الجديدة (<strong style="color:#C0392B">hesitant to adopt</strong>)، ده بيقلل من فاعلية التكنولوجيا وتأثيرها.</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">طب ده معناه إيه؟ </strong>طبيعة البشر إنهم متعودين على الطريقة القديمة (الورقة والقلم والمحاضرة التقليدية). التحول للتكنولوجيا محتاج تغيير في الثقافة (<strong style="color:var(--keyword-color)">cultural shift</strong>). فلما الدكاترة أو الطلبة يبقوا مترددين أو خايفين يجربوا الأنظمة الجديدة (<strong style="color:var(--keyword-color)">hesitant to adopt</strong>)، ده بيقلل من فاعلية التكنولوجيا وتأثيرها.</p>
 
     <h4 class="lec-term-heading">4. الاعتماد الزائد على التكنولوجيا (Increased Dependence on Technology)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Integrating technology into nursing education could give rise to <strong style="color:#C0392B">overdependence on technology</strong>. As a result, students and educators may not take the initiative to learn or practice <strong style="color:#C0392B">non-technological skills</strong>, essential in providing <strong style="color:#C0392B">holistic and humanistic patient care</strong>.
+      Integrating technology into nursing education could give rise to <strong style="color:var(--keyword-color)">overdependence on technology</strong>. As a result, students and educators may not take the initiative to learn or practice <strong style="color:var(--keyword-color)">non-technological skills</strong>, essential in providing <strong style="color:var(--keyword-color)">holistic and humanistic patient care</strong>.
     </div>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">⚠️ خلي بالك هنا! (اربطها بالمقدمة): </strong>فاكر الجملة اللي حذرنا منها في المقدمة؟ أهي ظهرت تاني كـ تحدي خطير! لو الطالب اتعود إن الجهاز بيعمل كل حاجة، هيكسّل يتعلم المهارات غير التكنولوجية (<strong style="color:#C0392B">non-technological skills</strong>) زي الفحص اليدوي، التواصل الإنساني، والتعاطف مع المريض — واللي هما أساس الرعاية الشاملة والإنسانية (<strong style="color:#C0392B">holistic and humanistic patient care</strong>).
+      <strong style="color:var(--trick-accent)">⚠️ خلي بالك هنا! (اربطها بالمقدمة): </strong>فاكر الجملة اللي حذرنا منها في المقدمة؟ أهي ظهرت تاني كـ تحدي خطير! لو الطالب اتعود إن الجهاز بيعمل كل حاجة، هيكسّل يتعلم المهارات غير التكنولوجية (<strong style="color:var(--keyword-color)">non-technological skills</strong>) زي الفحص اليدوي، التواصل الإنساني، والتعاطف مع المريض — واللي هما أساس الرعاية الشاملة والإنسانية (<strong style="color:var(--keyword-color)">holistic and humanistic patient care</strong>).
     </div>
 
     <div class="lec-section-banner">رابعاً | طرق تقييم فاعلية تكنولوجيا التعليم لطلاب التمريض — The Effectiveness of Different Instructional Technologies for Nursing Students</div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">بص كده على الفكرة الأساسية: </strong>إحنا مش بنجيب تكنولوجيا وخلاص؛ لازم نقيس هل التكنولوجيا دي فعلاً حققت أهداف التعلم (<strong style="color:#16697A">achieving learning objectives</strong>) وحسّنت نتائج رعاية المرضى (<strong style="color:#16697A">improving patient care outcomes</strong>) ولا لأ. وعشان نقيس الفاعلية دي عندنا 5 أدوات تقييم:</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">بص كده على الفكرة الأساسية: </strong>إحنا مش بنجيب تكنولوجيا وخلاص؛ لازم نقيس هل التكنولوجيا دي فعلاً حققت أهداف التعلم (<strong style="color:var(--accent)">achieving learning objectives</strong>) وحسّنت نتائج رعاية المرضى (<strong style="color:var(--accent)">improving patient care outcomes</strong>) ولا لأ. وعشان نقيس الفاعلية دي عندنا 5 أدوات تقييم:</p>
 
     <h4 class="lec-term-heading">1. درجات الاختبارات (Test scores)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      <strong style="color:#C0392B">Objective examination</strong> to measure nursing students&#x27; clinical knowledge and skills using <strong style="color:#C0392B">tests and quizzes pre and post</strong> using instructional technology can indicate the effectiveness of instruction.<br>
-      Comparing test scores of students who experienced <strong style="color:#C0392B">traditional in-person instruction</strong> with students who used <strong style="color:#C0392B">instructional technology</strong> can provide <strong style="color:#C0392B">evidence-based evaluation</strong>.
+      <strong style="color:var(--keyword-color)">Objective examination</strong> to measure nursing students&#x27; clinical knowledge and skills using <strong style="color:var(--keyword-color)">tests and quizzes pre and post</strong> using instructional technology can indicate the effectiveness of instruction.<br>
+      Comparing test scores of students who experienced <strong style="color:var(--keyword-color)">traditional in-person instruction</strong> with students who used <strong style="color:var(--keyword-color)">instructional technology</strong> can provide <strong style="color:var(--keyword-color)">evidence-based evaluation</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">طب ده معناه إيه؟ </strong>بنقيس بالأرقام والدرجات الموضوعية (<strong style="color:#C0392B">Objective examination</strong>) بطريقتين: إما نمتحن نفس الطلبة قبل وبعد استخدام التكنولوجيا (<strong style="color:#C0392B">pre and post</strong>)، أو نقارن درجات مجموعة اتعلمت بالطريقة التقليدية (<strong style="color:#16697A">traditional in-person</strong>) بمجموعة اتعلمت بالتكنولوجيا، وده بيدينا تقييم قائم على الدليل (<strong style="color:#C0392B">evidence-based evaluation</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">طب ده معناه إيه؟ </strong>بنقيس بالأرقام والدرجات الموضوعية (<strong style="color:var(--keyword-color)">Objective examination</strong>) بطريقتين: إما نمتحن نفس الطلبة قبل وبعد استخدام التكنولوجيا (<strong style="color:var(--keyword-color)">pre and post</strong>)، أو نقارن درجات مجموعة اتعلمت بالطريقة التقليدية (<strong style="color:var(--accent)">traditional in-person</strong>) بمجموعة اتعلمت بالتكنولوجيا، وده بيدينا تقييم قائم على الدليل (<strong style="color:var(--keyword-color)">evidence-based evaluation</strong>).</p>
 
     <h4 class="lec-term-heading">2. الملاحظات المنظمة لسلوك الطالب (Structured Observations)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Conducting structured observations of <strong style="color:#C0392B">nursing student&#x27;s behaviors before and after</strong> using instructional technology can provide an <strong style="color:#C0392B">objective assessment of their clinical skills</strong>. <strong style="color:#C0392B">Personality assessments</strong>, matched with instructional technology can identify changes in the students&#x27; <strong style="color:#C0392B">clinical reasoning process, analytical, and interpersonal skills</strong>.
+      Conducting structured observations of <strong style="color:var(--keyword-color)">nursing student&#x27;s behaviors before and after</strong> using instructional technology can provide an <strong style="color:var(--keyword-color)">objective assessment of their clinical skills</strong>. <strong style="color:var(--keyword-color)">Personality assessments</strong>, matched with instructional technology can identify changes in the students&#x27; <strong style="color:var(--keyword-color)">clinical reasoning process, analytical, and interpersonal skills</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#B45309">خلي بالك من الفرق بينها وبين الدرجات: </strong>الدرجات بتقيس المعرفة النظرية في الورقة، أما الملاحظة المنظمة فالمشرف بيراقب <strong style="color:#0F3D5E">سلوك الطالب العملي (student&#x27;s behaviors before and after)</strong> وهو بيشتغل بإيده، وكمان بنستخدم تقييمات الشخصية (<strong style="color:#C0392B">Personality assessments</strong>) عشان نشوف التغير في طريقة تفكيره الإكلينيكي، وتحليله، ومهاراته الشخصية في التعامل مع الناس (<strong style="color:#C0392B">interpersonal skills</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--trick-accent)">خلي بالك من الفرق بينها وبين الدرجات: </strong>الدرجات بتقيس المعرفة النظرية في الورقة، أما الملاحظة المنظمة فالمشرف بيراقب <strong style="color:var(--primary-dark)">سلوك الطالب العملي (student&#x27;s behaviors before and after)</strong> وهو بيشتغل بإيده، وكمان بنستخدم تقييمات الشخصية (<strong style="color:var(--keyword-color)">Personality assessments</strong>) عشان نشوف التغير في طريقة تفكيره الإكلينيكي، وتحليله، ومهاراته الشخصية في التعامل مع الناس (<strong style="color:var(--keyword-color)">interpersonal skills</strong>).</p>
 
     <h4 class="lec-term-heading">3. التغذية الراجعة والاستبيانات (Feedback and Surveys)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Soliciting feedback from <strong style="color:#C0392B">students</strong> about their experiences using instructional technology and the tools used in the process can provide access to <strong style="color:#C0392B">experience-based evaluation</strong> of the technology&#x27;s suitability for learning objectives. Surveys applied on <strong style="color:#C0392B">clinical educators, administrators, and practicing nurses</strong> can help evaluate the impact of Instructional technology on <strong style="color:#C0392B">patient outcomes</strong>.
+      Soliciting feedback from <strong style="color:var(--keyword-color)">students</strong> about their experiences using instructional technology and the tools used in the process can provide access to <strong style="color:var(--keyword-color)">experience-based evaluation</strong> of the technology&#x27;s suitability for learning objectives. Surveys applied on <strong style="color:var(--keyword-color)">clinical educators, administrators, and practicing nurses</strong> can help evaluate the impact of Instructional technology on <strong style="color:var(--keyword-color)">patient outcomes</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">بص كده على التقسيمة الذكية هنا (بتيجي في الأسئلة كتير!): </strong>إحنا بناخد رأي طرفين مختلفين، كل طرف بيقيس حاجة معينة:<br>
-      <strong style="color:#0F3D5E">• رأي الطلبة (</strong><strong style="color:#C0392B">students</strong>): بيقيس مدى ملاءمة التكنولوجيا لأهداف التعلم بناءً على تجربتهم (<strong style="color:#16697A">experience-based evaluation of suitability for learning objectives</strong>).<br>
-      <strong style="color:#0F3D5E">• استبيانات للمعلمين الإكلينيكيين والإداريين والممرضين الممارسين (</strong><strong style="color:#C0392B">clinical educators, administrators, and practicing nurses</strong>): دي بتقيس تأثير التكنولوجيا على <strong style="color:#C0392B">نتائج المرضى (patient outcomes)</strong> في أرض الواقع.</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">بص كده على التقسيمة الذكية هنا (بتيجي في الأسئلة كتير!): </strong>إحنا بناخد رأي طرفين مختلفين، كل طرف بيقيس حاجة معينة:<br>
+      <strong style="color:var(--primary-dark)">• رأي الطلبة (</strong><strong style="color:var(--keyword-color)">students</strong>): بيقيس مدى ملاءمة التكنولوجيا لأهداف التعلم بناءً على تجربتهم (<strong style="color:var(--accent)">experience-based evaluation of suitability for learning objectives</strong>).<br>
+      <strong style="color:var(--primary-dark)">• استبيانات للمعلمين الإكلينيكيين والإداريين والممرضين الممارسين (</strong><strong style="color:var(--keyword-color)">clinical educators, administrators, and practicing nurses</strong>): دي بتقيس تأثير التكنولوجيا على <strong style="color:var(--keyword-color)">نتائج المرضى (patient outcomes)</strong> في أرض الواقع.</p>
 
     <h4 class="lec-term-heading">4. دراسات الحالة (Case Studies)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Examination of case studies of nursing students who used instructional technology and realized improved patient care outcomes can provide <strong style="color:#C0392B">concrete evidence</strong> of technology&#x27;s effectiveness. Also, <strong style="color:#C0392B">documenting and analyzing the intervention, outcome, and its impact on patient care outcomes</strong> contribute to evaluating the effectiveness of technology in nursing education.
+      Examination of case studies of nursing students who used instructional technology and realized improved patient care outcomes can provide <strong style="color:var(--keyword-color)">concrete evidence</strong> of technology&#x27;s effectiveness. Also, <strong style="color:var(--keyword-color)">documenting and analyzing the intervention, outcome, and its impact on patient care outcomes</strong> contribute to evaluating the effectiveness of technology in nursing education.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">طب ده معناه إيه؟ </strong>بندرس حالات حقيقية لطلبة استخدموا التكنولوجيا وحققوا تحسن فعلي في رعاية المرضى؛ ده بيدينا دليل ملموس (<strong style="color:#C0392B">concrete evidence</strong>) من خلال توثيق وتحليل 3 عناصر: التدخل اللي اتعمل (<strong style="color:#16697A">intervention</strong>)، النتيجة (<strong style="color:#16697A">outcome</strong>)، وأثرها على رعاية المريض (<strong style="color:#16697A">impact on patient care outcomes</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">طب ده معناه إيه؟ </strong>بندرس حالات حقيقية لطلبة استخدموا التكنولوجيا وحققوا تحسن فعلي في رعاية المرضى؛ ده بيدينا دليل ملموس (<strong style="color:var(--keyword-color)">concrete evidence</strong>) من خلال توثيق وتحليل 3 عناصر: التدخل اللي اتعمل (<strong style="color:var(--accent)">intervention</strong>)، النتيجة (<strong style="color:var(--accent)">outcome</strong>)، وأثرها على رعاية المريض (<strong style="color:var(--accent)">impact on patient care outcomes</strong>).</p>
 
     <h4 class="lec-term-heading">5. ملفات الإنجاز الإكلينيكي (Clinical Portfolios)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Assigning nursing students to create clinical portfolios <strong style="color:#C0392B">reflecting on their learning experiences</strong> using instructional technology, and its impact on improving their clinical knowledge and skills can provide insight into the effectiveness of the technology.
+      Assigning nursing students to create clinical portfolios <strong style="color:var(--keyword-color)">reflecting on their learning experiences</strong> using instructional technology, and its impact on improving their clinical knowledge and skills can provide insight into the effectiveness of the technology.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">طب ده معناه إيه؟ </strong>الطالب بيعمل ملف إنجاز يكتب فيه تأملاته الذاتية (<strong style="color:#C0392B">reflecting on their learning experiences</strong>) — يعني إزاي التجربة التكنولوجية دي فرقت معاه شخصياً وطورت معرفته ومهاراته الإكلينيكية.</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">طب ده معناه إيه؟ </strong>الطالب بيعمل ملف إنجاز يكتب فيه تأملاته الذاتية (<strong style="color:var(--keyword-color)">reflecting on their learning experiences</strong>) — يعني إزاي التجربة التكنولوجية دي فرقت معاه شخصياً وطورت معرفته ومهاراته الإكلينيكية.</p>
 
     <h4 class="lec-term-heading">قاعدة اتخاذ القرار بعد التقييم (Lecture Takeaway — Decision Rule)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Evaluating the effectiveness of instructional technology in achieving learning objectives and improving patient care outcomes is crucial to inform nursing faculties and administrators&#x27; decisions. <strong style="color:#C0392B">Technologies that prove effective in practice should be the primary focus, while ineffective technologies can be modified or discarded</strong>. Nursing schools facilitate the implementation of successful instructional technology applications to help nursing students attain crucial clinical knowledge and skills at higher levels and improve patient care outcomes.
+      Evaluating the effectiveness of instructional technology in achieving learning objectives and improving patient care outcomes is crucial to inform nursing faculties and administrators&#x27; decisions. <strong style="color:var(--keyword-color)">Technologies that prove effective in practice should be the primary focus, while ineffective technologies can be modified or discarded</strong>. Nursing schools facilitate the implementation of successful instructional technology applications to help nursing students attain crucial clinical knowledge and skills at higher levels and improve patient care outcomes.
     </div>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🧠 الزتونة عشان تحل أي سؤال هنا: </strong>بعد ما نقيم التكنولوجيا بالـ 5 طرق اللي فوق، بنعمل إيه؟ التكنولوجيا اللي تثبت فاعليتها بنركز عليها ونعتمدها (<strong>primary focus</strong>)، أما التكنولوجيا غير الفعالة فإما نعدلها (<strong style="color:#C0392B">modified</strong>) أو نستغنى عنها ونلغيها (<strong style="color:#C0392B">discarded</strong>).
+      <strong style="color:var(--trick-accent)">🧠 الزتونة عشان تحل أي سؤال هنا: </strong>بعد ما نقيم التكنولوجيا بالـ 5 طرق اللي فوق، بنعمل إيه؟ التكنولوجيا اللي تثبت فاعليتها بنركز عليها ونعتمدها (<strong>primary focus</strong>)، أما التكنولوجيا غير الفعالة فإما نعدلها (<strong style="color:var(--keyword-color)">modified</strong>) أو نستغنى عنها ونلغيها (<strong style="color:var(--keyword-color)">discarded</strong>).
     </div>
 
     <div class="lec-section-banner">خامساً | استراتيجيات اختيار وتطبيق تكنولوجيا التعليم المناسبة — The Strategies for Selecting and Implementing Appropriate Instructional Technologies</div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">بص كده على التسلسل المنطقي للخطوات دي: </strong>عشان نختار ونطبق تكنولوجيا تناسب احتياجات الطلبة (<strong style="color:#16697A">students&#x27; needs</strong>)، وأهداف البرنامج (<strong style="color:#16697A">program goals</strong>)، والموارد المتاحة (<strong style="color:#16697A">available resources</strong>)، بنمشي بالترتيب على 7 استراتيجيات خطوة بخطوة:</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">بص كده على التسلسل المنطقي للخطوات دي: </strong>عشان نختار ونطبق تكنولوجيا تناسب احتياجات الطلبة (<strong style="color:var(--accent)">students&#x27; needs</strong>)، وأهداف البرنامج (<strong style="color:var(--accent)">program goals</strong>)، والموارد المتاحة (<strong style="color:var(--accent)">available resources</strong>)، بنمشي بالترتيب على 7 استراتيجيات خطوة بخطوة:</p>
 
     <h4 class="lec-term-heading">1. تقييم الاحتياجات أولاً (Conduct a needs assessment)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Identify the <strong style="color:#C0392B">nursing students&#x27; learning needs and the program goals</strong> to determine which instructional technologies align with the educational needs. <strong style="color:#C0392B">Surveying students, faculty, and administration</strong> can help identify <strong style="color:#C0392B">critical gaps in learning, exam performance, and clinical instruction</strong>.
+      Identify the <strong style="color:var(--keyword-color)">nursing students&#x27; learning needs and the program goals</strong> to determine which instructional technologies align with the educational needs. <strong style="color:var(--keyword-color)">Surveying students, faculty, and administration</strong> can help identify <strong style="color:var(--keyword-color)">critical gaps in learning, exam performance, and clinical instruction</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">طب ده معناه إيه؟ </strong>أول خطوة قبل ما تشتري أي جهاز: اسأل نفسك &quot;إحنا ناقصنا إيه؟&quot;. بنعمل استطلاعات رأي لـ 3 فئات (الطلبة، أعضاء هيئة التدريس، والإدارة) عشان نكشف الفجوات الحرجة (<strong style="color:#C0392B">critical gaps</strong>) في التعلم، أو في درجات الامتحانات (<strong style="color:#16697A">exam performance</strong>)، أو في التدريب الإكلينيكي (<strong style="color:#16697A">clinical instruction</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">طب ده معناه إيه؟ </strong>أول خطوة قبل ما تشتري أي جهاز: اسأل نفسك &quot;إحنا ناقصنا إيه؟&quot;. بنعمل استطلاعات رأي لـ 3 فئات (الطلبة، أعضاء هيئة التدريس، والإدارة) عشان نكشف الفجوات الحرجة (<strong style="color:var(--keyword-color)">critical gaps</strong>) في التعلم، أو في درجات الامتحانات (<strong style="color:var(--accent)">exam performance</strong>)، أو في التدريب الإكلينيكي (<strong style="color:var(--accent)">clinical instruction</strong>).</p>
 
     <h4 class="lec-term-heading">2. البحث عن التكنولوجيا المتاحة وتقييمها (Research available instructional technologies)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Conduct research and evaluate various instructional technologies&#x27; <strong style="color:#C0392B">cost, compatibility, ease of use, and effectiveness</strong> to determine if they meet the program goals and nursing students&#x27; needs. <strong style="color:#C0392B">Expert assessment and feedback from educators and nursing professionals</strong> can help evaluate the effectiveness of instructional technologies to identify the most suitable fit.
+      Conduct research and evaluate various instructional technologies&#x27; <strong style="color:var(--keyword-color)">cost, compatibility, ease of use, and effectiveness</strong> to determine if they meet the program goals and nursing students&#x27; needs. <strong style="color:var(--keyword-color)">Expert assessment and feedback from educators and nursing professionals</strong> can help evaluate the effectiveness of instructional technologies to identify the most suitable fit.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#B45309">خلي بالك من الـ 4 معايير اللي بنقارن بيهم بين التكنولوجيات المتاحة: </strong>التكلفة (<strong style="color:#C0392B">cost</strong>)، التوافق مع أنظمتنا (<strong style="color:#C0392B">compatibility</strong>)، سهولة الاستخدام (<strong style="color:#C0392B">ease of use</strong>)، والفاعلية (<strong style="color:#C0392B">effectiveness</strong>). وبنستعين بتقييم الخبراء (<strong style="color:#16697A">Expert assessment</strong>) وآراء المعلمين والممرضين المحترفين عشان نختار الأنسب.</p>
+    <p class="lec-subpoint"><strong style="color:var(--trick-accent)">خلي بالك من الـ 4 معايير اللي بنقارن بيهم بين التكنولوجيات المتاحة: </strong>التكلفة (<strong style="color:var(--keyword-color)">cost</strong>)، التوافق مع أنظمتنا (<strong style="color:var(--keyword-color)">compatibility</strong>)، سهولة الاستخدام (<strong style="color:var(--keyword-color)">ease of use</strong>)، والفاعلية (<strong style="color:var(--keyword-color)">effectiveness</strong>). وبنستعين بتقييم الخبراء (<strong style="color:var(--accent)">Expert assessment</strong>) وآراء المعلمين والممرضين المحترفين عشان نختار الأنسب.</p>
 
     <h4 class="lec-term-heading">3. تحديد الميزانية (Determine Budget)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Consider the <strong style="color:#C0392B">availability of funds</strong> to select the appropriate instructional technology, <strong style="color:#C0392B">scale, and implement it fully</strong>. Evaluating the <strong style="color:#C0392B">institutional IT resources, integration, training, and the cost associated with these factors</strong>.
+      Consider the <strong style="color:var(--keyword-color)">availability of funds</strong> to select the appropriate instructional technology, <strong style="color:var(--keyword-color)">scale, and implement it fully</strong>. Evaluating the <strong style="color:var(--keyword-color)">institutional IT resources, integration, training, and the cost associated with these factors</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">طب ده معناه إيه؟ </strong>بنشوف الفلوس المتاحة (<strong style="color:#C0392B">availability of funds</strong>) هل هتكفي نشتري التكنولوجيا ونوسعها (<strong style="color:#16697A">scale</strong>) ونطبقها بالكامل ولا لأ، مع حساب تكلفة موارد تكنولوجيا المعلومات في الكلية (<strong style="color:#16697A">institutional IT resources</strong>)، ودمج النظام (<strong style="color:#16697A">integration</strong>)، وتدريب الناس عليه (<strong style="color:#16697A">training</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">طب ده معناه إيه؟ </strong>بنشوف الفلوس المتاحة (<strong style="color:var(--keyword-color)">availability of funds</strong>) هل هتكفي نشتري التكنولوجيا ونوسعها (<strong style="color:var(--accent)">scale</strong>) ونطبقها بالكامل ولا لأ، مع حساب تكلفة موارد تكنولوجيا المعلومات في الكلية (<strong style="color:var(--accent)">institutional IT resources</strong>)، ودمج النظام (<strong style="color:var(--accent)">integration</strong>)، وتدريب الناس عليه (<strong style="color:var(--accent)">training</strong>).</p>
 
     <h4 class="lec-term-heading">4. التدريب والدعم الفني (Training and Support)</h4>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">طب ده معناه إيه؟ </strong>بعد ما حددنا الميزانية واشترينا التكنولوجيا، لازم نوفر تدريب مستمر (<strong style="color:#C0392B">Training</strong>) ودعم فني (<strong style="color:#C0392B">Technical Support</strong>) لأعضاء هيئة التدريس والطلبة عشان نتغلب على عقبة نقص الخبرة التقنية ومحدش يعطل أثناء الشغل.</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">طب ده معناه إيه؟ </strong>بعد ما حددنا الميزانية واشترينا التكنولوجيا، لازم نوفر تدريب مستمر (<strong style="color:var(--keyword-color)">Training</strong>) ودعم فني (<strong style="color:var(--keyword-color)">Technical Support</strong>) لأعضاء هيئة التدريس والطلبة عشان نتغلب على عقبة نقص الخبرة التقنية ومحدش يعطل أثناء الشغل.</p>
 
     <h4 class="lec-term-heading">5. ابدأ على نطاق صغير — التطبيق التدريجي (Start Small)</h4>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">بص كده على الفكرة دي: </strong>بدل ما تطبق النظام الجديد على الكلية كلها مرة واحدة وتلبس في مشاكل كبيرة، ابدأ بتجربة صغيرة (<strong style="color:#C0392B">Start Small / Pilot implementation</strong>) على مادة واحدة أو فرقة واحدة، ولما تتأكد إنها نجحت وتصلح عيوبها، ابدأ وسّعها (<strong style="color:#16697A">scale up</strong>) على باقي البرنامج.</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">بص كده على الفكرة دي: </strong>بدل ما تطبق النظام الجديد على الكلية كلها مرة واحدة وتلبس في مشاكل كبيرة، ابدأ بتجربة صغيرة (<strong style="color:var(--keyword-color)">Start Small / Pilot implementation</strong>) على مادة واحدة أو فرقة واحدة، ولما تتأكد إنها نجحت وتصلح عيوبها، ابدأ وسّعها (<strong style="color:var(--accent)">scale up</strong>) على باقي البرنامج.</p>
 
     <h4 class="lec-term-heading">6. مراقبة ومتابعة الفاعلية (Monitor Effectiveness)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      <strong style="color:#C0392B">Monitoring instructional technology effectively</strong> and <strong style="color:#C0392B">collecting feedback from students’ courses</strong> to ensure <strong style="color:#C0392B">positive learning outcomes</strong> can create <strong style="color:#C0392B">valuable insights and inform decisions</strong>.
+      <strong style="color:var(--keyword-color)">Monitoring instructional technology effectively</strong> and <strong style="color:var(--keyword-color)">collecting feedback from students’ courses</strong> to ensure <strong style="color:var(--keyword-color)">positive learning outcomes</strong> can create <strong style="color:var(--keyword-color)">valuable insights and inform decisions</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">طب ده معناه إيه؟ </strong>إحنا مش بنطبق ونمشي! لازم نراقب أداء التكنولوجيا باستمرار ونجمع آراء الطلبة في الكورسات (<strong style="color:#C0392B">collecting feedback from students&#x27; courses</strong>) عشان نتأكد إنها بتحقق نتائج تعلم إيجابية، وده بيدينا رؤى قيّمة تساعد الإدارة تاخد قرارات صح (<strong style="color:#C0392B">inform decisions</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">طب ده معناه إيه؟ </strong>إحنا مش بنطبق ونمشي! لازم نراقب أداء التكنولوجيا باستمرار ونجمع آراء الطلبة في الكورسات (<strong style="color:var(--keyword-color)">collecting feedback from students&#x27; courses</strong>) عشان نتأكد إنها بتحقق نتائج تعلم إيجابية، وده بيدينا رؤى قيّمة تساعد الإدارة تاخد قرارات صح (<strong style="color:var(--keyword-color)">inform decisions</strong>).</p>
 
     <h4 class="lec-term-heading">7. تحديد المخاطر المحتملة ووضع خطط بديلة (Identify potential risks)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Despite the benefits of using instructional technology, potential risks such as <strong style="color:#C0392B">lack of technical support, cyber-attacks, and restrictive policies</strong> may arise. Identifying risks associated with technology use is pertinent in developing <strong style="color:#C0392B">contingency plans</strong>.
+      Despite the benefits of using instructional technology, potential risks such as <strong style="color:var(--keyword-color)">lack of technical support, cyber-attacks, and restrictive policies</strong> may arise. Identifying risks associated with technology use is pertinent in developing <strong style="color:var(--keyword-color)">contingency plans</strong>.
     </div>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">⚠️ خلي بالك من الـ 3 مخاطر والحل بتاعهم (موضع سؤال مؤكد!): </strong>المحاضرة ذكرت 3 مخاطر محتملة بالاسم: (1) نقص الدعم الفني (<strong style="color:#C0392B">lack of technical support</strong>)، (2) الهجمات السيبرانية واختراق البيانات (<strong style="color:#C0392B">cyber-attacks</strong>)، (3) السياسات واللوائح المقيدة (<strong style="color:#C0392B">restrictive policies</strong>). وبنحدد المخاطر دي ليه؟ عشان نجهز <strong style="color:#0F3D5E">خطط طوارئ بديلة (contingency plans)</strong> لو حصل أي عطل أو اختراق!
+      <strong style="color:var(--trick-accent)">⚠️ خلي بالك من الـ 3 مخاطر والحل بتاعهم (موضع سؤال مؤكد!): </strong>المحاضرة ذكرت 3 مخاطر محتملة بالاسم: (1) نقص الدعم الفني (<strong style="color:var(--keyword-color)">lack of technical support</strong>)، (2) الهجمات السيبرانية واختراق البيانات (<strong style="color:var(--keyword-color)">cyber-attacks</strong>)، (3) السياسات واللوائح المقيدة (<strong style="color:var(--keyword-color)">restrictive policies</strong>). وبنحدد المخاطر دي ليه؟ عشان نجهز <strong style="color:var(--primary-dark)">خطط طوارئ بديلة (contingency plans)</strong> لو حصل أي عطل أو اختراق!
     </div>
 
     <div class="lec-section-banner">سادساً | كيف تعزز التكنولوجيات الناشئة تعليم وممارسة التمريض — How the Emerging Technologies Can Enhance Nursing Education and Practice</div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">بص كده على الربط الذكي في الجزء ده: </strong>هنا المحاضرة بتشرح إزاي 5 تقنيات حديثة بتخدم الجانبين مع بعض: <strong style="color:#0F3D5E">التعليم (Education)</strong> و<strong style="color:#16697A">الممارسة الإكلينيكية (Practice)</strong>:</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">بص كده على الربط الذكي في الجزء ده: </strong>هنا المحاضرة بتشرح إزاي 5 تقنيات حديثة بتخدم الجانبين مع بعض: <strong style="color:var(--primary-dark)">التعليم (Education)</strong> و<strong style="color:var(--accent)">الممارسة الإكلينيكية (Practice)</strong>:</p>
 
     <h4 class="lec-term-heading">1. الواقع الافتراضي (Virtual Reality — VR)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      VR technology allows nursing students to <strong style="color:#C0392B">simulate scenarios and virtually practice nursing skills in a controlled environment</strong>. It can be used to teach students how to respond to <strong style="color:#C0392B">emergencies such as cardiac arrest, invasive procedures, and other complex healthcare situations</strong>, where access to clinical practice opportunities is limited.
+      VR technology allows nursing students to <strong style="color:var(--keyword-color)">simulate scenarios and virtually practice nursing skills in a controlled environment</strong>. It can be used to teach students how to respond to <strong style="color:var(--keyword-color)">emergencies such as cardiac arrest, invasive procedures, and other complex healthcare situations</strong>, where access to clinical practice opportunities is limited.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">طب ده معناه إيه؟ </strong>الـ <strong style="color:#0F3D5E">VR</strong> بيدخلك عالم افتراضي بالكامل (بنضارة VR مثلاً) تتدرب فيه على أخطر الحالات اللي صعب تلاقي فرصة تتدرب عليها في المستشفى، وركز في الأمثلة التلاتة اللي المحاضرة ذكرتهم: <strong style="color:#0F3D5E">توقف القلب (</strong><strong style="color:#C0392B">cardiac arrest</strong><strong style="color:#0F3D5E">)، والإجراءات التداخلية الدقيقة (</strong><strong style="color:#C0392B">invasive procedures</strong><strong style="color:#0F3D5E">)، والمواقف الصحية المعقدة (</strong><strong style="color:#C0392B">complex healthcare situations</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">طب ده معناه إيه؟ </strong>الـ <strong style="color:var(--primary-dark)">VR</strong> بيدخلك عالم افتراضي بالكامل (بنضارة VR مثلاً) تتدرب فيه على أخطر الحالات اللي صعب تلاقي فرصة تتدرب عليها في المستشفى، وركز في الأمثلة التلاتة اللي المحاضرة ذكرتهم: <strong style="color:var(--primary-dark)">توقف القلب (</strong><strong style="color:var(--keyword-color)">cardiac arrest</strong><strong style="color:var(--primary-dark)">)، والإجراءات التداخلية الدقيقة (</strong><strong style="color:var(--keyword-color)">invasive procedures</strong><strong style="color:var(--primary-dark)">)، والمواقف الصحية المعقدة (</strong><strong style="color:var(--keyword-color)">complex healthcare situations</strong>).</p>
 
     <h4 class="lec-term-heading">2. الرعاية الصحية عن بُعد (Telehealth)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Telehealth is an innovative technology that allows nursing students to participate in <strong style="color:#C0392B">patient wellness and clinical support from a remote location</strong>. It provides a means of delivering essential healthcare services, such as <strong style="color:#C0392B">health promotion, disease management, clinical tutoring, and mental consultations</strong>, to <strong style="color:#C0392B">remote communities</strong>. Telehealth has become increasingly useful during <strong style="color:#C0392B">times of emergencies such as pandemics</strong>, and provides nursing students with valuable opportunities to engage in <strong style="color:#C0392B">remote healthcare delivery</strong>.
+      Telehealth is an innovative technology that allows nursing students to participate in <strong style="color:var(--keyword-color)">patient wellness and clinical support from a remote location</strong>. It provides a means of delivering essential healthcare services, such as <strong style="color:var(--keyword-color)">health promotion, disease management, clinical tutoring, and mental consultations</strong>, to <strong style="color:var(--keyword-color)">remote communities</strong>. Telehealth has become increasingly useful during <strong style="color:var(--keyword-color)">times of emergencies such as pandemics</strong>, and provides nursing students with valuable opportunities to engage in <strong style="color:var(--keyword-color)">remote healthcare delivery</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#B45309">خلي بالك من الخدمات الأربعة اللي بتتقدم للمناطق النائية (</strong><strong style="color:#C0392B">remote communities</strong>) عن طريق الـ <strong style="color:#0F3D5E">Telehealth</strong>: (1) تعزيز الصحة (<strong style="color:#16697A">health promotion</strong>)، (2) إدارة ومتابعة الأمراض (<strong style="color:#16697A">disease management</strong>)، (3) التوجيه والتدريب الإكلينيكي (<strong style="color:#16697A">clinical tutoring</strong>)، (4) الاستشارات النفسية (<strong style="color:#16697A">mental consultations</strong>). وأهميته بتزيد جداً وقت الأوبئة (<strong style="color:#C0392B">pandemics</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--trick-accent)">خلي بالك من الخدمات الأربعة اللي بتتقدم للمناطق النائية (</strong><strong style="color:var(--keyword-color)">remote communities</strong>) عن طريق الـ <strong style="color:var(--primary-dark)">Telehealth</strong>: (1) تعزيز الصحة (<strong style="color:var(--accent)">health promotion</strong>)، (2) إدارة ومتابعة الأمراض (<strong style="color:var(--accent)">disease management</strong>)، (3) التوجيه والتدريب الإكلينيكي (<strong style="color:var(--accent)">clinical tutoring</strong>)، (4) الاستشارات النفسية (<strong style="color:var(--accent)">mental consultations</strong>). وأهميته بتزيد جداً وقت الأوبئة (<strong style="color:var(--keyword-color)">pandemics</strong>).</p>
 
     <h4 class="lec-term-heading">3. التعلم عبر الأجهزة المحمولة (Mobile Learning)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Mobile learning uses mobile devices such as <strong style="color:#C0392B">smartphones and tablets</strong> to create <strong style="color:#C0392B">engaging and interactive learning experiences</strong>. Nursing students can <strong style="color:#C0392B">access course materials, online libraries, clinical resources, and communicate and collaborate with instructors and other students from virtually anywhere</strong>. This can improve learning and <strong style="color:#C0392B">facilitate information sharing within a cohort</strong>.
+      Mobile learning uses mobile devices such as <strong style="color:var(--keyword-color)">smartphones and tablets</strong> to create <strong style="color:var(--keyword-color)">engaging and interactive learning experiences</strong>. Nursing students can <strong style="color:var(--keyword-color)">access course materials, online libraries, clinical resources, and communicate and collaborate with instructors and other students from virtually anywhere</strong>. This can improve learning and <strong style="color:var(--keyword-color)">facilitate information sharing within a cohort</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">طب ده معناه إيه؟ </strong>بالموبايل أو التابلت (<strong style="color:#C0392B">smartphones and tablets</strong>) الطالب يقدر يفتح المراجع والمصادر الإكلينيكية وهو واقف في القسم، ويتواصل مع زمايله في الدفعة (<strong style="color:#C0392B">within a cohort</strong>) والدكاترة في أي وقت ومن أي مكان.</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">طب ده معناه إيه؟ </strong>بالموبايل أو التابلت (<strong style="color:var(--keyword-color)">smartphones and tablets</strong>) الطالب يقدر يفتح المراجع والمصادر الإكلينيكية وهو واقف في القسم، ويتواصل مع زمايله في الدفعة (<strong style="color:var(--keyword-color)">within a cohort</strong>) والدكاترة في أي وقت ومن أي مكان.</p>
 
     <h4 class="lec-term-heading">4. الذكاء الاصطناعي (Artificial Intelligence — AI)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      AI technology can <strong style="color:#C0392B">analyze large amounts of patient data</strong> and provide insights on patient care delivery, aiding in <strong style="color:#C0392B">early diagnosis and treatment protocols</strong>. AI technology also offers <strong style="color:#C0392B">time-saving support for the documentation process</strong> and <strong style="color:#C0392B">reduces the error rates of patient health record</strong>. Nursing students can benefit from AI technology by using <strong style="color:#C0392B">virtual assistants, chatbots, and analysis tools</strong> to aid in learning and <strong style="color:#C0392B">better understand data analysis</strong>.
+      AI technology can <strong style="color:var(--keyword-color)">analyze large amounts of patient data</strong> and provide insights on patient care delivery, aiding in <strong style="color:var(--keyword-color)">early diagnosis and treatment protocols</strong>. AI technology also offers <strong style="color:var(--keyword-color)">time-saving support for the documentation process</strong> and <strong style="color:var(--keyword-color)">reduces the error rates of patient health record</strong>. Nursing students can benefit from AI technology by using <strong style="color:var(--keyword-color)">virtual assistants, chatbots, and analysis tools</strong> to aid in learning and <strong style="color:var(--keyword-color)">better understand data analysis</strong>.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#16697A">بص كده على تقسيمة دور الـ </strong><strong style="color:#0F3D5E">AI</strong> هنا عشان متتلخبطش في الأسئلة (بيخدم المستشفى وبيخدم الطالب):<br>
-      <strong style="color:#0F3D5E">• في المستشفى (Clinical Practice): </strong>بيحلل كميات ضخمة من بيانات المرضى (<strong style="color:#C0392B">analyze large amounts of patient data</strong>) فيساعد في التشخيص المبكر وبروتوكولات العلاج (<strong style="color:#16697A">early diagnosis and treatment protocols</strong>)، وكمان بيوفر وقت التمريض في التسجيل والتوثيق (<strong style="color:#C0392B">documentation process</strong>) وبيقلل أخطاء السجلات الصحية للمريض (<strong style="color:#C0392B">reduces the error rates of patient health record</strong>).<br>
-      <strong style="color:#0F3D5E">• للطالب (Nursing Education): </strong>بيساعده في المذاكرة وفهم تحليل البيانات عن طريق المساعدين الافتراضيين (<strong style="color:#C0392B">virtual assistants</strong>)، وبرامج المحادثة (<strong style="color:#C0392B">chatbots</strong>)، وأدوات التحليل (<strong style="color:#C0392B">analysis tools</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--accent)">بص كده على تقسيمة دور الـ </strong><strong style="color:var(--primary-dark)">AI</strong> هنا عشان متتلخبطش في الأسئلة (بيخدم المستشفى وبيخدم الطالب):<br>
+      <strong style="color:var(--primary-dark)">• في المستشفى (Clinical Practice): </strong>بيحلل كميات ضخمة من بيانات المرضى (<strong style="color:var(--keyword-color)">analyze large amounts of patient data</strong>) فيساعد في التشخيص المبكر وبروتوكولات العلاج (<strong style="color:var(--accent)">early diagnosis and treatment protocols</strong>)، وكمان بيوفر وقت التمريض في التسجيل والتوثيق (<strong style="color:var(--keyword-color)">documentation process</strong>) وبيقلل أخطاء السجلات الصحية للمريض (<strong style="color:var(--keyword-color)">reduces the error rates of patient health record</strong>).<br>
+      <strong style="color:var(--primary-dark)">• للطالب (Nursing Education): </strong>بيساعده في المذاكرة وفهم تحليل البيانات عن طريق المساعدين الافتراضيين (<strong style="color:var(--keyword-color)">virtual assistants</strong>)، وبرامج المحادثة (<strong style="color:var(--keyword-color)">chatbots</strong>)، وأدوات التحليل (<strong style="color:var(--keyword-color)">analysis tools</strong>).</p>
 
     <h4 class="lec-term-heading">5. الواقع المعزز (Augmented Reality — AR)</h4>
 
     <div class="lec-def-box" dir="ltr">
-      Augmented reality technology can be effective in providing <strong style="color:#C0392B">hands-on experience in the clinical setting</strong> by <strong style="color:#C0392B">overlaying digital information on real-world situations</strong>. Nursing students can use this technology during practice experience to <strong style="color:#C0392B">supplement their knowledge base, improve their problem-solving skills and critical thinking</strong> in a <strong style="color:#C0392B">dynamic and interactive educational experience</strong>.
+      Augmented reality technology can be effective in providing <strong style="color:var(--keyword-color)">hands-on experience in the clinical setting</strong> by <strong style="color:var(--keyword-color)">overlaying digital information on real-world situations</strong>. Nursing students can use this technology during practice experience to <strong style="color:var(--keyword-color)">supplement their knowledge base, improve their problem-solving skills and critical thinking</strong> in a <strong style="color:var(--keyword-color)">dynamic and interactive educational experience</strong>.
     </div>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">🎯 مفتاح الاستنتاج في الامتحان (الفرق القاتل بين VR و AR): </strong><strong style="color:#0F3D5E">• في </strong><strong style="color:#0F3D5E">Virtual Reality (VR)</strong>: إنت جوه بيئة افتراضية بالكامل (<strong style="color:#C0392B">virtually practice in a controlled environment</strong>) مفصولة عن الواقع الحقيقي (زي تدريب توقف القلب أو الإجراءات التداخلية).<br>
-      <strong style="color:#16697A">• في </strong><strong style="color:#16697A">Augmented Reality (AR)</strong>: إنت في العالم الحقيقي جوه القسم (<strong style="color:#C0392B">real-world situations / clinical setting</strong>) وبتحط طبقة معلومات رقمية فوق الواقع (<strong style="color:#C0392B">overlaying digital information on real-world situations</strong>) — زي إنك توجه التابلت على ذراع المريض الحقيقي فيرسملك مكان الوريد رقمياً على إيده!
+      <strong style="color:var(--trick-accent)">🎯 مفتاح الاستنتاج في الامتحان (الفرق القاتل بين VR و AR): </strong><strong style="color:var(--primary-dark)">• في </strong><strong style="color:var(--primary-dark)">Virtual Reality (VR)</strong>: إنت جوه بيئة افتراضية بالكامل (<strong style="color:var(--keyword-color)">virtually practice in a controlled environment</strong>) مفصولة عن الواقع الحقيقي (زي تدريب توقف القلب أو الإجراءات التداخلية).<br>
+      <strong style="color:var(--accent)">• في </strong><strong style="color:var(--accent)">Augmented Reality (AR)</strong>: إنت في العالم الحقيقي جوه القسم (<strong style="color:var(--keyword-color)">real-world situations / clinical setting</strong>) وبتحط طبقة معلومات رقمية فوق الواقع (<strong style="color:var(--keyword-color)">overlaying digital information on real-world situations</strong>) — زي إنك توجه التابلت على ذراع المريض الحقيقي فيرسملك مكان الوريد رقمياً على إيده!
     </div>
 
     <p class="lec-table-caption">📊 ملخص مقارنة التكنولوجيات الناشئة الخمس في التعليم والممارسة الإكلينيكية:</p>
@@ -496,13 +617,29 @@
     </div>
 
   </div>
-    <script>
+  <script>
+    function syncParentTheme() {
+      try {
+        if (window.parent && window.parent !== window && window.parent.document) {
+          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+          if (parentTheme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+          }
+        }
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
     if (window.self === window.top) {
       document.body.classList.add('standalone');
     } else {
       let lastSentHeight = 0;
       const wrapper = document.querySelector('.lecture-wrapper');
       function notifyHeight() {
+        syncParentTheme();
         const h = wrapper
           ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
           : document.body.offsetHeight;
@@ -515,10 +652,17 @@
       if (typeof ResizeObserver !== 'undefined' && wrapper) {
         new ResizeObserver(notifyHeight).observe(wrapper);
       }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+          });
+        } catch (e) {}
+      }
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);
     }
   </script>
-
 </body>
 </html>

@@ -3,45 +3,243 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Introduction to Information Technology in Nursing Education</title>
+  <title>Introduction to Information Technology in Nursing Education - Switch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
-      color: #1e293b;
-      background: #ffffff;
-      line-height: 1.75;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
       font-size: 1.02rem;
       padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
     }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
     body.standalone {
-      max-width: 960px;
-      margin: 24px auto;
-      padding: 24px;
-      background: #f8fafc;
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
     }
+
     body.standalone .lecture-wrapper {
-      background: #ffffff;
-      padding: 28px;
-      border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
     }
+
     .lecture-wrapper {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
+
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {
+        padding: 20px 16px;
+      }
+      .lec-section-banner {
+        font-size: 1.02rem;
+        padding: 12px 14px;
+      }
+      .lec-term-heading {
+        font-size: 1.02rem;
+      }
+    }
+  
+    .kw {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
     .lec-main-header {
-      background: linear-gradient(135deg, #0F3D5E 0%, #16697A 100%);
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
       color: #ffffff;
       padding: 20px 22px;
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       margin-bottom: 6px;
-      box-shadow: 0 4px 14px rgba(15, 61, 94, 0.18);
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
     .lec-main-header h1 {
       font-size: 1.35rem;
@@ -53,89 +251,19 @@
       font-size: 0.98rem;
       opacity: 0.92;
     }
-    .lec-section-banner {
-      background: #0F3D5E;
-      color: #ffffff;
-      padding: 13px 18px;
-      border-radius: 12px;
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-top: 22px;
-      margin-bottom: 6px;
-      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
-    }
-    .lec-section-banner:first-child { margin-top: 4px; }
-    .lec-term-heading {
-      font-size: 1.15rem;
-      color: #0F3D5E;
-      margin-top: 16px;
-      margin-bottom: 4px;
-      padding-bottom: 4px;
-      border-bottom: 1.5px solid #e2e8f0;
-    }
-    .lec-def-box {
-      background: #F0F7FA;
-      border-left: 4px solid #16697A;
-      border-radius: 10px;
-      padding: 13px 16px;
-      margin: 4px 0 8px;
-      font-family: 'Segoe UI', Tahoma, sans-serif;
-      font-size: 0.98rem;
-      line-height: 1.65;
-      text-align: left;
-    }
-    .lec-exam-trick {
-      background: #FEF9E7;
-      border: 1.5px solid #F59E0B;
-      border-right: 5px solid #B45309;
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin: 10px 0;
-    }
-    .lec-subpoint { padding-right: 6px; }
-    .lec-bullet { padding-right: 18px; }
-    .lec-table-caption { font-weight: 700; color: #0F3D5E; margin-top: 14px; }
-    .lec-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      margin: 8px 0 14px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-    }
-    .lec-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 540px;
-      font-size: 0.95rem;
-    }
-    .lec-table th {
-      background: #0F3D5E;
-      color: #ffffff;
-      padding: 12px 14px;
-      text-align: right;
-      font-weight: 700;
-    }
-    .lec-table td {
-      padding: 11px 14px;
-      border-top: 1px solid #e2e8f0;
-      vertical-align: top;
-      background: #ffffff;
-    }
-    .lec-table tr.lec-tr-alt td { background: #F8FAFC; }
-    .kw { color: #C0392B; font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="lecture-wrapper">
 
-    <!-- ترويسة المحاضرة -->
+<!-- ترويسة المحاضرة -->
     <div class="lec-main-header">
       <h1 dir="ltr">Introduction to Information Technology in Nursing Education</h1>
       <p>دليل الفهم العميق والاستنتاج — كل مفاهيم المحاضرة مشروحة بالمنطق التمريضي</p>
     </div>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">ملاحظة مهمة:</strong> الكلمات المميزة باللون الأحمر الغامق داخل كل تعريف هي الكلمات المفتاحية التي تربطك بالإجابة فوراً في أي سؤال.
+      <strong style="color:var(--trick-accent)">ملاحظة مهمة:</strong> الكلمات المميزة باللون الأحمر الغامق داخل كل تعريف هي الكلمات المفتاحية التي تربطك بالإجابة فوراً في أي سؤال.
     </div>
 
     <!-- =================================================================== -->
@@ -148,10 +276,10 @@
       • <strong>Health &amp; Nursing Informatics:</strong> The <span class="kw">integration of nursing/healthcare science, computer science, and information science</span> to manage and communicate <span class="kw">data, information, knowledge, and wisdom</span> in nursing practice and education.
     </div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟ وإيه علاقة التمريض بالكمبيوتر أصلاً؟</strong></p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ طب ده معناه إيه؟ وإيه علاقة التمريض بالكمبيوتر أصلاً؟</strong></p>
     <p class="lec-subpoint">زمان في المستشفيات، الممرض كان بيقضي نص شيفته يكتب في ورق وملفات، والورق ده ممكن يضيع، أو خط الدكتور ميبقاش واضح، أو مريض ياخد دواء عنده حساسية منه بالغلط. هنا دخلت <strong>Information Technology (IT)</strong> و <strong>Health Informatics</strong> علشان تحول الشغل من ورق عشوائي لنظام رقمي ذكي يحمي المريض ويسرّع شغل التمريض.</p>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ رحلة المعلومة جوه دماغك وجوه الكمبيوتر (DIKW Hierarchy):</strong></p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ رحلة المعلومة جوه دماغك وجوه الكمبيوتر (DIKW Hierarchy):</strong></p>
     <p class="lec-bullet">• <strong>1. Data (بيانات خام):</strong> مجرد رقم أو رمز لوحده ملوش معنى واضح، زي إنك تشوف رقم <strong>39.2</strong> مكتوب لوحده.</p>
     <p class="lec-bullet">• <strong>2. Information (معلومات):</strong> لما تربط الرقم بسياق ومعنى: درجة حرارة المريض فلان بعد العملية = <strong>39.2 درجة مئوية</strong>.</p>
     <p class="lec-bullet">• <strong>3. Knowledge (معرفة إكلينيكية):</strong> لما تفهم بعلمك التمريضي إن الحرارة دي بعد العملية معناها احتمال وجود عدوى (<strong>Post-operative Infection</strong>).</p>
@@ -167,16 +295,16 @@
     <div class="lec-def-box" dir="ltr">
       • <strong>Computer science:</strong> <span class="kw">development, configuration, architecture (building)</span> of computer <span class="kw">hardware and software</span>.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> ده الجانب التقني والهندسي البحت: إزاي تصمم وتبني (<strong>Architecture / Building</strong>) وتظبط إعدادات (<strong>Configuration</strong>) وتطور (<strong>Development</strong>) مكونات الكمبيوتر الملموسة زي الشاشات والسيرفرات والأجهزة (<strong>Hardware</strong>) والبرامج والتطبيقات اللي شغالة عليها (<strong>Software</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ طب ده معناه إيه؟</strong> ده الجانب التقني والهندسي البحت: إزاي تصمم وتبني (<strong>Architecture / Building</strong>) وتظبط إعدادات (<strong>Configuration</strong>) وتطور (<strong>Development</strong>) مكونات الكمبيوتر الملموسة زي الشاشات والسيرفرات والأجهزة (<strong>Hardware</strong>) والبرامج والتطبيقات اللي شغالة عليها (<strong>Software</strong>).</p>
 
     <!-- 2.2 -->
     <h4 class="lec-term-heading">2.2 Healthcare Science — علوم الرعاية الصحية</h4>
     <div class="lec-def-box" dir="ltr">
       • <strong>Healthcare science:</strong> <span class="kw">body of knowledge</span> on which healthcare profession bases their practice. The sciences of <span class="kw">anatomy, physiology and knowledge specific to each profession</span>.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ بص كدا على الربط بين الاتنين!</strong> الـ <strong>Healthcare Science</strong> هو الأساس العلمي الطبي والتمريضي اللي بنبني عليه ممارستنا المهنية: زي علم التشريح (<strong>Anatomy</strong>)، وعلم وظائف الأعضاء (<strong>Physiology</strong>)، والمهارات والمعرفة الخاصة بكل تخصص (تمريض، طب، صيدلة).</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ بص كدا على الربط بين الاتنين!</strong> الـ <strong>Healthcare Science</strong> هو الأساس العلمي الطبي والتمريضي اللي بنبني عليه ممارستنا المهنية: زي علم التشريح (<strong>Anatomy</strong>)، وعلم وظائف الأعضاء (<strong>Physiology</strong>)، والمهارات والمعرفة الخاصة بكل تخصص (تمريض، طب، صيدلة).</p>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">خلي بالك:</strong> لما تدمج <strong>Computer Science + Healthcare Science</strong> مع بعض، بيطلعلك علم الـ <strong>Health Informatics</strong>!
+      <strong style="color:var(--trick-accent)">خلي بالك:</strong> لما تدمج <strong>Computer Science + Healthcare Science</strong> مع بعض، بيطلعلك علم الـ <strong>Health Informatics</strong>!
     </div>
 
     <!-- 2.3 -->
@@ -185,7 +313,7 @@
       • <strong>Healthcare information technology (HIT):</strong> It uses computer systems and apps to <span class="kw">store, analyze, and exchange</span> patient health information with the goal of <span class="kw">improving healthcare outcomes</span>.<br>
       • <strong>HIT includes:</strong> <span class="kw">captures</span> (يلتقط / يجمع) health information, <span class="kw">processes</span> health information, and <span class="kw">generates</span> health information.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ دورة حياة المعلومة جوه الـ HIT (3 خطوات بالترتيب بتيجي في الأسئلة):</strong></p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ دورة حياة المعلومة جوه الـ HIT (3 خطوات بالترتيب بتيجي في الأسئلة):</strong></p>
     <p class="lec-bullet">• <strong>Captures:</strong> تلتقط وتجمع البيانات (زي ما الممرض يدخل الضغط والحرارة على الجهاز).</p>
     <p class="lec-bullet">• <strong>Processes:</strong> تعالج البيانات وترتبها وتربطها ببعض.</p>
     <p class="lec-bullet">• <strong>Generates:</strong> تُخرج وتولّد معلومات مفيدة وتقارير تساعد الفريق الطبي في تحسين نتائج الرعاية الصحية (<strong>Improving healthcare outcomes</strong>).</p>
@@ -197,7 +325,7 @@
       • <strong>Related Concepts:</strong> <span class="kw">Electronic Health Records (EHRs)</span> contain a patient's complete medical history from all providers the patient has seen <span class="kw">across organizations</span>, while <span class="kw">Personal Health Records (PHRs)</span> are electronic tools <span class="kw">managed by patients themselves</span> to track health indicators and engage in self-management.
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">تِركة امتحان (الفرق بين EMR و EHR و PHR):</strong> استنتجها من الحرف اللي في النص:<br>
+      <strong style="color:var(--trick-accent)">تِركة امتحان (الفرق بين EMR و EHR و PHR):</strong> استنتجها من الحرف اللي في النص:<br>
       • <strong>EMR (Medical):</strong> ملف طبي جوه مستشفى أو عيادة واحدة بس (ما بيطلعش براها لوحده).<br>
       • <strong>EHR (Health):</strong> ملف صحي شامل بيتشارك بين كل المستشفيات والدكاترة اللي المريض راح لهم طول حياته.<br>
       • <strong>PHR (Personal):</strong> ملف شخصي المريض نفسه هو اللي بيديره على موبايله علشان يتابع صحته وسكره وضغطه بنفسه.
@@ -210,7 +338,7 @@
       • <strong>HIS includes:</strong> EMRs, health information exchange (HIE), practice management systems, and other software applications that support healthcare workflows.
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">خلي بالك! HIS مش مجرد أجهزة وبرامج:</strong> لو جالك سؤال صح وغلط يقولك إن الـ HIS عبارة عن كمبيوترات وبرامج بس، الإجابة <strong>غلط</strong>! الـ HIS هو منظومة متكاملة من 3 عناصر مع بعض:<br>
+      <strong style="color:var(--trick-accent)">خلي بالك! HIS مش مجرد أجهزة وبرامج:</strong> لو جالك سؤال صح وغلط يقولك إن الـ HIS عبارة عن كمبيوترات وبرامج بس، الإجابة <strong>غلط</strong>! الـ HIS هو منظومة متكاملة من 3 عناصر مع بعض:<br>
       <strong>1. Technology</strong> (تكنولوجيا وأجهزة وبرامج) + <strong>2. People</strong> (بشر: ممرضين، أطباء، إداريين) + <strong>3. Processes</strong> (خطوات وإجراءات عمل).<br>
       وهو المظلة الكبيرة اللي بتشمل جواها الـ EMRs والـ HIE وبرامج إدارة العيادات، ونظام تسجيل أوامر الطبيب إلكترونياً (<strong>CPOE - Computerized Physician Order Entry</strong>) اللي بيمنع أخطاء خط الإيد.
     </div>
@@ -221,21 +349,21 @@
       • <strong>Clinical Decision Support Systems (CDSS):</strong> A CDSS is a technology-based system that <span class="kw">integrates patient data with clinical knowledge</span> and provides <span class="kw">real-time recommendations</span> to healthcare providers.<br>
       • CDSS uses <span class="kw">algorithms (processes)</span> to analyze patient data and provide <span class="kw">alerts, reminders, and decision support</span> to improve patient safety, reduce errors, and improve clinical outcomes.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ تخيل الموقف ده في المستشفى:</strong> مريض عنده حساسية شديدة من البنسلين متسجلة في ملفه. الدكتور جه يكتبله مضاد حيوي فيه بنسلين، أو الممرضة جت تسجل الجرعة. في نفس اللحظة (<strong>Real-time</strong>)، السيستم يطلعلك رسالة تحذير حمراء (<strong>Alert</strong>): "انتبه! المريض ده عنده حساسية من البنسلين!". الـ CDSS بيساعد الممرض والطبيب في القرار، لكنه مش بديل عنهم — القرار النهائي دايماً للإنسان.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ تخيل الموقف ده في المستشفى:</strong> مريض عنده حساسية شديدة من البنسلين متسجلة في ملفه. الدكتور جه يكتبله مضاد حيوي فيه بنسلين، أو الممرضة جت تسجل الجرعة. في نفس اللحظة (<strong>Real-time</strong>)، السيستم يطلعلك رسالة تحذير حمراء (<strong>Alert</strong>): "انتبه! المريض ده عنده حساسية من البنسلين!". الـ CDSS بيساعد الممرض والطبيب في القرار، لكنه مش بديل عنهم — القرار النهائي دايماً للإنسان.</p>
 
     <!-- 2.7 -->
     <h4 class="lec-term-heading">2.7 Health Information Exchange (HIE) — تبادل المعلومات الصحية</h4>
     <div class="lec-def-box" dir="ltr">
       • <strong>Health Information Exchange (HIE):</strong> HIE is the <span class="kw">electronic sharing of patient health information</span> between healthcare providers and systems. HIE enables healthcare providers to access patient information in <span class="kw">real-time</span>, streamlining care delivery and reducing errors.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> لو مريض عمل أشعة وتحاليل في مستشفى (أ)، وبعدين اتنقل للطوارئ في مستشفى (ب) وهو فاقد الوعي، بدل ما نعيدله التحاليل من الأول ونضيع وقت ينقذ حياته، الـ <strong>HIE</strong> بيسمح بتبادل ومشاركة بيانات المريض إلكترونياً (<strong>Electronic sharing</strong>) بين مقدمي الرعاية والأنظمة المختلفة في نفس اللحظة (<strong>In real-time</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ طب ده معناه إيه؟</strong> لو مريض عمل أشعة وتحاليل في مستشفى (أ)، وبعدين اتنقل للطوارئ في مستشفى (ب) وهو فاقد الوعي، بدل ما نعيدله التحاليل من الأول ونضيع وقت ينقذ حياته، الـ <strong>HIE</strong> بيسمح بتبادل ومشاركة بيانات المريض إلكترونياً (<strong>Electronic sharing</strong>) بين مقدمي الرعاية والأنظمة المختلفة في نفس اللحظة (<strong>In real-time</strong>).</p>
 
     <!-- 2.8 -->
     <h4 class="lec-term-heading">2.8 Telemedicine — الطب / التمريض عن بُعد</h4>
     <div class="lec-def-box" dir="ltr">
       • <strong>Telemedicine:</strong> Telemedicine uses technology to enable <span class="kw">remote</span> (عن بعد) healthcare delivery, including <span class="kw">virtual consultations, remote patient monitoring, and video conferencing</span>. Telemedicine improves access to care, reduces healthcare costs, and enables healthcare providers to deliver care to patients in <span class="kw">remote or underserved areas</span>.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الفكرة الأساسية:</strong> كلمة <strong>Tele</strong> معناها "عن بُعد". بدل ما مريض ساكن في قرية بعيدة أو منطقة محرومة من الخدمات (<strong>Remote or underserved areas</strong>) يسافر ساعات ويدفع تكاليف، بنوصله الرعاية الصحية وهو في بيته عن طريق استشارات افتراضية ومكالمات فيديو ومتابعة عن بُعد.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ الفكرة الأساسية:</strong> كلمة <strong>Tele</strong> معناها "عن بُعد". بدل ما مريض ساكن في قرية بعيدة أو منطقة محرومة من الخدمات (<strong>Remote or underserved areas</strong>) يسافر ساعات ويدفع تكاليف، بنوصله الرعاية الصحية وهو في بيته عن طريق استشارات افتراضية ومكالمات فيديو ومتابعة عن بُعد.</p>
 
     <!-- 2.9 -->
     <h4 class="lec-term-heading">2.9 Healthcare Analytics — تحليلات الرعاية الصحية</h4>
@@ -243,7 +371,7 @@
       • <strong>Healthcare Analytics:</strong> Healthcare analytics is the use of data analysis tools and techniques to <span class="kw">extract insights from healthcare data</span>, enabling healthcare providers to improve patient care processes and outcomes. Healthcare analytics can be used to <span class="kw">identify trends and patterns, anticipate patient needs, and inform policy decisions</span>.
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">إزاي تفرق في الامتحان بين CDSS و Healthcare Analytics؟</strong><br>
+      <strong style="color:var(--trick-accent)">إزاي تفرق في الامتحان بين CDSS و Healthcare Analytics؟</strong><br>
       • <strong>CDSS:</strong> بيركز على <strong>مريض واحد بعينه دلوقتي</strong> علشان يديك تنبيه فوري (Real-time alert) وأنت بتديله الدواء.<br>
       • <strong>Healthcare Analytics:</strong> بيبص من فوق على <strong>آلاف البيانات والملفات عبر الزمن</strong> علشان يكتشف أنماط واتجاهات (Trends and patterns) فيتوقع احتياجات المرضى ويساعد الإدارة تاخد قرارات وسياسات صحية (Inform policy decisions).
     </div>
@@ -315,37 +443,37 @@
     <div class="lec-def-box" dir="ltr">
       • <strong>Improved patient care:</strong> Technology has enabled healthcare providers to <span class="kw">access and share patient information quickly and accurately</span>. With electronic health records (EHRs), nurses and other healthcare providers can review patient data, including medical history, allergies, and medications, in <span class="kw">real-time</span>. The use of technology in clinical decision-making and monitoring has <span class="kw">improved patient safety and reduced medical errors</span>.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ في شغل التمريض اليومي:</strong> الممرض وهو واقف جنب سرير المريض يقدر يفتح الـ EHR في ثانية ويشوف التاريخ المرضي، والحساسية (<strong>Allergies</strong>)، والأدوية اللي بياخدها دلوقتي (<strong>In real-time</strong>)، وده بيمنع الأخطاء الدوائية ويرفع أمان المريض (<strong>Patient safety</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ في شغل التمريض اليومي:</strong> الممرض وهو واقف جنب سرير المريض يقدر يفتح الـ EHR في ثانية ويشوف التاريخ المرضي، والحساسية (<strong>Allergies</strong>)، والأدوية اللي بياخدها دلوقتي (<strong>In real-time</strong>)، وده بيمنع الأخطاء الدوائية ويرفع أمان المريض (<strong>Patient safety</strong>).</p>
 
     <!-- 3.2 -->
     <h4 class="lec-term-heading">3.2 Remote Patient Monitoring — مراقبة المريض عن بُعد</h4>
     <div class="lec-def-box" dir="ltr">
       • <strong>Remote patient monitoring:</strong> Technology has enabled nurses and other healthcare providers to remotely monitor patients with <span class="kw">chronic conditions</span> or those living in <span class="kw">remote areas</span>. Through telemedicine and telehealth, healthcare professionals can monitor <span class="kw">vital signs</span>, provide remote consultations, and assess, diagnose, and treat patients via video conferencing, enhancing <span class="kw">patient-centered care</span> and access to healthcare.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الفئة المستهدفة:</strong> 1) مرضى الأمراض المزمنة (<strong>Chronic conditions</strong> زي الضغط والسكر والقلب)، و 2) الناس اللي عايشين في مناطق نائية وبعيدة (<strong>Remote areas</strong>). التمريض يتابع علاماتهم الحيوية (<strong>Vital signs</strong>) عن طريق الفيديو كول، وده بيحقق رعاية متمحورة حول المريض (<strong>Patient-centered care</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ الفئة المستهدفة:</strong> 1) مرضى الأمراض المزمنة (<strong>Chronic conditions</strong> زي الضغط والسكر والقلب)، و 2) الناس اللي عايشين في مناطق نائية وبعيدة (<strong>Remote areas</strong>). التمريض يتابع علاماتهم الحيوية (<strong>Vital signs</strong>) عن طريق الفيديو كول، وده بيحقق رعاية متمحورة حول المريض (<strong>Patient-centered care</strong>).</p>
 
     <!-- 3.3 -->
     <h4 class="lec-term-heading">3.3 Advanced Medical Equipment — الأجهزة الطبية المتقدمة</h4>
     <div class="lec-def-box" dir="ltr">
       • <strong>Advanced medical equipment:</strong> Medical technology advancements, including imaging technologies such as <span class="kw">CT scans, MRI machines, and ultrasound systems</span>, have improved patient diagnosis and treatment. Nurses and healthcare providers use medical equipment to perform tests and treatments <span class="kw">accurately, efficiently, and safely</span>.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ خلي بالك من الأمثلة والـ 3 صفات:</strong> الأشعة المقطعية (<strong>CT scans</strong>)، الرنين المغناطيسي (<strong>MRI machines</strong>)، والسونار (<strong>Ultrasound systems</strong>) بتخلي الفريق الطبي يعمل الفحوصات والعلاجات بـ 3 صفات أساسية: بدقة (<strong>Accurately</strong>)، وبكفاءة (<strong>Efficiently</strong>)، وبأمان (<strong>Safely</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ خلي بالك من الأمثلة والـ 3 صفات:</strong> الأشعة المقطعية (<strong>CT scans</strong>)، الرنين المغناطيسي (<strong>MRI machines</strong>)، والسونار (<strong>Ultrasound systems</strong>) بتخلي الفريق الطبي يعمل الفحوصات والعلاجات بـ 3 صفات أساسية: بدقة (<strong>Accurately</strong>)، وبكفاءة (<strong>Efficiently</strong>)، وبأمان (<strong>Safely</strong>).</p>
 
     <!-- 3.4 -->
     <h4 class="lec-term-heading">3.4 Better Patient Education — تثقيف صحي أفضل للمريض</h4>
     <div class="lec-def-box" dir="ltr">
       • <strong>Better patient education:</strong> With the advent of technology, patient education has become more <span class="kw">accessible and personalized</span>. <span class="kw">Videos, interactive media, and other digital tools</span> are used to help patients understand their medical conditions, treatments, and medications, enabling them to take an <span class="kw">active role in their healthcare</span>.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> التكنولوجيا خلت تثقيف المريض أسهل ومفصّل على مقاسه (<strong>Accessible and personalized</strong>) باستخدام فيديوهات توضيحية ووسائط تفاعلية (<strong>Videos &amp; interactive media</strong>) — زي فيديو يوريه إزاي يستخدم قلم الأنسولين صح — فالمريض بيبقى شريك إيجابي ونشط في علاجه (<strong>Active role in their healthcare</strong>).</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ طب ده معناه إيه؟</strong> التكنولوجيا خلت تثقيف المريض أسهل ومفصّل على مقاسه (<strong>Accessible and personalized</strong>) باستخدام فيديوهات توضيحية ووسائط تفاعلية (<strong>Videos &amp; interactive media</strong>) — زي فيديو يوريه إزاي يستخدم قلم الأنسولين صح — فالمريض بيبقى شريك إيجابي ونشط في علاجه (<strong>Active role in their healthcare</strong>).</p>
 
     <!-- 3.5 -->
     <h4 class="lec-term-heading">3.5 Data Analytics for Healthcare Management — تحليل البيانات لإدارة الرعاية الصحية</h4>
     <div class="lec-def-box" dir="ltr">
       • <strong>Data analytics for healthcare management:</strong> Technology has enabled healthcare providers to collect vast amounts of data, which, when analyzed, can provide insights into <span class="kw">public health trends, track epidemics</span>, and inform the development of healthcare policies. Nurses can use analytics to <span class="kw">identify potential safety concerns</span> and trends in their patient population and develop plans to improve care.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ دور التمريض هنا:</strong> رصد اتجاهات الصحة العامة وتتبع الأوبئة (<strong>Track epidemics</strong>)، وعلى مستوى القسم الممرضين بيستخدموا التحليلات علشان يكتشفوا أي مخاطر محتملة على سلامة المرضى (<strong>Potential safety concerns</strong>) — زي زيادة معدلات سقوط المرضى أو قرح الفراش — فيحطوا خطط وقائية.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ دور التمريض هنا:</strong> رصد اتجاهات الصحة العامة وتتبع الأوبئة (<strong>Track epidemics</strong>)، وعلى مستوى القسم الممرضين بيستخدموا التحليلات علشان يكتشفوا أي مخاطر محتملة على سلامة المرضى (<strong>Potential safety concerns</strong>) — زي زيادة معدلات سقوط المرضى أو قرح الفراش — فيحطوا خطط وقائية.</p>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">تجميعة أدوات التواصل التكنولوجية في الرعاية الصحية (5 أدوات):</strong><br>
+      <strong style="color:var(--trick-accent)">تجميعة أدوات التواصل التكنولوجية في الرعاية الصحية (5 أدوات):</strong><br>
       1. <strong>EHRs</strong> &nbsp;|&nbsp; 2. <strong>Telehealth</strong> &nbsp;|&nbsp; 3. <strong>Video conferencing</strong> &nbsp;|&nbsp; 4. <strong>Mobile health apps</strong> &nbsp;|&nbsp; 5. <strong>CDSS</strong>
     </div>
 
@@ -359,7 +487,7 @@
     <div class="lec-def-box" dir="ltr">
       • <strong>Data communication:</strong> The <span class="kw">exchange of digital data</span> between two or more devices via some form of <span class="kw">transmission medium</span> (such as a wire cable or wireless signal), governed by <span class="kw">protocols</span>.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ الـ 5 أركان لعملية نقل البيانات:</strong></p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ الـ 5 أركان لعملية نقل البيانات:</strong></p>
     <p class="lec-bullet">• <strong>1. Sender (المُرسِل):</strong> الجهاز اللي بيبعت البيانات (زي جهاز المعمل).</p>
     <p class="lec-bullet">• <strong>2. Receiver (المُستقبِل):</strong> الجهاز اللي بيستلم البيانات (زي كمبيوتر التمريض).</p>
     <p class="lec-bullet">• <strong>3. Message (الرسالة / البيانات):</strong> المعلومة نفسها (نتيجة التحليل أو رسم القلب).</p>
@@ -414,7 +542,7 @@
       • <strong>5. Authorization:</strong> The process of <span class="kw">determining access rights and permissions</span> (<span class="kw">"What are you allowed to do?"</span>) <span class="kw">after</span> authentication succeeds.
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">أشهر سؤال فخ في الامتحان:</strong><br>
+      <strong style="color:var(--trick-accent)">أشهر سؤال فخ في الامتحان:</strong><br>
       • <strong>Authentication (إثبات الهوية):</strong> "أنت مين؟" — لما تكتب الـ Username والـ Password أو تحط بصمة صباعك.<br>
       • <strong>Authorization (تحديد الصلاحيات):</strong> "مسموحلك تعمل إيه؟" — الممرض مسموحله يسجل العلامات الحيوية، والطبيب مسموحله يكتب الروشتة، ودايماً بيحصل <strong>بعد (After)</strong> الـ Authentication!
     </div>
@@ -492,14 +620,14 @@
     <div class="lec-def-box" dir="ltr">
       • <strong>Cloud Computing:</strong> The <span class="kw">on-demand delivery of computing services</span> — including servers, storage, databases, networking, and software — <span class="kw">over the internet ("the cloud")</span>, eliminating the need for local physical servers and enabling <span class="kw">anywhere access, scalability, and cost efficiency</span>.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طب ده معناه إيه؟</strong> بدل ما المستشفى تشتري أوضة سيرفرات ضخمة وتدفع صيانة، بتستأجر مساحة تخزين وقوة معالجة وبرامج عن طريق الإنترنت (<strong>Over the internet</strong>) حسب احتياجها (<strong>On-demand</strong>)، فالدكتور والممرض يقدروا يفتحوا السيستم من أي مكان وفي أي وقت.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ طب ده معناه إيه؟</strong> بدل ما المستشفى تشتري أوضة سيرفرات ضخمة وتدفع صيانة، بتستأجر مساحة تخزين وقوة معالجة وبرامج عن طريق الإنترنت (<strong>Over the internet</strong>) حسب احتياجها (<strong>On-demand</strong>)، فالدكتور والممرض يقدروا يفتحوا السيستم من أي مكان وفي أي وقت.</p>
 
     <!-- 6.2 -->
     <h4 class="lec-term-heading">6.2 Artificial Intelligence (AI) — الذكاء الاصطناعي</h4>
     <div class="lec-def-box" dir="ltr">
       • <strong>Artificial Intelligence (AI):</strong> The <span class="kw">simulation of human intelligence processes</span> by computer systems, enabling machines to perform tasks that typically require human intelligence, such as <span class="kw">reasoning, problem-solving, pattern recognition, natural language understanding, and decision-making</span>.
     </div>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ تطبيقات AI في التمريض:</strong> قراءة الأشعة بدقة عالية، فرز المرضى في الطوارئ (<strong>Smart Triage</strong>)، والرد على استفسارات المرضى عبر المساعدات الذكية.</p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ تطبيقات AI في التمريض:</strong> قراءة الأشعة بدقة عالية، فرز المرضى في الطوارئ (<strong>Smart Triage</strong>)، والرد على استفسارات المرضى عبر المساعدات الذكية.</p>
 
     <!-- 6.3 -->
     <h4 class="lec-term-heading">6.3 Machine Learning (ML) — تعلّم الآلة</h4>
@@ -507,17 +635,17 @@
       • <strong>Machine Learning (ML):</strong> A <span class="kw">subset (branch) of Artificial Intelligence</span> that enables systems to <span class="kw">learn automatically from historical data</span> and experience and improve their performance over time <span class="kw">without being explicitly programmed for every rule</span>.
     </div>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">العلاقة بين AI و Machine Learning:</strong> الـ <strong>AI</strong> هو الدايرة الكبيرة (الهدف العام إن الآلة تبقى ذكية)، والـ <strong>Machine Learning</strong> هو دايرة جواها (<strong>Subset of AI</strong>) بتركز على إزاي الآلة تتعلم لوحدها من البيانات السابقة (<strong>Historical data</strong>) — زي إنها تتوقع حدوث تسمم الدم (<strong>Sepsis</strong>) في العناية المركزة قبل تدهور الحالة بساعات.
+      <strong style="color:var(--trick-accent)">العلاقة بين AI و Machine Learning:</strong> الـ <strong>AI</strong> هو الدايرة الكبيرة (الهدف العام إن الآلة تبقى ذكية)، والـ <strong>Machine Learning</strong> هو دايرة جواها (<strong>Subset of AI</strong>) بتركز على إزاي الآلة تتعلم لوحدها من البيانات السابقة (<strong>Historical data</strong>) — زي إنها تتوقع حدوث تسمم الدم (<strong>Sepsis</strong>) في العناية المركزة قبل تدهور الحالة بساعات.
     </div>
 
     <!-- 6.4 -->
     <h4 class="lec-term-heading">6.4 Impact of Emerging Technologies on Society — تأثير التكنولوجيا الناشئة على المجتمع</h4>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ أولاً — التأثيرات الإيجابية (Positive Impacts):</strong></p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ أولاً — التأثيرات الإيجابية (Positive Impacts):</strong></p>
     <p class="lec-bullet">• <strong>جودة وسرعة الرعاية:</strong> اكتشاف الأمراض بدري جداً، وتقليل الأخطاء البشرية، وتفصيل خطة علاج لكل مريض (<strong>Personalized Medicine</strong>).</p>
     <p class="lec-bullet">• <strong>وصول أوسع للخدمات (Accessibility):</strong> سواء في التعليم التمريضي عن بُعد أو تقديم الرعاية للمناطق البعيدة عبر السحابة والـ Telemedicine.</p>
     <p class="lec-bullet">• <strong>تقليل العبء الروتيني على التمريض:</strong> أتمتة التسجيل والمراقبة بتوفر وقت الممرض للرعاية الإنسانية المباشرة للمريض.</p>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ ثانياً — التحديات والمخاطر المجتمعية (Challenges &amp; Ethical Concerns):</strong></p>
+    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ ثانياً — التحديات والمخاطر المجتمعية (Challenges &amp; Ethical Concerns):</strong></p>
     <p class="lec-bullet">• <strong>مخاطر الخصوصية وأمن البيانات:</strong> تخزين ملايين الملفات على السحابة بيحتاج حماية مشددة ضد الاختراق.</p>
     <p class="lec-bullet">• <strong>التحيز الخوارزمي (Algorithmic Bias):</strong> لو الذكاء الاصطناعي اتدرب على بيانات ناقصة أو متحيزة، قراراته ممكن تبقى غير عادلة لبعض الفئات.</p>
     <p class="lec-bullet">• <strong>الحاجة لمحو الأمية الرقمية (Digital Literacy):</strong> ضرورة تدريب طلاب التمريض والفريق الصحي باستمرار علشان يواكبوا الأدوات دي بدون ما يفقدوا اللمسة الإنسانية.</p>
@@ -618,12 +746,28 @@
 
   </div>
   <script>
+    function syncParentTheme() {
+      try {
+        if (window.parent && window.parent !== window && window.parent.document) {
+          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+          if (parentTheme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+          }
+        }
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
     if (window.self === window.top) {
       document.body.classList.add('standalone');
     } else {
       let lastSentHeight = 0;
       const wrapper = document.querySelector('.lecture-wrapper');
       function notifyHeight() {
+        syncParentTheme();
         const h = wrapper
           ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
           : document.body.offsetHeight;
@@ -635,6 +779,14 @@
       window.addEventListener('load', notifyHeight);
       if (typeof ResizeObserver !== 'undefined' && wrapper) {
         new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+          });
+        } catch (e) {}
       }
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);
