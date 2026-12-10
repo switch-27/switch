@@ -3,113 +3,237 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Menstrual Cycle — الدورة الشهرية</title>
+  <title>Menstrual Cycle — الدورة الشهرية - Switch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
-      color: #1e293b;
-      background: #ffffff;
-      line-height: 1.75;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
       font-size: 1.02rem;
       padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
     }
+
     /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
     body.standalone {
-      max-width: 960px;
-      margin: 24px auto;
-      padding: 24px;
-      background: #f8fafc;
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
     }
+
     body.standalone .lecture-wrapper {
-      background: #ffffff;
-      padding: 28px;
-      border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
     }
+
     .lecture-wrapper {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
+
     /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
     .lec-section-banner {
-      background: #0F3D5E;
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
       color: #ffffff;
       padding: 13px 18px;
-      border-radius: 12px;
-      font-size: 1.15rem;
-      font-weight: 700;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
       margin-top: 22px;
       margin-bottom: 6px;
-      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
+
     .lec-section-banner:first-child { margin-top: 4px; }
+
     .lec-term-heading {
-      font-size: 1.15rem;
-      color: #0F3D5E;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
       margin-top: 16px;
       margin-bottom: 4px;
-      padding-bottom: 4px;
-      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
     }
+
     .lec-def-box {
-      background: #F0F7FA;
-      border-left: 4px solid #16697A;
-      border-radius: 10px;
-      padding: 13px 16px;
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
       margin: 4px 0 8px;
       font-family: 'Segoe UI', Tahoma, sans-serif;
       font-size: 0.98rem;
-      line-height: 1.65;
+      line-height: 1.68;
       text-align: left;
+      color: var(--text-main);
     }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
     .lec-exam-trick {
-      background: #FEF9E7;
-      border: 1.5px solid #F59E0B;
-      border-right: 5px solid #B45309;
-      border-radius: 10px;
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
       padding: 14px 16px;
       margin: 10px 0;
+      color: var(--text-main);
     }
-    .lec-subpoint { padding-right: 6px; }
-    .lec-bullet { padding-right: 18px; }
-    .lec-table-caption { font-weight: 700; color: #0F3D5E; margin-top: 14px; }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
     .lec-table-wrap {
       width: 100%;
       overflow-x: auto;
       margin: 8px 0 14px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
+
     .lec-table {
       width: 100%;
       border-collapse: collapse;
       min-width: 540px;
       font-size: 0.95rem;
     }
+
     .lec-table th {
-      background: #0F3D5E;
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
       color: #ffffff;
       padding: 12px 14px;
       text-align: right;
       font-weight: 700;
     }
+
     .lec-table td {
       padding: 11px 14px;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--border);
       vertical-align: top;
-      background: #ffffff;
+      background: var(--bg-card);
+      color: var(--text-main);
     }
-    .lec-table tr.lec-tr-alt td { background: #F8FAFC; }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {
+        padding: 20px 16px;
+      }
+      .lec-section-banner {
+        font-size: 1.02rem;
+        padding: 12px 14px;
+      }
+      .lec-term-heading {
+        font-size: 1.02rem;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="lecture-wrapper">
+      <!-- عنوان المحاضرة -->
+    <div class="lec-section-banner" style="background: linear-gradient(135deg, #094c63 0%, #0d9488 120%); text-align: center; font-size: 1.24rem;">
+      Menstrual Cycle — الدورة الشهرية
+    </div>
 
     <!-- =================================================================== -->
     <!-- مقدمة المحاضرة: الفكرة الأساسية والأرقام الجوهرية                    -->
@@ -117,56 +241,56 @@
     <div class="lec-section-banner">مقدمة | Menstrual Cycle — الفكرة الأساسية والأرقام الجوهرية</div>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">الفكرة الأساسية ورا الـ Menstrual Cycle في جملة واحدة:</strong>
+      <strong class="lec-trick-title">الفكرة الأساسية ورا الـ Menstrual Cycle في جملة واحدة:</strong>
       جسم الست بيجهز نفسه كل شهر لاحتمالية حدوث حمل؛ فلو حصل حمل بيكمل ويثبّته، ولو محصلش بيهدّ التجهيزات دي وينزلها في صورة دم ويبدأ يبني من أول وجديد.
     </div>
 
-    <p class="lec-bullet">• <strong>بداية الحساب:</strong> الدورة بتتحسب من <strong>أول يوم نزول الدم</strong> (وده بنسميه <strong style="color:#0F3D5E">Day 1</strong>) لحد أول يوم في الدورة اللي بعدها.</p>
-    <p class="lec-bullet">• <strong>المدة الطبيعية:</strong> تتراوح من <strong style="color:#0F3D5E">21 لـ 35 يوم</strong>، والمتوسط الأشهر هو <strong style="color:#0F3D5E">28 يوم</strong> (ونزول الدم نفسه بيستمر حوالي 5 أيام).</p>
-    <p class="lec-bullet">• <strong>العمر الإنجابي:</strong> بتستمر في حياة الست حوالي <strong style="color:#0F3D5E">30–45 سنة</strong>، من البلوغ (<strong style="color:#0F3D5E">Menarche</strong> حوالين سن 12 سنة) لحد سن اليأس (<strong style="color:#0F3D5E">Menopause</strong> اللي بيكون غالباً بين <strong style="color:#0F3D5E">45 و 55 سنة</strong>).</p>
+    <p class="lec-bullet">• <strong>بداية الحساب:</strong> الدورة بتتحسب من <strong>أول يوم نزول الدم</strong> (وده بنسميه <strong class="lec-subpoint-label">Day 1</strong>) لحد أول يوم في الدورة اللي بعدها.</p>
+    <p class="lec-bullet">• <strong>المدة الطبيعية:</strong> تتراوح من <strong class="lec-subpoint-label">21 لـ 35 يوم</strong>، والمتوسط الأشهر هو <strong class="lec-subpoint-label">28 يوم</strong> (ونزول الدم نفسه بيستمر حوالي 5 أيام).</p>
+    <p class="lec-bullet">• <strong>العمر الإنجابي:</strong> بتستمر في حياة الست حوالي <strong class="lec-subpoint-label">30–45 سنة</strong>، من البلوغ (<strong class="lec-subpoint-label">Menarche</strong> حوالين سن 12 سنة) لحد سن اليأس (<strong class="lec-subpoint-label">Menopause</strong> اللي بيكون غالباً بين <strong class="lec-subpoint-label">45 و 55 سنة</strong>).</p>
 
     <!-- =================================================================== -->
     <!-- أولاً: التحكم الهرموني                                              -->
     <!-- =================================================================== -->
     <div class="lec-section-banner">أولاً | Endocrine Control of the Menstrual Cycle (التحكم الهرموني)</div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ التسلسل القيادي:</strong> الموضوع ماشي بنظام تسلسل قيادي من المخ للمبيض بنسميه <strong style="color:#0F3D5E">Hypothalamic-Pituitary-Ovarian (HPO) Axis</strong>، وبيشتغل بـ 3 محطات رئيسية:</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ التسلسل القيادي:</strong> الموضوع ماشي بنظام تسلسل قيادي من المخ للمبيض بنسميه <strong class="lec-subpoint-label">Hypothalamic-Pituitary-Ovarian (HPO) Axis</strong>، وبيشتغل بـ 3 محطات رئيسية:</p>
 
     <h4 class="lec-term-heading">1. Hypothalamus — المدير العام في المخ</h4>
-    <p class="lec-bullet">• بيفرز هرمون اسمه <strong style="color:#0F3D5E">Gonadotropin-Releasing Hormone (GnRH)</strong> واللي ليه اسم تاني هو <strong style="color:#0F3D5E">Luteinizing-Releasing Hormone (LHRH)</strong>.</p>
+    <p class="lec-bullet">• بيفرز هرمون اسمه <strong class="lec-subpoint-label">Gonadotropin-Releasing Hormone (GnRH)</strong> واللي ليه اسم تاني هو <strong class="lec-subpoint-label">Luteinizing-Releasing Hormone (LHRH)</strong>.</p>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">تِركة للفهم:</strong> قبل البلوغ، الـ <strong style="color:#0F3D5E">GnRH</strong> بيطلع بكميات قليلة وثابتة فمبيشغلش المبيض. بعد البلوغ، بيبدأ يطلع في صورة نبضات قوية (<strong style="color:#0F3D5E">Large pulses</strong>)، وتردد وقوة النبضات دي هما اللي بيحددوا الغدة النخامية هتطلع هرمونات قد إيه.
+      <strong class="lec-trick-title">تِركة للفهم:</strong> قبل البلوغ، الـ <strong class="lec-subpoint-label">GnRH</strong> بيطلع بكميات قليلة وثابتة فمبيشغلش المبيض. بعد البلوغ، بيبدأ يطلع في صورة نبضات قوية (<strong class="lec-subpoint-label">Large pulses</strong>)، وتردد وقوة النبضات دي هما اللي بيحددوا الغدة النخامية هتطلع هرمونات قد إيه.
     </div>
 
     <h4 class="lec-term-heading">2. Anterior Pituitary Gland — المدير التنفيذي في قاع المخ</h4>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ أول ما يوصلها أمر الـ GnRH:</strong> بتفرز هرمونين أساسيين:</p>
-    <p class="lec-bullet">• <strong style="color:#0F3D5E">Follicle-Stimulating Hormone (FSH):</strong> من اسمه، ده اللي بيروح يكبّر الحويصلات (<strong style="color:#0F3D5E">Follicles</strong>) اللي جوا المبيض.</p>
-    <p class="lec-bullet">• <strong style="color:#0F3D5E">Luteinizing Hormone (LH):</strong> ده اللي بيفجّر الحويصلة الناضجة عشان يطلع البويضة، وبيحوّل بواقي الحويصلة للجسم الأصفر.</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ أول ما يوصلها أمر الـ GnRH:</strong> بتفرز هرمونين أساسيين:</p>
+    <p class="lec-bullet">• <strong class="lec-subpoint-label">Follicle-Stimulating Hormone (FSH):</strong> من اسمه، ده اللي بيروح يكبّر الحويصلات (<strong class="lec-subpoint-label">Follicles</strong>) اللي جوا المبيض.</p>
+    <p class="lec-bullet">• <strong class="lec-subpoint-label">Luteinizing Hormone (LH):</strong> ده اللي بيفجّر الحويصلة الناضجة عشان يطلع البويضة، وبيحوّل بواقي الحويصلة للجسم الأصفر.</p>
 
     <h4 class="lec-term-heading">3. Ovary — المصنع</h4>
-    <p class="lec-bullet">• تحت تأثير الـ <strong style="color:#0F3D5E">FSH</strong> والـ <strong style="color:#0F3D5E">LH</strong>، المبيض بيفرز هرمونين أساسيين هما <strong style="color:#0F3D5E">Estrogen</strong> و <strong style="color:#0F3D5E">Progesterone</strong> (ومعاهم هرمونين مساعدين هما <strong style="color:#0F3D5E">Relaxin</strong> و <strong style="color:#0F3D5E">Inhibin</strong>).</p>
+    <p class="lec-bullet">• تحت تأثير الـ <strong class="lec-subpoint-label">FSH</strong> والـ <strong class="lec-subpoint-label">LH</strong>، المبيض بيفرز هرمونين أساسيين هما <strong class="lec-subpoint-label">Estrogen</strong> و <strong class="lec-subpoint-label">Progesterone</strong> (ومعاهم هرمونين مساعدين هما <strong class="lec-subpoint-label">Relaxin</strong> و <strong class="lec-subpoint-label">Inhibin</strong>).</p>
 
     <!-- =================================================================== -->
     <!-- ثانياً: دورة المبيض                                                  -->
     <!-- =================================================================== -->
     <div class="lec-section-banner">ثانياً | Ovarian Cycle (دورة المبيض)</div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ نظرة عامة:</strong> المبيض بيعدي بمرحلتين أساسيتين كل شهر، وبيفصل بينهم حدث التبويض (<strong style="color:#0F3D5E">Ovulation</strong>):</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ نظرة عامة:</strong> المبيض بيعدي بمرحلتين أساسيتين كل شهر، وبيفصل بينهم حدث التبويض (<strong class="lec-subpoint-label">Ovulation</strong>):</p>
 
     <h4 class="lec-term-heading">1. Follicular Phase — المرحلة الحويصلية (من Day 1 لحد Day 14)</h4>
-    <p class="lec-bullet">• بتبدأ من <strong>أول يوم في البيريود (<strong style="color:#0F3D5E">Day 1</strong>)</strong> وتنتهي بالتبويض (<strong style="color:#0F3D5E">Day 14</strong>)، والبطل المحرك هنا هو هرمون <strong style="color:#0F3D5E">FSH</strong>.</p>
-    <p class="lec-bullet">• الـ <strong style="color:#0F3D5E">FSH</strong> بيحفز حوالي <strong style="color:#0F3D5E">15–20 حويصلة (Follicles)</strong> جوا المبيض إنهم يكبروا بالتدريج في المراحل دي:</p>
+    <p class="lec-bullet">• بتبدأ من <strong>أول يوم في البيريود (<strong class="lec-subpoint-label">Day 1</strong>)</strong> وتنتهي بالتبويض (<strong class="lec-subpoint-label">Day 14</strong>)، والبطل المحرك هنا هو هرمون <strong class="lec-subpoint-label">FSH</strong>.</p>
+    <p class="lec-bullet">• الـ <strong class="lec-subpoint-label">FSH</strong> بيحفز حوالي <strong class="lec-subpoint-label">15–20 حويصلة (Follicles)</strong> جوا المبيض إنهم يكبروا بالتدريج في المراحل دي:</p>
     <div class="lec-def-box" dir="ltr">
-      • <strong style="color:#C0392B">Primordial follicle</strong> &rarr; <strong>Primary follicle</strong> &rarr; <strong>Preantral / Secondary follicle</strong> &rarr; <strong>Growing follicle</strong> &rarr; <strong>Antral follicle</strong> &rarr; <strong style="color:#C0392B">Mature (Graafian) follicle / Preovulatory follicle</strong>.
+      • <strong class="lec-keyword">Primordial follicle</strong> &rarr; <strong>Primary follicle</strong> &rarr; <strong>Preantral / Secondary follicle</strong> &rarr; <strong>Growing follicle</strong> &rarr; <strong>Antral follicle</strong> &rarr; <strong class="lec-keyword">Mature (Graafian) follicle / Preovulatory follicle</strong>.
     </div>
-    <p class="lec-bullet">• وسط الـ 15–20 حويصلة دول، <strong>واحدة بس</strong> (ونادراً اتنين) هي اللي بتكسب السباق وتبقى <strong style="color:#0F3D5E">Dominant follicle</strong>، والباقي كله بيكش ويموت (<strong style="color:#0F3D5E">Shrink and die</strong>).</p>
-    <p class="lec-bullet">• الحويصلات دي وهي بتكبر (خصوصاً الـ <strong style="color:#0F3D5E">Antral follicle</strong>) بتفرز هرمون <strong style="color:#0F3D5E">Estrogen</strong> عمال يزيد تدريجياً في الدم لحد ما يوصل لأعلى قمة ليه (<strong style="color:#0F3D5E">Peak</strong>) حوالين <strong style="color:#0F3D5E">Day 13</strong> (قبل التبويض مباشرة)، وده اللي بيوقف نزول الدم ويبدأ يبني بطانة الرحم.</p>
+    <p class="lec-bullet">• وسط الـ 15–20 حويصلة دول، <strong>واحدة بس</strong> (ونادراً اتنين) هي اللي بتكسب السباق وتبقى <strong class="lec-subpoint-label">Dominant follicle</strong>، والباقي كله بيكش ويموت (<strong class="lec-subpoint-label">Shrink and die</strong>).</p>
+    <p class="lec-bullet">• الحويصلات دي وهي بتكبر (خصوصاً الـ <strong class="lec-subpoint-label">Antral follicle</strong>) بتفرز هرمون <strong class="lec-subpoint-label">Estrogen</strong> عمال يزيد تدريجياً في الدم لحد ما يوصل لأعلى قمة ليه (<strong class="lec-subpoint-label">Peak</strong>) حوالين <strong class="lec-subpoint-label">Day 13</strong> (قبل التبويض مباشرة)، وده اللي بيوقف نزول الدم ويبدأ يبني بطانة الرحم.</p>
 
     <h4 class="lec-term-heading">2. Luteal Phase — مرحلة الجسم الأصفر (الـ 14 يوم اللي بعد التبويض — من Day 15 لـ Day 28)</h4>
-    <p class="lec-bullet">• المرحلة دي دايماً مدتها ثابتة تقريباً (<strong style="color:#0F3D5E">14 يوم</strong> بعد التبويض).</p>
-    <p class="lec-bullet">• بعد ما البويضة تخرج في التبويض، بواقي الحويصلة (<strong style="color:#0F3D5E">Remains of dominant follicle</strong>) اللي فضلت جوا المبيض بتتحول تحت تأثير هرمون <strong style="color:#0F3D5E">LH</strong> لحاجة اسمها <strong style="color:#0F3D5E">Corpus Luteum</strong> (الجسم الأصفر).</p>
-    <p class="lec-bullet">• وظيفة الـ <strong style="color:#0F3D5E">Corpus Luteum</strong> الأساسية إنه يضخ كميات كبيرة من هرمون <strong style="color:#0F3D5E">Progesterone</strong> (مع شوية <strong style="color:#0F3D5E">Estrogen</strong>) عشان يجهز بطانة الرحم لاستقبال وزرع الجنين (<strong style="color:#0F3D5E">Implantation</strong>).</p>
-    <p class="lec-bullet">• <strong>طيب لو محصلش حمل خلال أسبوعين؟</strong> الـ <strong style="color:#0F3D5E">Corpus Luteum</strong> بيموت ويضمر ويتحول لجسم أبيض مبيفرزش أي هرمونات اسمه <strong style="color:#0F3D5E">Corpus Albicans</strong> &larr; فجأة مستوى الـ <strong style="color:#0F3D5E">Progesterone</strong> والـ <strong style="color:#0F3D5E">Estrogen</strong> يقع للأرض (يوصل لأقل مستوى ليه) &larr; بطانة الرحم تقع وتنزل الدورة الشهرية من جديد.</p>
+    <p class="lec-bullet">• المرحلة دي دايماً مدتها ثابتة تقريباً (<strong class="lec-subpoint-label">14 يوم</strong> بعد التبويض).</p>
+    <p class="lec-bullet">• بعد ما البويضة تخرج في التبويض، بواقي الحويصلة (<strong class="lec-subpoint-label">Remains of dominant follicle</strong>) اللي فضلت جوا المبيض بتتحول تحت تأثير هرمون <strong class="lec-subpoint-label">LH</strong> لحاجة اسمها <strong class="lec-subpoint-label">Corpus Luteum</strong> (الجسم الأصفر).</p>
+    <p class="lec-bullet">• وظيفة الـ <strong class="lec-subpoint-label">Corpus Luteum</strong> الأساسية إنه يضخ كميات كبيرة من هرمون <strong class="lec-subpoint-label">Progesterone</strong> (مع شوية <strong class="lec-subpoint-label">Estrogen</strong>) عشان يجهز بطانة الرحم لاستقبال وزرع الجنين (<strong class="lec-subpoint-label">Implantation</strong>).</p>
+    <p class="lec-bullet">• <strong>طيب لو محصلش حمل خلال أسبوعين؟</strong> الـ <strong class="lec-subpoint-label">Corpus Luteum</strong> بيموت ويضمر ويتحول لجسم أبيض مبيفرزش أي هرمونات اسمه <strong class="lec-subpoint-label">Corpus Albicans</strong> &larr; فجأة مستوى الـ <strong class="lec-subpoint-label">Progesterone</strong> والـ <strong class="lec-subpoint-label">Estrogen</strong> يقع للأرض (يوصل لأقل مستوى ليه) &larr; بطانة الرحم تقع وتنزل الدورة الشهرية من جديد.</p>
 
     <!-- =================================================================== -->
     <!-- ثالثاً: التبويض وهرمونات المبيض                                       -->
@@ -175,15 +299,15 @@
 
     <h4 class="lec-term-heading">1. Ovulation — عملية التبويض</h4>
     <div class="lec-def-box" dir="ltr">
-      • <strong style="color:#C0392B">Ovulation:</strong> Release of a mature <strong style="color:#C0392B">oocyte</strong> from the ovary (<strong style="color:#C0392B">Graafian follicle</strong>) into the <strong>Fallopian tube</strong>, occurring around mid-cycle (<strong style="color:#C0392B">Day 14</strong>).
+      • <strong class="lec-keyword">Ovulation:</strong> Release of a mature <strong class="lec-keyword">oocyte</strong> from the ovary (<strong class="lec-keyword">Graafian follicle</strong>) into the <strong>Fallopian tube</strong>, occurring around mid-cycle (<strong class="lec-keyword">Day 14</strong>).
     </div>
-    <p class="lec-bullet">• <strong>الشرح:</strong> خروج بويضة ناضجة (<strong style="color:#0F3D5E">Oocyte</strong>) من المبيض (من الـ <strong style="color:#0F3D5E">Graafian follicle</strong>) ودخولها قناة فالوب (<strong style="color:#0F3D5E">Fallopian tube</strong>)، وده بيحصل في نص الدورة تقريباً حوالين <strong style="color:#0F3D5E">Day 14</strong>.</p>
-    <p class="lec-bullet">• <strong>إيه اللي بيخلّي التبويض يحصل؟</strong> قبلها بـ <strong style="color:#0F3D5E">10–12 ساعة</strong> (حوالين Day 11–13)، بيحصل انفجار مفاجئ وعنيف في هرمون <strong style="color:#0F3D5E">LH</strong> بنسميه <strong style="color:#0F3D5E">LH Surge</strong>.</p>
-    <p class="lec-bullet" style="padding-right: 36px;">- <strong>وظائف الـ <strong style="color:#0F3D5E">LH Surge</strong> التلاتة:</strong> (1) بينضّج البويضة، (2) بيضعّف جدار الـ <strong style="color:#0F3D5E">Graafian follicle</strong> عشان تنفجر وتطلع البويضة، (3) بيحوّل بواقي الحويصلة لـ <strong style="color:#0F3D5E">Corpus Luteum</strong>.</p>
-    <p class="lec-bullet">• <strong>مصير البويضة بعد خروجها:</strong> بتعيش <strong style="color:#0F3D5E">24 ساعة أو أقل</strong>؛ لو متخصبتش بتموت وتتحلل (<strong style="color:#0F3D5E">Disintegrate</strong>). أما لو اتخصبت بحيوان منوي، بتتحول لـ <strong style="color:#0F3D5E">Ootid</strong> (اللي بيقفل الغشاء في وش باقي الحيوانات المنوية) وتبقى بويضة مخصبة ناضجة.</p>
+    <p class="lec-bullet">• <strong>الشرح:</strong> خروج بويضة ناضجة (<strong class="lec-subpoint-label">Oocyte</strong>) من المبيض (من الـ <strong class="lec-subpoint-label">Graafian follicle</strong>) ودخولها قناة فالوب (<strong class="lec-subpoint-label">Fallopian tube</strong>)، وده بيحصل في نص الدورة تقريباً حوالين <strong class="lec-subpoint-label">Day 14</strong>.</p>
+    <p class="lec-bullet">• <strong>إيه اللي بيخلّي التبويض يحصل؟</strong> قبلها بـ <strong class="lec-subpoint-label">10–12 ساعة</strong> (حوالين Day 11–13)، بيحصل انفجار مفاجئ وعنيف في هرمون <strong class="lec-subpoint-label">LH</strong> بنسميه <strong class="lec-subpoint-label">LH Surge</strong>.</p>
+    <p class="lec-bullet" style="padding-right: 36px;">- <strong>وظائف الـ <strong class="lec-subpoint-label">LH Surge</strong> التلاتة:</strong> (1) بينضّج البويضة، (2) بيضعّف جدار الـ <strong class="lec-subpoint-label">Graafian follicle</strong> عشان تنفجر وتطلع البويضة، (3) بيحوّل بواقي الحويصلة لـ <strong class="lec-subpoint-label">Corpus Luteum</strong>.</p>
+    <p class="lec-bullet">• <strong>مصير البويضة بعد خروجها:</strong> بتعيش <strong class="lec-subpoint-label">24 ساعة أو أقل</strong>؛ لو متخصبتش بتموت وتتحلل (<strong class="lec-subpoint-label">Disintegrate</strong>). أما لو اتخصبت بحيوان منوي، بتتحول لـ <strong class="lec-subpoint-label">Ootid</strong> (اللي بيقفل الغشاء في وش باقي الحيوانات المنوية) وتبقى بويضة مخصبة ناضجة.</p>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">ملاحظة إكلينيكية مهمة:</strong> في أول سنتين بعد البلوغ، التبويض بيحصل في <strong style="color:#0F3D5E">10% بس</strong> من الدورات (يعني معظم الدورات في الأول بتكون من غير تبويض، وده يفسر ليه الدورة بتكون مش منتظمة في الأول)، وعند سن <strong style="color:#0F3D5E">40–50 سنة</strong> مخزون الحويصلات بيخلص.
+      <strong class="lec-trick-title">ملاحظة إكلينيكية مهمة:</strong> في أول سنتين بعد البلوغ، التبويض بيحصل في <strong class="lec-subpoint-label">10% بس</strong> من الدورات (يعني معظم الدورات في الأول بتكون من غير تبويض، وده يفسر ليه الدورة بتكون مش منتظمة في الأول)، وعند سن <strong class="lec-subpoint-label">40–50 سنة</strong> مخزون الحويصلات بيخلص.
     </div>
 
     <h4 class="lec-term-heading">2. Ovarian Hormones — هرمونات المبيض الأربعة</h4>
@@ -195,24 +319,24 @@
           <th>الوظيفة الأساسية (Main Function)</th>
         </tr>
         <tr>
-          <td><strong style="color:#0F3D5E">Estrogen</strong></td>
-          <td>الـ <strong style="color:#0F3D5E">Primary / Antral follicles</strong> قبل التبويض، والـ <strong style="color:#0F3D5E">Corpus luteum</strong> بعد التبويض.</td>
+          <td><strong class="lec-subpoint-label">Estrogen</strong></td>
+          <td>الـ <strong class="lec-subpoint-label">Primary / Antral follicles</strong> قبل التبويض، والـ <strong class="lec-subpoint-label">Corpus luteum</strong> بعد التبويض.</td>
           <td>بيبني بطانة الرحم (Proliferative phase)، ويخلي مخاط عنق الرحم قلوي وخفيف يسمح بمرور الحيوانات المنوية، وبيعمل LH surge عند قمته.</td>
         </tr>
         <tr class="lec-tr-alt">
-          <td><strong style="color:#0F3D5E">Progesterone</strong></td>
-          <td>بشكل أساسي من الـ <strong style="color:#0F3D5E">Corpus luteum</strong>.</td>
+          <td><strong class="lec-subpoint-label">Progesterone</strong></td>
+          <td>بشكل أساسي من الـ <strong class="lec-subpoint-label">Corpus luteum</strong>.</td>
           <td>بيجهز بطانة الرحم لزرع الجنين (Secretory phase)، بيتقّل مخاط عنق الرحم، بيهدّي انقباضات الرحم، وبيرفع درجة حرارة الجسم الأساسية (BBT).</td>
         </tr>
         <tr>
-          <td><strong style="color:#0F3D5E">Relaxin</strong></td>
-          <td>من الـ <strong style="color:#0F3D5E">Corpus luteum</strong>.</td>
-          <td>بيريّح عضلة الرحم (<strong style="color:#0F3D5E">Myometrium</strong>) ويمنع انقباضها عشان لو في جنين ميطردوش.</td>
+          <td><strong class="lec-subpoint-label">Relaxin</strong></td>
+          <td>من الـ <strong class="lec-subpoint-label">Corpus luteum</strong>.</td>
+          <td>بيريّح عضلة الرحم (<strong class="lec-subpoint-label">Myometrium</strong>) ويمنع انقباضها عشان لو في جنين ميطردوش.</td>
         </tr>
         <tr class="lec-tr-alt">
-          <td><strong style="color:#0F3D5E">Inhibin</strong></td>
-          <td>من الـ <strong style="color:#0F3D5E">Corpus luteum</strong>.</td>
-          <td>بيوقف إفراز هرمون <strong style="color:#0F3D5E">FSH</strong> من الغدة النخامية (لأننا خلاص مش محتاجين نكبّر حويصلات جديدة الشهر ده).</td>
+          <td><strong class="lec-subpoint-label">Inhibin</strong></td>
+          <td>من الـ <strong class="lec-subpoint-label">Corpus luteum</strong>.</td>
+          <td>بيوقف إفراز هرمون <strong class="lec-subpoint-label">FSH</strong> من الغدة النخامية (لأننا خلاص مش محتاجين نكبّر حويصلات جديدة الشهر ده).</td>
         </tr>
       </table>
     </div>
@@ -222,47 +346,47 @@
     <!-- =================================================================== -->
     <div class="lec-section-banner">رابعاً | Feedback Mechanisms (التغذية الراجعة — سر فهم الهرمونات!)</div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ مفتاح حل أي سؤال استنتاجي في الهرمونات:</strong></p>
-    <p class="lec-bullet">• <strong style="color:#0F3D5E">Negative Feedback (التغذية الراجعة السلبية):</strong> زيادة هرمون تقلل هرمون تاني (فرملة).</p>
-    <p class="lec-bullet">• <strong style="color:#0F3D5E">Positive Feedback (التغذية الراجعة الإيجابية):</strong> زيادة أو تغير هرمون يزوّد هرمون تاني (تحفيز).</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ مفتاح حل أي سؤال استنتاجي في الهرمونات:</strong></p>
+    <p class="lec-bullet">• <strong class="lec-subpoint-label">Negative Feedback (التغذية الراجعة السلبية):</strong> زيادة هرمون تقلل هرمون تاني (فرملة).</p>
+    <p class="lec-bullet">• <strong class="lec-subpoint-label">Positive Feedback (التغذية الراجعة الإيجابية):</strong> زيادة أو تغير هرمون يزوّد هرمون تاني (تحفيز).</p>
 
     <h4 class="lec-term-heading">تسلسل القصة الهرمونية خطوة بخطوة</h4>
-    <p class="lec-bullet">1. في أول الدورة، مستوى الـ <strong style="color:#0F3D5E">Estrogen</strong> بيكون قليل جداً &larr; ده يحفز الـ <strong style="color:#0F3D5E">Hypothalamus</strong> يبعت نبضات سريعة من <strong style="color:#0F3D5E">GnRH</strong> (<strong style="color:#0F3D5E">Positive feedback</strong>).</p>
-    <p class="lec-bullet">2. النبضات السريعة من <strong style="color:#0F3D5E">GnRH</strong> تحفز الـ <strong style="color:#0F3D5E">Anterior pituitary</strong> تفرز <strong style="color:#0F3D5E">FSH</strong> (<strong style="color:#0F3D5E">Positive feedback</strong>).</p>
-    <p class="lec-bullet">3. الـ <strong style="color:#0F3D5E">FSH</strong> يكبّر الحويصلات، فتفرز <strong style="color:#0F3D5E">Estrogen</strong> كتير &larr; الـ <strong style="color:#0F3D5E">Estrogen</strong> لما يعلى يفرمل الـ <strong style="color:#0F3D5E">GnRH</strong> ويقلل معدل نبضاته (<strong style="color:#0F3D5E">Negative feedback</strong>).</p>
-    <p class="lec-bullet">4. لما نبضات الـ <strong style="color:#0F3D5E">GnRH</strong> تقل، إفراز الـ <strong style="color:#0F3D5E">FSH</strong> يقل (<strong style="color:#0F3D5E">Negative feedback</strong>).</p>
+    <p class="lec-bullet">1. في أول الدورة، مستوى الـ <strong class="lec-subpoint-label">Estrogen</strong> بيكون قليل جداً &larr; ده يحفز الـ <strong class="lec-subpoint-label">Hypothalamus</strong> يبعت نبضات سريعة من <strong class="lec-subpoint-label">GnRH</strong> (<strong class="lec-subpoint-label">Positive feedback</strong>).</p>
+    <p class="lec-bullet">2. النبضات السريعة من <strong class="lec-subpoint-label">GnRH</strong> تحفز الـ <strong class="lec-subpoint-label">Anterior pituitary</strong> تفرز <strong class="lec-subpoint-label">FSH</strong> (<strong class="lec-subpoint-label">Positive feedback</strong>).</p>
+    <p class="lec-bullet">3. الـ <strong class="lec-subpoint-label">FSH</strong> يكبّر الحويصلات، فتفرز <strong class="lec-subpoint-label">Estrogen</strong> كتير &larr; الـ <strong class="lec-subpoint-label">Estrogen</strong> لما يعلى يفرمل الـ <strong class="lec-subpoint-label">GnRH</strong> ويقلل معدل نبضاته (<strong class="lec-subpoint-label">Negative feedback</strong>).</p>
+    <p class="lec-bullet">4. لما نبضات الـ <strong class="lec-subpoint-label">GnRH</strong> تقل، إفراز الـ <strong class="lec-subpoint-label">FSH</strong> يقل (<strong class="lec-subpoint-label">Negative feedback</strong>).</p>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">5. الاستثناء الوحيد (لحظة التبويض — تِركة امتحان):</strong> لما الـ <strong style="color:#0F3D5E">Estrogen</strong> يوصل لقمته العالية أوي (عند <strong style="color:#0F3D5E">Day 13</strong>) مع قلة نبضات الـ <strong style="color:#0F3D5E">GnRH</strong> ونقص الـ <strong style="color:#0F3D5E">FSH</strong>، ده بيعمل <strong style="color:#0F3D5E">Positive Feedback</strong> عنيف على الغدة النخامية ويخليها تطلع <strong style="color:#0F3D5E">LH Surge</strong> عشان يحصل التبويض.
+      <strong class="lec-trick-title">5. الاستثناء الوحيد (لحظة التبويض — تِركة امتحان):</strong> لما الـ <strong class="lec-subpoint-label">Estrogen</strong> يوصل لقمته العالية أوي (عند <strong class="lec-subpoint-label">Day 13</strong>) مع قلة نبضات الـ <strong class="lec-subpoint-label">GnRH</strong> ونقص الـ <strong class="lec-subpoint-label">FSH</strong>، ده بيعمل <strong class="lec-subpoint-label">Positive Feedback</strong> عنيف على الغدة النخامية ويخليها تطلع <strong class="lec-subpoint-label">LH Surge</strong> عشان يحصل التبويض.
     </div>
 
-    <p class="lec-bullet">6. <strong>بعد التبويض (في الـ <strong style="color:#0F3D5E">Luteal phase</strong>):</strong> الـ <strong style="color:#0F3D5E">Estrogen</strong> والـ <strong style="color:#0F3D5E">Progesterone</strong> الاتنين عاليين &larr; فيعملوا <strong style="color:#0F3D5E">Negative Feedback</strong> قوي يمنعوا إفراز <strong style="color:#0F3D5E">GnRH</strong> (وبالتالي مفيش FSH ولا LH ولا تبويض جديد طول ما هما عاليين).</p>
+    <p class="lec-bullet">6. <strong>بعد التبويض (في الـ <strong class="lec-subpoint-label">Luteal phase</strong>):</strong> الـ <strong class="lec-subpoint-label">Estrogen</strong> والـ <strong class="lec-subpoint-label">Progesterone</strong> الاتنين عاليين &larr; فيعملوا <strong class="lec-subpoint-label">Negative Feedback</strong> قوي يمنعوا إفراز <strong class="lec-subpoint-label">GnRH</strong> (وبالتالي مفيش FSH ولا LH ولا تبويض جديد طول ما هما عاليين).</p>
 
     <!-- =================================================================== -->
     <!-- خامساً: دورة بطانة الرحم                                            -->
     <!-- =================================================================== -->
     <div class="lec-section-banner">خامساً | Endometrial / Uterine Cycle (دورة بطانة الرحم)</div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ طبقات بطانة الرحم (Endometrium):</strong> في نفس الوقت اللي المبيض شغال فيه، بطانة الرحم بتستجيب للهرمونات على 3 مراحل، وبتتكون من طبقتين:</p>
-    <p class="lec-bullet">• <strong style="color:#0F3D5E">Stratum Functionalis:</strong> الطبقة السطحية (بتمثل التلتين الداخليين <strong style="color:#0F3D5E">Inner two-thirds</strong>)، ودي اللي بتتبني وتقع كل شهر.</p>
-    <p class="lec-bullet">• <strong style="color:#0F3D5E">Stratum Basalis:</strong> الطبقة القاعدية العميقة الثابتة اللي مبتقعش، ودي المصنع اللي بيبني الطبقة السطحية الجديدة كل شهر.</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طبقات بطانة الرحم (Endometrium):</strong> في نفس الوقت اللي المبيض شغال فيه، بطانة الرحم بتستجيب للهرمونات على 3 مراحل، وبتتكون من طبقتين:</p>
+    <p class="lec-bullet">• <strong class="lec-subpoint-label">Stratum Functionalis:</strong> الطبقة السطحية (بتمثل التلتين الداخليين <strong class="lec-subpoint-label">Inner two-thirds</strong>)، ودي اللي بتتبني وتقع كل شهر.</p>
+    <p class="lec-bullet">• <strong class="lec-subpoint-label">Stratum Basalis:</strong> الطبقة القاعدية العميقة الثابتة اللي مبتقعش، ودي المصنع اللي بيبني الطبقة السطحية الجديدة كل شهر.</p>
 
     <h4 class="lec-term-heading">1. Menstrual Phase — مرحلة الحيض (من 3 لـ 7 أيام، أو 2–6 أيام)</h4>
-    <p class="lec-bullet">• بتحصل بسبب الهبوط الحاد في <strong style="color:#0F3D5E">Estrogen</strong> و <strong style="color:#0F3D5E">Progesterone</strong> نتيجة موت الـ <strong style="color:#0F3D5E">Corpus luteum</strong>.</p>
-    <p class="lec-bullet">• الهبوط ده بيطلّع مواد اسمها <strong style="color:#0F3D5E">Prostaglandins</strong> بتعمل انقباض شديد (<strong style="color:#0F3D5E">Spasm &amp; vasoconstriction</strong>) في الشرايين الحلزونية (<strong style="color:#0F3D5E">Spiral arteries</strong>) اللي بتغذي البطانة.</p>
-    <p class="lec-bullet">• الدم والأكسجين يتقطعوا عن الطبقة السطحية (<strong style="color:#0F3D5E">Stratum functionalis</strong> / التلتين الداخليين) فتموت وتتفكك وتنزل، وتفضل بس الطبقة القاعدية (<strong style="color:#0F3D5E">Stratum basalis</strong>).</p>
-    <p class="lec-bullet">• الشرايين بتتكشف وتنزف بحرية، فالجسم بيفرز إنزيم ومواد مانعة للتجلط اسمها <strong style="color:#0F3D5E">Plasmin</strong> عشان تكسّر الجلطات وتمنع دم الحيض إنه يتجلط وينزل بسهولة. وفي الآخر بيتكون غطاء جديد للبطانة يقفل الأوعية الدموية ويوقف النزيف، وتبقى البطانة رفيعة جداً.</p>
+    <p class="lec-bullet">• بتحصل بسبب الهبوط الحاد في <strong class="lec-subpoint-label">Estrogen</strong> و <strong class="lec-subpoint-label">Progesterone</strong> نتيجة موت الـ <strong class="lec-subpoint-label">Corpus luteum</strong>.</p>
+    <p class="lec-bullet">• الهبوط ده بيطلّع مواد اسمها <strong class="lec-subpoint-label">Prostaglandins</strong> بتعمل انقباض شديد (<strong class="lec-subpoint-label">Spasm &amp; vasoconstriction</strong>) في الشرايين الحلزونية (<strong class="lec-subpoint-label">Spiral arteries</strong>) اللي بتغذي البطانة.</p>
+    <p class="lec-bullet">• الدم والأكسجين يتقطعوا عن الطبقة السطحية (<strong class="lec-subpoint-label">Stratum functionalis</strong> / التلتين الداخليين) فتموت وتتفكك وتنزل، وتفضل بس الطبقة القاعدية (<strong class="lec-subpoint-label">Stratum basalis</strong>).</p>
+    <p class="lec-bullet">• الشرايين بتتكشف وتنزف بحرية، فالجسم بيفرز إنزيم ومواد مانعة للتجلط اسمها <strong class="lec-subpoint-label">Plasmin</strong> عشان تكسّر الجلطات وتمنع دم الحيض إنه يتجلط وينزل بسهولة. وفي الآخر بيتكون غطاء جديد للبطانة يقفل الأوعية الدموية ويوقف النزيف، وتبقى البطانة رفيعة جداً.</p>
 
     <h4 class="lec-term-heading">2. Proliferative Phase — مرحلة البناء (تقريباً من Day 7 لـ Day 14)</h4>
-    <p class="lec-bullet">• بتوازي الجزء الأخير من الـ <strong style="color:#0F3D5E">Follicular phase</strong> في المبيض، وبطلها هو هرمون <strong style="color:#0F3D5E">Estrogen (Estradiol)</strong>.</p>
-    <p class="lec-bullet">• الـ <strong style="color:#0F3D5E">Estrogen</strong> بيبني طبقة <strong style="color:#0F3D5E">Stratum functionalis</strong> جديدة ويكوّن شرايين حلزونية (<strong style="color:#0F3D5E">Spiral arterioles</strong>)، فسمك البطانة يزيد لحد ما يعدّي <strong style="color:#0F3D5E">6 mm</strong> قبل التبويض مباشرة (عند <strong style="color:#0F3D5E">Day 12–14</strong>).</p>
-    <p class="lec-bullet">• <strong>تأثيره على عنق الرحم (<strong style="color:#0F3D5E">Cervix</strong>):</strong> بيخلي إفرازات عنق الرحم (<strong style="color:#0F3D5E">Cervical mucus</strong>) قلوية أكتر (<strong style="color:#0F3D5E">Higher pH</strong>) وأقل لزوجة (<strong style="color:#0F3D5E">Less viscous</strong>) وغزيرة شبه <strong>بياض البيض النيء (<strong style="color:#0F3D5E">Raw egg whites</strong>)</strong>؛ عشان تسهل حركة الحيوانات المنوية وتزود فرص الإخصاب حوالين الأيام <strong style="color:#0F3D5E">11–14</strong>.</p>
+    <p class="lec-bullet">• بتوازي الجزء الأخير من الـ <strong class="lec-subpoint-label">Follicular phase</strong> في المبيض، وبطلها هو هرمون <strong class="lec-subpoint-label">Estrogen (Estradiol)</strong>.</p>
+    <p class="lec-bullet">• الـ <strong class="lec-subpoint-label">Estrogen</strong> بيبني طبقة <strong class="lec-subpoint-label">Stratum functionalis</strong> جديدة ويكوّن شرايين حلزونية (<strong class="lec-subpoint-label">Spiral arterioles</strong>)، فسمك البطانة يزيد لحد ما يعدّي <strong class="lec-subpoint-label">6 mm</strong> قبل التبويض مباشرة (عند <strong class="lec-subpoint-label">Day 12–14</strong>).</p>
+    <p class="lec-bullet">• <strong>تأثيره على عنق الرحم (<strong class="lec-subpoint-label">Cervix</strong>):</strong> بيخلي إفرازات عنق الرحم (<strong class="lec-subpoint-label">Cervical mucus</strong>) قلوية أكتر (<strong class="lec-subpoint-label">Higher pH</strong>) وأقل لزوجة (<strong class="lec-subpoint-label">Less viscous</strong>) وغزيرة شبه <strong>بياض البيض النيء (<strong class="lec-subpoint-label">Raw egg whites</strong>)</strong>؛ عشان تسهل حركة الحيوانات المنوية وتزود فرص الإخصاب حوالين الأيام <strong class="lec-subpoint-label">11–14</strong>.</p>
 
     <h4 class="lec-term-heading">3. Secretory Phase — مرحلة الإفراز (من Day 15 لـ Day 28)</h4>
-    <p class="lec-bullet">• بتوازي الـ <strong style="color:#0F3D5E">Luteal phase</strong> في المبيض، وبطلها هو هرمون <strong style="color:#0F3D5E">Progesterone</strong> (بمساعدة الـ <strong style="color:#0F3D5E">Estrogen</strong>).</p>
-    <p class="lec-bullet">• الـ <strong style="color:#0F3D5E">Progesterone</strong> بيحوّل بطانة الرحم لـ &quot;سرير دافي ومغذي&quot; جاهز لاستقبال وزرع الجنين (<strong style="color:#0F3D5E">Implantation of blastocyst</strong>).</p>
-    <p class="lec-bullet">• الغدد بتكبر، والأوعية الدموية تبقى متعرجة وواضحة جداً (<strong style="color:#0F3D5E">Spiral arteries</strong>)، والبطانة بتفرز <strong style="color:#0F3D5E">Glycogen, lipids, and proteins</strong> لتغذية الجنين.</p>
-    <p class="lec-bullet">• <strong>تأثيره على عنق الرحم والرحم والحرارة:</strong> بيخلّي مخاط عنق الرحم <strong>سميك ومعكّر (<strong style="color:#0F3D5E">Thickens &amp; cloudier</strong>)</strong> كأنه سداد يقفل الرحم، وبيزود تدفق الدم للرحم، وبيقلل انقباضات عضلة الرحم (<strong style="color:#0F3D5E">Smooth muscle contractility</strong>) عشان ميطردش الجنين، وبيرفع درجة حرارة الجسم الأساسية (<strong style="color:#0F3D5E">Basal Body Temperature - BBT</strong>) بمقدار <strong style="color:#0F3D5E">0.2 – 0.5°C</strong>.</p>
+    <p class="lec-bullet">• بتوازي الـ <strong class="lec-subpoint-label">Luteal phase</strong> في المبيض، وبطلها هو هرمون <strong class="lec-subpoint-label">Progesterone</strong> (بمساعدة الـ <strong class="lec-subpoint-label">Estrogen</strong>).</p>
+    <p class="lec-bullet">• الـ <strong class="lec-subpoint-label">Progesterone</strong> بيحوّل بطانة الرحم لـ &quot;سرير دافي ومغذي&quot; جاهز لاستقبال وزرع الجنين (<strong class="lec-subpoint-label">Implantation of blastocyst</strong>).</p>
+    <p class="lec-bullet">• الغدد بتكبر، والأوعية الدموية تبقى متعرجة وواضحة جداً (<strong class="lec-subpoint-label">Spiral arteries</strong>)، والبطانة بتفرز <strong class="lec-subpoint-label">Glycogen, lipids, and proteins</strong> لتغذية الجنين.</p>
+    <p class="lec-bullet">• <strong>تأثيره على عنق الرحم والرحم والحرارة:</strong> بيخلّي مخاط عنق الرحم <strong>سميك ومعكّر (<strong class="lec-subpoint-label">Thickens &amp; cloudier</strong>)</strong> كأنه سداد يقفل الرحم، وبيزود تدفق الدم للرحم، وبيقلل انقباضات عضلة الرحم (<strong class="lec-subpoint-label">Smooth muscle contractility</strong>) عشان ميطردش الجنين، وبيرفع درجة حرارة الجسم الأساسية (<strong class="lec-subpoint-label">Basal Body Temperature - BBT</strong>) بمقدار <strong class="lec-subpoint-label">0.2 – 0.5°C</strong>.</p>
 
     <div class="lec-table-caption">جدول الربط السريع بين دورة المبيض ودورة الرحم والهرمونات:</div>
     <div class="lec-table-wrap">
@@ -274,22 +398,22 @@
           <th>الهرمون المسيطر والحدث</th>
         </tr>
         <tr>
-          <td><strong style="color:#0F3D5E">Day 1 – 6</strong></td>
-          <td>بداية <strong style="color:#0F3D5E">Follicular Phase</strong> (تحفيز الحويصلات بـ FSH)</td>
-          <td><strong style="color:#0F3D5E">Menstrual Phase</strong> (انسلاخ البطانة)</td>
-          <td>هبوط حاد في <strong style="color:#0F3D5E">Estrogen &amp; Progesterone</strong> + إفراز Prostaglandins و Plasmin.</td>
+          <td><strong class="lec-subpoint-label">Day 1 – 6</strong></td>
+          <td>بداية <strong class="lec-subpoint-label">Follicular Phase</strong> (تحفيز الحويصلات بـ FSH)</td>
+          <td><strong class="lec-subpoint-label">Menstrual Phase</strong> (انسلاخ البطانة)</td>
+          <td>هبوط حاد في <strong class="lec-subpoint-label">Estrogen &amp; Progesterone</strong> + إفراز Prostaglandins و Plasmin.</td>
         </tr>
         <tr class="lec-tr-alt">
-          <td><strong style="color:#0F3D5E">Day 7 – 14</strong></td>
-          <td>نهاية <strong style="color:#0F3D5E">Follicular Phase</strong> ثم <strong style="color:#0F3D5E">Ovulation</strong> (يوم 14)</td>
-          <td><strong style="color:#0F3D5E">Proliferative Phase</strong> (بناء البطانة &gt; 6 mm)</td>
-          <td>ارتفاع <strong style="color:#0F3D5E">Estrogen</strong> (قمته يوم 13) ثم <strong style="color:#0F3D5E">LH Surge</strong> (يوم 11–13) لحدوث التبويض.</td>
+          <td><strong class="lec-subpoint-label">Day 7 – 14</strong></td>
+          <td>نهاية <strong class="lec-subpoint-label">Follicular Phase</strong> ثم <strong class="lec-subpoint-label">Ovulation</strong> (يوم 14)</td>
+          <td><strong class="lec-subpoint-label">Proliferative Phase</strong> (بناء البطانة &gt; 6 mm)</td>
+          <td>ارتفاع <strong class="lec-subpoint-label">Estrogen</strong> (قمته يوم 13) ثم <strong class="lec-subpoint-label">LH Surge</strong> (يوم 11–13) لحدوث التبويض.</td>
         </tr>
         <tr>
-          <td><strong style="color:#0F3D5E">Day 15 – 28</strong></td>
-          <td><strong style="color:#0F3D5E">Luteal Phase</strong> (تكوين Corpus Luteum ثم Corpus Albicans)</td>
-          <td><strong style="color:#0F3D5E">Secretory Phase</strong> (تجهيز البطانة للزرع)</td>
-          <td>ارتفاع <strong style="color:#0F3D5E">Progesterone</strong> (مع Estrogen) + ارتفاع <strong style="color:#0F3D5E">BBT</strong> بمقدار 0.2–0.5°C.</td>
+          <td><strong class="lec-subpoint-label">Day 15 – 28</strong></td>
+          <td><strong class="lec-subpoint-label">Luteal Phase</strong> (تكوين Corpus Luteum ثم Corpus Albicans)</td>
+          <td><strong class="lec-subpoint-label">Secretory Phase</strong> (تجهيز البطانة للزرع)</td>
+          <td>ارتفاع <strong class="lec-subpoint-label">Progesterone</strong> (مع Estrogen) + ارتفاع <strong class="lec-subpoint-label">BBT</strong> بمقدار 0.2–0.5°C.</td>
         </tr>
       </table>
     </div>
@@ -300,16 +424,16 @@
     <div class="lec-section-banner">سادساً | Menstrual Flow (دم الحيض)</div>
 
     <div class="lec-def-box" dir="ltr">
-      • <strong style="color:#C0392B">Menstrual Flow:</strong> Periodic shedding of the <strong style="color:#C0392B">endometrium</strong> accompanied by loss of blood, primarily caused by the degeneration of the <strong>corpus luteum</strong>.
+      • <strong class="lec-keyword">Menstrual Flow:</strong> Periodic shedding of the <strong class="lec-keyword">endometrium</strong> accompanied by loss of blood, primarily caused by the degeneration of the <strong>corpus luteum</strong>.
     </div>
 
-    <p class="lec-bullet">• <strong>التعريف:</strong> انسلاخ دوري لبطانة الرحم مصحوب بنزول دم، وسببه الأساسي ضمور الجسم الأصفر (<strong style="color:#0F3D5E">Degeneration of corpus luteum</strong>).</p>
-    <p class="lec-bullet">• <strong>كمية الدم المفقود:</strong> من <strong style="color:#0F3D5E">50–80 ml</strong> (وفي موضع تاني في الكتاب مذكور <strong style="color:#0F3D5E">30–60 ml</strong> خلال 2–6 أيام، فخليكي عارفة الرقمين).</p>
-    <p class="lec-bullet">• <strong>اللون:</strong> أحمر داكن (<strong style="color:#0F3D5E">Dark red</strong>).</p>
-    <p class="lec-bullet">• <strong>المكونات (<strong style="color:#0F3D5E">Composition</strong>):</strong> كرات دم حمراء (<strong style="color:#0F3D5E">RBCs</strong>)، مخاط عنق الرحم (<strong style="color:#0F3D5E">Cervical mucus</strong>)، خلايا طلائية (<strong style="color:#0F3D5E">Epithelial cells</strong>)، وبكتيريا (<strong style="color:#0F3D5E">Bacteria</strong>)، بالإضافة لقطع من أنسجة بطانة الرحم وإنزيم <strong style="color:#0F3D5E">Plasmin</strong> المانع للتجلط.</p>
+    <p class="lec-bullet">• <strong>التعريف:</strong> انسلاخ دوري لبطانة الرحم مصحوب بنزول دم، وسببه الأساسي ضمور الجسم الأصفر (<strong class="lec-subpoint-label">Degeneration of corpus luteum</strong>).</p>
+    <p class="lec-bullet">• <strong>كمية الدم المفقود:</strong> من <strong class="lec-subpoint-label">50–80 ml</strong> (وفي موضع تاني في الكتاب مذكور <strong class="lec-subpoint-label">30–60 ml</strong> خلال 2–6 أيام، فخليكي عارفة الرقمين).</p>
+    <p class="lec-bullet">• <strong>اللون:</strong> أحمر داكن (<strong class="lec-subpoint-label">Dark red</strong>).</p>
+    <p class="lec-bullet">• <strong>المكونات (<strong class="lec-subpoint-label">Composition</strong>):</strong> كرات دم حمراء (<strong class="lec-subpoint-label">RBCs</strong>)، مخاط عنق الرحم (<strong class="lec-subpoint-label">Cervical mucus</strong>)، خلايا طلائية (<strong class="lec-subpoint-label">Epithelial cells</strong>)، وبكتيريا (<strong class="lec-subpoint-label">Bacteria</strong>)، بالإضافة لقطع من أنسجة بطانة الرحم وإنزيم <strong class="lec-subpoint-label">Plasmin</strong> المانع للتجلط.</p>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">ملحوظة مهمة:</strong> نزول دم الحيض يُعتبر علامة على عدم حدوث حمل، لكن مش دليل قاطع 100% لأن في أسباب تانية ممكن تعمل نزيف أثناء الحمل.
+      <strong class="lec-trick-title">ملحوظة مهمة:</strong> نزول دم الحيض يُعتبر علامة على عدم حدوث حمل، لكن مش دليل قاطع 100% لأن في أسباب تانية ممكن تعمل نزيف أثناء الحمل.
     </div>
 
     <!-- =================================================================== -->
@@ -319,12 +443,12 @@
 
     <h4 class="lec-term-heading">1. Menarche — بداية الطمث</h4>
     <p class="lec-bullet">• هي أول دورة شهرية بتيجي للبنت في حياتها.</p>
-    <p class="lec-bullet">• مبتحصلش إلا لما كل أجزاء الجهاز التناسلي تنضج وتشتغل بتناغم مع بعض في مرحلة البلوغ (<strong style="color:#0F3D5E">Puberty</strong>).</p>
-    <p class="lec-bullet">• مرحلة البلوغ (<strong style="color:#0F3D5E">Puberty</strong>) بتبدأ بين سن <strong style="color:#0F3D5E">8–13 سنة</strong> وبتاخد من <strong>سنة ونص لسنتين</strong>.</p>
-    <p class="lec-bullet">• الـ <strong style="color:#0F3D5E">Menarche</strong> غالباً بتحصل عند سن <strong style="color:#0F3D5E">12–13 سنة</strong> (بتتأخر شوية في الدول النامية وبتبدر في الدول المتقدمة، ولو حصلت بدري عند سن <strong style="color:#0F3D5E">8 سنين</strong> في حالات البلوغ المبكر <strong style="color:#0F3D5E">Precocious puberty</strong> بتفضل طبيعية برضه).</p>
+    <p class="lec-bullet">• مبتحصلش إلا لما كل أجزاء الجهاز التناسلي تنضج وتشتغل بتناغم مع بعض في مرحلة البلوغ (<strong class="lec-subpoint-label">Puberty</strong>).</p>
+    <p class="lec-bullet">• مرحلة البلوغ (<strong class="lec-subpoint-label">Puberty</strong>) بتبدأ بين سن <strong class="lec-subpoint-label">8–13 سنة</strong> وبتاخد من <strong>سنة ونص لسنتين</strong>.</p>
+    <p class="lec-bullet">• الـ <strong class="lec-subpoint-label">Menarche</strong> غالباً بتحصل عند سن <strong class="lec-subpoint-label">12–13 سنة</strong> (بتتأخر شوية في الدول النامية وبتبدر في الدول المتقدمة، ولو حصلت بدري عند سن <strong class="lec-subpoint-label">8 سنين</strong> في حالات البلوغ المبكر <strong class="lec-subpoint-label">Precocious puberty</strong> بتفضل طبيعية برضه).</p>
 
     <h4 class="lec-term-heading">2. Purpose of Menstruation — الهدف من الحيض</h4>
-    <p class="lec-bullet">• هي عملية تنظيف وتجديد (<strong style="color:#0F3D5E">Cleansing or sloughing</strong>) لبطانة الرحم القديمة عشان تفسح المجال لبناء بطانة جديدة صالحة للدورة الجاية، والرحم بينقبض بلطف عشان يطرد البطانة دي لبره.</p>
+    <p class="lec-bullet">• هي عملية تنظيف وتجديد (<strong class="lec-subpoint-label">Cleansing or sloughing</strong>) لبطانة الرحم القديمة عشان تفسح المجال لبناء بطانة جديدة صالحة للدورة الجاية، والرحم بينقبض بلطف عشان يطرد البطانة دي لبره.</p>
 
     <!-- =================================================================== -->
     <!-- ثامناً: النظافة الشخصية والراحة أثناء الدورة                        -->
@@ -332,22 +456,22 @@
     <div class="lec-section-banner">ثامناً | Menstrual Cycle Hygiene (النظافة الشخصية والراحة أثناء الدورة)</div>
 
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">معلومة علمية عن المزاج والأداء:</strong> التقلبات الهرمونية في الـ <strong style="color:#0F3D5E">Estrogen</strong> والـ <strong style="color:#0F3D5E">Progesterone</strong> وناقل المخ <strong style="color:#0F3D5E">Serotonin</strong> بتعمل أعراض قبل البيريود (زي تقلب المزاج، العصبية، القلق، الانتفاخ، احتباس السوائل، ألم وتورم الثدي، تغير الشهية، والصداع)، لكن علمياً مبتأثرش على الذكاء أو التحصيل الدراسي؛ بالعكس القدرة المكانية (<strong style="color:#0F3D5E">Spatial reasoning</strong>) بتتحسن وقت الحيض بسبب انخفاض الهرمونات.
+      <strong class="lec-trick-title">معلومة علمية عن المزاج والأداء:</strong> التقلبات الهرمونية في الـ <strong class="lec-subpoint-label">Estrogen</strong> والـ <strong class="lec-subpoint-label">Progesterone</strong> وناقل المخ <strong class="lec-subpoint-label">Serotonin</strong> بتعمل أعراض قبل البيريود (زي تقلب المزاج، العصبية، القلق، الانتفاخ، احتباس السوائل، ألم وتورم الثدي، تغير الشهية، والصداع)، لكن علمياً مبتأثرش على الذكاء أو التحصيل الدراسي؛ بالعكس القدرة المكانية (<strong class="lec-subpoint-label">Spatial reasoning</strong>) بتتحسن وقت الحيض بسبب انخفاض الهرمونات.
     </div>
 
     <h4 class="lec-term-heading">أولاً: أسلوب الحياة العام (Balanced Lifestyle)</h4>
     <p class="lec-bullet">• الالتزام بمواعيد نوم وصحيان ثابتة كل يوم، أكل وجبات صحية منتظمة، ممارسة رياضة منتظمة، وأخد قسط كافٍ من الراحة.</p>
-    <p class="lec-bullet">• تجنب التوتر والضغط والعمل الزائد (<strong style="color:#0F3D5E">Stress &amp; overwork</strong>) لأنهم بيلخبطوا الساعة البيولوجية للجسم (<strong style="color:#0F3D5E">Biological rhythms</strong>).</p>
-    <p class="lec-bullet">• وقت البيريود الجسم بطبيعته محتاج يهدى، ودي رسالة عشان نقلل المجهود الرياضي العنيف وناكل أكل خفيف وسهل الهضم (<strong style="color:#0F3D5E">Easy to digest food</strong>).</p>
+    <p class="lec-bullet">• تجنب التوتر والضغط والعمل الزائد (<strong class="lec-subpoint-label">Stress &amp; overwork</strong>) لأنهم بيلخبطوا الساعة البيولوجية للجسم (<strong class="lec-subpoint-label">Biological rhythms</strong>).</p>
+    <p class="lec-bullet">• وقت البيريود الجسم بطبيعته محتاج يهدى، ودي رسالة عشان نقلل المجهود الرياضي العنيف وناكل أكل خفيف وسهل الهضم (<strong class="lec-subpoint-label">Easy to digest food</strong>).</p>
 
     <h4 class="lec-term-heading">ثانياً: إجراءات الراحة والنظافة (Comfort Measures)</h4>
     <p class="lec-bullet">• الاسترخاء وتهدئة النفس وأخد فترات راحة متكررة أثناء الشغل.</p>
-    <p class="lec-bullet">• شرب سوائل كتير زي المية والعصائر الفريش (<strong style="color:#0F3D5E">Fresh water and juice</strong>).</p>
-    <p class="lec-bullet">• لبس هدوم قطنية مريحة (<strong style="color:#0F3D5E">Comfortable cotton clothes</strong>).</p>
-    <p class="lec-bullet">• استنشاق هواء نقي والتنفس بعمق (<strong style="color:#0F3D5E">Get fresh air and breathe deeply</strong>).</p>
-    <p class="lec-bullet">• أخد حمام دافي يومياً (<strong style="color:#0F3D5E">Daily warm bath</strong>).</p>
-    <p class="lec-bullet">• استخدام فوط صحية قطنية (<strong style="color:#0F3D5E">Cotton pads</strong>) وتغييرها كل <strong style="color:#0F3D5E">4–6 ساعات</strong> على الأقل.</p>
-    <p class="lec-bullet">• تقليل الكافيين ومحاولة تقليل التوتر (<strong style="color:#0F3D5E">Limit caffeine and reduce stress</strong>).</p>
+    <p class="lec-bullet">• شرب سوائل كتير زي المية والعصائر الفريش (<strong class="lec-subpoint-label">Fresh water and juice</strong>).</p>
+    <p class="lec-bullet">• لبس هدوم قطنية مريحة (<strong class="lec-subpoint-label">Comfortable cotton clothes</strong>).</p>
+    <p class="lec-bullet">• استنشاق هواء نقي والتنفس بعمق (<strong class="lec-subpoint-label">Get fresh air and breathe deeply</strong>).</p>
+    <p class="lec-bullet">• أخد حمام دافي يومياً (<strong class="lec-subpoint-label">Daily warm bath</strong>).</p>
+    <p class="lec-bullet">• استخدام فوط صحية قطنية (<strong class="lec-subpoint-label">Cotton pads</strong>) وتغييرها كل <strong class="lec-subpoint-label">4–6 ساعات</strong> على الأقل.</p>
+    <p class="lec-bullet">• تقليل الكافيين ومحاولة تقليل التوتر (<strong class="lec-subpoint-label">Limit caffeine and reduce stress</strong>).</p>
 
     <!-- =================================================================== -->
     <!-- تاسعاً: تقويم الدورة الشهرية وفوائدها                               -->
@@ -355,51 +479,250 @@
     <div class="lec-section-banner">تاسعاً | Menses Calendar &amp; Benefits of Menstruation (تقويم الدورة وفوائدها)</div>
 
     <h4 class="lec-term-heading">1. Menses Calendar — تقويم الدورة الشهرية</h4>
-    <p class="lec-bullet">• المقصود بيه تسجيل مواعيد الدورة على النتيجة (من <strong style="color:#0F3D5E">Day 1</strong> لحد <strong style="color:#0F3D5E">Day 1</strong> في الدورة اللي بعدها).</p>
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ فايدته الإكلينيكية:</strong></p>
-    <p class="lec-bullet" style="padding-right: 36px;">- متابعة انتظام الدورة والتأكد إنها في المعدل الطبيعي (<strong style="color:#0F3D5E">21–35 يوم</strong>).</p>
-    <p class="lec-bullet" style="padding-right: 36px;">- توقع ميعاد التبويض (حوالين <strong style="color:#0F3D5E">Day 14</strong>) وتحديد أيام الخصوبة العالية (<strong style="color:#0F3D5E">Days 9–16</strong> في طريقة الحساب <strong style="color:#0F3D5E">Rhythm method</strong>) سواء لتخطيط الحمل أو لتجنبه.</p>
+    <p class="lec-bullet">• المقصود بيه تسجيل مواعيد الدورة على النتيجة (من <strong class="lec-subpoint-label">Day 1</strong> لحد <strong class="lec-subpoint-label">Day 1</strong> في الدورة اللي بعدها).</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ فايدته الإكلينيكية:</strong></p>
+    <p class="lec-bullet" style="padding-right: 36px;">- متابعة انتظام الدورة والتأكد إنها في المعدل الطبيعي (<strong class="lec-subpoint-label">21–35 يوم</strong>).</p>
+    <p class="lec-bullet" style="padding-right: 36px;">- توقع ميعاد التبويض (حوالين <strong class="lec-subpoint-label">Day 14</strong>) وتحديد أيام الخصوبة العالية (<strong class="lec-subpoint-label">Days 9–16</strong> في طريقة الحساب <strong class="lec-subpoint-label">Rhythm method</strong>) سواء لتخطيط الحمل أو لتجنبه.</p>
     <p class="lec-bullet" style="padding-right: 36px;">- اكتشاف أي اضطراب أو تأخر في الدورة بدري.</p>
 
     <h4 class="lec-term-heading">2. Benefits of Menstruation — فوائد الدورة الشهرية</h4>
-    <p class="lec-bullet">• بتعتبر مؤشر واضح إن جسم الست سليم ومستعد للحمل والإنجاب (<strong style="color:#0F3D5E">Fit state to have a baby</strong>).</p>
-    <p class="lec-bullet">• انتظام الدورة الشهرية هو <strong>أفضل علامة على توازن الهرمونات</strong> في الجسم (<strong style="color:#0F3D5E">Best sign of hormone balance</strong>)، طبعاً بشرط إنها متكونش حامل أو وصلت لسن اليأس (<strong style="color:#0F3D5E">Menopause</strong>).</p>
+    <p class="lec-bullet">• بتعتبر مؤشر واضح إن جسم الست سليم ومستعد للحمل والإنجاب (<strong class="lec-subpoint-label">Fit state to have a baby</strong>).</p>
+    <p class="lec-bullet">• انتظام الدورة الشهرية هو <strong>أفضل علامة على توازن الهرمونات</strong> في الجسم (<strong class="lec-subpoint-label">Best sign of hormone balance</strong>)، طبعاً بشرط إنها متكونش حامل أو وصلت لسن اليأس (<strong class="lec-subpoint-label">Menopause</strong>).</p>
 
     <!-- =================================================================== -->
     <!-- عاشراً: اضطرابات الدورة الشهرية                                      -->
     <!-- =================================================================== -->
     <div class="lec-section-banner">عاشراً | Menstrual Disorders (اضطرابات الدورة الشهرية)</div>
 
-    <p class="lec-subpoint"><strong style="color:#0F3D5E">▪ المحاضرة ذكرت 4 اضطرابات أساسية للدورة الشهرية:</strong></p>
-    <p class="lec-bullet">• <strong style="color:#0F3D5E">1. Premenstrual Syndrome (PMS):</strong> متلازمة ما قبل الحيض (أعراض جسدية ونفسية بتظهر في الأيام اللي قبل البيريود؛ ولو كانت شديدة لدرجة تعطل الحياة اليومية بتتسمى <strong style="color:#0F3D5E">Premenstrual Dysphoric Disorder - PMDD</strong> وبتصيب <strong style="color:#0F3D5E">3–8%</strong> من الستات).</p>
-    <p class="lec-bullet">• <strong style="color:#0F3D5E">2. Dysmenorrhea:</strong> عسر الطمث (ألم البيريود الشديد اللي بيحصل في أول كام يوم وممكن يسمّع من البطن للضهر وأعلى الفخذين).</p>
-    <p class="lec-bullet">• <strong style="color:#0F3D5E">3. Irregular Menstruation:</strong> عدم انتظام الدورة الشهرية (سواء في المدة أو مواعيد النزول).</p>
-    <p class="lec-bullet">• <strong style="color:#0F3D5E">4. Menorrhagia:</strong> غزارة الطمث (نزول دم الحيض بكمية كبيرة جداً أكتر من الطبيعي أو لمدة طويلة).</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ المحاضرة ذكرت 4 اضطرابات أساسية للدورة الشهرية:</strong></p>
+    <p class="lec-bullet">• <strong class="lec-subpoint-label">1. Premenstrual Syndrome (PMS):</strong> متلازمة ما قبل الحيض (أعراض جسدية ونفسية بتظهر في الأيام اللي قبل البيريود؛ ولو كانت شديدة لدرجة تعطل الحياة اليومية بتتسمى <strong class="lec-subpoint-label">Premenstrual Dysphoric Disorder - PMDD</strong> وبتصيب <strong class="lec-subpoint-label">3–8%</strong> من الستات).</p>
+    <p class="lec-bullet">• <strong class="lec-subpoint-label">2. Dysmenorrhea:</strong> عسر الطمث (ألم البيريود الشديد اللي بيحصل في أول كام يوم وممكن يسمّع من البطن للضهر وأعلى الفخذين).</p>
+    <p class="lec-bullet">• <strong class="lec-subpoint-label">3. Irregular Menstruation:</strong> عدم انتظام الدورة الشهرية (سواء في المدة أو مواعيد النزول).</p>
+    <p class="lec-bullet">• <strong class="lec-subpoint-label">4. Menorrhagia:</strong> غزارة الطمث (نزول دم الحيض بكمية كبيرة جداً أكتر من الطبيعي أو لمدة طويلة).</p>
 
   </div>
-    <script>
-    if (window.self === window.top) {
-      document.body.classList.add('standalone');
-    } else {
-      let lastSentHeight = 0;
-      const wrapper = document.querySelector('.lecture-wrapper');
-      function notifyHeight() {
-        const h = wrapper
-          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
-          : document.body.offsetHeight;
-        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
-          lastSentHeight = h;
-          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
         }
-      }
-      window.addEventListener('load', notifyHeight);
-      if (typeof ResizeObserver !== 'undefined' && wrapper) {
-        new ResizeObserver(notifyHeight).observe(wrapper);
-      }
-      setTimeout(notifyHeight, 150);
-      setTimeout(notifyHeight, 600);
-    }
+      } catch (e) {}
+    })();
   </script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-</body>
-</html>
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {
+        padding: 20px 16px;
+      }
+      .lec-section-banner {
+        font-size: 1.02rem;
+        padding: 12px 14px;
+      }
+      .lec-term-heading {
+        font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper"></div>
+  

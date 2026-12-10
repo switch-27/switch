@@ -3,116 +3,235 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Preconception Care — رعاية ما قبل الحمل</title>
+  <title>Preconception Care — رعاية ما قبل الحمل - Switch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
-      color: #1e293b;
-      background: #ffffff;
-      line-height: 1.75;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
       font-size: 1.02rem;
       padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
     }
+
     /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
     body.standalone {
-      max-width: 960px;
-      margin: 24px auto;
-      padding: 24px;
-      background: #f8fafc;
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
     }
+
     body.standalone .lecture-wrapper {
-      background: #ffffff;
-      padding: 28px;
-      border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
     }
+
     .lecture-wrapper {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
+
     /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
     .lec-section-banner {
-      background: #0F3D5E;
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
       color: #ffffff;
       padding: 13px 18px;
-      border-radius: 12px;
-      font-size: 1.15rem;
-      font-weight: 700;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
       margin-top: 22px;
       margin-bottom: 6px;
-      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
+
     .lec-section-banner:first-child { margin-top: 4px; }
+
     .lec-term-heading {
-      font-size: 1.15rem;
-      color: #0F3D5E;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
       margin-top: 16px;
       margin-bottom: 4px;
-      padding-bottom: 4px;
-      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
     }
+
     .lec-def-box {
-      background: #F0F7FA;
-      border-left: 4px solid #16697A;
-      border-radius: 10px;
-      padding: 13px 16px;
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
       margin: 4px 0 8px;
       font-family: 'Segoe UI', Tahoma, sans-serif;
       font-size: 0.98rem;
-      line-height: 1.65;
+      line-height: 1.68;
       text-align: left;
+      color: var(--text-main);
     }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
     .lec-exam-trick {
-      background: #FEF9E7;
-      border: 1.5px solid #F59E0B;
-      border-right: 5px solid #B45309;
-      border-radius: 10px;
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
       padding: 14px 16px;
       margin: 10px 0;
+      color: var(--text-main);
     }
-    .lec-subpoint { padding-right: 6px; }
-    .lec-bullet { padding-right: 18px; }
-    .lec-table-caption { font-weight: 700; color: #0F3D5E; margin-top: 14px; }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
     .lec-table-wrap {
       width: 100%;
       overflow-x: auto;
       margin: 8px 0 14px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
+
     .lec-table {
       width: 100%;
       border-collapse: collapse;
       min-width: 540px;
       font-size: 0.95rem;
     }
+
     .lec-table th {
-      background: #0F3D5E;
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
       color: #ffffff;
       padding: 12px 14px;
       text-align: right;
       font-weight: 700;
     }
+
     .lec-table td {
       padding: 11px 14px;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--border);
       vertical-align: top;
-      background: #ffffff;
+      background: var(--bg-card);
+      color: var(--text-main);
     }
-    .lec-table tr.lec-tr-alt td { background: #F8FAFC; }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {
+        padding: 20px 16px;
+      }
+      .lec-section-banner {
+        font-size: 1.02rem;
+        padding: 12px 14px;
+      }
+      .lec-term-heading {
+        font-size: 1.02rem;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="lecture-wrapper">
-
-    <!-- عنوان المحاضرة -->
-    <div class="lec-section-banner" style="background: #16697A; text-align: center; font-size: 1.25rem;">
+      <!-- عنوان المحاضرة -->
+    <div class="lec-section-banner" style="background: linear-gradient(135deg, #094c63 0%, #0d9488 120%); text-align: center; font-size: 1.24rem;">
       Preconception Care — رعاية ما قبل الحمل
     </div>
 
@@ -122,7 +241,7 @@
     <div class="lec-section-banner">أولاً | يعني إيه رعاية ما قبل الحمل؟ (Preconception Health Care)</div>
 
     <p class="lec-subpoint">
-      <strong style="color:#0F3D5E">▪ الفكرة ببساطة:</strong> تخيل إنك داخل تبني عمارة؛ ينفع تبنيها على أرض مش ممهدة أو فيها مشاكل؟ طبعاً لأ! نفس الكلام في الحمل. الـ <strong style="color:#0F3D5E">Preconception health care</strong> هي الرعاية الطبية والسلوكية والاجتماعية اللي بنقدمها للزوجين (<strong>couples</strong>) قبل ما يحصل حمل أصلاً، عشان نعالج أي مشاكل صحية أو نعدل أي سلوكيات غلط أو عوامل خطر بيئية (<strong>environmental risk factors</strong>) ممكن تهدد حياة أو صحة الأم أو الجنين (<strong>maternal or childhood mortality and morbidity</strong>).
+      <strong class="lec-subpoint-label">▪ الفكرة ببساطة:</strong> تخيل إنك داخل تبني عمارة؛ ينفع تبنيها على أرض مش ممهدة أو فيها مشاكل؟ طبعاً لأ! نفس الكلام في الحمل. الـ <strong class="lec-subpoint-label">Preconception health care</strong> هي الرعاية الطبية والسلوكية والاجتماعية اللي بنقدمها للزوجين (<strong>couples</strong>) قبل ما يحصل حمل أصلاً، عشان نعالج أي مشاكل صحية أو نعدل أي سلوكيات غلط أو عوامل خطر بيئية (<strong>environmental risk factors</strong>) ممكن تهدد حياة أو صحة الأم أو الجنين (<strong>maternal or childhood mortality and morbidity</strong>).
     </p>
 
     <p class="lec-bullet">
@@ -130,11 +249,11 @@
     </p>
 
     <p class="lec-bullet">
-      • <strong>الوقت الذهبي للبداية (سؤال امتحان مضمون!):</strong> لازم الرعاية دي تبدأ قبل التخطيط للحمل بـ <strong style="color:#C0392B">3 شهور على الأقل (at least three months before plan to conceive)</strong>.
+      • <strong>الوقت الذهبي للبداية (سؤال امتحان مضمون!):</strong> لازم الرعاية دي تبدأ قبل التخطيط للحمل بـ <strong class="lec-keyword">3 شهور على الأقل (at least three months before plan to conceive)</strong>.
     </p>
 
     <div class="lec-exam-trick">
-      <p style="margin-bottom: 8px;"><strong style="color:#B45309">💡 ليه 3 شهور بالذات؟ (افهمها عشان متنسهاش): (Why at least 3 months?)</strong></p>
+      <p style="margin-bottom: 8px;"><strong class="lec-trick-title">💡 ليه 3 شهور بالذات؟ (افهمها عشان متنسهاش): (Why at least 3 months?)</strong></p>
       <p class="lec-bullet" style="margin-bottom: 6px;">
         <strong>1.</strong> عشان الحيوان المنوي (<strong>sperm</strong>) والبويضة (<strong>ova</strong>) بيحتاجوا حوالي 3 شهور عشان ينضجوا بجودة عالية. فلما الزوجين يكونوا في أحسن حالة جسدية ونفسية (<strong>optimal state of physical and emotional health</strong>) قبل الإخصاب بـ 3 شهور، ده بيزود فرصة إنتاج <strong>good quality sperm and ova</strong>، واللي بدورهم هيكبروا ويكونوا جنين سليم وطبيعي (<strong>normal, healthy embryo</strong>).
       </p>
@@ -152,7 +271,7 @@
     <div class="lec-section-banner">ثانياً | مكونات الرعاية ما قبل الحمل (Components of Pre-conceptual Care)</div>
 
     <p class="lec-subpoint">
-      <strong style="color:#0F3D5E">▪ لما زوجين يجولك العيادة قبل الحمل بـ 3 شهور، إيه الخطوات الـ 9 اللي بتعملها معاهم؟</strong> افهمهم كقصة مرتبة:
+      <strong class="lec-subpoint-label">▪ لما زوجين يجولك العيادة قبل الحمل بـ 3 شهور، إيه الخطوات الـ 9 اللي بتعملها معاهم؟</strong> افهمهم كقصة مرتبة:
     </p>
 
     <h4 class="lec-term-heading">1. اكتشاف وعلاج الأمراض المزمنة الموجودة (Detecting and treating existing health conditions)</h4>
@@ -178,7 +297,7 @@
 
     <h4 class="lec-term-heading">4. مكملات حمض الفوليك (Folic acid supplements)</h4>
     <p class="lec-subpoint">
-      بنديه بجرعة يومية (<strong style="color:#C0392B">400 mcg / 0.4 mg</strong>) قبل الحمل بـ 3 شهور وخلال أول شهور الحمل عشان نمنع عيوب الأنبوب العصبي (<strong>prevent neural tube defects - NTDs</strong>) زي السنسنة المشقوقة (<strong>spina bifida</strong>).
+      بنديه بجرعة يومية (<strong class="lec-keyword">400 mcg / 0.4 mg</strong>) قبل الحمل بـ 3 شهور وخلال أول شهور الحمل عشان نمنع عيوب الأنبوب العصبي (<strong>prevent neural tube defects - NTDs</strong>) زي السنسنة المشقوقة (<strong>spina bifida</strong>).
     </p>
 
     <h4 class="lec-term-heading">5. تطعيم الحصبة الألماني (Rubella vaccinations)</h4>
@@ -188,7 +307,7 @@
 
     <h4 class="lec-term-heading">6. مشورة تنظيم الأسرة (Family planning counseling)</h4>
     <p class="lec-subpoint">
-      عشان نتجنب الحمل غير المخطط له (<strong>avoid unplanned pregnancies</strong>)، وكمان عشان نعمل مباعدة صحية بين الولادات (<strong style="color:#C0392B">18 to 24 month intervals</strong>) تدي فرصة لجسم الأم يسترد صحته ومخزونه الغذائي.
+      عشان نتجنب الحمل غير المخطط له (<strong>avoid unplanned pregnancies</strong>)، وكمان عشان نعمل مباعدة صحية بين الولادات (<strong class="lec-keyword">18 to 24 month intervals</strong>) تدي فرصة لجسم الأم يسترد صحته ومخزونه الغذائي.
     </p>
 
     <h4 class="lec-term-heading">7. التوعية بالسلوكيات الصحية (Counseling to promote healthy behaviors)</h4>
@@ -292,12 +411,12 @@
       • بيقلل الدم والأكسجين اللي رايحين للمشيمة، وده مرتبط بنقص وزن الطفل عند الولادة (<strong>low birth weight</strong>) والولادة المبكرة (<strong>prematurity / early delivery</strong>).
     </p>
     <div class="lec-exam-trick">
-      <strong style="color:#B45309">تريكة مهمة جداً:</strong> التدخين السلبي (<strong>Smoke inhaled passively / Passive smoking</strong>) — يعني لو الست مش بتدخن بس قاعدة جنب زوجها أو زمايلها وهما بيدخنوا — بيسبب نفس المشاكل بالظبط!
+      <strong class="lec-trick-title">تريكة مهمة جداً:</strong> التدخين السلبي (<strong>Smoke inhaled passively / Passive smoking</strong>) — يعني لو الست مش بتدخن بس قاعدة جنب زوجها أو زمايلها وهما بيدخنوا — بيسبب نفس المشاكل بالظبط!
     </div>
 
     <h4 class="lec-term-heading">8. وسائل منع الحمل (Contraception)</h4>
     <p class="lec-subpoint">
-      حبوب منع الحمل (<strong>Contraceptive pill</strong>) وحقن البروجسترون (<strong>progesterone injections</strong>) لازم يتوقفوا قبل التخطيط للحمل بـ <strong style="color:#C0392B">3 شهور على الأقل (stopped at least three months before planning for a pregnancy)</strong>. ليه؟ عشان الجسم يتخلص من الهرمونات الصناعية، والتبويض الطبيعي يرجع ينتظم، وبطانة الرحم تستعيد سمكها الطبيعي لاستقبال البويضة المخصبة.
+      حبوب منع الحمل (<strong>Contraceptive pill</strong>) وحقن البروجسترون (<strong>progesterone injections</strong>) لازم يتوقفوا قبل التخطيط للحمل بـ <strong class="lec-keyword">3 شهور على الأقل (stopped at least three months before planning for a pregnancy)</strong>. ليه؟ عشان الجسم يتخلص من الهرمونات الصناعية، والتبويض الطبيعي يرجع ينتظم، وبطانة الرحم تستعيد سمكها الطبيعي لاستقبال البويضة المخصبة.
     </p>
 
     <!-- =================================================================== -->
@@ -370,7 +489,7 @@
     <div class="lec-section-banner">سابعاً | التخطيط للحمل وتوقيته (Planning for Pregnancy / Timing a Pregnancy)</div>
 
     <p class="lec-subpoint">
-      <strong style="color:#0F3D5E">▪ إزاي نزود فرصة حدوث الحمل بأعلى جودة ممكنة؟</strong> المحاضرة حددت 3 خطوات علمية مرتبة:
+      <strong class="lec-subpoint-label">▪ إزاي نزود فرصة حدوث الحمل بأعلى جودة ممكنة؟</strong> المحاضرة حددت 3 خطوات علمية مرتبة:
     </p>
 
     <p class="lec-bullet">
@@ -384,7 +503,7 @@
     </p>
 
     <div class="lec-exam-trick">
-      <p style="margin-bottom: 8px;"><strong style="color:#B45309">🧠 المنطق العلمي ورا الـ 3 خطوات دول (ليه بنمتنع 3 أيام قبل التبويض؟): (The Logic Behind Timing)</strong></p>
+      <p style="margin-bottom: 8px;"><strong class="lec-trick-title">🧠 المنطق العلمي ورا الـ 3 خطوات دول (ليه بنمتنع 3 أيام قبل التبويض؟): (The Logic Behind Timing)</strong></p>
       <p class="lec-bullet" style="margin-bottom: 6px;">
         • الامتناع لمدة 3 أيام قبل التبويض بيدي فرصة لجسم الراجل إنه يجمع أكبر كمية وأعلى جودة وتركيز من الحيوانات المنوية (<strong>optimal sperm quantity and quality</strong>).
       </p>
@@ -409,7 +528,7 @@
       • <strong>الامتناع التام عن الكحول (Alcohol abstinence):</strong> مفيش أي كمية أو وقت آمن لشرب الكحول قبل أو أثناء الحمل (<strong>There is no safe amount or time to consume alcohol during a pregnancy</strong>).
     </p>
     <p class="lec-bullet">
-      • <strong>المسافة المثالية بين الحمل والتاني (Inter-pregnancy intervals - IPI):</strong> بننصح بفاصل زمني من <strong style="color:#C0392B">18 إلى 24 شهر (18 to 24 month intervals)</strong> بين الولادة والحمل اللي بعده؛ لأن الفترات الأقصر من كده أو الأطول بكتير مرتبطة بمضاعفات للأم والطفل.
+      • <strong>المسافة المثالية بين الحمل والتاني (Inter-pregnancy intervals - IPI):</strong> بننصح بفاصل زمني من <strong class="lec-keyword">18 إلى 24 شهر (18 to 24 month intervals)</strong> بين الولادة والحمل اللي بعده؛ لأن الفترات الأقصر من كده أو الأطول بكتير مرتبطة بمضاعفات للأم والطفل.
     </p>
 
     <!-- =================================================================== -->
@@ -418,49 +537,248 @@
     <div class="lec-section-banner">تاسعاً | إزاي تستنتج إجابة أسئلة الامتحان من الفهم؟ (Exam Deduction Examples)</div>
 
     <div class="lec-exam-trick">
-      <p style="margin-bottom: 10px;"><strong style="color:#B45309">🎯 تطبيق عملي على أسئلة الفهم والاستنتاج: (How to Deduce Answers)</strong></p>
+      <p style="margin-bottom: 10px;"><strong class="lec-trick-title">🎯 تطبيق عملي على أسئلة الفهم والاستنتاج: (How to Deduce Answers)</strong></p>
       <p class="lec-bullet" style="margin-bottom: 8px;">
         • <strong>سؤال:</strong> ست بتخطط للحمل، إيه الفيتامين اللي لازم تاخده قبل الحمل بأسابيع/3 شهور عشان نمنع <strong>Spina bifida</strong>؟<br>
-        <strong style="color:#0F3D5E">← الإجابة:</strong> <strong>Folic acid (400 mcg)</strong> (لأنه المسؤول عن قفل الأنبوب العصبي <strong>Neural Tube</strong>).
+        <strong class="lec-subpoint-label">← الإجابة:</strong> <strong>Folic acid (400 mcg)</strong> (لأنه المسؤول عن قفل الأنبوب العصبي <strong>Neural Tube</strong>).
       </p>
       <p class="lec-bullet" style="margin-bottom: 8px;">
         • <strong>سؤال:</strong> ست حامل أو بتخطط للحمل، ليه بنمنعها تاكل كبدة (<strong>Liver</strong>) أو تونة وسمك قرش (<strong>Tuna &amp; Shark</strong>)؟<br>
-        <strong style="color:#0F3D5E">← الإجابة بالاستنتاج:</strong> الكبدة عشان فيها <strong>Vitamin A</strong> عالي بيعمل تشوهات (<strong>Teratogenic</strong>)، والتونة والقرش عشان فيهم معدن الزئبق السام (<strong>Mercury</strong>).
+        <strong class="lec-subpoint-label">← الإجابة بالاستنتاج:</strong> الكبدة عشان فيها <strong>Vitamin A</strong> عالي بيعمل تشوهات (<strong>Teratogenic</strong>)، والتونة والقرش عشان فيهم معدن الزئبق السام (<strong>Mercury</strong>).
       </p>
       <p class="lec-bullet" style="margin-bottom: 8px;">
         • <strong>سؤال:</strong> إيه نصيحتك لزوجين عايزين يزودوا فرصة الحمل وقت التبويض؟<br>
-        <strong style="color:#0F3D5E">← الإجابة بالاستنتاج:</strong> الامتناع عن العلاقة 3 أيام قبل التبويض (<strong>Abstain for at least 3 days</strong>) عشان نجمع أعلى كمية وجودة للحيوانات المنوية، ثم العلاقة وقت التبويض.
+        <strong class="lec-subpoint-label">← الإجابة بالاستنتاج:</strong> الامتناع عن العلاقة 3 أيام قبل التبويض (<strong>Abstain for at least 3 days</strong>) عشان نجمع أعلى كمية وجودة للحيوانات المنوية، ثم العلاقة وقت التبويض.
       </p>
       <p class="lec-bullet">
         • <strong>سؤال:</strong> ست بتاخد حبوب أو حقن منع حمل وعايزة تحمل، توقفهم إمتى؟<br>
-        <strong style="color:#0F3D5E">← الإجابة بالاستنتاج:</strong> قبلها بـ 3 شهور على الأقل (<strong>at least 3 months</strong>) — نفس القاعدة الذهبية لبداية الـ <strong>Preconception care</strong>!
+        <strong class="lec-subpoint-label">← الإجابة بالاستنتاج:</strong> قبلها بـ 3 شهور على الأقل (<strong>at least 3 months</strong>) — نفس القاعدة الذهبية لبداية الـ <strong>Preconception care</strong>!
       </p>
     </div>
 
   </div>
-    <script>
-    if (window.self === window.top) {
-      document.body.classList.add('standalone');
-    } else {
-      let lastSentHeight = 0;
-      const wrapper = document.querySelector('.lecture-wrapper');
-      function notifyHeight() {
-        const h = wrapper
-          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
-          : document.body.offsetHeight;
-        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
-          lastSentHeight = h;
-          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
         }
-      }
-      window.addEventListener('load', notifyHeight);
-      if (typeof ResizeObserver !== 'undefined' && wrapper) {
-        new ResizeObserver(notifyHeight).observe(wrapper);
-      }
-      setTimeout(notifyHeight, 150);
-      setTimeout(notifyHeight, 600);
-    }
+      } catch (e) {}
+    })();
   </script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-</body>
-</html>
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {
+        padding: 20px 16px;
+      }
+      .lec-section-banner {
+        font-size: 1.02rem;
+        padding: 12px 14px;
+      }
+      .lec-term-heading {
+        font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper"></div>
+  
