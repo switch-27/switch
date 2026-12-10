@@ -3,169 +3,755 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بنك أسئلة محاضرة الدورة الشهرية (Menstrual Cycle)</title>
+  <title>بنك أسئلة محاضرة الدورة الشهرية (Menstrual Cycle) - Switch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-hero: linear-gradient(145deg, #ffffff 0%, #f5fafc 100%);
+      --bg-subtle-btn: #f1f5f9;
+      --bg-hover-card: #f3fafe;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --amber: #b45309;
+      --amber-light: #fef3c7;
+      --visited-bg: #fff7ed;
+      --visited-border: #f59e0b;
+      --visited-text: #b45309;
+      --solved-bg: #ecfdf5;
+      --solved-border: #10b981;
+      --solved-text: #065f46;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #ef4444;
+      --wrong-text: #991b1b;
+      --unopened-bg: #f1f5f9;
+      --unopened-border: #cbd5e1;
+      --unopened-text: #64748b;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --dot-color: rgba(15, 110, 140, 0.14);
+      --orb-one: rgba(15, 110, 140, 0.42);
+      --orb-two: rgba(13, 148, 136, 0.38);
+      --orb-three: rgba(9, 76, 99, 0.26);
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 30px rgba(9, 76, 99, 0.1);
+      --shadow-lg: 0 16px 36px rgba(15, 110, 140, 0.16);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-hero: linear-gradient(145deg, #10202c 0%, #0b161f 100%);
+      --bg-subtle-btn: #162836;
+      --bg-hover-card: #132533;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --amber: #fbbf24;
+      --amber-light: rgba(251, 191, 36, 0.14);
+      --visited-bg: rgba(245, 158, 11, 0.16);
+      --visited-border: #fbbf24;
+      --visited-text: #fde68a;
+      --solved-bg: rgba(16, 185, 129, 0.18);
+      --solved-border: #34d399;
+      --solved-text: #a7f3d0;
+      --wrong-bg: rgba(239, 68, 68, 0.18);
+      --wrong-border: #f87171;
+      --wrong-text: #fecaca;
+      --unopened-bg: #152532;
+      --unopened-border: #2c4356;
+      --unopened-text: #93a8b8;
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --dot-color: rgba(103, 197, 222, 0.12);
+      --orb-one: rgba(20, 136, 168, 0.36);
+      --orb-two: rgba(20, 184, 166, 0.32);
+      --orb-three: rgba(103, 197, 222, 0.2);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.48);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
-      color: #1e293b;
-      background: #ffffff;
-      line-height: 1.75;
-      font-size: 1.02rem;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(15, 110, 140, 0.15), transparent 44%),
+        radial-gradient(circle at 88% 82%, rgba(13, 148, 136, 0.15), transparent 46%),
+        radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: var(--text-main);
+      line-height: 1.78;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: clip;
+      position: relative;
+      transition: background-color 0.55s var(--ease-smooth), color 0.55s var(--ease-smooth);
+    }
+
+    body.in-iframe {
+      background: transparent;
+      background-image: none;
+      min-height: auto;
+      overflow: visible;
+    }
+    body.in-iframe .ambient-bg,
+    body.in-iframe > header,
+    body.in-iframe > footer,
+    body.in-iframe > .scroll-top-btn {
+      display: none;
+    }
+    body.in-iframe .container {
+      margin: 0;
       padding: 4px 2px 16px;
+      max-width: 100%;
     }
-    body.standalone {
-      max-width: 960px;
-      margin: 24px auto;
-      padding: 24px;
-      background: #f8fafc;
+
+    /* هالات الخلفية المتحركة */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
     }
-    body.standalone .lecture-wrapper {
-      background: #ffffff;
-      padding: 28px;
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(34px);
+      opacity: 0.92;
+      will-change: transform, opacity;
+      transition: background 0.6s var(--ease-smooth);
+    }
+
+    .ambient-orb--one {
+      width: 440px;
+      height: 440px;
+      top: 10%;
+      right: -90px;
+      background: radial-gradient(circle, var(--orb-one) 0%, rgba(15, 110, 140, 0.12) 48%, transparent 74%);
+      animation: orbFloatA 14s var(--ease-soft) infinite alternate;
+    }
+
+    .ambient-orb--two {
+      width: 470px;
+      height: 470px;
+      bottom: 4%;
+      left: -100px;
+      background: radial-gradient(circle, var(--orb-two) 0%, rgba(13, 148, 136, 0.12) 50%, transparent 74%);
+      animation: orbFloatB 16s var(--ease-soft) infinite alternate;
+    }
+
+    .ambient-orb--three {
+      width: 340px;
+      height: 340px;
+      top: 46%;
+      left: 36%;
+      background: radial-gradient(circle, var(--orb-three) 0%, rgba(13, 148, 136, 0.08) 50%, transparent 74%);
+      animation: orbFloatC 13s var(--ease-soft) infinite alternate;
+    }
+
+    /* الهيدر العلوي الثابت */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #073b4f 0%, #094c63 52%, #0f6e8c 88%, #0d9488 115%);
+      color: #ffffff;
+      padding: 18px 20px;
+      box-shadow: 0 8px 24px rgba(9, 76, 99, 0.22);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: visible;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.09), transparent 45%);
+      pointer-events: none;
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      animation: fadeSlideDown 1s var(--ease-smooth) both;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+      padding: 4px 8px;
       border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      transition: transform 0.6s var(--ease-smooth), opacity 0.45s ease;
     }
+
+    .brand-link:hover { transform: translateY(-2px); }
+    .brand-link:active { transform: scale(0.98); }
+
+    .brand-cap {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.65s var(--ease-smooth), background-color 0.5s var(--ease-soft), box-shadow 0.55s var(--ease-smooth);
+    }
+
+    .brand-link:hover .brand-cap {
+      transform: rotate(-6deg) scale(1.06);
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .brand-title {
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #ffffff 0%, #e0f7fa 48%, #99f6e4 52%, #ffffff 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleShimmer 9s var(--ease-soft) infinite alternate;
+      transition: letter-spacing 0.55s var(--ease-smooth);
+    }
+
+    .brand-link:hover .brand-title { letter-spacing: 0.4px; }
+
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      transition: transform 0.55s var(--ease-smooth), background-color 0.45s var(--ease-smooth), border-color 0.45s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth);
+    }
+
+    .header-icon-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+    }
+
+    .header-icon-btn.is-active {
+      background: rgba(255, 255, 255, 0.26);
+      border-color: rgba(153, 246, 228, 0.7);
+      transform: scale(0.97);
+    }
+
+    .header-icon-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.55s var(--ease-smooth);
+    }
+
+    .search-launcher {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .glass-search-popover {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 0;
+      width: 370px;
+      max-width: calc(100vw - 28px);
+      background: rgba(9, 58, 76, 0.88);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 20px 44px rgba(4, 29, 39, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.97);
+      transform-origin: top left;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.45s var(--ease-smooth), transform 0.55s var(--ease-smooth), visibility 0.45s;
+      z-index: 60;
+    }
+
+    .glass-search-popover.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .glass-input-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .glass-input-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255, 255, 255, 0.85);
+      display: inline-flex;
+      pointer-events: none;
+    }
+
+    .glass-input-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .glass-search-input {
+      width: 100%;
+      padding: 10px 38px 10px 34px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .glass-search-input::placeholder { color: rgba(255, 255, 255, 0.72); }
+
+    .glass-search-input:focus {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(153, 246, 228, 0.75);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.25);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      left: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.74rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .clear-search-btn.is-visible { display: inline-flex; }
+
+    .search-suggestions {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      max-height: 290px;
+      overflow-y: auto;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .search-suggestions.is-visible { display: flex; }
+
+    .suggestions-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: rgba(153, 246, 228, 0.92);
+      padding: 0 6px 2px;
+    }
+
+    .suggestion-item {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 9px 12px;
+      text-align: right;
+      font-family: inherit;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+    }
+
+    .suggestion-item:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateX(-3px);
+    }
+
+    .suggestion-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .suggestion-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .suggestion-text-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .suggestion-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .suggestion-meta {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .suggestion-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(13, 148, 136, 0.35);
+      border: 1px solid rgba(153, 246, 228, 0.35);
+      color: #ccfbf1;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .suggestion-empty {
+      text-align: center;
+      padding: 16px 10px;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 32px auto 0;
+      padding: 0 18px 68px;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
     .lecture-wrapper {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 20px;
+      animation: viewFade 0.85s var(--ease-smooth) both;
     }
+
     .lec-section-banner {
-      background: #0F3D5E;
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 70%, #0d9488 120%);
       color: #ffffff;
-      padding: 13px 18px;
-      border-radius: 12px;
+      padding: 15px 20px;
+      border-radius: var(--radius-lg);
       font-size: 1.15rem;
-      font-weight: 700;
-      margin-top: 22px;
-      margin-bottom: 6px;
-      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .lec-section-banner:first-child { margin-top: 4px; }
-    .quiz-score-bar {
-      background: #F0F7FA;
-      border: 1.5px solid #cbd5e1;
-      border-right: 5px solid #16697A;
-      border-radius: 12px;
-      padding: 12px 18px;
+      font-weight: 800;
+      box-shadow: var(--shadow-md);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      position: sticky;
-      top: 8px;
-      z-index: 10;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
-    .quiz-score-text {
+
+    /* مربع أرقام الأسئلة */
+    .navigator-box {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      transition: background-color 0.5s var(--ease-smooth), border-color 0.5s var(--ease-smooth);
+    }
+
+    .navigator-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navigator-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .navigator-legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: #0F3D5E;
-      font-size: 1.05rem;
     }
-    .quiz-reset-btn {
-      background: #0F3D5E;
-      color: #ffffff;
-      border: none;
-      padding: 7px 16px;
-      border-radius: 8px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: background 0.2s;
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
     }
-    .quiz-reset-btn:hover { background: #16697A; }
-    .quiz-card {
-      background: #ffffff;
-      border: 1.5px solid #e2e8f0;
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 5px;
+      border: 1.5px solid transparent;
+      display: inline-block;
+    }
+
+    .swatch-solved { background: var(--solved-bg); border-color: var(--solved-border); }
+    .swatch-visited { background: var(--visited-bg); border-color: var(--visited-border); }
+    .swatch-unopened { background: var(--unopened-bg); border-color: var(--unopened-border); }
+
+    .question-numbers-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .q-nav-btn {
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-      transition: border-color 0.2s;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--unopened-bg);
+      border: 1.5px solid var(--unopened-border);
+      color: var(--unopened-text);
+      transition: transform 0.35s var(--ease-smooth), background-color 0.35s var(--ease-smooth), border-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
     }
-    .quiz-card.answered-correct { border-color: #10B981; }
-    .quiz-card.answered-wrong { border-color: #EF4444; }
+
+    .q-nav-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-nav-btn.state-unopened {
+      background: var(--unopened-bg);
+      border-color: var(--unopened-border);
+      color: var(--unopened-text);
+    }
+
+    .q-nav-btn.state-visited {
+      background: var(--visited-bg);
+      border-color: var(--visited-border);
+      color: var(--visited-text);
+    }
+
+    .q-nav-btn.state-solved {
+      background: var(--solved-bg);
+      border-color: var(--solved-border);
+      color: var(--solved-text);
+    }
+
+    .q-nav-btn.is-current {
+      box-shadow: 0 0 0 3px rgba(15, 110, 140, 0.28);
+      transform: scale(1.06);
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    /* كارت السؤال الواحد */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-md);
+      animation: viewFade 0.55s var(--ease-smooth) both;
+      transition: background-color 0.5s var(--ease-smooth), border-color 0.5s var(--ease-smooth);
+    }
+
     .quiz-q-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 1.5px solid #e2e8f0;
-    }
-    .quiz-q-num {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #0F3D5E;
-    }
-    .quiz-q-tag {
-      background: #F0F7FA;
-      color: #16697A;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 20px;
-      border: 1px solid #bae6fd;
-    }
-    .quiz-q-text {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #1e293b;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 14px;
-      line-height: 1.65;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--border);
     }
+
+    .quiz-q-num {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .quiz-q-tag {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 110, 140, 0.22);
+    }
+
+    .quiz-q-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
     .quiz-q-text[dir="ltr"] {
       font-family: 'Segoe UI', Tahoma, sans-serif;
       text-align: left;
     }
+
     .quiz-options {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
+
     .quiz-options[dir="ltr"] {
       font-family: 'Segoe UI', Tahoma, sans-serif;
       text-align: left;
     }
+
     .quiz-option {
-      background: #F8FAFC;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 11px 15px;
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 600;
+      gap: 12px;
+      font-weight: 700;
       font-size: 0.98rem;
-      color: #1e293b;
-      transition: all 0.18s ease;
+      color: var(--text-main);
+      transition: transform 0.35s var(--ease-smooth), background-color 0.35s var(--ease-smooth), border-color 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
       user-select: none;
     }
-    .quiz-option:hover:not(.disabled) {
-      background: #F0F7FA;
-      border-color: #16697A;
+
+    .quiz-option:hover {
+      background: var(--bg-hover-card);
+      border-color: var(--primary);
+      transform: translateX(-3px);
     }
-    .quiz-option.disabled {
-      cursor: default;
+
+    .quiz-option.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
     }
+
     .opt-letter {
-      background: #ffffff;
-      color: #0F3D5E;
-      border: 1.5px solid #0F3D5E;
-      width: 28px;
-      height: 28px;
+      background: var(--bg-card);
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
@@ -173,596 +759,3137 @@
       font-weight: 800;
       font-size: 0.88rem;
       flex-shrink: 0;
+      transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
     }
-    .quiz-option.correct {
-      background: #ECFDF5;
-      border-color: #10B981;
-      color: #065F46;
-    }
-    .quiz-option.correct .opt-letter {
-      background: #10B981;
-      border-color: #10B981;
+
+    .quiz-option.selected .opt-letter {
+      background: var(--primary);
       color: #ffffff;
     }
-    .quiz-option.wrong {
-      background: #FEF2F2;
-      border-color: #EF4444;
-      color: #991B1B;
+
+    .q-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
     }
-    .quiz-option.wrong .opt-letter {
-      background: #EF4444;
-      border-color: #EF4444;
+
+    .nav-step-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-nav,
+    .btn-submit,
+    .btn-secondary,
+    .btn-pdf {
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.38s var(--ease-smooth), background-color 0.38s var(--ease-smooth), border-color 0.38s var(--ease-smooth), box-shadow 0.38s var(--ease-smooth), opacity 0.3s ease;
+    }
+
+    .btn-nav {
+      background: var(--bg-subtle-btn);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
       color: #ffffff;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
     }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(13, 148, 136, 0.34);
+    }
+
+    .btn-secondary {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: rgba(15, 110, 140, 0.28);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-pdf {
+      background: linear-gradient(135deg, #094c63, #0f6e8c);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.24);
+    }
+
+    .btn-pdf:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(15, 110, 140, 0.34);
+    }
+
+    .btn-pdf:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    /* شاشة النتيجة بعد التسليم */
+    .result-card {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      animation: viewFade 0.65s var(--ease-smooth) both;
+    }
+
+    .result-badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent-hover);
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .result-score-main {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .result-percent {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .result-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface-soft);
+    }
+
+    .stat-box.is-correct {
+      background: var(--solved-bg);
+      border-color: var(--solved-border);
+      color: var(--solved-text);
+    }
+
+    .stat-box.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .stat-box.is-unanswered {
+      background: var(--visited-bg);
+      border-color: var(--visited-border);
+      color: var(--visited-text);
+    }
+
+    .stat-num {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* صفحة مراجعة الإجابات الكاملة */
+    .review-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: viewFade 0.65s var(--ease-smooth) both;
+    }
+
+    .review-topbar {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .review-q-card {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-q-card.is-right { border-right: 5px solid var(--solved-border); }
+    .review-q-card.is-wrong { border-right: 5px solid var(--wrong-border); }
+
+    .review-status-pill {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .pill-right { background: var(--solved-bg); color: var(--solved-text); }
+    .pill-wrong { background: var(--wrong-bg); color: var(--wrong-text); }
+
+    .review-answers-summary {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.94rem;
+    }
+
+    .answer-line {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-soft);
+      font-weight: 700;
+    }
+
+    .answer-line.user-correct {
+      background: var(--solved-bg);
+      border-color: var(--solved-border);
+      color: var(--solved-text);
+    }
+
+    .answer-line.user-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .answer-line.right-model {
+      background: var(--solved-bg);
+      border-color: var(--solved-border);
+      color: var(--solved-text);
+    }
+
     .quiz-rationale {
-      display: none;
-      background: #FEF9E7;
-      border: 1.5px solid #F59E0B;
-      border-right: 5px solid #B45309;
+      background: var(--amber-light);
+      border: 1.5px solid #f59e0b;
+      border-right: 5px solid var(--amber);
       border-radius: 10px;
       padding: 12px 15px;
-      margin-top: 14px;
-      font-size: 0.95rem;
+      margin-top: 12px;
+      font-size: 0.94rem;
       line-height: 1.65;
+      color: var(--text-main);
     }
-    .quiz-rationale.show {
+
+    /* قالب PDF المخفي بنفس هوية Switch */
+    .pdf-render-sandbox {
+      position: fixed;
+      left: -12000px;
+      top: 0;
+      width: 760px;
+      z-index: -10;
+      pointer-events: none;
+    }
+
+    .switch-pdf-doc {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      direction: rtl;
+      background: #ffffff;
+      color: #182230;
+      padding: 24px 26px;
+      line-height: 1.7;
+    }
+
+    .pdf-brand-header {
+      background: linear-gradient(135deg, #073b4f 0%, #094c63 55%, #0f6e8c 90%, #0d9488 120%);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pdf-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pdf-brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pdf-brand-name {
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .pdf-brand-sub {
+      font-size: 0.85rem;
+      color: #ccfbf1;
+      font-weight: 700;
+    }
+
+    .pdf-meta-box {
+      text-align: left;
+      font-size: 0.82rem;
+      color: #e0f7fa;
+      font-weight: 700;
+    }
+
+    .pdf-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pdf-stat-card {
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      border: 1.5px solid #dce6f0;
+      background: #f8fbfd;
+    }
+
+    .pdf-stat-card.score {
+      background: #e6f4f8;
+      border-color: #0f6e8c;
+      color: #094c63;
+    }
+
+    .pdf-stat-card.right {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .pdf-stat-card.wrong {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .pdf-stat-card.unanswered {
+      background: #fff7ed;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+
+    .pdf-stat-val {
       display: block;
-      animation: fadeIn 0.25s ease-in-out;
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 1.2;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-4px); }
+
+    .pdf-stat-lbl {
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pdf-q-block {
+      border: 1.5px solid #dce6f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .pdf-q-block.is-right { border-right: 5px solid #10b981; }
+    .pdf-q-block.is-wrong { border-right: 5px solid #ef4444; }
+
+    .pdf-q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .pdf-q-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #094c63;
+    }
+
+    .pdf-q-status {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .pdf-q-status.right { background: #ecfdf5; color: #065f46; }
+    .pdf-q-status.wrong { background: #fef2f2; color: #991b1b; }
+
+    .pdf-q-stem {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #182230;
+      margin-bottom: 10px;
+    }
+
+    .pdf-q-stem[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+
+    .pdf-ans-row {
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .pdf-ans-row.right {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .pdf-ans-row.wrong {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .pdf-rationale-box {
+      background: #fef9e7;
+      border: 1px solid #fcd34d;
+      border-right: 4px solid #b45309;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #182230;
+      margin-top: 6px;
+    }
+
+    .pdf-doc-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1.5px solid #dce6f0;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    /* زر الرجوع للأعلى */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      background: linear-gradient(135deg, #094c63, #0f6e8c 65%, #0d9488);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
+      z-index: 50;
+      opacity: 0;
+      transform: translateY(14px) scale(0.92);
+      pointer-events: none;
+      will-change: transform, box-shadow;
+      transition: opacity 0.45s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+    }
+
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      animation: scrollTopPulseFloat 2.4s var(--ease-soft) infinite;
+    }
+
+    .scroll-top-btn.is-visible:hover {
+      animation-play-state: paused;
+      transform: translateY(-6px) scale(1.07);
+      box-shadow: 0 16px 32px rgba(13, 148, 136, 0.42);
+    }
+
+    .scroll-top-btn:active { transform: scale(0.95); }
+
+    .scroll-top-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* الفوتر */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      position: relative;
+      z-index: 2;
+      transition: background-color 0.55s var(--ease-smooth), border-color 0.55s var(--ease-smooth);
+    }
+
+    .dev-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 4px;
+    }
+
+    .dev-signature-link {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.08rem;
+      font-weight: 400;
+      letter-spacing: 0.6px;
+      text-decoration: none;
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding: 0 4px;
+      display: inline-block;
+      border-bottom: 1.5px dashed rgba(13, 148, 136, 0.45);
+      transition: transform 0.45s var(--ease-smooth), border-color 0.45s var(--ease-smooth), opacity 0.45s var(--ease-smooth);
+    }
+
+    .dev-signature-link:hover {
+      transform: translateY(-2px) scale(1.06);
+      border-bottom-color: var(--accent);
+      opacity: 0.92;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-10px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollTopPulseFloat {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
+      }
+      50% {
+        transform: translateY(-9px) scale(1.05);
+        box-shadow: 0 18px 32px rgba(13, 148, 136, 0.38);
+      }
+    }
+
+    @keyframes titleShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @keyframes orbFloatA {
+      0% { transform: translate(0, 0) scale(0.96); opacity: 0.78; }
+      50% { transform: translate(-45px, 38px) scale(1.14); opacity: 1; }
+      100% { transform: translate(22px, 68px) scale(1.04); opacity: 0.85; }
+    }
+
+    @keyframes orbFloatB {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.82; }
+      50% { transform: translate(52px, -44px) scale(1.15); opacity: 1; }
+      100% { transform: translate(-24px, -64px) scale(1.02); opacity: 0.84; }
+    }
+
+    @keyframes orbFloatC {
+      0% { transform: translate(0, 0) scale(0.92); opacity: 0.72; }
+      50% { transform: translate(-42px, -36px) scale(1.16); opacity: 0.98; }
+      100% { transform: translate(38px, 32px) scale(1.05); opacity: 0.8; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scroll-top-btn.is-visible { animation: none !important; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 14px 14px; }
+      .brand-title { font-size: 1.55rem; }
+      .brand-cap { width: 36px; height: 36px; }
+      .header-actions { gap: 8px; }
+      .header-icon-btn { width: 40px; height: 40px; border-radius: 12px; }
+      .glass-search-popover { width: 320px; }
+      .container { margin-top: 22px; }
+      .result-stats-row { grid-template-columns: 1fr; }
+      .q-controls-bar { flex-direction: column; align-items: stretch; }
+      .nav-step-group { justify-content: space-between; }
+      .scroll-top-btn { bottom: 18px; left: 18px; width: 44px; height: 44px; }
     }
   </style>
 </head>
 <body>
-  <div class="lecture-wrapper">
 
-    <div class="lec-section-banner">
-      <span>بنك أسئلة محاضرة الدورة الشهرية (Menstrual Cycle) — 70 سؤالاً</span>
-      <span style="font-size: 0.9rem; font-weight: 600; opacity: 0.9;">تمريض النساء والتوليد (OGN 301)</span>
-    </div>
-
-    <div class="quiz-score-bar">
-      <div class="quiz-score-text">النتيجة الحالية: <span id="score-val">0</span> من <span id="total-val">0</span></div>
-      <button class="quiz-reset-btn" onclick="resetQuiz()">إعادة الاختبار ↺</button>
-    </div>
-
-    <div id="quiz-container" style="display: flex; flex-direction: column; gap: 14px;"></div>
-
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb ambient-orb--one"></span>
+    <span class="ambient-orb ambient-orb--two"></span>
+    <span class="ambient-orb ambient-orb--three"></span>
   </div>
 
+  <header>
+    <div class="header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="Switch - العودة للصفحة الرئيسية">
+        <span class="brand-cap" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
+          </svg>
+        </span>
+        <span class="brand-title">Switch</span>
+      </a>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="header-icon-btn"
+          aria-label="تبديل الوضع الداكن"
+          aria-pressed="false"
+          title="الوضع الداكن"
+          onclick="toggleDarkMode()"
+        >
+          <span id="theme-icon-wrap" aria-hidden="true"></span>
+        </button>
+
+        <div class="search-launcher" id="search-launcher">
+          <button
+            type="button"
+            id="search-logo-btn"
+            class="header-icon-btn"
+            aria-label="فتح البحث"
+            aria-expanded="false"
+            title="بحث"
+            onclick="toggleSearchPopover(event)"
+          >
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <div id="glass-search-popover" class="glass-search-popover" role="dialog" aria-label="نافذة البحث">
+            <div class="glass-input-row">
+              <span class="glass-input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="header-search-input"
+                class="glass-search-input"
+                placeholder="اكتب اسم lecture..."
+                aria-label="اكتب اسم lecture"
+                oninput="handleHeaderSearch(this.value)"
+              />
+              <button
+                type="button"
+                id="clear-search-btn"
+                class="clear-search-btn"
+                aria-label="مسح البحث"
+                title="مسح البحث"
+                onclick="clearHeaderSearch()"
+              >✕</button>
+            </div>
+
+            <div id="search-suggestions" class="search-suggestions"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="lecture-wrapper">
+
+      <div class="lec-section-banner">
+        <span>بنك أسئلة محاضرة الدورة الشهرية (Menstrual Cycle)</span>
+        <span id="progress-badge" style="font-size: 0.9rem; font-weight: 700; opacity: 0.95;">0 / 0 محلول</span>
+      </div>
+
+      <!-- مربع أرقام الأسئلة قبل بداية الأسئلة -->
+      <section class="navigator-box" aria-label="أرقام الأسئلة">
+        <div class="navigator-header">
+          <div class="navigator-title">أرقام الأسئلة (اضغط على أي رقم لفتح السؤال)</div>
+          <div class="navigator-legend">
+            <span class="legend-item"><span class="legend-swatch swatch-solved"></span> محلول</span>
+            <span class="legend-item"><span class="legend-swatch swatch-visited"></span> تم فتحه</span>
+            <span class="legend-item"><span class="legend-swatch swatch-unopened"></span> لم يُفتح بعد</span>
+          </div>
+        </div>
+        <div class="question-numbers-grid" id="question-numbers-grid"></div>
+      </section>
+
+      <!-- منطقة عرض السؤال الحالي / النتيجة / مراجعة الإجابات -->
+      <div id="exam-stage"></div>
+
+    </div>
+  </main>
+
+  <button
+    type="button"
+    id="scroll-top-btn"
+    class="scroll-top-btn"
+    aria-label="العودة إلى الأعلى"
+    title="العودة إلى الأعلى"
+    onclick="scrollToTop()"
+  >
+    <svg viewBox="0 0 24 24">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; 2026 - Switch •
+    <span class="dev-credit">
+      <a id="dev-profile-link" href="https://wa.me/201006312072" class="dev-signature-link" target="_blank" rel="noopener noreferrer">youssef</a>
+      Developed by
+    </span>
+  </footer>
+
   <script>
-    const quizData = [
-      {
-        section: "أولاً | مراحل البلوغ، سن اليأس، وطول الدورة الشهرية (الأسئلة 1 - 8)",
-        q: "The menstrual cycle begins at:",
-        opts: ["Menarche", "Menopause", "Fertilization", "Ovulation"],
-        ans: 0,
-        rat: "تبدأ الدورات الشهرية في حياة الأنثى عند أول طمث يحدث عند البلوغ ويُسمى طبياً Menarche وتستمر حتى Menopause."
-      },
-      {
-        q: "The average age of menarche is:",
-        opts: ["8 years", "10 years", "12-13 years", "16 years"],
-        ans: 2,
-        rat: "المتوسط الطبيعي لبدء الطمث (Average age of menarche) هو من 12 إلى 13 سنة."
-      },
-      {
-        q: "The normal age range for menarche is:",
-        opts: ["5-10 years", "8-16 years", "12-18 years", "15-20 years"],
-        ans: 1,
-        rat: "المدى العمري الطبيعي لحدوث أول دورة شهرية (Normal range) يتراوح ما بين 8 و 16 سنة."
-      },
-      {
-        q: "The average length of the menstrual cycle is:",
-        opts: ["21 days", "25 days", "28 days", "35 days"],
-        ans: 2,
-        rat: "طبقاً للمحاضرة، المتوسط القياسي لطول الدورة الشهرية (Median / Average length) هو 28 يوماً."
-      },
-      {
-        q: "The normal cycle length range is:",
-        opts: ["10-15 days", "18-25 days", "21-35 days", "35-45 days"],
-        ans: 2,
-        rat: "المدى الطبيعي لتكرار الدورة الشهرية (Normal cycle length) يتراوح بين 21 و 35 يوماً."
-      },
-      {
-        q: "The cessation of menstrual cycle is called:",
-        opts: ["Menarche", "Menopause", "Fertilization", "Ovulation"],
-        ans: 1,
-        rat: "التوقف الدائم للدورة الشهرية وانتهاء سنوات الخصوبة يُعرف بسن انقطاع الطمث (Menopause)."
-      },
-      {
-        q: "The average age of menopause is:",
-        opts: ["35 years", "42 years", "52 years", "60 years"],
-        ans: 2,
-        rat: "تذكر المحاضرة أن سن اليأس يحدث غالباً بين 45-55 سنة، بمتوسط عمري يبلغ نحو 51-52 سنة."
-      },
-      {
-        q: "Menopause before age 45 is considered:",
-        opts: ["Normal", "Late menopause", "Premature", "Secondary"],
-        ans: 2,
-        rat: "انقطاع الطمث قبل سن 45 سنة (أو قبل سن 40 كفشل مبيضي مبكر) يُصنف كانقطاع مبكر (Premature / Early menopause)."
-      },
-      {
-        section: "ثانياً | التحكم الهرموني ودورة المبيض (الأسئلة 9 - 19)",
-        q: "The hormone released from the hypothalamus is:",
-        opts: ["LH", "FSH", "GnRH", "Estrogen"],
-        ans: 2,
-        rat: "يفرز تحت المهاد (Hypothalamus) هرمون GnRH (ويُعرف أيضاً باسم LHRH) في نبضات منتظمة بعد البلوغ."
-      },
-      {
-        q: "GnRH acts on the:",
-        opts: ["Thyroid gland", "Pituitary gland", "Ovary", "Uterus"],
-        ans: 1,
-        rat: "يعمل GnRH على الفص الأمامي للغدة النخامية (Anterior pituitary gland) لتحفيزها على إفراز الهرمونات المنشطة للمناسل."
-      },
-      {
-        q: "The anterior pituitary secretes:",
-        opts: ["FSH and LH", "Estrogen and progesterone", "hCG and oxytocin", "Insulin and glucagon"],
-        ans: 0,
-        rat: "تستجيب Anterior pituitary لـ GnRH بإفراز هرموني FSH و LH إلى مجرى الدم."
-      },
-      {
-        q: "The ovarian hormones are:",
-        opts: ["Estrogen and progesterone", "LH and FSH", "Prolactin and oxytocin", "GnRH and TRH"],
-        ans: 0,
-        rat: "يفرز المبيض (Ovary) الهرمونين الاستيرويديين الرئيسيين Estrogen و Progesterone إلى جانب Inhibin و Relaxin."
-      },
-      {
-        q: "FSH mainly stimulates:",
-        opts: ["Ovulation", "Maturation of follicles", "Formation of corpus luteum", "Milk secretion"],
-        ans: 1,
-        rat: "الوظيفة الأساسية لهرمون FSH هي تحفيز نمو ونضج 15-20 حويصلة مبيضية (Ovarian follicles) حتى تصل واحدة إلى مرحلة Graafian follicle."
-      },
-      {
-        q: "LH mainly causes:",
-        opts: ["Follicle maturation", "Ovulation", "Menstruation", "Implantation"],
-        ans: 1,
-        rat: "تؤدي القفزة المفاجئة لهرمون LH إلى انفجار الحويصلة الناضجة وإطلاق البويضة، أي حدوث التبويض (Ovulation)."
-      },
-      {
-        q: "The LH surge occurs around:",
-        opts: ["Day 5", "Day 10", "Day 13-14", "Day 20"],
-        ans: 2,
-        rat: "طبقاً للمخطط البياني في الكتاب النظري، يبلغ LH surge ذروته حول اليوم 13-14 ليُحدث التبويض في اليوم 14."
-      },
-      {
-        q: "The follicular phase lasts from:",
-        opts: ["Day 1-5", "Day 1-13", "Day 14-28", "Day 10-20"],
-        ans: 1,
-        rat: "تمتد المرحلة الحويصلية (Follicular phase) من اليوم الأول للطمث وحتى ما قبل التبويض مباشرة (الأيام 1-13 أو 1-14)."
-      },
-      {
-        q: "Ovulation usually occurs on:",
-        opts: ["Day 7", "Day 10", "Day 14", "Day 28"],
-        ans: 2,
-        rat: "في الدورة القياسية ذات الـ 28 يوماً، يحدث التبويض (Ovulation) في منتصف الدورة في اليوم 14."
-      },
-      {
-        q: "The luteal phase lasts from:",
-        opts: ["Day 1-10", "Day 10-15", "Day 15-28", "Day 1-5"],
-        ans: 2,
-        rat: "تبدأ Luteal phase بعد التبويض مباشرة وتمتد 14 يوماً ثابتة، أي من اليوم 15 إلى اليوم 28 (كما ورد صراحة في أسئلة الكتاب)."
-      },
-      {
-        q: "The ovarian cycle consists of:",
-        opts: ["Two phases", "Three phases", "Four phases", "Five phases"],
-        ans: 0,
-        rat: "تنقسم دورة المبيض (Ovarian cycle) إلى مرحلتين رئيسيتين تفصلهما لحظة التبويض: Follicular phase و Luteal phase."
-      },
-      {
-        section: "ثالثاً | دورة الرحم، الجسم الأصفر، والهرمونات (الأسئلة 20 - 45)",
-        q: "The uterine cycle consists of:",
-        opts: ["Menstrual, proliferative, and secretory phases", "Follicular, ovulatory, and luteal phases", "Estrogen and progesterone phases", "None of the above"],
-        ans: 0,
-        rat: "تنقسم دورة بطانة الرحم (Uterine / Endometrial cycle) إلى ثلاث مراحل متتابعة: الحيض (Menstrual)، التكاثر (Proliferative)، والإفراز (Secretory)."
-      },
-      {
-        q: "The first phase of the uterine cycle is:",
-        opts: ["Proliferative", "Secretory", "Menstrual", "Ovulatory"],
-        ans: 2,
-        rat: "تبدأ الدورة الشهرية باليوم الأول لنزول الدم، لذا فإن المرحلة الأولى هي Menstrual phase."
-      },
-      {
-        q: "Menstruation occurs due to:",
-        opts: ["Decrease in estrogen and progesterone", "Increase in LH", "Decrease in FSH", "Increase in prolactin"],
-        ans: 0,
-        rat: "عند عدم حدوث حمل، يضمر الجسم الأصفر فينخفض مستويا Estrogen و Progesterone بشدة، مما يسبب انقباض الشرايين الحلزونية وتساقط الطبقة الوظيفية لبطانة الرحم (Stratum functionalis)."
-      },
-      {
-        q: "Average duration of menstruation is:",
-        opts: ["1 day", "2-7 days", "10 days", "14 days"],
-        ans: 1,
-        rat: "تستمر فترة نزول دم الحيض (Duration of menstrual flow) في المتوسط من 2 إلى 7 أيام."
-      },
-      {
-        q: "Average blood loss during menstruation is:",
-        opts: ["20-30 ml", "50-80 ml", "100 ml", "150 ml"],
-        ans: 1,
-        rat: "كمية الدم المفقودة طبيعياً أثناء الطمث تتراوح في المتوسط بين 50 و 80 مل، وأكثر من 80 مل يُعد نزيفاً غزيراً (Menorrhagia)."
-      },
-      {
-        q: "The color of menstrual blood is:",
-        opts: ["Bright red", "Dark red", "Brown", "Pink"],
-        ans: 1,
-        rat: "يتميز دم الحيض بلونه الأحمر الداكن (Dark red) وعدم تجلطه لاحتوائه على إنزيم Plasmin المحلل للفيبرين."
-      },
-      {
-        q: "The corpus luteum secretes:",
-        opts: ["Estrogen and progesterone", "FSH and LH", "Prolactin", "Oxytocin"],
-        ans: 0,
-        rat: "يعمل الجسم الأصفر (Corpus luteum) كمصنع مؤقت يفرز كميات كبيرة من Progesterone وكمية من Estrogen بالإضافة إلى Relaxin و Inhibin."
-      },
-      {
-        q: "If fertilization does not occur, corpus luteum becomes:",
-        opts: ["Placenta", "Corpus albicans", "Ovary", "Follicle"],
-        ans: 1,
-        rat: "إذا لم يحدث إخصاب وانغراس، يتحلل Corpus luteum خلال نحو أسبوعين ويتحول إلى ندبة بيضاء غير نشطة هرمونياً تسمى Corpus albicans."
-      },
-      {
-        q: "If fertilization occurs, corpus luteum:",
-        opts: ["Degenerates", "Continues to secrete hormones", "Stops functioning", "Disappears"],
-        ans: 1,
-        rat: "عند حدوث الحمل، تفرز الخلايا المغذية (Trophoblastic cells) هرمون hCG الذي يحافظ على Corpus luteum ليستمر في إفراز Estrogen و Progesterone لدعم الحمل."
-      },
-      {
-        q: "The ovarian hormone that builds the endometrium is:",
-        opts: ["Estrogen", "Progesterone", "FSH", "LH"],
-        ans: 0,
-        rat: "هرمون Estrogen هو المسؤول عن إعادة بناء وتكثيف بطانة الرحم (Proliferative phase) بعد انتهاء الطمث."
-      },
-      {
-        q: "The hormone that maintains the endometrium for pregnancy is:",
-        opts: ["FSH", "LH", "Estrogen", "Progesterone"],
-        ans: 3,
-        rat: "يحافظ Progesterone على بطانة الرحم ويجعلها غنية بالغدد والأوعية الدموية لاستقبال الجنين وتثبيت الحمل."
-      },
-      {
-        q: "The hormone responsible for positive feedback before ovulation is:",
-        opts: ["FSH", "LH", "Estrogen", "Progesterone"],
-        ans: 2,
-        rat: "ارتفاع Estrogen إلى مستوى حرج ومستمر قبل التبويض يتحول إلى تغذية راجعة إيجابية (Positive feedback) على النخامية لتحفيز LH surge."
-      },
-      {
-        q: "Low estrogen levels stimulate secretion of:",
-        opts: ["GnRH", "FSH only", "LH only", "Prolactin"],
-        ans: 0,
-        rat: "في بداية الدورة، انخفاض Estrogen و Progesterone يزيل التثبيط عن Hypothalamus فيحفزه لإفراز GnRH وبدء دورة جديدة."
-      },
-      {
-        q: "High estrogen levels inhibit secretion of:",
-        opts: ["FSH and LH", "GnRH", "Oxytocin", "hCG"],
-        ans: 0,
-        rat: "خلال معظم مراحل الدورة، يمارس ارتفاع Estrogen تغذية راجعة سلبية (Negative feedback) تثبط إفراز FSH و LH (باستثناء لحظة ذروة ما قبل التبويض)."
-      },
-      {
-        q: "Prolactin mainly prevents:",
-        opts: ["Ovulation after fertilization", "Menstruation", "Follicular growth", "Estrogen secretion"],
-        ans: 0,
-        rat: "يثبط هرمون Prolactin إفراز GnRH وبالتالي يمنع حدوث تبويض جديد أثناء الحمل والرضاعة (Lactational amenorrhea)."
-      },
-      {
-        q: "Ovulation is triggered by:",
-        opts: ["FSH", "LH surge", "Progesterone rise", "Estrogen fall"],
-        ans: 1,
-        rat: "الطفرة الحادة في هرمون LH surge هي المحفز المباشر لتمزق جدار Graafian follicle وخروج البويضة."
-      },
-      {
-        q: "Ovulation involves the release of:",
-        opts: ["Graafian follicle", "Mature ovum", "Corpus luteum", "Corpus albicans"],
-        ans: 1,
-        rat: "التبويض (Ovulation) هو عملية تحرر البويضة الناضجة (Mature ovum) من المبيض نحو قناة فالوب."
-      },
-      {
-        q: "Fertilization usually occurs in:",
-        opts: ["Ovary", "Ampulla of fallopian tube", "Cervix", "Uterus"],
-        ans: 1,
-        rat: "يحدث الإخصاب (Fertilization) عادة في الجزء الأوسع من قناة فالوب وهو Ampulla of fallopian tube."
-      },
-      {
-        q: "An unfertilized ovum disintegrates after about:",
-        opts: ["6 hours", "12 hours", "24 hours", "72 hours"],
-        ans: 2,
-        rat: "تظل البويضة قابلة للإخصاب لمدة 12-24 ساعة فقط بعد التبويض، وتتحلل (Disintegrates) بعد نحو 24 ساعة إذا لم تُخصب."
-      },
-      {
-        q: "The proliferative phase is under control of:",
-        opts: ["Estrogen", "Progesterone", "FSH", "LH"],
-        ans: 0,
-        rat: "تخضع مرحلة التكاثر (Proliferative phase) لسيطرة هرمون Estrogen المفرز من الحويصلات النامية."
-      },
-      {
-        q: "The secretory phase is under control of:",
-        opts: ["FSH", "LH", "Progesterone", "Estrogen"],
-        ans: 2,
-        rat: "تخضع المرحلة الإفرازية (Secretory phase) لسيطرة هرمون Progesterone المفرز من Corpus luteum."
-      },
-      {
-        q: "The proliferative phase occurs before:",
-        opts: ["Ovulation", "Menstruation", "Fertilization", "Implantation"],
-        ans: 0,
-        rat: "تحدث Proliferative phase بعد انتهاء الحيض وقبل التبويض مباشرة (الأيام 6-14)، وتسمى أيضاً Preovulatory phase."
-      },
-      {
-        q: "The secretory phase occurs after:",
-        opts: ["Ovulation", "Menstruation", "Fertilization", "Estrogen secretion"],
-        ans: 0,
-        rat: "تبدأ Secretory phase بعد حدوث التبويض (الأيام 15-28) وتسمى أيضاً Postovulatory phase."
-      },
-      {
-        q: "The uterine lining is thickest during:",
-        opts: ["Menstruation", "Ovulation", "Secretory phase", "Proliferative phase"],
-        ans: 2,
-        rat: "تبلغ بطانة الرحم أقصى سمك وامتلاء بالدم والغدد والجليكوجين خلال Secretory phase استعداداً لانغراس البويضة."
-      },
-      {
-        q: "Cervical mucus becomes thin and stretchable due to:",
-        opts: ["Progesterone", "Estrogen", "LH", "FSH"],
-        ans: 1,
-        rat: "قرب التبويض، يجعل Estrogen مخاط عنق الرحم (Cervical mucus) رقيقاً ومائياً وقابلاً للمط (Spinnbarkeit) لتسهيل مرور الحيوانات المنوية."
-      },
-      {
-        q: "Corpus luteum degeneration causes:",
-        opts: ["Menstruation", "Ovulation", "Fertilization", "Implantation"],
-        ans: 0,
-        rat: "ضمور Corpus luteum يؤدي إلى هبوط مفاجئ في Progesterone و Estrogen، مما يسبب بدء نزيف الطمث (Menstruation)."
-      },
-      {
-        section: "رابعاً | الحمل المبكر، التغيرات النسيجية للرحم، والتنظيم العصبي الهرموني (الأسئلة 46 - 70)",
-        q: "The ovarian follicle that releases the ovum is called:",
-        opts: ["Primordial follicle", "Graafian follicle", "Corpus luteum", "Corpus albicans"],
-        ans: 1,
-        rat: "الحويصلة الناضجة تماماً التي تنفجر لتحرير البويضة عند التبويض تسمى Mature (Graafian) follicle."
-      },
-      {
-        q: "The ovarian cycle is controlled by:",
-        opts: ["Pituitary hormones", "Thyroid hormones", "Adrenal hormones", "Pancreatic hormones"],
-        ans: 0,
-        rat: "تتحكم هرمونات الغدة النخامية الأمامية (FSH و LH) في نمو الحويصلات والتبويض وتكوين الجسم الأصفر."
-      },
-      {
-        q: "Human chorionic gonadotropin (hCG) is secreted by:",
-        opts: ["Ovary", "Fertilized ovum", "Pituitary gland", "Uterus"],
-        ans: 1,
-        rat: "طبقاً للكتاب النظري، يُفرز هرمون hCG من الخلايا المغذية (Trophoblastic cells / Chorionic villi) الناتجة عن البويضة المخصبة (Fertilized ovum)."
-      },
-      {
-        q: "High hCG levels indicate:",
-        opts: ["Menstruation", "Pregnancy", "Ovulation", "Menopause"],
-        ans: 1,
-        rat: "ارتفاع hCG في الدم والبول هو الأساس العلمي لاختبارات التشخيص المبكر للحمل (Pregnancy)."
-      },
-      {
-        q: "Which hormone prevents new ovulation during pregnancy?",
-        opts: ["FSH", "LH", "Prolactin", "Estrogen"],
-        ans: 2,
-        rat: "حسب نص المحاضرة ونموذج الإجابة، يمنع Prolactin حدوث تبويض جديد أثناء الحمل إلى جانب تأثير المستويات المرتفعة لـ Estrogen و Progesterone في تثبيط FSH/LH."
-      },
-      {
-        q: "Menstrual bleeding represents:",
-        opts: ["Shedding of the endometrium", "Ovulation", "Follicular growth", "Fertilization"],
-        ans: 0,
-        rat: "الحيض هو انسلاخ وتساقط الطبقة الوظيفية لبطانة الرحم (Shedding of the functional layer of endometrium) مع نزيف الدم."
-      },
-      {
-        q: "The first day of menstruation corresponds to:",
-        opts: ["Day 1 of the ovarian cycle", "Day 14 of the ovarian cycle", "Day 28 of the ovarian cycle", "End of the cycle"],
-        ans: 0,
-        rat: "يُحتسب اليوم الأول لنزول دم الحيض كـ Day 1 لكل من دورة الرحم ودورة المبيض (Follicular phase) في آن واحد."
-      },
-      {
-        q: "The uterine endometrium is thinnest:",
-        opts: ["After menstruation", "During secretory phase", "During ovulation", "Before menstruation"],
-        ans: 0,
-        rat: "بعد انتهاء تساقط الطبقة الوظيفية في مرحلة الحيض تبقى الطبقة القاعدية (Stratum basalis) فقط فتكون البطانة في أرق حالاتها."
-      },
-      {
-        q: "The phase when new endometrium forms is:",
-        opts: ["Proliferative phase", "Secretory phase", "Menstrual phase", "Luteal phase"],
-        ans: 0,
-        rat: "تتجدد خلايا بطانة الرحم وتنمو لتكوين طبقة وظيفية جديدة خلال Proliferative phase بتأثير Estrogen."
-      },
-      {
-        q: "The phase when the endometrium becomes glandular and vascular is:",
-        opts: ["Follicular phase", "Proliferative phase", "Secretory phase", "Menstrual phase"],
-        ans: 2,
-        rat: "خلال Secretory phase تتعرج الغدد الرحمية وتفرز المغذيات وتزداد التروية الدموية (Glandular and vascular) تحت تأثير Progesterone."
-      },
-      {
-        q: "The endometrium becomes receptive to implantation due to:",
-        opts: ["Estrogen", "Progesterone", "FSH", "LH"],
-        ans: 1,
-        rat: "يُهيئ هرمون Progesterone بطانة الرحم ويحولها إلى بيئة إفرازية جاهزة لانغراس البويضة المخصبة (Implantation)."
-      },
-      {
-        q: "During secretory phase, uterine contractility:",
-        opts: ["Increases", "Decreases", "Remains same", "Stops completely"],
-        ans: 1,
-        rat: "يُقلل Progesterone (بمساعدة Relaxin) من انقباضات عضلة الرحم (Myometrium contractility) لمنع طرد البويضة المخصبة."
-      },
-      {
-        q: "Which of the following increases blood flow to the uterus?",
-        opts: ["Estrogen", "Progesterone", "FSH", "LH"],
-        ans: 1,
-        rat: "وفقاً لنموذج الإجابة المرفق بالمحاضرة، يُعزز Progesterone نمو الأوعية الدموية الحلزونية (Spiral arteries) وزيادة الإمداد الدموي لبطانة الرحم في Secretory phase (مع مشاركة Estrogen في التوسع الوعائي)."
-      },
-      {
-        q: "Which of the following is NOT a part of uterine cycle?",
-        opts: ["Menstrual", "Proliferative", "Secretory", "Ovulatory"],
-        ans: 3,
-        rat: "التبويض (Ovulation) حدث يخص المبيض (Ovarian cycle) وليس مرحلة من مراحل دورة بطانة الرحم (Uterine cycle)."
-      },
-      {
-        q: "The corpus albicans is formed from:",
-        opts: ["Corpus luteum", "Graafian follicle", "Ovum", "Follicular fluid"],
-        ans: 0,
-        rat: "يتكون Corpus albicans نتيجة ضمور وتليف Corpus luteum عند عدم حدوث حمل."
-      },
-      {
-        q: "The menstrual cycle is regulated by interaction between:",
-        opts: ["Thyroid, pancreas, and ovaries", "Hypothalamus, pituitary, and ovaries", "Heart, brain, and kidney", "Liver, adrenal, and thyroid"],
-        ans: 1,
-        rat: "يُدار التنظيم الهرموني للدورة عبر المحور الثلاثي المعروف باسم Hypothalamic-pituitary-ovarian (HPO) axis."
-      },
-      {
-        q: "The Graafian follicle produces mainly:",
-        opts: ["Estrogen", "Progesterone", "LH", "FSH"],
-        ans: 0,
-        rat: "تفرز الحويصلة الناضجة (Graafian follicle) كميات كبيرة من Estrogen تبلغ ذروتها قبيل التبويض مباشرة."
-      },
-      {
-        q: "The main function of progesterone is to:",
-        opts: ["Promote ovulation", "Prepare uterus for implantation", "Stimulate FSH", "Thin cervical mucus"],
-        ans: 1,
-        rat: "الوظيفة الرئيسية لـ Progesterone هي تهيئة بطانة الرحم وتهدئة عضلته لإتمام الانغراس (Implantation) واستمرار الحمل."
-      },
-      {
-        q: "Estrogen exerts:",
-        opts: ["Only negative feedback", "Only positive feedback", "Both positive and negative feedback", "No feedback"],
-        ans: 2,
-        rat: "يمارس Estrogen تغذية راجعة سلبية (Negative feedback) في معظم أيام الدورة، وتغذية راجعة إيجابية (Positive feedback) عند ذروته قبيل التبويض لإحداث LH surge."
-      },
-      {
-        q: "The hypothalamus controls the menstrual cycle through:",
-        opts: ["GnRH", "FSH", "LH", "Prolactin"],
-        ans: 0,
-        rat: "يُرسل تحت المهاد (Hypothalamus) إشاراته التحكمية إلى الغدة النخامية عبر هرمون GnRH."
-      },
-      {
-        q: "The corpus luteum forms immediately after:",
-        opts: ["Menstruation", "Ovulation", "Fertilization", "Implantation"],
-        ans: 1,
-        rat: "يتكون Corpus luteum مباشرة بعد التبويض (Ovulation) من بقايا جدار الحويصلة المنفجرة تحت تأثير هرمون LH."
-      },
-      {
-        q: "The menstrual flow stops when:",
-        opts: ["Ovulation occurs", "Estrogen rises", "New endometrium begins to form", "LH peaks"],
-        ans: 2,
-        rat: "يتوقف نزيف الطمث (Menstrual flow stops) عندما يبدأ تجدد الخلايا الظهارية وتكوين بطانة رحم جديدة (New endometrium begins to form) بفعل ارتفاع Estrogen."
-      },
-      {
-        q: "The menstrual cycle repeats every:",
-        opts: ["7 days", "14 days", "21-35 days", "40 days"],
-        ans: 2,
-        rat: "تتكرر الدورة الشهرية الطبيعية كل 21 إلى 35 يوماً (بمتوسط 28 يوماً)."
-      },
-      {
-        q: "The main purpose of the menstrual cycle is to:",
-        opts: ["Produce milk", "Prepare body for pregnancy", "Maintain metabolism", "Control heart rate"],
-        ans: 1,
-        rat: "الهدف الفسيولوجي الأساسي للدورة الشهرية هو إنضاج بويضة وتهيئة بطانة الرحم لاستقبال الحمل كل شهر (Prepare body for pregnancy)."
-      },
-      {
-        q: "The first visible sign of puberty in girls is usually:",
-        opts: ["Ovulation", "Menarche", "Breast development", "Growth spurt"],
-        ans: 2,
-        rat: "أول علامة ظاهرة للبلوغ عند الفتيات هي بدء نمو الثديين (Breast development / Thelarche)، بينما يحدث Menarche كمرحلة متأخرة بعد ذلك بنحو سنتين."
+    // ===================================================================
+    // أضف أو عدّل أسئلة الامتحان هنا بسهولة
+    // ===================================================================
+    const EXAM_TITLE = "بنك أسئلة محاضرة الدورة الشهرية (Menstrual Cycle)";
+    const LECTURE_NAME = "Menstrual Cycle";
+
+    const EXAM_QUESTIONS = [
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The menstrual cycle begins at:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Menarche",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Menopause"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Fertilization"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Ovulation"
+                  }
+            ],
+            "rationale": "تبدأ الدورات الشهرية في حياة الأنثى عند أول طمث يحدث عند البلوغ ويُسمى طبياً Menarche وتستمر حتى Menopause."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The average age of menarche is:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "8 years"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "10 years"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "12-13 years",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "16 years"
+                  }
+            ],
+            "rationale": "المتوسط الطبيعي لبدء الطمث (Average age of menarche) هو من 12 إلى 13 سنة."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The normal age range for menarche is:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "5-10 years"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "8-16 years",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "12-18 years"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "15-20 years"
+                  }
+            ],
+            "rationale": "المدى العمري الطبيعي لحدوث أول دورة شهرية (Normal range) يتراوح ما بين 8 و 16 سنة."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The average length of the menstrual cycle is:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "21 days"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "25 days"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "28 days",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "35 days"
+                  }
+            ],
+            "rationale": "طبقاً للمحاضرة، المتوسط القياسي لطول الدورة الشهرية (Median / Average length) هو 28 يوماً."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The normal cycle length range is:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "10-15 days"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "18-25 days"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "21-35 days",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "35-45 days"
+                  }
+            ],
+            "rationale": "المدى الطبيعي لتكرار الدورة الشهرية (Normal cycle length) يتراوح بين 21 و 35 يوماً."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The cessation of menstrual cycle is called:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Menarche"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Menopause",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Fertilization"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Ovulation"
+                  }
+            ],
+            "rationale": "التوقف الدائم للدورة الشهرية وانتهاء سنوات الخصوبة يُعرف بسن انقطاع الطمث (Menopause)."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The average age of menopause is:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "35 years"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "42 years"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "52 years",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "60 years"
+                  }
+            ],
+            "rationale": "تذكر المحاضرة أن سن اليأس يحدث غالباً بين 45-55 سنة، بمتوسط عمري يبلغ نحو 51-52 سنة."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Menopause before age 45 is considered:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Normal"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Late menopause"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Premature",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Secondary"
+                  }
+            ],
+            "rationale": "انقطاع الطمث قبل سن 45 سنة (أو قبل سن 40 كفشل مبيضي مبكر) يُصنف كانقطاع مبكر (Premature / Early menopause)."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The hormone released from the hypothalamus is:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "LH"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "FSH"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "GnRH",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Estrogen"
+                  }
+            ],
+            "rationale": "يفرز تحت المهاد (Hypothalamus) هرمون GnRH (ويُعرف أيضاً باسم LHRH) في نبضات منتظمة بعد البلوغ."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "GnRH acts on the:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Thyroid gland"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Pituitary gland",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Ovary"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Uterus"
+                  }
+            ],
+            "rationale": "يعمل GnRH على الفص الأمامي للغدة النخامية (Anterior pituitary gland) لتحفيزها على إفراز الهرمونات المنشطة للمناسل."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The anterior pituitary secretes:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "FSH and LH",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Estrogen and progesterone"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "hCG and oxytocin"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Insulin and glucagon"
+                  }
+            ],
+            "rationale": "تستجيب Anterior pituitary لـ GnRH بإفراز هرموني FSH و LH إلى مجرى الدم."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The ovarian hormones are:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Estrogen and progesterone",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "LH and FSH"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Prolactin and oxytocin"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "GnRH and TRH"
+                  }
+            ],
+            "rationale": "يفرز المبيض (Ovary) الهرمونين الاستيرويديين الرئيسيين Estrogen و Progesterone إلى جانب Inhibin و Relaxin."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "FSH mainly stimulates:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Ovulation"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Maturation of follicles",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Formation of corpus luteum"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Milk secretion"
+                  }
+            ],
+            "rationale": "الوظيفة الأساسية لهرمون FSH هي تحفيز نمو ونضج 15-20 حويصلة مبيضية (Ovarian follicles) حتى تصل واحدة إلى مرحلة Graafian follicle."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "LH mainly causes:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Follicle maturation"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Ovulation",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Menstruation"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Implantation"
+                  }
+            ],
+            "rationale": "تؤدي القفزة المفاجئة لهرمون LH إلى انفجار الحويصلة الناضجة وإطلاق البويضة، أي حدوث التبويض (Ovulation)."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The LH surge occurs around:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Day 5"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Day 10"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Day 13-14",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Day 20"
+                  }
+            ],
+            "rationale": "طبقاً للمخطط البياني في الكتاب النظري، يبلغ LH surge ذروته حول اليوم 13-14 ليُحدث التبويض في اليوم 14."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The follicular phase lasts from:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Day 1-5"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Day 1-13",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Day 14-28"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Day 10-20"
+                  }
+            ],
+            "rationale": "تمتد المرحلة الحويصلية (Follicular phase) من اليوم الأول للطمث وحتى ما قبل التبويض مباشرة (الأيام 1-13 أو 1-14)."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Ovulation usually occurs on:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Day 7"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Day 10"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Day 14",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Day 28"
+                  }
+            ],
+            "rationale": "في الدورة القياسية ذات الـ 28 يوماً، يحدث التبويض (Ovulation) في منتصف الدورة في اليوم 14."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The luteal phase lasts from:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Day 1-10"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Day 10-15"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Day 15-28",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Day 1-5"
+                  }
+            ],
+            "rationale": "تبدأ Luteal phase بعد التبويض مباشرة وتمتد 14 يوماً ثابتة، أي من اليوم 15 إلى اليوم 28 (كما ورد صراحة في أسئلة الكتاب)."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The ovarian cycle consists of:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Two phases",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Three phases"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Four phases"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Five phases"
+                  }
+            ],
+            "rationale": "تنقسم دورة المبيض (Ovarian cycle) إلى مرحلتين رئيسيتين تفصلهما لحظة التبويض: Follicular phase و Luteal phase."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The uterine cycle consists of:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Menstrual, proliferative, and secretory phases",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Follicular, ovulatory, and luteal phases"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Estrogen and progesterone phases"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "None of the above"
+                  }
+            ],
+            "rationale": "تنقسم دورة بطانة الرحم (Uterine / Endometrial cycle) إلى ثلاث مراحل متتابعة: الحيض (Menstrual)، التكاثر (Proliferative)، والإفراز (Secretory)."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The first phase of the uterine cycle is:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Proliferative"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Secretory"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Menstrual",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Ovulatory"
+                  }
+            ],
+            "rationale": "تبدأ الدورة الشهرية باليوم الأول لنزول الدم، لذا فإن المرحلة الأولى هي Menstrual phase."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Menstruation occurs due to:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Decrease in estrogen and progesterone",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Increase in LH"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Decrease in FSH"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Increase in prolactin"
+                  }
+            ],
+            "rationale": "عند عدم حدوث حمل، يضمر الجسم الأصفر فينخفض مستويا Estrogen و Progesterone بشدة، مما يسبب انقباض الشرايين الحلزونية وتساقط الطبقة الوظيفية لبطانة الرحم (Stratum functionalis)."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Average duration of menstruation is:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "1 day"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "2-7 days",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "10 days"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "14 days"
+                  }
+            ],
+            "rationale": "تستمر فترة نزول دم الحيض (Duration of menstrual flow) في المتوسط من 2 إلى 7 أيام."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Average blood loss during menstruation is:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "20-30 ml"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "50-80 ml",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "100 ml"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "150 ml"
+                  }
+            ],
+            "rationale": "كمية الدم المفقودة طبيعياً أثناء الطمث تتراوح في المتوسط بين 50 و 80 مل، وأكثر من 80 مل يُعد نزيفاً غزيراً (Menorrhagia)."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The color of menstrual blood is:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Bright red"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Dark red",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Brown"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Pink"
+                  }
+            ],
+            "rationale": "يتميز دم الحيض بلونه الأحمر الداكن (Dark red) وعدم تجلطه لاحتوائه على إنزيم Plasmin المحلل للفيبرين."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The corpus luteum secretes:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Estrogen and progesterone",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "FSH and LH"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Prolactin"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Oxytocin"
+                  }
+            ],
+            "rationale": "يعمل الجسم الأصفر (Corpus luteum) كمصنع مؤقت يفرز كميات كبيرة من Progesterone وكمية من Estrogen بالإضافة إلى Relaxin و Inhibin."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "If fertilization does not occur, corpus luteum becomes:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Placenta"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Corpus albicans",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Ovary"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Follicle"
+                  }
+            ],
+            "rationale": "إذا لم يحدث إخصاب وانغراس، يتحلل Corpus luteum خلال نحو أسبوعين ويتحول إلى ندبة بيضاء غير نشطة هرمونياً تسمى Corpus albicans."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "If fertilization occurs, corpus luteum:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Degenerates"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Continues to secrete hormones",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Stops functioning"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Disappears"
+                  }
+            ],
+            "rationale": "عند حدوث الحمل، تفرز الخلايا المغذية (Trophoblastic cells) هرمون hCG الذي يحافظ على Corpus luteum ليستمر في إفراز Estrogen و Progesterone لدعم الحمل."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The ovarian hormone that builds the endometrium is:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Estrogen",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Progesterone"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "FSH"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "LH"
+                  }
+            ],
+            "rationale": "هرمون Estrogen هو المسؤول عن إعادة بناء وتكثيف بطانة الرحم (Proliferative phase) بعد انتهاء الطمث."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The hormone that maintains the endometrium for pregnancy is:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "FSH"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "LH"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Estrogen"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Progesterone",
+                        "isCorrect": true
+                  }
+            ],
+            "rationale": "يحافظ Progesterone على بطانة الرحم ويجعلها غنية بالغدد والأوعية الدموية لاستقبال الجنين وتثبيت الحمل."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The hormone responsible for positive feedback before ovulation is:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "FSH"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "LH"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Estrogen",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Progesterone"
+                  }
+            ],
+            "rationale": "ارتفاع Estrogen إلى مستوى حرج ومستمر قبل التبويض يتحول إلى تغذية راجعة إيجابية (Positive feedback) على النخامية لتحفيز LH surge."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Low estrogen levels stimulate secretion of:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "GnRH",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "FSH only"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "LH only"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Prolactin"
+                  }
+            ],
+            "rationale": "في بداية الدورة، انخفاض Estrogen و Progesterone يزيل التثبيط عن Hypothalamus فيحفزه لإفراز GnRH وبدء دورة جديدة."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "High estrogen levels inhibit secretion of:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "FSH and LH",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "GnRH"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Oxytocin"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "hCG"
+                  }
+            ],
+            "rationale": "خلال معظم مراحل الدورة، يمارس ارتفاع Estrogen تغذية راجعة سلبية (Negative feedback) تثبط إفراز FSH و LH (باستثناء لحظة ذروة ما قبل التبويض)."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Prolactin mainly prevents:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Ovulation after fertilization",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Menstruation"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Follicular growth"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Estrogen secretion"
+                  }
+            ],
+            "rationale": "يثبط هرمون Prolactin إفراز GnRH وبالتالي يمنع حدوث تبويض جديد أثناء الحمل والرضاعة (Lactational amenorrhea)."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Ovulation is triggered by:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "FSH"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "LH surge",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Progesterone rise"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Estrogen fall"
+                  }
+            ],
+            "rationale": "الطفرة الحادة في هرمون LH surge هي المحفز المباشر لتمزق جدار Graafian follicle وخروج البويضة."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Ovulation involves the release of:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Graafian follicle"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Mature ovum",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Corpus luteum"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Corpus albicans"
+                  }
+            ],
+            "rationale": "التبويض (Ovulation) هو عملية تحرر البويضة الناضجة (Mature ovum) من المبيض نحو قناة فالوب."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Fertilization usually occurs in:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Ovary"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Ampulla of fallopian tube",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Cervix"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Uterus"
+                  }
+            ],
+            "rationale": "يحدث الإخصاب (Fertilization) عادة في الجزء الأوسع من قناة فالوب وهو Ampulla of fallopian tube."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "An unfertilized ovum disintegrates after about:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "6 hours"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "12 hours"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "24 hours",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "72 hours"
+                  }
+            ],
+            "rationale": "تظل البويضة قابلة للإخصاب لمدة 12-24 ساعة فقط بعد التبويض، وتتحلل (Disintegrates) بعد نحو 24 ساعة إذا لم تُخصب."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The proliferative phase is under control of:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Estrogen",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Progesterone"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "FSH"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "LH"
+                  }
+            ],
+            "rationale": "تخضع مرحلة التكاثر (Proliferative phase) لسيطرة هرمون Estrogen المفرز من الحويصلات النامية."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The secretory phase is under control of:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "FSH"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "LH"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Progesterone",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Estrogen"
+                  }
+            ],
+            "rationale": "تخضع المرحلة الإفرازية (Secretory phase) لسيطرة هرمون Progesterone المفرز من Corpus luteum."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The proliferative phase occurs before:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Ovulation",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Menstruation"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Fertilization"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Implantation"
+                  }
+            ],
+            "rationale": "تحدث Proliferative phase بعد انتهاء الحيض وقبل التبويض مباشرة (الأيام 6-14)، وتسمى أيضاً Preovulatory phase."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The secretory phase occurs after:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Ovulation",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Menstruation"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Fertilization"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Estrogen secretion"
+                  }
+            ],
+            "rationale": "تبدأ Secretory phase بعد حدوث التبويض (الأيام 15-28) وتسمى أيضاً Postovulatory phase."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The uterine lining is thickest during:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Menstruation"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Ovulation"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Secretory phase",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Proliferative phase"
+                  }
+            ],
+            "rationale": "تبلغ بطانة الرحم أقصى سمك وامتلاء بالدم والغدد والجليكوجين خلال Secretory phase استعداداً لانغراس البويضة."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Cervical mucus becomes thin and stretchable due to:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Progesterone"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Estrogen",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "LH"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "FSH"
+                  }
+            ],
+            "rationale": "قرب التبويض، يجعل Estrogen مخاط عنق الرحم (Cervical mucus) رقيقاً ومائياً وقابلاً للمط (Spinnbarkeit) لتسهيل مرور الحيوانات المنوية."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Corpus luteum degeneration causes:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Menstruation",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Ovulation"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Fertilization"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Implantation"
+                  }
+            ],
+            "rationale": "ضمور Corpus luteum يؤدي إلى هبوط مفاجئ في Progesterone و Estrogen، مما يسبب بدء نزيف الطمث (Menstruation)."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The ovarian follicle that releases the ovum is called:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Primordial follicle"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Graafian follicle",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Corpus luteum"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Corpus albicans"
+                  }
+            ],
+            "rationale": "الحويصلة الناضجة تماماً التي تنفجر لتحرير البويضة عند التبويض تسمى Mature (Graafian) follicle."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The ovarian cycle is controlled by:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Pituitary hormones",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Thyroid hormones"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Adrenal hormones"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Pancreatic hormones"
+                  }
+            ],
+            "rationale": "تتحكم هرمونات الغدة النخامية الأمامية (FSH و LH) في نمو الحويصلات والتبويض وتكوين الجسم الأصفر."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Human chorionic gonadotropin (hCG) is secreted by:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Ovary"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Fertilized ovum",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Pituitary gland"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Uterus"
+                  }
+            ],
+            "rationale": "طبقاً للكتاب النظري، يُفرز هرمون hCG من الخلايا المغذية (Trophoblastic cells / Chorionic villi) الناتجة عن البويضة المخصبة (Fertilized ovum)."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "High hCG levels indicate:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Menstruation"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Pregnancy",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Ovulation"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Menopause"
+                  }
+            ],
+            "rationale": "ارتفاع hCG في الدم والبول هو الأساس العلمي لاختبارات التشخيص المبكر للحمل (Pregnancy)."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Which hormone prevents new ovulation during pregnancy?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "FSH"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "LH"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Prolactin",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Estrogen"
+                  }
+            ],
+            "rationale": "حسب نص المحاضرة ونموذج الإجابة، يمنع Prolactin حدوث تبويض جديد أثناء الحمل إلى جانب تأثير المستويات المرتفعة لـ Estrogen و Progesterone في تثبيط FSH/LH."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Menstrual bleeding represents:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Shedding of the endometrium",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Ovulation"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Follicular growth"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Fertilization"
+                  }
+            ],
+            "rationale": "الحيض هو انسلاخ وتساقط الطبقة الوظيفية لبطانة الرحم (Shedding of the functional layer of endometrium) مع نزيف الدم."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The first day of menstruation corresponds to:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Day 1 of the ovarian cycle",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Day 14 of the ovarian cycle"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Day 28 of the ovarian cycle"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "End of the cycle"
+                  }
+            ],
+            "rationale": "يُحتسب اليوم الأول لنزول دم الحيض كـ Day 1 لكل من دورة الرحم ودورة المبيض (Follicular phase) في آن واحد."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The uterine endometrium is thinnest:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "After menstruation",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "During secretory phase"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "During ovulation"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Before menstruation"
+                  }
+            ],
+            "rationale": "بعد انتهاء تساقط الطبقة الوظيفية في مرحلة الحيض تبقى الطبقة القاعدية (Stratum basalis) فقط فتكون البطانة في أرق حالاتها."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The phase when new endometrium forms is:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Proliferative phase",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Secretory phase"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Menstrual phase"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Luteal phase"
+                  }
+            ],
+            "rationale": "تتجدد خلايا بطانة الرحم وتنمو لتكوين طبقة وظيفية جديدة خلال Proliferative phase بتأثير Estrogen."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The phase when the endometrium becomes glandular and vascular is:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Follicular phase"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Proliferative phase"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Secretory phase",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Menstrual phase"
+                  }
+            ],
+            "rationale": "خلال Secretory phase تتعرج الغدد الرحمية وتفرز المغذيات وتزداد التروية الدموية (Glandular and vascular) تحت تأثير Progesterone."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The endometrium becomes receptive to implantation due to:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Estrogen"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Progesterone",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "FSH"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "LH"
+                  }
+            ],
+            "rationale": "يُهيئ هرمون Progesterone بطانة الرحم ويحولها إلى بيئة إفرازية جاهزة لانغراس البويضة المخصبة (Implantation)."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "During secretory phase, uterine contractility:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Increases"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Decreases",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Remains same"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Stops completely"
+                  }
+            ],
+            "rationale": "يُقلل Progesterone (بمساعدة Relaxin) من انقباضات عضلة الرحم (Myometrium contractility) لمنع طرد البويضة المخصبة."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Which of the following increases blood flow to the uterus?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Estrogen"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Progesterone",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "FSH"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "LH"
+                  }
+            ],
+            "rationale": "وفقاً لنموذج الإجابة المرفق بالمحاضرة، يُعزز Progesterone نمو الأوعية الدموية الحلزونية (Spiral arteries) وزيادة الإمداد الدموي لبطانة الرحم في Secretory phase (مع مشاركة Estrogen في التوسع الوعائي)."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Which of the following is NOT a part of uterine cycle?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Menstrual"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Proliferative"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Secretory"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Ovulatory",
+                        "isCorrect": true
+                  }
+            ],
+            "rationale": "التبويض (Ovulation) حدث يخص المبيض (Ovarian cycle) وليس مرحلة من مراحل دورة بطانة الرحم (Uterine cycle)."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The corpus albicans is formed from:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Corpus luteum",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Graafian follicle"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Ovum"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Follicular fluid"
+                  }
+            ],
+            "rationale": "يتكون Corpus albicans نتيجة ضمور وتليف Corpus luteum عند عدم حدوث حمل."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The menstrual cycle is regulated by interaction between:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Thyroid, pancreas, and ovaries"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Hypothalamus, pituitary, and ovaries",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Heart, brain, and kidney"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Liver, adrenal, and thyroid"
+                  }
+            ],
+            "rationale": "يُدار التنظيم الهرموني للدورة عبر المحور الثلاثي المعروف باسم Hypothalamic-pituitary-ovarian (HPO) axis."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The Graafian follicle produces mainly:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Estrogen",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Progesterone"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "LH"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "FSH"
+                  }
+            ],
+            "rationale": "تفرز الحويصلة الناضجة (Graafian follicle) كميات كبيرة من Estrogen تبلغ ذروتها قبيل التبويض مباشرة."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The main function of progesterone is to:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Promote ovulation"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Prepare uterus for implantation",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Stimulate FSH"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Thin cervical mucus"
+                  }
+            ],
+            "rationale": "الوظيفة الرئيسية لـ Progesterone هي تهيئة بطانة الرحم وتهدئة عضلته لإتمام الانغراس (Implantation) واستمرار الحمل."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Estrogen exerts:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Only negative feedback"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Only positive feedback"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Both positive and negative feedback",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "No feedback"
+                  }
+            ],
+            "rationale": "يمارس Estrogen تغذية راجعة سلبية (Negative feedback) في معظم أيام الدورة، وتغذية راجعة إيجابية (Positive feedback) عند ذروته قبيل التبويض لإحداث LH surge."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The hypothalamus controls the menstrual cycle through:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "GnRH",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "FSH"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "LH"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Prolactin"
+                  }
+            ],
+            "rationale": "يُرسل تحت المهاد (Hypothalamus) إشاراته التحكمية إلى الغدة النخامية عبر هرمون GnRH."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The corpus luteum forms immediately after:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Menstruation"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Ovulation",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Fertilization"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Implantation"
+                  }
+            ],
+            "rationale": "يتكون Corpus luteum مباشرة بعد التبويض (Ovulation) من بقايا جدار الحويصلة المنفجرة تحت تأثير هرمون LH."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The menstrual flow stops when:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Ovulation occurs"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Estrogen rises"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "New endometrium begins to form",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "LH peaks"
+                  }
+            ],
+            "rationale": "يتوقف نزيف الطمث (Menstrual flow stops) عندما يبدأ تجدد الخلايا الظهارية وتكوين بطانة رحم جديدة (New endometrium begins to form) بفعل ارتفاع Estrogen."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The menstrual cycle repeats every:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "7 days"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "14 days"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "21-35 days",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "40 days"
+                  }
+            ],
+            "rationale": "تتكرر الدورة الشهرية الطبيعية كل 21 إلى 35 يوماً (بمتوسط 28 يوماً)."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The main purpose of the menstrual cycle is to:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Produce milk"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Prepare body for pregnancy",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Maintain metabolism"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Control heart rate"
+                  }
+            ],
+            "rationale": "الهدف الفسيولوجي الأساسي للدورة الشهرية هو إنضاج بويضة وتهيئة بطانة الرحم لاستقبال الحمل كل شهر (Prepare body for pregnancy)."
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "The first visible sign of puberty in girls is usually:",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "Ovulation"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Menarche"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Breast development",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Growth spurt"
+                  }
+            ],
+            "rationale": "أول علامة ظاهرة للبلوغ عند الفتيات هي بدء نمو الثديين (Breast development / Thelarche)، بينما يحدث Menarche كمرحلة متأخرة بعد ذلك بنحو سنتين."
       }
+];
+
+    const SEARCHABLE_LECTURES = [
+      { id: "mn-1", subjectId: "maternal-nursing", subjectName: "تمريض نسا", icon: "🩺", title: "Menstrual Cycle" },
+      { id: "mn-2", subjectId: "maternal-nursing", subjectName: "تمريض نسا", icon: "🩺", title: "Preconception Care" },
+      { id: "ts-1", subjectId: "teaching-strategies", subjectName: "استراتيجيات تدريس", icon: "🎓", title: "Introduction to Learning – Teaching Process" },
+      { id: "ts-2", subjectId: "teaching-strategies", subjectName: "استراتيجيات تدريس", icon: "🎓", title: "Principles of learning & Conditions facilitate learning" },
+      { id: "ts-3", subjectId: "teaching-strategies", subjectName: "استراتيجيات تدريس", icon: "🎓", title: "Ed spiral & Ed objective" },
+      { id: "inf-1", subjectId: "informatics", subjectName: "معلوماتية", icon: "💻", title: "Introduction to Information Technology" },
+      { id: "inf-2", subjectId: "informatics", subjectName: "معلوماتية", icon: "💻", title: "Web-based educational tools" }
     ];
 
-    const container = document.getElementById('quiz-container');
-    const letters = ['A', 'B', 'C', 'D'];
+    const isEmbeddedFrame = window.self !== window.top;
+    if (isEmbeddedFrame) {
+      document.body.classList.add("in-iframe");
+    }
 
-    quizData.forEach((item, idx) => {
-      if (item.section) {
-        const banner = document.createElement('div');
-        banner.className = 'lec-section-banner';
-        banner.innerHTML = `<span>${item.section}</span>`;
-        container.appendChild(banner);
+    const scrollTopBtn = document.getElementById("scroll-top-btn");
+    const themeToggleBtn = document.getElementById("theme-toggle-btn");
+    const themeIconWrap = document.getElementById("theme-icon-wrap");
+    const searchLauncher = document.getElementById("search-launcher");
+    const searchLogoBtn = document.getElementById("search-logo-btn");
+    const glassSearchPopover = document.getElementById("glass-search-popover");
+    const headerSearchInput = document.getElementById("header-search-input");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+    const searchSuggestionsEl = document.getElementById("search-suggestions");
+    const questionNumbersGrid = document.getElementById("question-numbers-grid");
+    const examStage = document.getElementById("exam-stage");
+    const progressBadge = document.getElementById("progress-badge");
+
+    const MOON_SVG = `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+    const SUN_SVG = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+
+    let currentIndex = 0;
+    let visitedIndices = new Set([0]);
+    let selectedAnswers = {};
+    let viewMode = "question"; // "question" | "result" | "review"
+    let searchQuery = "";
+    let isSearchPopoverOpen = false;
+
+    function isDarkMode() {
+      return document.documentElement.getAttribute("data-theme") === "dark";
+    }
+
+    function syncThemeButton() {
+      const dark = isDarkMode();
+      if (themeIconWrap) themeIconWrap.innerHTML = dark ? SUN_SVG : MOON_SVG;
+      if (themeToggleBtn) {
+        themeToggleBtn.setAttribute("aria-pressed", String(dark));
+        themeToggleBtn.setAttribute("title", dark ? "الوضع النهاري" : "الوضع الداكن");
+        themeToggleBtn.setAttribute("aria-label", dark ? "تبديل إلى الوضع النهاري" : "تبديل إلى الوضع الداكن");
+      }
+    }
+
+    function toggleDarkMode() {
+      const nextDark = !isDarkMode();
+      if (nextDark) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      try {
+        localStorage.setItem("switch-theme", nextDark ? "dark" : "light");
+      } catch (e) {}
+      syncThemeButton();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderSuggestions() {
+      if (!searchSuggestionsEl) return;
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) {
+        searchSuggestionsEl.classList.remove("is-visible");
+        searchSuggestionsEl.innerHTML = "";
+        return;
+      }
+      searchSuggestionsEl.classList.add("is-visible");
+      const matches = SEARCHABLE_LECTURES.filter(item => item.title.toLowerCase().includes(q)).slice(0, 6);
+      if (matches.length === 0) {
+        searchSuggestionsEl.innerHTML = `<div class="suggestion-empty">لا توجد محاضرة بهذا الاسم: "<strong>${escapeHtml(searchQuery.trim())}</strong>"</div>`;
+        return;
+      }
+      let html = `<div class="suggestions-label">المحاضرات المطابقة (${matches.length})</div>`;
+      matches.forEach(item => {
+        const targetUrl = `../../index.html#lecture=${encodeURIComponent(item.subjectId + ":" + item.id)}`;
+        html += `
+          <button type="button" class="suggestion-item" onclick="window.location.href='${targetUrl}'">
+            <div class="suggestion-main">
+              <span class="suggestion-icon">${item.icon}</span>
+              <div class="suggestion-text-group">
+                <span class="suggestion-title">${escapeHtml(item.title)}</span>
+                <span class="suggestion-meta">${escapeHtml(item.subjectName)}</span>
+              </div>
+            </div>
+            <span class="suggestion-pill">محاضرة</span>
+          </button>
+        `;
+      });
+      searchSuggestionsEl.innerHTML = html;
+    }
+
+    function setSearchPopoverOpen(open) {
+      isSearchPopoverOpen = open;
+      glassSearchPopover?.classList.toggle("is-open", open);
+      searchLogoBtn?.classList.toggle("is-active", open);
+      searchLogoBtn?.setAttribute("aria-expanded", String(open));
+      if (open) {
+        renderSuggestions();
+        setTimeout(() => headerSearchInput?.focus(), 80);
+      }
+    }
+
+    function toggleSearchPopover(e) {
+      if (e) e.stopPropagation();
+      setSearchPopoverOpen(!isSearchPopoverOpen);
+    }
+
+    function handleHeaderSearch(val) {
+      searchQuery = val;
+      clearSearchBtn?.classList.toggle("is-visible", val.trim().length > 0);
+      renderSuggestions();
+    }
+
+    function clearHeaderSearch() {
+      searchQuery = "";
+      if (headerSearchInput) headerSearchInput.value = "";
+      clearSearchBtn?.classList.remove("is-visible");
+      renderSuggestions();
+      headerSearchInput?.focus();
+    }
+
+    function getSolvedCount() {
+      return Object.keys(selectedAnswers).length;
+    }
+
+    function updateProgressBadge() {
+      if (progressBadge) {
+        progressBadge.textContent = `${getSolvedCount()} / ${EXAM_QUESTIONS.length} محلول`;
+      }
+    }
+
+    function renderNavigator() {
+      if (!questionNumbersGrid) return;
+      questionNumbersGrid.innerHTML = EXAM_QUESTIONS.map((_, idx) => {
+        const isSolved = selectedAnswers[idx] !== undefined;
+        const isVisited = visitedIndices.has(idx);
+        const stateClass = isSolved ? "state-solved" : (isVisited ? "state-visited" : "state-unopened");
+        const currentClass = (viewMode === "question" && idx === currentIndex) ? "is-current" : "";
+        return `
+          <button
+            type="button"
+            class="q-nav-btn ${stateClass} ${currentClass}"
+            onclick="openQuestion(${idx})"
+            aria-label="السؤال ${idx + 1}"
+          >${idx + 1}</button>
+        `;
+      }).join("");
+    }
+
+    function openQuestion(index) {
+      if (index < 0 || index >= EXAM_QUESTIONS.length) return;
+      currentIndex = index;
+      visitedIndices.add(index);
+      viewMode = "question";
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function selectOption(qIndex, optIndex) {
+      selectedAnswers[qIndex] = optIndex;
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function goPrev() {
+      if (currentIndex > 0) {
+        openQuestion(currentIndex - 1);
+      }
+    }
+
+    function goNext() {
+      if (currentIndex < EXAM_QUESTIONS.length - 1) {
+        openQuestion(currentIndex + 1);
+      }
+    }
+
+    function submitExam() {
+      viewMode = "result";
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function openReview() {
+      viewMode = "review";
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function resetExam() {
+      currentIndex = 0;
+      visitedIndices = new Set([0]);
+      selectedAnswers = {};
+      viewMode = "question";
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function calculateResults() {
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+
+      const details = EXAM_QUESTIONS.map((q, idx) => {
+        const chosenIdx = selectedAnswers[idx];
+        const correctOptIndex = q.options.findIndex(o => o.isCorrect === true);
+        const chosenOpt = chosenIdx !== undefined ? q.options[chosenIdx] : null;
+        const correctOpt = correctOptIndex >= 0 ? q.options[correctOptIndex] : null;
+
+        let isCorrect = false;
+        if (chosenIdx === undefined) {
+          unansweredCount++;
+        } else if (chosenOpt && chosenOpt.isCorrect === true) {
+          correctCount++;
+          isCorrect = true;
+        } else {
+          wrongCount++;
+        }
+
+        return {
+          index: idx,
+          questionObj: q,
+          chosenOpt,
+          correctOpt,
+          isCorrect,
+          isAnswered: chosenIdx !== undefined
+        };
+      });
+
+      const total = EXAM_QUESTIONS.length;
+      const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      return { correctCount, wrongCount, unansweredCount, total, percent, details };
+    }
+
+    async function downloadAnswersPdf(btnEl) {
+      const originalHtml = btnEl ? btnEl.innerHTML : "";
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerHTML = "⏳ جاري تجهيز الـ PDF...";
       }
 
-      const card = document.createElement('div');
-      card.className = 'quiz-card';
+      const { correctCount, wrongCount, unansweredCount, total, percent, details } = calculateResults();
+      const nowStr = new Date().toLocaleDateString("ar-EG", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
 
-      const optionsHtml = item.opts.map((optText, optIdx) => {
-        const isCorrectAttr = optIdx === item.ans ? 'data-correct="true"' : '';
+      const safeFileLectureName = String(LECTURE_NAME || "Lecture")
+        .trim()
+        .replace(/[\\/:*?"<>|]+/g, "-")
+        .replace(/\s+/g, "-");
+
+      const questionsHtml = details.map(item => {
+        const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;
+        const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";
+        const userAnswerText = isAnswered
+          ? `${chosenOpt.letter} - ${chosenOpt.text}`
+          : "لم يتم اختيار إجابة";
+        const rightAnswerText = correctOpt
+          ? `${correctOpt.letter} - ${correctOpt.text}`
+          : "غير محدد";
+
         return `
-          <div class="quiz-option" ${isCorrectAttr} onclick="checkAnswer(this)">
-            <span class="opt-letter">${letters[optIdx]}</span>
-            <span>${optText}</span>
+          <div class="pdf-q-block ${isCorrect ? "is-right" : "is-wrong"}">
+            <div class="pdf-q-top">
+              <span class="pdf-q-title">السؤال ${index + 1} (${escapeHtml(questionObj.tag || "سؤال")})</span>
+              <span class="pdf-q-status ${isCorrect ? "right" : "wrong"}">
+                ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}
+              </span>
+            </div>
+            <div class="pdf-q-stem" ${dirAttr}>${escapeHtml(questionObj.question)}</div>
+            <div class="pdf-ans-row ${isCorrect ? "right" : "wrong"}">
+              إجابتك: ${escapeHtml(userAnswerText)}
+            </div>
+            ${!isCorrect ? `
+              <div class="pdf-ans-row right">
+                التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}
+              </div>
+            ` : ""}
+            ${questionObj.rationale ? `
+              <div class="pdf-rationale-box">
+                <strong style="color:#b45309;">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}
+              </div>
+            ` : ""}
           </div>
         `;
-      }).join('');
+      }).join("");
 
-      card.innerHTML = `
-        <div class="quiz-q-header">
-          <span class="quiz-q-num">السؤال ${idx + 1}</span>
-          <span class="quiz-q-tag">MCQ</span>
-        </div>
-        <div class="quiz-q-text" dir="ltr">${item.q}</div>
-        <div class="quiz-options" dir="ltr">${optionsHtml}</div>
-        <div class="quiz-rationale">
-          <strong style="color:#B45309">التفسير / تِركة السؤال:</strong> ${item.rat}
+      const sandbox = document.createElement("div");
+      sandbox.className = "pdf-render-sandbox";
+      sandbox.innerHTML = `
+        <div class="switch-pdf-doc" id="switch-pdf-doc">
+          <div class="pdf-brand-header">
+            <div class="pdf-brand-left">
+              <div class="pdf-brand-badge">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
+                </svg>
+              </div>
+              <div>
+                <div class="pdf-brand-name">Switch</div>
+                <div class="pdf-brand-sub">${escapeHtml(EXAM_TITLE)} • Lecture: ${escapeHtml(LECTURE_NAME)}</div>
+              </div>
+            </div>
+            <div class="pdf-meta-box">
+              <div>Lecture: ${escapeHtml(LECTURE_NAME)}</div>
+              <div>${escapeHtml(nowStr)}</div>
+            </div>
+          </div>
+
+          <div class="pdf-summary-grid">
+            <div class="pdf-stat-card score">
+              <span class="pdf-stat-val">${correctCount} / ${total} (${percent}%)</span>
+              <span class="pdf-stat-lbl">النتيجة النهائية</span>
+            </div>
+            <div class="pdf-stat-card right">
+              <span class="pdf-stat-val">${correctCount}</span>
+              <span class="pdf-stat-lbl">إجابات صحيحة</span>
+            </div>
+            <div class="pdf-stat-card wrong">
+              <span class="pdf-stat-val">${wrongCount}</span>
+              <span class="pdf-stat-lbl">إجابات خاطئة</span>
+            </div>
+            <div class="pdf-stat-card unanswered">
+              <span class="pdf-stat-val">${unansweredCount}</span>
+              <span class="pdf-stat-lbl">غير مجاب</span>
+            </div>
+          </div>
+
+          ${questionsHtml}
+
+          <div class="pdf-doc-footer">
+            Lecture: ${escapeHtml(LECTURE_NAME)} • جميع الحقوق محفوظة &copy; 2026 - Switch • Developed by youssef
+          </div>
         </div>
       `;
-      container.appendChild(card);
-    });
 
-    let score = 0;
-    const totalQuestions = document.querySelectorAll('.quiz-card').length;
-    document.getElementById('total-val').textContent = totalQuestions;
+      document.body.appendChild(sandbox);
 
-    function checkAnswer(selectedOption) {
-      const card = selectedOption.closest('.quiz-card');
-      if (card.dataset.answered === 'true') return;
-      card.dataset.answered = 'true';
-
-      const options = card.querySelectorAll('.quiz-option');
-      const isCorrect = selectedOption.dataset.correct === 'true';
-
-      options.forEach(opt => {
-        opt.classList.add('disabled');
-        if (opt.dataset.correct === 'true') {
-          opt.classList.add('correct');
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
         }
-      });
+        const element = sandbox.querySelector("#switch-pdf-doc");
 
-      if (isCorrect) {
-        score++;
-        document.getElementById('score-val').textContent = score;
-        card.classList.add('answered-correct');
-      } else {
-        selectedOption.classList.add('wrong');
-        card.classList.add('answered-wrong');
+        if (typeof html2pdf !== "undefined") {
+          await html2pdf()
+            .set({
+              margin: [10, 10, 10, 10],
+              filename: `Switch-${safeFileLectureName}-Answers.pdf`,
+              image: { type: "jpeg", quality: 0.98 },
+              html2canvas: { scale: 2, useCORS: true, letterRendering: false },
+              jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+              pagebreak: { mode: ["avoid-all", "css", "legacy"] }
+            })
+            .from(element)
+            .save();
+        } else {
+          window.print();
+        }
+      } catch (err) {
+        console.error("PDF export error:", err);
+      } finally {
+        sandbox.remove();
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = originalHtml;
+        }
+      }
+    }
+
+    function renderStage() {
+      if (!examStage) return;
+
+      if (viewMode === "question") {
+        const q = EXAM_QUESTIONS[currentIndex];
+        const chosenIdx = selectedAnswers[currentIndex];
+        const dirAttr = q.dir === "ltr" ? 'dir="ltr"' : "";
+
+        const optionsHtml = q.options.map((opt, oIdx) => {
+          const isSelected = chosenIdx === oIdx;
+          return `
+            <div
+              class="quiz-option ${isSelected ? "selected" : ""}"
+              onclick="selectOption(${currentIndex}, ${oIdx})"
+            >
+              <span class="opt-letter">${escapeHtml(opt.letter)}</span>
+              <span>${escapeHtml(opt.text)}</span>
+            </div>
+          `;
+        }).join("");
+
+        examStage.innerHTML = `
+          <article class="quiz-card">
+            <div class="quiz-q-header">
+              <span class="quiz-q-num">السؤال ${currentIndex + 1} من ${EXAM_QUESTIONS.length}</span>
+              <span class="quiz-q-tag">${escapeHtml(q.tag || "سؤال")}</span>
+            </div>
+
+            <div class="quiz-q-text" ${dirAttr}>${escapeHtml(q.question)}</div>
+
+            <div class="quiz-options" ${dirAttr}>
+              ${optionsHtml}
+            </div>
+
+            <div class="q-controls-bar">
+              <div class="nav-step-group">
+                <button type="button" class="btn-nav" onclick="goPrev()" ${currentIndex === 0 ? "disabled" : ""}>
+                  → السابق
+                </button>
+                <button type="button" class="btn-nav" onclick="goNext()" ${currentIndex === EXAM_QUESTIONS.length - 1 ? "disabled" : ""}>
+                  التالي ←
+                </button>
+              </div>
+
+              <button type="button" class="btn-submit" onclick="submitExam()">
+                ✓ تسليم الاختبار
+              </button>
+            </div>
+          </article>
+        `;
+        return;
       }
 
-      const rationale = card.querySelector('.quiz-rationale');
-      if (rationale) rationale.classList.add('show');
-      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
+      if (viewMode === "result") {
+        const { correctCount, wrongCount, unansweredCount, total, percent } = calculateResults();
+        examStage.innerHTML = `
+          <section class="result-card" aria-label="نتيجة الاختبار">
+            <div class="result-badge">تم تسليم الاختبار</div>
+            <div class="result-score-main">نتيجتك: ${correctCount} من ${total}</div>
+            <div class="result-percent">النسبة المئوية: ${percent}%</div>
+
+            <div class="result-stats-row">
+              <div class="stat-box is-correct">
+                <span class="stat-num">${correctCount}</span>
+                <span class="stat-label">إجابات صحيحة</span>
+              </div>
+              <div class="stat-box is-wrong">
+                <span class="stat-num">${wrongCount}</span>
+                <span class="stat-label">إجابات خاطئة</span>
+              </div>
+              <div class="stat-box is-unanswered">
+                <span class="stat-num">${unansweredCount}</span>
+                <span class="stat-label">غير مجاب</span>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" class="btn-secondary" onclick="openReview()">
+                📋 راجع إجاباتك
+              </button>
+              <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">
+                📄 حفظ إجاباتي (PDF)
+              </button>
+              <button type="button" class="btn-submit" onclick="resetExam()">
+                ↺ إعادة الاختبار
+              </button>
+            </div>
+          </section>
+        `;
+        return;
+      }
+
+      if (viewMode === "review") {
+        const { correctCount, total, percent, details } = calculateResults();
+        const cardsHtml = details.map(item => {
+          const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;
+          const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";
+          const userAnswerText = isAnswered
+            ? `${chosenOpt.letter} - ${chosenOpt.text}`
+            : "لم يتم اختيار إجابة";
+          const rightAnswerText = correctOpt
+            ? `${correctOpt.letter} - ${correctOpt.text}`
+            : "غير محدد";
+
+          return `
+            <article class="review-q-card ${isCorrect ? "is-right" : "is-wrong"}">
+              <div class="quiz-q-header">
+                <span class="quiz-q-num">السؤال ${index + 1}</span>
+                <span class="review-status-pill ${isCorrect ? "pill-right" : "pill-wrong"}">
+                  ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}
+                </span>
+              </div>
+
+              <div class="quiz-q-text" ${dirAttr}>${escapeHtml(questionObj.question)}</div>
+
+              <div class="review-answers-summary">
+                <div class="answer-line ${isCorrect ? "user-correct" : "user-wrong"}">
+                  إجابتك: ${escapeHtml(userAnswerText)}
+                </div>
+                ${!isCorrect ? `
+                  <div class="answer-line right-model">
+                    التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}
+                  </div>
+                ` : ""}
+              </div>
+
+              ${questionObj.rationale ? `
+                <div class="quiz-rationale">
+                  <strong style="color: var(--amber);">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}
+                </div>
+              ` : ""}
+            </article>
+          `;
+        }).join("");
+
+        examStage.innerHTML = `
+          <section class="review-container" aria-label="مراجعة الإجابات">
+            <div class="review-topbar">
+              <div>
+                <h2 class="navigator-title">مراجعة الإجابات الكاملة (${correctCount} / ${total} • ${percent}%)</h2>
+              </div>
+              <div class="result-actions">
+                <button type="button" class="btn-nav" onclick="submitExam()">
+                  ← العودة للنتيجة
+                </button>
+                <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">
+                  📄 حفظ إجاباتي (PDF)
+                </button>
+                <button type="button" class="btn-submit" onclick="resetExam()">
+                  ↺ إعادة الاختبار
+                </button>
+              </div>
+            </div>
+            ${cardsHtml}
+          </section>
+        `;
+      }
     }
 
-    function resetQuiz() {
-      score = 0;
-      document.getElementById('score-val').textContent = '0';
-      document.querySelectorAll('.quiz-card').forEach(card => {
-        card.dataset.answered = 'false';
-        card.classList.remove('answered-correct', 'answered-wrong');
-        card.querySelectorAll('.quiz-option').forEach(opt => {
-          opt.classList.remove('disabled', 'correct', 'wrong');
-        });
-        const rationale = card.querySelector('.quiz-rationale');
-        if (rationale) rationale.classList.remove('show');
-      });
-      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
+    function renderAll() {
+      updateProgressBadge();
+      renderNavigator();
+      renderStage();
     }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateScrollTopVisibility() {
+      if (!scrollTopBtn || isEmbeddedFrame) return;
+      if (window.scrollY > 180) {
+        scrollTopBtn.classList.add("is-visible");
+      } else {
+        scrollTopBtn.classList.remove("is-visible");
+      }
+    }
+
+    document.addEventListener("click", function (e) {
+      if (isSearchPopoverOpen && searchLauncher && !searchLauncher.contains(e.target)) {
+        setSearchPopoverOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isSearchPopoverOpen) {
+        setSearchPopoverOpen(false);
+      }
+    });
+
+    syncThemeButton();
+    renderAll();
+    updateScrollTopVisibility();
+    window.addEventListener("scroll", updateScrollTopVisibility, { passive: true });
 
     let notifyHeight;
-    if (window.self === window.top) {
-      document.body.classList.add('standalone');
-    } else {
+    if (isEmbeddedFrame) {
       let lastSentHeight = 0;
-      const wrapper = document.querySelector('.lecture-wrapper');
-      notifyHeight = function() {
+      const wrapper = document.querySelector(".lecture-wrapper");
+      notifyHeight = function () {
         const h = wrapper
-          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 28
           : document.body.offsetHeight;
         if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
           lastSentHeight = h;
-          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+          window.parent.postMessage({ type: "lecture-height", height: h }, "*");
         }
       };
-      window.addEventListener('load', notifyHeight);
-      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+      window.addEventListener("load", notifyHeight);
+      if (typeof ResizeObserver !== "undefined" && wrapper) {
         new ResizeObserver(notifyHeight).observe(wrapper);
       }
       setTimeout(notifyHeight, 150);

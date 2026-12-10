@@ -3,179 +3,755 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بنك أسئلة المحاضرة - Health Informatics & Data Communication</title>
+  <title>بنك أسئلة lecture - Switch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-hero: linear-gradient(145deg, #ffffff 0%, #f5fafc 100%);
+      --bg-subtle-btn: #f1f5f9;
+      --bg-hover-card: #f3fafe;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --amber: #b45309;
+      --amber-light: #fef3c7;
+      --visited-bg: #fff7ed;
+      --visited-border: #f59e0b;
+      --visited-text: #b45309;
+      --solved-bg: #ecfdf5;
+      --solved-border: #10b981;
+      --solved-text: #065f46;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #ef4444;
+      --wrong-text: #991b1b;
+      --unopened-bg: #f1f5f9;
+      --unopened-border: #cbd5e1;
+      --unopened-text: #64748b;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --dot-color: rgba(15, 110, 140, 0.14);
+      --orb-one: rgba(15, 110, 140, 0.42);
+      --orb-two: rgba(13, 148, 136, 0.38);
+      --orb-three: rgba(9, 76, 99, 0.26);
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 30px rgba(9, 76, 99, 0.1);
+      --shadow-lg: 0 16px 36px rgba(15, 110, 140, 0.16);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-hero: linear-gradient(145deg, #10202c 0%, #0b161f 100%);
+      --bg-subtle-btn: #162836;
+      --bg-hover-card: #132533;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --amber: #fbbf24;
+      --amber-light: rgba(251, 191, 36, 0.14);
+      --visited-bg: rgba(245, 158, 11, 0.16);
+      --visited-border: #fbbf24;
+      --visited-text: #fde68a;
+      --solved-bg: rgba(16, 185, 129, 0.18);
+      --solved-border: #34d399;
+      --solved-text: #a7f3d0;
+      --wrong-bg: rgba(239, 68, 68, 0.18);
+      --wrong-border: #f87171;
+      --wrong-text: #fecaca;
+      --unopened-bg: #152532;
+      --unopened-border: #2c4356;
+      --unopened-text: #93a8b8;
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --dot-color: rgba(103, 197, 222, 0.12);
+      --orb-one: rgba(20, 136, 168, 0.36);
+      --orb-two: rgba(20, 184, 166, 0.32);
+      --orb-three: rgba(103, 197, 222, 0.2);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.48);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
-      color: #1e293b;
-      background: #ffffff;
-      line-height: 1.75;
-      font-size: 1.02rem;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(15, 110, 140, 0.15), transparent 44%),
+        radial-gradient(circle at 88% 82%, rgba(13, 148, 136, 0.15), transparent 46%),
+        radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: var(--text-main);
+      line-height: 1.78;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: clip;
+      position: relative;
+      transition: background-color 0.55s var(--ease-smooth), color 0.55s var(--ease-smooth);
+    }
+
+    body.in-iframe {
+      background: transparent;
+      background-image: none;
+      min-height: auto;
+      overflow: visible;
+    }
+    body.in-iframe .ambient-bg,
+    body.in-iframe > header,
+    body.in-iframe > footer,
+    body.in-iframe > .scroll-top-btn {
+      display: none;
+    }
+    body.in-iframe .container {
+      margin: 0;
       padding: 4px 2px 16px;
+      max-width: 100%;
     }
-    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
-    body.standalone {
-      max-width: 960px;
-      margin: 24px auto;
-      padding: 24px;
-      background: #f8fafc;
+
+    /* هالات الخلفية المتحركة */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
     }
-    body.standalone .lecture-wrapper {
-      background: #ffffff;
-      padding: 28px;
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(34px);
+      opacity: 0.92;
+      will-change: transform, opacity;
+      transition: background 0.6s var(--ease-smooth);
+    }
+
+    .ambient-orb--one {
+      width: 440px;
+      height: 440px;
+      top: 10%;
+      right: -90px;
+      background: radial-gradient(circle, var(--orb-one) 0%, rgba(15, 110, 140, 0.12) 48%, transparent 74%);
+      animation: orbFloatA 14s var(--ease-soft) infinite alternate;
+    }
+
+    .ambient-orb--two {
+      width: 470px;
+      height: 470px;
+      bottom: 4%;
+      left: -100px;
+      background: radial-gradient(circle, var(--orb-two) 0%, rgba(13, 148, 136, 0.12) 50%, transparent 74%);
+      animation: orbFloatB 16s var(--ease-soft) infinite alternate;
+    }
+
+    .ambient-orb--three {
+      width: 340px;
+      height: 340px;
+      top: 46%;
+      left: 36%;
+      background: radial-gradient(circle, var(--orb-three) 0%, rgba(13, 148, 136, 0.08) 50%, transparent 74%);
+      animation: orbFloatC 13s var(--ease-soft) infinite alternate;
+    }
+
+    /* الهيدر العلوي الثابت */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #073b4f 0%, #094c63 52%, #0f6e8c 88%, #0d9488 115%);
+      color: #ffffff;
+      padding: 18px 20px;
+      box-shadow: 0 8px 24px rgba(9, 76, 99, 0.22);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: visible;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.09), transparent 45%);
+      pointer-events: none;
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      animation: fadeSlideDown 1s var(--ease-smooth) both;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+      padding: 4px 8px;
       border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      transition: transform 0.6s var(--ease-smooth), opacity 0.45s ease;
     }
+
+    .brand-link:hover { transform: translateY(-2px); }
+    .brand-link:active { transform: scale(0.98); }
+
+    .brand-cap {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.65s var(--ease-smooth), background-color 0.5s var(--ease-soft), box-shadow 0.55s var(--ease-smooth);
+    }
+
+    .brand-link:hover .brand-cap {
+      transform: rotate(-6deg) scale(1.06);
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .brand-title {
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #ffffff 0%, #e0f7fa 48%, #99f6e4 52%, #ffffff 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleShimmer 9s var(--ease-soft) infinite alternate;
+      transition: letter-spacing 0.55s var(--ease-smooth);
+    }
+
+    .brand-link:hover .brand-title { letter-spacing: 0.4px; }
+
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      transition: transform 0.55s var(--ease-smooth), background-color 0.45s var(--ease-smooth), border-color 0.45s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth);
+    }
+
+    .header-icon-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+    }
+
+    .header-icon-btn.is-active {
+      background: rgba(255, 255, 255, 0.26);
+      border-color: rgba(153, 246, 228, 0.7);
+      transform: scale(0.97);
+    }
+
+    .header-icon-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.55s var(--ease-smooth);
+    }
+
+    .search-launcher {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .glass-search-popover {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 0;
+      width: 370px;
+      max-width: calc(100vw - 28px);
+      background: rgba(9, 58, 76, 0.88);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 20px 44px rgba(4, 29, 39, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.97);
+      transform-origin: top left;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.45s var(--ease-smooth), transform 0.55s var(--ease-smooth), visibility 0.45s;
+      z-index: 60;
+    }
+
+    .glass-search-popover.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .glass-input-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .glass-input-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255, 255, 255, 0.85);
+      display: inline-flex;
+      pointer-events: none;
+    }
+
+    .glass-input-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .glass-search-input {
+      width: 100%;
+      padding: 10px 38px 10px 34px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .glass-search-input::placeholder { color: rgba(255, 255, 255, 0.72); }
+
+    .glass-search-input:focus {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(153, 246, 228, 0.75);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.25);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      left: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.74rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .clear-search-btn.is-visible { display: inline-flex; }
+
+    .search-suggestions {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      max-height: 290px;
+      overflow-y: auto;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .search-suggestions.is-visible { display: flex; }
+
+    .suggestions-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: rgba(153, 246, 228, 0.92);
+      padding: 0 6px 2px;
+    }
+
+    .suggestion-item {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 9px 12px;
+      text-align: right;
+      font-family: inherit;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+    }
+
+    .suggestion-item:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateX(-3px);
+    }
+
+    .suggestion-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .suggestion-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .suggestion-text-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .suggestion-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .suggestion-meta {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .suggestion-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(13, 148, 136, 0.35);
+      border: 1px solid rgba(153, 246, 228, 0.35);
+      color: #ccfbf1;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .suggestion-empty {
+      text-align: center;
+      padding: 16px 10px;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 32px auto 0;
+      padding: 0 18px 68px;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
     .lecture-wrapper {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 20px;
+      animation: viewFade 0.85s var(--ease-smooth) both;
     }
 
-    /* 1. بانر عنوان القسم الرئيسي */
     .lec-section-banner {
-      background: #0F3D5E;
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 70%, #0d9488 120%);
       color: #ffffff;
-      padding: 13px 18px;
-      border-radius: 12px;
+      padding: 15px 20px;
+      border-radius: var(--radius-lg);
       font-size: 1.15rem;
-      font-weight: 700;
-      margin-top: 22px;
-      margin-bottom: 6px;
-      box-shadow: 0 3px 10px rgba(15, 61, 94, 0.14);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .lec-section-banner:first-child { margin-top: 4px; }
-
-    /* شريط النتيجة العلوي */
-    .quiz-score-bar {
-      background: #F0F7FA;
-      border: 1.5px solid #cbd5e1;
-      border-right: 5px solid #16697A;
-      border-radius: 12px;
-      padding: 12px 18px;
+      font-weight: 800;
+      box-shadow: var(--shadow-md);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
     }
-    .quiz-score-text {
-      font-weight: 700;
-      color: #0F3D5E;
-      font-size: 1.05rem;
-    }
-    .quiz-reset-btn {
-      background: #0F3D5E;
-      color: #ffffff;
-      border: none;
-      padding: 7px 16px;
-      border-radius: 8px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .quiz-reset-btn:hover { background: #16697A; }
 
-    /* 2. كارت السؤال */
-    .quiz-card {
-      background: #ffffff;
-      border: 1.5px solid #e2e8f0;
+    /* مربع أرقام الأسئلة */
+    .navigator-box {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      transition: background-color 0.5s var(--ease-smooth), border-color 0.5s var(--ease-smooth);
+    }
+
+    .navigator-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navigator-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .navigator-legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 5px;
+      border: 1.5px solid transparent;
+      display: inline-block;
+    }
+
+    .swatch-solved { background: var(--solved-bg); border-color: var(--solved-border); }
+    .swatch-visited { background: var(--visited-bg); border-color: var(--visited-border); }
+    .swatch-unopened { background: var(--unopened-bg); border-color: var(--unopened-border); }
+
+    .question-numbers-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .q-nav-btn {
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-      transition: border-color 0.2s;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--unopened-bg);
+      border: 1.5px solid var(--unopened-border);
+      color: var(--unopened-text);
+      transition: transform 0.35s var(--ease-smooth), background-color 0.35s var(--ease-smooth), border-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
     }
-    .quiz-card.answered-correct { border-color: #10B981; }
-    .quiz-card.answered-wrong { border-color: #EF4444; }
 
-    /* رأس السؤال */
+    .q-nav-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-nav-btn.state-unopened {
+      background: var(--unopened-bg);
+      border-color: var(--unopened-border);
+      color: var(--unopened-text);
+    }
+
+    .q-nav-btn.state-visited {
+      background: var(--visited-bg);
+      border-color: var(--visited-border);
+      color: var(--visited-text);
+    }
+
+    .q-nav-btn.state-solved {
+      background: var(--solved-bg);
+      border-color: var(--solved-border);
+      color: var(--solved-text);
+    }
+
+    .q-nav-btn.is-current {
+      box-shadow: 0 0 0 3px rgba(15, 110, 140, 0.28);
+      transform: scale(1.06);
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    /* كارت السؤال الواحد */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-md);
+      animation: viewFade 0.55s var(--ease-smooth) both;
+      transition: background-color 0.5s var(--ease-smooth), border-color 0.5s var(--ease-smooth);
+    }
+
     .quiz-q-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 1.5px solid #e2e8f0;
-    }
-    .quiz-q-num {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #0F3D5E;
-    }
-    .quiz-q-tag {
-      background: #F0F7FA;
-      color: #16697A;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 20px;
-      border: 1px solid #bae6fd;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--border);
     }
 
-    /* نص السؤال */
-    .quiz-q-text {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 14px;
-      line-height: 1.65;
+    .quiz-q-num {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
     }
+
+    .quiz-q-tag {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 110, 140, 0.22);
+    }
+
+    .quiz-q-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
     .quiz-q-text[dir="ltr"] {
       font-family: 'Segoe UI', Tahoma, sans-serif;
       text-align: left;
     }
 
-    /* قائمة الاختيارات */
     .quiz-options {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
+
     .quiz-options[dir="ltr"] {
       font-family: 'Segoe UI', Tahoma, sans-serif;
       text-align: left;
     }
 
     .quiz-option {
-      background: #F8FAFC;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 11px 15px;
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 600;
+      gap: 12px;
+      font-weight: 700;
       font-size: 0.98rem;
-      color: #1e293b;
-      transition: all 0.18s ease;
+      color: var(--text-main);
+      transition: transform 0.35s var(--ease-smooth), background-color 0.35s var(--ease-smooth), border-color 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
       user-select: none;
     }
-    .quiz-option:hover:not(.disabled) {
-      background: #F0F7FA;
-      border-color: #16697A;
-    }
-    .quiz-option.disabled {
-      cursor: default;
+
+    .quiz-option:hover {
+      background: var(--bg-hover-card);
+      border-color: var(--primary);
+      transform: translateX(-3px);
     }
 
-    /* دائرة الحرف */
+    .quiz-option.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
     .opt-letter {
-      background: #ffffff;
-      color: #0F3D5E;
-      border: 1.5px solid #0F3D5E;
-      width: 28px;
-      height: 28px;
+      background: var(--bg-card);
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
@@ -183,1419 +759,3067 @@
       font-weight: 800;
       font-size: 0.88rem;
       flex-shrink: 0;
+      transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
     }
 
-    /* حالات الإجابة */
-    .quiz-option.correct {
-      background: #ECFDF5;
-      border-color: #10B981;
-      color: #065F46;
-    }
-    .quiz-option.correct .opt-letter {
-      background: #10B981;
-      border-color: #10B981;
+    .quiz-option.selected .opt-letter {
+      background: var(--primary);
       color: #ffffff;
     }
 
-    .quiz-option.wrong {
-      background: #FEF2F2;
-      border-color: #EF4444;
-      color: #991B1B;
-    }
-    .quiz-option.wrong .opt-letter {
-      background: #EF4444;
-      border-color: #EF4444;
-      color: #ffffff;
+    .q-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
     }
 
-    /* صندوق التفسير */
+    .nav-step-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-nav,
+    .btn-submit,
+    .btn-secondary,
+    .btn-pdf {
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.38s var(--ease-smooth), background-color 0.38s var(--ease-smooth), border-color 0.38s var(--ease-smooth), box-shadow 0.38s var(--ease-smooth), opacity 0.3s ease;
+    }
+
+    .btn-nav {
+      background: var(--bg-subtle-btn);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(13, 148, 136, 0.34);
+    }
+
+    .btn-secondary {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: rgba(15, 110, 140, 0.28);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-pdf {
+      background: linear-gradient(135deg, #094c63, #0f6e8c);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.24);
+    }
+
+    .btn-pdf:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(15, 110, 140, 0.34);
+    }
+
+    .btn-pdf:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    /* شاشة النتيجة بعد التسليم */
+    .result-card {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      animation: viewFade 0.65s var(--ease-smooth) both;
+    }
+
+    .result-badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent-hover);
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .result-score-main {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .result-percent {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .result-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface-soft);
+    }
+
+    .stat-box.is-correct {
+      background: var(--solved-bg);
+      border-color: var(--solved-border);
+      color: var(--solved-text);
+    }
+
+    .stat-box.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .stat-box.is-unanswered {
+      background: var(--visited-bg);
+      border-color: var(--visited-border);
+      color: var(--visited-text);
+    }
+
+    .stat-num {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* صفحة مراجعة الإجابات الكاملة */
+    .review-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: viewFade 0.65s var(--ease-smooth) both;
+    }
+
+    .review-topbar {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .review-q-card {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-q-card.is-right { border-right: 5px solid var(--solved-border); }
+    .review-q-card.is-wrong { border-right: 5px solid var(--wrong-border); }
+
+    .review-status-pill {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .pill-right { background: var(--solved-bg); color: var(--solved-text); }
+    .pill-wrong { background: var(--wrong-bg); color: var(--wrong-text); }
+
+    .review-answers-summary {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.94rem;
+    }
+
+    .answer-line {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-soft);
+      font-weight: 700;
+    }
+
+    .answer-line.user-correct {
+      background: var(--solved-bg);
+      border-color: var(--solved-border);
+      color: var(--solved-text);
+    }
+
+    .answer-line.user-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .answer-line.right-model {
+      background: var(--solved-bg);
+      border-color: var(--solved-border);
+      color: var(--solved-text);
+    }
+
     .quiz-rationale {
-      display: none;
-      background: #FEF9E7;
-      border: 1.5px solid #F59E0B;
-      border-right: 5px solid #B45309;
+      background: var(--amber-light);
+      border: 1.5px solid #f59e0b;
+      border-right: 5px solid var(--amber);
       border-radius: 10px;
       padding: 12px 15px;
-      margin-top: 14px;
-      font-size: 0.95rem;
+      margin-top: 12px;
+      font-size: 0.94rem;
       line-height: 1.65;
+      color: var(--text-main);
     }
-    .quiz-rationale.show {
+
+    /* قالب PDF المخفي بنفس هوية Switch */
+    .pdf-render-sandbox {
+      position: fixed;
+      left: -12000px;
+      top: 0;
+      width: 760px;
+      z-index: -10;
+      pointer-events: none;
+    }
+
+    .switch-pdf-doc {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      direction: rtl;
+      background: #ffffff;
+      color: #182230;
+      padding: 24px 26px;
+      line-height: 1.7;
+    }
+
+    .pdf-brand-header {
+      background: linear-gradient(135deg, #073b4f 0%, #094c63 55%, #0f6e8c 90%, #0d9488 120%);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pdf-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pdf-brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pdf-brand-name {
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .pdf-brand-sub {
+      font-size: 0.85rem;
+      color: #ccfbf1;
+      font-weight: 700;
+    }
+
+    .pdf-meta-box {
+      text-align: left;
+      font-size: 0.82rem;
+      color: #e0f7fa;
+      font-weight: 700;
+    }
+
+    .pdf-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pdf-stat-card {
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      border: 1.5px solid #dce6f0;
+      background: #f8fbfd;
+    }
+
+    .pdf-stat-card.score {
+      background: #e6f4f8;
+      border-color: #0f6e8c;
+      color: #094c63;
+    }
+
+    .pdf-stat-card.right {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .pdf-stat-card.wrong {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .pdf-stat-card.unanswered {
+      background: #fff7ed;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+
+    .pdf-stat-val {
       display: block;
-      animation: fadeIn 0.25s ease-in-out;
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 1.2;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-4px); }
+
+    .pdf-stat-lbl {
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pdf-q-block {
+      border: 1.5px solid #dce6f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .pdf-q-block.is-right { border-right: 5px solid #10b981; }
+    .pdf-q-block.is-wrong { border-right: 5px solid #ef4444; }
+
+    .pdf-q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .pdf-q-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #094c63;
+    }
+
+    .pdf-q-status {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .pdf-q-status.right { background: #ecfdf5; color: #065f46; }
+    .pdf-q-status.wrong { background: #fef2f2; color: #991b1b; }
+
+    .pdf-q-stem {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #182230;
+      margin-bottom: 10px;
+    }
+
+    .pdf-q-stem[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+
+    .pdf-ans-row {
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .pdf-ans-row.right {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .pdf-ans-row.wrong {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .pdf-rationale-box {
+      background: #fef9e7;
+      border: 1px solid #fcd34d;
+      border-right: 4px solid #b45309;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #182230;
+      margin-top: 6px;
+    }
+
+    .pdf-doc-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1.5px solid #dce6f0;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    /* زر الرجوع للأعلى */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      background: linear-gradient(135deg, #094c63, #0f6e8c 65%, #0d9488);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
+      z-index: 50;
+      opacity: 0;
+      transform: translateY(14px) scale(0.92);
+      pointer-events: none;
+      will-change: transform, box-shadow;
+      transition: opacity 0.45s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+    }
+
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      animation: scrollTopPulseFloat 2.4s var(--ease-soft) infinite;
+    }
+
+    .scroll-top-btn.is-visible:hover {
+      animation-play-state: paused;
+      transform: translateY(-6px) scale(1.07);
+      box-shadow: 0 16px 32px rgba(13, 148, 136, 0.42);
+    }
+
+    .scroll-top-btn:active { transform: scale(0.95); }
+
+    .scroll-top-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* الفوتر */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      position: relative;
+      z-index: 2;
+      transition: background-color 0.55s var(--ease-smooth), border-color 0.55s var(--ease-smooth);
+    }
+
+    .dev-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 4px;
+    }
+
+    .dev-signature-link {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.08rem;
+      font-weight: 400;
+      letter-spacing: 0.6px;
+      text-decoration: none;
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding: 0 4px;
+      display: inline-block;
+      border-bottom: 1.5px dashed rgba(13, 148, 136, 0.45);
+      transition: transform 0.45s var(--ease-smooth), border-color 0.45s var(--ease-smooth), opacity 0.45s var(--ease-smooth);
+    }
+
+    .dev-signature-link:hover {
+      transform: translateY(-2px) scale(1.06);
+      border-bottom-color: var(--accent);
+      opacity: 0.92;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-10px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollTopPulseFloat {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
+      }
+      50% {
+        transform: translateY(-9px) scale(1.05);
+        box-shadow: 0 18px 32px rgba(13, 148, 136, 0.38);
+      }
+    }
+
+    @keyframes titleShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @keyframes orbFloatA {
+      0% { transform: translate(0, 0) scale(0.96); opacity: 0.78; }
+      50% { transform: translate(-45px, 38px) scale(1.14); opacity: 1; }
+      100% { transform: translate(22px, 68px) scale(1.04); opacity: 0.85; }
+    }
+
+    @keyframes orbFloatB {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.82; }
+      50% { transform: translate(52px, -44px) scale(1.15); opacity: 1; }
+      100% { transform: translate(-24px, -64px) scale(1.02); opacity: 0.84; }
+    }
+
+    @keyframes orbFloatC {
+      0% { transform: translate(0, 0) scale(0.92); opacity: 0.72; }
+      50% { transform: translate(-42px, -36px) scale(1.16); opacity: 0.98; }
+      100% { transform: translate(38px, 32px) scale(1.05); opacity: 0.8; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scroll-top-btn.is-visible { animation: none !important; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 14px 14px; }
+      .brand-title { font-size: 1.55rem; }
+      .brand-cap { width: 36px; height: 36px; }
+      .header-actions { gap: 8px; }
+      .header-icon-btn { width: 40px; height: 40px; border-radius: 12px; }
+      .glass-search-popover { width: 320px; }
+      .container { margin-top: 22px; }
+      .result-stats-row { grid-template-columns: 1fr; }
+      .q-controls-bar { flex-direction: column; align-items: stretch; }
+      .nav-step-group { justify-content: space-between; }
+      .scroll-top-btn { bottom: 18px; left: 18px; width: 44px; height: 44px; }
     }
   </style>
 </head>
 <body>
-  <div class="lecture-wrapper">
 
-    <!-- 1. عنوان قسم الأسئلة -->
-    <div class="lec-section-banner">
-      <span>بنك أسئلة على محاضرة (Health Informatics & Data Communication)</span>
-      <span style="font-size: 0.9rem; font-weight: 600; opacity: 0.9;">40 MCQ</span>
-    </div>
-
-    <!-- شريط النتيجة التفاعلي -->
-    <div class="quiz-score-bar">
-      <div class="quiz-score-text">النتيجة الحالية: <span id="score-val">0</span> من <span id="total-val">0</span></div>
-      <button class="quiz-reset-btn" onclick="resetQuiz()">إعادة الاختبار ↺</button>
-    </div>
-
-    <!-- السؤال 1 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 1</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What is health informatics?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>The use of technology in healthcare settings</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>The management and analysis of healthcare data using information technology</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>The practice of healthcare professions based on knowledge of anatomy and physiology</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>The collection and analysis of vast amounts of healthcare data</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> المعلوماتية الصحية (Health Informatics) هي إدارة وتحليل البيانات الصحية باستخدام تكنولوجيا المعلومات لتحسين جودة الرعاية الصحية.
-      </div>
-    </div>
-
-    <!-- السؤال 2 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 2</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        Which of the following is NOT a basic concept of health informatics?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>Computer science</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>Healthcare science</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>Health Information Exchange (HIE)</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>Telemedicine</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> المفاهيم الأساسية للمعلوماتية الصحية تشمل علوم الحاسب (Computer science)، وعلوم الرعاية الصحية (Healthcare science)، وتبادل المعلومات الصحية (HIE)، بينما التطبيب عن بُعد (Telemedicine) يُعد أحد تطبيقاتها وليس من مفاهيمها الأساسية الثلاثة.
-      </div>
-    </div>
-
-    <!-- السؤال 3 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 3</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What is the role of healthcare information technology (HIT)?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>To store, analyze, and exchange patient health information</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>To generate health information for healthcare providers</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>To capture and process health information</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>To configure computer hardware and software</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> تعمل تكنولوجيا المعلومات الصحية (HIT) على تخزين وتحليل وتبادل المعلومات الصحية للمرضى بأمان وكفاءة.
-      </div>
-    </div>
-
-    <!-- السؤال 4 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 4</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What are Electronic Medical Records (EMRs)?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>Digital versions of paper-based patient records</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>Software applications that support healthcare workflows</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>Systems that provide real-time recommendations to healthcare providers</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>Technology that enables remote healthcare delivery</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> السجلات الطبية الإلكترونية (EMRs) هي النسخ الرقمية من السجلات الورقية للمرضى داخل المنشأة الصحية.
-      </div>
-    </div>
-
-    <!-- السؤال 5 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 5</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What is the function of Health Information Systems (HIS)?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>To manage and process healthcare-related data</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>To exchange patient health information between providers and systems</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>To enable the integration of patient data with clinical knowledge</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>To analyze healthcare data and extract insights</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> تتمثل وظيفة نظم المعلومات الصحية (HIS) في إدارة ومعالجة البيانات المتعلقة بالرعاية الصحية وتنظيم سير العمل.
-      </div>
-    </div>
-
-    <!-- السؤال 6 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 6</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        How does a Clinical Decision Support System (CDSS) improve patient care?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>By analyzing patient data and providing real-time recommendations</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>By enabling remote healthcare delivery through technology</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>By exchanging patient health information between healthcare providers</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>By using data analysis tools to extract insights from healthcare data</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> يعمل نظام دعم القرار السريري (CDSS) على تحليل بيانات المريض وتقديم توصيات وتنبيهات فورية لمقدمي الرعاية الصحية.
-      </div>
-    </div>
-
-    <!-- السؤال 7 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 7</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What is the purpose of Health Information Exchange (HIE)?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>To store and analyze patient health information</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>To provide virtual consultations and remote patient monitoring</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>To enable the electronic sharing of patient health information</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>To use data analysis tools to improve patient care processes</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> يهدف تبادل المعلومات الصحية (HIE) إلى تمكين المشاركة الإلكترونية الآمنة لبيانات المرضى بين مقدمي الرعاية والنظم المختلفة.
-      </div>
-    </div>
-
-    <!-- السؤال 8 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 8</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What is telemedicine?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>The use of computer systems and apps to manage health information</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>The electronic sharing of patient health information between providers</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>The technology-based system that integrates patient data with clinical knowledge</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>The use of technology for remote healthcare delivery</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> التطبيب عن بُعد (Telemedicine) هو استخدام التكنولوجيا والاتصالات لتقديم خدمات الرعاية الصحية والاستشارات عن بُعد.
-      </div>
-    </div>
-
-    <!-- السؤال 9 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 9</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        How does healthcare analytics improve patient care?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>By exchanging patient health information between healthcare providers</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>By identifying trends and patterns in healthcare data</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>By generating real-time recommendations for healthcare providers</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>By enabling remote healthcare delivery through technology</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> تساهم تحليلات الرعاية الصحية في تحسين رعاية المرضى من خلال تحديد الاتجاهات والأنماط في البيانات الصحية.
-      </div>
-    </div>
-
-    <!-- السؤال 10 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 10</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        Which of the following accurately describes healthcare analytics?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>The use of data analysis tools to improve patient care processes and outcomes</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>The practice of healthcare professions based on knowledge of anatomy and physiology</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>The collection and analysis of vast amounts of healthcare data</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>The configuration, architecture, and development of computer hardware and software</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> تُعرّف تحليلات الرعاية الصحية (Healthcare analytics) بأنها استخدام أدوات تحليل البيانات لتحسين عمليات رعاية المرضى ونتائجها.
-      </div>
-    </div>
-
-    <!-- السؤال 11 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 11</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What is the main goal of health informatics?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>To improve patient care processes and outcomes</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>To expand access to healthcare services</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>To enable the collection and analysis of healthcare data</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>To enhance the practice of healthcare professions</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> الهدف الرئيسي للمعلوماتية الصحية هو تحسين عمليات رعاية المرضى والنتائج الصحية وجودتها.
-      </div>
-    </div>
-
-    <!-- السؤال 12 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 12</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        Which concept focuses on the development and configuration of computer hardware and software?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>Computer science</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>Healthcare science</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>Health Information Systems (HIS)</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>Telemedicine</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> علوم الحاسب (Computer science) هي المجال الذي يركز على تطوير وتهيئة وبناء أجهزة الحاسب والبرمجيات.
-      </div>
-    </div>
-
-    <!-- السؤال 13 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 13</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What is the purpose of Healthcare Science in health informatics?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>To exchange patient health information between providers and systems</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>To manage and process healthcare-related data</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>To provide a body of knowledge for healthcare professions</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>To enable remote healthcare delivery through technology</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> تهدف علوم الرعاية الصحية (Healthcare Science) في المعلوماتية الصحية إلى توفير القاعدة المعرفية للمهن الصحية والسريرية.
-      </div>
-    </div>
-
-    <!-- السؤال 14 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 14</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        How do Electronic Medical Records (EMRs) benefit healthcare providers?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>By accessing patient information quickly and making informed clinical decisions</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>By improving access to care and reducing healthcare costs</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>By integrating patient data with clinical knowledge and providing real-time  recommendations</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>By analyzing healthcare data and extracting insights for policy decisions</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> تفيد السجلات الطبية الإلكترونية (EMRs) مقدمي الرعاية الصحية من خلال تمكينهم من الوصول السريع لمعلومات المريض واتخاذ قرارات سريرية مستنيرة.
-      </div>
-    </div>
-
-    <!-- السؤال 15 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 15</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What does Health Information Systems (HIS) include?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>Electronic Medical Records (EMRs) and Clinical Decision Support Systems (CDSS)</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>Telemedicine and Health Information Exchange (HIE)</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>Healthcare analytics and Computer science</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>Healthcare science and Healthcare information technology (HIT)</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> تشمل نظم المعلومات الصحية (HIS) مكونات أساسية مثل السجلات الطبية الإلكترونية (EMRs) ونظم دعم القرار السريري (CDSS).
-      </div>
-    </div>
-
-    <!-- السؤال 16 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 16</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        How does Telemedicine improve healthcare delivery?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>By enabling remote healthcare delivery and reducing healthcare costs</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>By capturing and processing health information for improved outcomes</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>By generating real-time recommendations and alerts for healthcare providers</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>By integrating patient data with clinical knowledge for informed decisions</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> يحسّن التطبيب عن بُعد تقديم الرعاية الصحية عبر إتاحة الرعاية عن بُعد وتقليل تكاليف الرعاية الصحية.
-      </div>
-    </div>
-
-    <!-- السؤال 17 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 17</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What is the primary function of Clinical Decision Support Systems (CDSS)?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>To analyze patient data and provide recommendations to healthcare providers</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>To store, analyze, and exchange patient health information</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>To manage and process healthcare-related data</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>To improve access to healthcare services and expand care delivery</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> الوظيفة الأساسية لنظم دعم القرار السريري (CDSS) هي تحليل بيانات المرضى وتقديم توصيات مبنية على الأدلة لمقدمي الرعاية.
-      </div>
-    </div>
-
-    <!-- السؤال 18 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 18</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What is the purpose of Health Information Exchange (HIE)?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>To exchange patient health information between providers and systems</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>To integrate patient data with clinical knowledge for better decision making</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>To analyze healthcare data and extract insights for improved care</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>To enable the development and configuration of computer hardware and software</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> الغرض من تبادل المعلومات الصحية (HIE) هو تبادل المعلومات الصحية للمرضى إلكترونياً بين مقدمي الرعاية والأنظمة المختلفة.
-      </div>
-    </div>
-
-    <!-- السؤال 19 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 19</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        How does healthcare analytics contribute to improving patient care?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>By generating health information and exchanging it between healthcare providers</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>By using data analysis tools to identify trends and patterns in healthcare data</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>By providing virtual consultations and remote patient monitoring services</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>By enabling the capturing and processing of health information</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> تسهم تحليلات الرعاية الصحية في تحسين الرعاية من خلال استخدام أدوات تحليل البيانات لاكتشاف الاتجاهات والأنماط في البيانات الصحية.
-      </div>
-    </div>
-
-    <!-- السؤال 20 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 20</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What is the main benefit of telemedicine in healthcare?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>Improved access to care and reduced healthcare costs</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>Enhanced patient outcomes and improved quality of care</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>Expanded collection and analysis of healthcare data</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>Streamlined care delivery and reduced errors</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> الفائدة الرئيسية للتطبيب عن بُعد هي تحسين الوصول إلى الرعاية الصحية وتقليل التكاليف على المرضى والمنظومة.
-      </div>
-    </div>
-
-    <!-- السؤال 21 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 21</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        How has technology improved patient care in healthcare and nursing practice?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>By limiting access to patient information</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>By increasing medical errors</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>By enabling quick and accurate access to patient information</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>By reducing patient safety</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> حسّنت التكنولوجيا رعاية المرضى في التمريض والرعاية الصحية من خلال تمكين الوصول السريع والدقيق لمعلومات المريض.
-      </div>
-    </div>
-
-    <!-- السؤال 22 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 22</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        Which technology allows healthcare providers to remotely monitor patients with chronic conditions or those living in remote areas?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>Electronic health records (EHRs)</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>Clinical decision-making tools</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>Telemedicine and telehealth</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>Medical imaging technologies</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> التطبيب عن بُعد والرعاية الصحية عن بُعد (Telemedicine and telehealth) يتيحان مراقبة المرضى المصابين بأمراض مزمنة أو القاطنين في مناطق نائية.
-      </div>
-    </div>
-
-    <!-- السؤال 23 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 23</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        How have advanced medical equipment advancements benefited patient diagnosis and treatment?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>By hindering accurate testing and treatment</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>By reducing patient access to medical equipment</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>By improving patient diagnosis and treatment</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>By increasing medical errors</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> أدت التطورات في الأجهزة الطبية المتقدمة إلى تحسين دقة تشخيص المرضى وعلاجهم.
-      </div>
-    </div>
-
-    <!-- السؤال 24 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 24</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What role does technology play in patient education?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>It limits patient access to medical information</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>It personalizes patient education</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>It reduces patient engagement in healthcare</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>It promotes patient dependence on healthcare providers</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> تلعب التكنولوجيا دوراً مهماً في تثقيف المرضى من خلال تخصيص المحتوى التثقيفي ليناسب حالة واحتياجات كل مريض.
-      </div>
-    </div>
-
-    <!-- السؤال 25 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 25</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        How can data analytics benefit healthcare management?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>By creating more safety concerns for nurses</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>By failing to identify trends in patient population</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>By analyzing data to improve healthcare policies</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>By hindering access to public health trends</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> تفيد تحليلات البيانات إدارة الرعاية الصحية من خلال تحليل البيانات لتحسين السياسات الصحية واتخاذ القرارات الإدارية.
-      </div>
-    </div>
-
-    <!-- السؤال 26 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 26</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        Which of the following is not a basic concept of data communication?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>Data transmission between devices</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>Networking between different devices</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>Transmission media used for data transfer</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>Storage of data on computing devices</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> المفاهيم الأساسية لتبادل البيانات تشمل نقل البيانات (Data transmission)، والشبكات (Networking)، ووسائط النقل (Transmission media)، أما تخزين البيانات فليس من مفاهيم نقل البيانات.
-      </div>
-    </div>
-
-    <!-- السؤال 27 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 27</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What is networking?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>The process of connecting devices and enabling communication</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>The process of organizing and storing data</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>The process of analyzing data for insights</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>The process of accessing the internet</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> الشبكات (Networking) هي عملية ربط الأجهزة ببعضها البعض لتمكين الاتصال وتبادل البيانات والموارد.
-      </div>
-    </div>
-
-    <!-- السؤال 28 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 28</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What are transmission media used for data communication?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>Physical channels for carrying data between devices</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>Software programs for data storage</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>Devices used to analyze network traffic</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>Protocols for transmitting data between devices</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> وسائط النقل (Transmission media) هي القنوات المادية أو اللاسلكية التي تحمل البيانات وتنقلها بين الأجهزة.
-      </div>
-    </div>
-
-    <!-- السؤال 29 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 29</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What are network protocols?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>Physical channels for carrying data between devices</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>Methods of connecting devices on a network</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>Rules and standards for data transmission between devices</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>Applications for accessing the internet</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> بروتوكولات الشبكة (Network protocols) هي القواعد والمعايير المنظمة لعملية إرسال واستقبال البيانات بين الأجهزة.
-      </div>
-    </div>
-
-    <!-- السؤال 30 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 30</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What is the World Wide Web (WWW)?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>A global network of interconnected computers and servers</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>A set of rules and standards for data transmission</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>An internet service that provides access to multimedia content</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>A physical channel for carrying data between devices</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> الشبكة العنكبوتية العالمية (WWW) هي خدمة عبر الإنترنت توفر الوصول إلى المحتوى والصفحات والوسائط المتعددة.
-      </div>
-    </div>
-
-    <!-- السؤال 31 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 31</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What is the function of an Internet Service Provider (ISP)?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>To limit access to the internet</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>To provide a connection to the internet</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>To regulate network protocols</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>To develop network topologies</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> وظيفة مزود خدمة الإنترنت (ISP) هي توفير الاتصال بشبكة الإنترنت للأفراد والمؤسسات.
-      </div>
-    </div>
-
-    <!-- السؤال 32 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 32</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What are the most common network topologies?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>Star, bus, and ring</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>Mesh, tree, and hybrid</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>Point-to-point, multipoint, and broadcast</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>LAN, WAN, and MAN</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> أشهر طوبولوجيات الشبكات (Network topologies) وأكثرها شيوعاً هي النجمية (Star) والخطية (Bus) والحلقية (Ring).
-      </div>
-    </div>
-
-    <!-- السؤال 33 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 33</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        How does technology play a role in improved patient care?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>By hindering access to patient information</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>By increasing medical errors</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>By enabling quick and accurate access to patient information</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>By reducing patient safety</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> تلعب التكنولوجيا دوراً محورياً في تحسين رعاية المرضى من خلال إتاحة الوصول السريع والدقيق للمعلومات الصحية.
-      </div>
-    </div>
-
-    <!-- السؤال 34 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 34</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What technology allows healthcare providers to remotely monitor patients with chronic conditions?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>Electronic health records (EHRs)</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>Clinical decision-making tools</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>Telemedicine and telehealth</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>Medical imaging technologies</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> تقنية التطبيب عن بُعد والرعاية الصحية عن بُعد (Telemedicine and telehealth) تسمح بمراقبة مرضى الأمراض المزمنة عن بُعد.
-      </div>
-    </div>
-
-    <!-- السؤال 35 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 35</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        How have advancements in medical equipment benefited patient diagnosis and treatment?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>By hindering accurate testing and treatment</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>By reducing patient access to medical equipment</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>By improving patient diagnosis and treatment</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>By increasing medical errors</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> ساهمت التطورات في المعدات الطبية بشكل مباشر في تحسين دقة تشخيص وعلاج المرضى.
-      </div>
-    </div>
-
-    <!-- السؤال 36 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 36</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What role does technology play in patient education?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>It limits patient access to medical information</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>It personalizes patient education</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>It reduces patient engagement in healthcare</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>It promotes patient dependence on healthcare providers</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> تساعد التكنولوجيا في تخصيص تثقيف المريض (Personalizes patient education) بما يتلاءم مع حالته الصحية.
-      </div>
-    </div>
-
-    <!-- السؤال 37 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 37</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        How can data analytics benefit healthcare management?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>By creating more safety concerns for nurses</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>By failing to identify trends in patient population</span>
-        </div>
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>By analyzing data to improve healthcare policies</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>By hindering access to public health trends</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> تدعم تحليلات البيانات إدارة الرعاية الصحية عبر تحليل البيانات لتطوير وتحسين السياسات الصحية.
-      </div>
-    </div>
-
-    <!-- السؤال 38 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 38</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What are the basics of data communication?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>Data transmission between devices</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>Networking between different devices</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>Transmission media used for data transfer</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>Storing and organizing data on computing devices</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> من الأساسيات الجوهرية لاتصالات البيانات عملية نقل البيانات بين الأجهزة (Data transmission between devices).
-      </div>
-    </div>
-
-    <!-- السؤال 39 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 39</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What is networking in the context of data communication?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>The process of connecting devices and enabling communication</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>The process of organizing and storing data</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>The process of analyzing data to extract insights</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>The process of accessing the internet</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> تعني الشبكات (Networking) في سياق اتصالات البيانات عملية ربط الأجهزة وتمكين الاتصال وتبادل المعلومات بينها.
-      </div>
-    </div>
-
-    <!-- السؤال 40 -->
-    <div class="quiz-card">
-      <div class="quiz-q-header">
-        <span class="quiz-q-num">السؤال 40</span>
-        <span class="quiz-q-tag">MCQ</span>
-      </div>
-      <div class="quiz-q-text" dir="ltr">
-        What are transmission media used for data communication?
-      </div>
-      <div class="quiz-options" dir="ltr">
-        <div class="quiz-option" data-correct="true" onclick="checkAnswer(this)">
-          <span class="opt-letter">A</span>
-          <span>Physical channels for carrying data between devices</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">B</span>
-          <span>Software programs for data storage</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">C</span>
-          <span>Devices used to analyze network traffic</span>
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this)">
-          <span class="opt-letter">D</span>
-          <span>Protocols for transmitting data between devices</span>
-        </div>
-      </div>
-      <div class="quiz-rationale">
-        <strong style="color:#B45309">التفسير:</strong> تُستخدم وسائط النقل (Transmission media) كقنوات مادية لنقل البيانات بين الأجهزة المتصلة.
-      </div>
-    </div>
-
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb ambient-orb--one"></span>
+    <span class="ambient-orb ambient-orb--two"></span>
+    <span class="ambient-orb ambient-orb--three"></span>
   </div>
 
+  <header>
+    <div class="header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="Switch - العودة للصفحة الرئيسية">
+        <span class="brand-cap" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
+          </svg>
+        </span>
+        <span class="brand-title">Switch</span>
+      </a>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="header-icon-btn"
+          aria-label="تبديل الوضع الداكن"
+          aria-pressed="false"
+          title="الوضع الداكن"
+          onclick="toggleDarkMode()"
+        >
+          <span id="theme-icon-wrap" aria-hidden="true"></span>
+        </button>
+
+        <div class="search-launcher" id="search-launcher">
+          <button
+            type="button"
+            id="search-logo-btn"
+            class="header-icon-btn"
+            aria-label="فتح البحث"
+            aria-expanded="false"
+            title="بحث"
+            onclick="toggleSearchPopover(event)"
+          >
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <div id="glass-search-popover" class="glass-search-popover" role="dialog" aria-label="نافذة البحث">
+            <div class="glass-input-row">
+              <span class="glass-input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="header-search-input"
+                class="glass-search-input"
+                placeholder="اكتب اسم lecture..."
+                aria-label="اكتب اسم lecture"
+                oninput="handleHeaderSearch(this.value)"
+              />
+              <button
+                type="button"
+                id="clear-search-btn"
+                class="clear-search-btn"
+                aria-label="مسح البحث"
+                title="مسح البحث"
+                onclick="clearHeaderSearch()"
+              >✕</button>
+            </div>
+
+            <div id="search-suggestions" class="search-suggestions"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="lecture-wrapper">
+
+      <div class="lec-section-banner">
+        <span>اختبار lecture التفاعلي</span>
+        <span id="progress-badge" style="font-size: 0.9rem; font-weight: 700; opacity: 0.95;">0 / 0 محلول</span>
+      </div>
+
+      <!-- مربع أرقام الأسئلة قبل بداية الأسئلة -->
+      <section class="navigator-box" aria-label="أرقام الأسئلة">
+        <div class="navigator-header">
+          <div class="navigator-title">أرقام الأسئلة (اضغط على أي رقم لفتح السؤال)</div>
+          <div class="navigator-legend">
+            <span class="legend-item"><span class="legend-swatch swatch-solved"></span> محلول</span>
+            <span class="legend-item"><span class="legend-swatch swatch-visited"></span> تم فتحه</span>
+            <span class="legend-item"><span class="legend-swatch swatch-unopened"></span> لم يُفتح بعد</span>
+          </div>
+        </div>
+        <div class="question-numbers-grid" id="question-numbers-grid"></div>
+      </section>
+
+      <!-- منطقة عرض السؤال الحالي / النتيجة / مراجعة الإجابات -->
+      <div id="exam-stage"></div>
+
+    </div>
+  </main>
+
+  <button
+    type="button"
+    id="scroll-top-btn"
+    class="scroll-top-btn"
+    aria-label="العودة إلى الأعلى"
+    title="العودة إلى الأعلى"
+    onclick="scrollToTop()"
+  >
+    <svg viewBox="0 0 24 24">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; 2026 - Switch •
+    <span class="dev-credit">
+      <a id="dev-profile-link" href="https://wa.me/201006312072" class="dev-signature-link" target="_blank" rel="noopener noreferrer">youssef</a>
+      Developed by
+    </span>
+  </footer>
+
   <script>
-    let score = 0;
-    const totalQuestions = document.querySelectorAll('.quiz-card').length;
-    document.getElementById('total-val').textContent = totalQuestions;
+    // ===================================================================
+    // أضف أو عدّل أسئلة الامتحان هنا بسهولة
+    // ===================================================================
+    const EXAM_TITLE = "اختبار lecture التفاعلي";
+    const LECTURE_NAME = "Health Informatics & Data Communication";
 
-    function checkAnswer(selectedOption) {
-      const card = selectedOption.closest('.quiz-card');
-      // منع إعادة الإجابة على نفس السؤال
-      if (card.dataset.answered === 'true') return;
-      card.dataset.answered = 'true';
+    const EXAM_QUESTIONS = [
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What is health informatics?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          The use of technology in healthcare settings
+        
+        
+          B
+          The management and analysis of healthcare data using information technology
+        
+        
+          C
+          The practice of healthcare professions based on knowledge of anatomy and physiology
+        
+        
+          D
+          The collection and analysis of vast amounts of healthcare data"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "The use of technology in healthcare settings"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "The management and analysis of healthcare data using information technology",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "The practice of healthcare professions based on knowledge of anatomy and physiology"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "The collection and analysis of vast amounts of healthcare data"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Which of the following is NOT a basic concept of health informatics?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          Computer science
+        
+        
+          B
+          Healthcare science
+        
+        
+          C
+          Health Information Exchange (HIE)
+        
+        
+          D
+          Telemedicine"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "Computer science"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Healthcare science"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Health Information Exchange (HIE)"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Telemedicine",
+                        "isCorrect": true
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What is the role of healthcare information technology (HIT)?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          To store, analyze, and exchange patient health information
+        
+        
+          B
+          To generate health information for healthcare providers
+        
+        
+          C
+          To capture and process health information
+        
+        
+          D
+          To configure computer hardware and software"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "To store, analyze, and exchange patient health information",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "To generate health information for healthcare providers"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "To capture and process health information"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "To configure computer hardware and software"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What are Electronic Medical Records (EMRs)?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          Digital versions of paper-based patient records
+        
+        
+          B
+          Software applications that support healthcare workflows
+        
+        
+          C
+          Systems that provide real-time recommendations to healthcare providers
+        
+        
+          D
+          Technology that enables remote healthcare delivery"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "Digital versions of paper-based patient records",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Software applications that support healthcare workflows"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Systems that provide real-time recommendations to healthcare providers"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Technology that enables remote healthcare delivery"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What is the function of Health Information Systems (HIS)?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          To manage and process healthcare-related data
+        
+        
+          B
+          To exchange patient health information between providers and systems
+        
+        
+          C
+          To enable the integration of patient data with clinical knowledge
+        
+        
+          D
+          To analyze healthcare data and extract insights"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "To manage and process healthcare-related data",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "To exchange patient health information between providers and systems"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "To enable the integration of patient data with clinical knowledge"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "To analyze healthcare data and extract insights"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "How does a Clinical Decision Support System (CDSS) improve patient care?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          By analyzing patient data and providing real-time recommendations
+        
+        
+          B
+          By enabling remote healthcare delivery through technology
+        
+        
+          C
+          By exchanging patient health information between healthcare providers
+        
+        
+          D
+          By using data analysis tools to extract insights from healthcare data"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "By analyzing patient data and providing real-time recommendations",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "By enabling remote healthcare delivery through technology"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "By exchanging patient health information between healthcare providers"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "By using data analysis tools to extract insights from healthcare data"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What is the purpose of Health Information Exchange (HIE)?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          To store and analyze patient health information
+        
+        
+          B
+          To provide virtual consultations and remote patient monitoring
+        
+        
+          C
+          To enable the electronic sharing of patient health information
+        
+        
+          D
+          To use data analysis tools to improve patient care processes"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "To store and analyze patient health information"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "To provide virtual consultations and remote patient monitoring"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "To enable the electronic sharing of patient health information",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "To use data analysis tools to improve patient care processes"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What is telemedicine?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          The use of computer systems and apps to manage health information
+        
+        
+          B
+          The electronic sharing of patient health information between providers
+        
+        
+          C
+          The technology-based system that integrates patient data with clinical knowledge
+        
+        
+          D
+          The use of technology for remote healthcare delivery"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "The use of computer systems and apps to manage health information"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "The electronic sharing of patient health information between providers"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "The technology-based system that integrates patient data with clinical knowledge"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "The use of technology for remote healthcare delivery",
+                        "isCorrect": true
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "How does healthcare analytics improve patient care?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          By exchanging patient health information between healthcare providers
+        
+        
+          B
+          By identifying trends and patterns in healthcare data
+        
+        
+          C
+          By generating real-time recommendations for healthcare providers
+        
+        
+          D
+          By enabling remote healthcare delivery through technology"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "By exchanging patient health information between healthcare providers"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "By identifying trends and patterns in healthcare data",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "By generating real-time recommendations for healthcare providers"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "By enabling remote healthcare delivery through technology"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Which of the following accurately describes healthcare analytics?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          The use of data analysis tools to improve patient care processes and outcomes
+        
+        
+          B
+          The practice of healthcare professions based on knowledge of anatomy and physiology
+        
+        
+          C
+          The collection and analysis of vast amounts of healthcare data
+        
+        
+          D
+          The configuration, architecture, and development of computer hardware and software"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "The use of data analysis tools to improve patient care processes and outcomes",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "The practice of healthcare professions based on knowledge of anatomy and physiology"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "The collection and analysis of vast amounts of healthcare data"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "The configuration, architecture, and development of computer hardware and software"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What is the main goal of health informatics?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          To improve patient care processes and outcomes
+        
+        
+          B
+          To expand access to healthcare services
+        
+        
+          C
+          To enable the collection and analysis of healthcare data
+        
+        
+          D
+          To enhance the practice of healthcare professions"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "To improve patient care processes and outcomes",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "To expand access to healthcare services"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "To enable the collection and analysis of healthcare data"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "To enhance the practice of healthcare professions"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Which concept focuses on the development and configuration of computer hardware and software?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          Computer science
+        
+        
+          B
+          Healthcare science
+        
+        
+          C
+          Health Information Systems (HIS)
+        
+        
+          D
+          Telemedicine"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "Computer science",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Healthcare science"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Health Information Systems (HIS)"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Telemedicine"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What is the purpose of Healthcare Science in health informatics?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          To exchange patient health information between providers and systems
+        
+        
+          B
+          To manage and process healthcare-related data
+        
+        
+          C
+          To provide a body of knowledge for healthcare professions
+        
+        
+          D
+          To enable remote healthcare delivery through technology"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "To exchange patient health information between providers and systems"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "To manage and process healthcare-related data"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "To provide a body of knowledge for healthcare professions",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "To enable remote healthcare delivery through technology"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "How do Electronic Medical Records (EMRs) benefit healthcare providers?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          By accessing patient information quickly and making informed clinical decisions
+        
+        
+          B
+          By improving access to care and reducing healthcare costs
+        
+        
+          C
+          By integrating patient data with clinical knowledge and providing real-time  recommendations
+        
+        
+          D
+          By analyzing healthcare data and extracting insights for policy decisions"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "By accessing patient information quickly and making informed clinical decisions",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "By improving access to care and reducing healthcare costs"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "By integrating patient data with clinical knowledge and providing real-time  recommendations"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "By analyzing healthcare data and extracting insights for policy decisions"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What does Health Information Systems (HIS) include?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          Electronic Medical Records (EMRs) and Clinical Decision Support Systems (CDSS)
+        
+        
+          B
+          Telemedicine and Health Information Exchange (HIE)
+        
+        
+          C
+          Healthcare analytics and Computer science
+        
+        
+          D
+          Healthcare science and Healthcare information technology (HIT)"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "Electronic Medical Records (EMRs) and Clinical Decision Support Systems (CDSS)",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Telemedicine and Health Information Exchange (HIE)"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Healthcare analytics and Computer science"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Healthcare science and Healthcare information technology (HIT)"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "How does Telemedicine improve healthcare delivery?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          By enabling remote healthcare delivery and reducing healthcare costs
+        
+        
+          B
+          By capturing and processing health information for improved outcomes
+        
+        
+          C
+          By generating real-time recommendations and alerts for healthcare providers
+        
+        
+          D
+          By integrating patient data with clinical knowledge for informed decisions"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "By enabling remote healthcare delivery and reducing healthcare costs",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "By capturing and processing health information for improved outcomes"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "By generating real-time recommendations and alerts for healthcare providers"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "By integrating patient data with clinical knowledge for informed decisions"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What is the primary function of Clinical Decision Support Systems (CDSS)?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          To analyze patient data and provide recommendations to healthcare providers
+        
+        
+          B
+          To store, analyze, and exchange patient health information
+        
+        
+          C
+          To manage and process healthcare-related data
+        
+        
+          D
+          To improve access to healthcare services and expand care delivery"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "To analyze patient data and provide recommendations to healthcare providers",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "To store, analyze, and exchange patient health information"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "To manage and process healthcare-related data"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "To improve access to healthcare services and expand care delivery"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What is the purpose of Health Information Exchange (HIE)?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          To exchange patient health information between providers and systems
+        
+        
+          B
+          To integrate patient data with clinical knowledge for better decision making
+        
+        
+          C
+          To analyze healthcare data and extract insights for improved care
+        
+        
+          D
+          To enable the development and configuration of computer hardware and software"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "To exchange patient health information between providers and systems",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "To integrate patient data with clinical knowledge for better decision making"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "To analyze healthcare data and extract insights for improved care"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "To enable the development and configuration of computer hardware and software"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "How does healthcare analytics contribute to improving patient care?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          By generating health information and exchanging it between healthcare providers
+        
+        
+          B
+          By using data analysis tools to identify trends and patterns in healthcare data
+        
+        
+          C
+          By providing virtual consultations and remote patient monitoring services
+        
+        
+          D
+          By enabling the capturing and processing of health information"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "By generating health information and exchanging it between healthcare providers"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "By using data analysis tools to identify trends and patterns in healthcare data",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "By providing virtual consultations and remote patient monitoring services"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "By enabling the capturing and processing of health information"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What is the main benefit of telemedicine in healthcare?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          Improved access to care and reduced healthcare costs
+        
+        
+          B
+          Enhanced patient outcomes and improved quality of care
+        
+        
+          C
+          Expanded collection and analysis of healthcare data
+        
+        
+          D
+          Streamlined care delivery and reduced errors"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "Improved access to care and reduced healthcare costs",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Enhanced patient outcomes and improved quality of care"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Expanded collection and analysis of healthcare data"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Streamlined care delivery and reduced errors"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "How has technology improved patient care in healthcare and nursing practice?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          By limiting access to patient information
+        
+        
+          B
+          By increasing medical errors
+        
+        
+          C
+          By enabling quick and accurate access to patient information
+        
+        
+          D
+          By reducing patient safety"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "By limiting access to patient information"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "By increasing medical errors"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "By enabling quick and accurate access to patient information",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "By reducing patient safety"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Which technology allows healthcare providers to remotely monitor patients with chronic conditions or those living in remote areas?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          Electronic health records (EHRs)
+        
+        
+          B
+          Clinical decision-making tools
+        
+        
+          C
+          Telemedicine and telehealth
+        
+        
+          D
+          Medical imaging technologies"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "Electronic health records (EHRs)"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Clinical decision-making tools"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Telemedicine and telehealth",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Medical imaging technologies"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "How have advanced medical equipment advancements benefited patient diagnosis and treatment?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          By hindering accurate testing and treatment
+        
+        
+          B
+          By reducing patient access to medical equipment
+        
+        
+          C
+          By improving patient diagnosis and treatment
+        
+        
+          D
+          By increasing medical errors"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "By hindering accurate testing and treatment"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "By reducing patient access to medical equipment"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "By improving patient diagnosis and treatment",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "By increasing medical errors"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What role does technology play in patient education?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          It limits patient access to medical information
+        
+        
+          B
+          It personalizes patient education
+        
+        
+          C
+          It reduces patient engagement in healthcare
+        
+        
+          D
+          It promotes patient dependence on healthcare providers"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "It limits patient access to medical information"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "It personalizes patient education",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "It reduces patient engagement in healthcare"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "It promotes patient dependence on healthcare providers"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "How can data analytics benefit healthcare management?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          By creating more safety concerns for nurses
+        
+        
+          B
+          By failing to identify trends in patient population
+        
+        
+          C
+          By analyzing data to improve healthcare policies
+        
+        
+          D
+          By hindering access to public health trends"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "By creating more safety concerns for nurses"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "By failing to identify trends in patient population"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "By analyzing data to improve healthcare policies",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "By hindering access to public health trends"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "Which of the following is not a basic concept of data communication?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          Data transmission between devices
+        
+        
+          B
+          Networking between different devices
+        
+        
+          C
+          Transmission media used for data transfer
+        
+        
+          D
+          Storage of data on computing devices"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "Data transmission between devices"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Networking between different devices"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Transmission media used for data transfer"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Storage of data on computing devices",
+                        "isCorrect": true
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What is networking?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          The process of connecting devices and enabling communication
+        
+        
+          B
+          The process of organizing and storing data
+        
+        
+          C
+          The process of analyzing data for insights
+        
+        
+          D
+          The process of accessing the internet"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "The process of connecting devices and enabling communication",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "The process of organizing and storing data"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "The process of analyzing data for insights"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "The process of accessing the internet"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What are transmission media used for data communication?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          Physical channels for carrying data between devices
+        
+        
+          B
+          Software programs for data storage
+        
+        
+          C
+          Devices used to analyze network traffic
+        
+        
+          D
+          Protocols for transmitting data between devices"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "Physical channels for carrying data between devices",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Software programs for data storage"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Devices used to analyze network traffic"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Protocols for transmitting data between devices"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What are network protocols?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          Physical channels for carrying data between devices
+        
+        
+          B
+          Methods of connecting devices on a network
+        
+        
+          C
+          Rules and standards for data transmission between devices
+        
+        
+          D
+          Applications for accessing the internet"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "Physical channels for carrying data between devices"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Methods of connecting devices on a network"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Rules and standards for data transmission between devices",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Applications for accessing the internet"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What is the World Wide Web (WWW)?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          A global network of interconnected computers and servers
+        
+        
+          B
+          A set of rules and standards for data transmission
+        
+        
+          C
+          An internet service that provides access to multimedia content
+        
+        
+          D
+          A physical channel for carrying data between devices"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "A global network of interconnected computers and servers"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "A set of rules and standards for data transmission"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "An internet service that provides access to multimedia content",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "A physical channel for carrying data between devices"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What is the function of an Internet Service Provider (ISP)?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          To limit access to the internet
+        
+        
+          B
+          To provide a connection to the internet
+        
+        
+          C
+          To regulate network protocols
+        
+        
+          D
+          To develop network topologies"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "To limit access to the internet"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "To provide a connection to the internet",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "To regulate network protocols"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "To develop network topologies"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What are the most common network topologies?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          Star, bus, and ring
+        
+        
+          B
+          Mesh, tree, and hybrid
+        
+        
+          C
+          Point-to-point, multipoint, and broadcast
+        
+        
+          D
+          LAN, WAN, and MAN"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "Star, bus, and ring",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Mesh, tree, and hybrid"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Point-to-point, multipoint, and broadcast"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "LAN, WAN, and MAN"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "How does technology play a role in improved patient care?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          By hindering access to patient information
+        
+        
+          B
+          By increasing medical errors
+        
+        
+          C
+          By enabling quick and accurate access to patient information
+        
+        
+          D
+          By reducing patient safety"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "By hindering access to patient information"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "By increasing medical errors"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "By enabling quick and accurate access to patient information",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "By reducing patient safety"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What technology allows healthcare providers to remotely monitor patients with chronic conditions?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          Electronic health records (EHRs)
+        
+        
+          B
+          Clinical decision-making tools
+        
+        
+          C
+          Telemedicine and telehealth
+        
+        
+          D
+          Medical imaging technologies"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "Electronic health records (EHRs)"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Clinical decision-making tools"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Telemedicine and telehealth",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Medical imaging technologies"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "How have advancements in medical equipment benefited patient diagnosis and treatment?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          By hindering accurate testing and treatment
+        
+        
+          B
+          By reducing patient access to medical equipment
+        
+        
+          C
+          By improving patient diagnosis and treatment
+        
+        
+          D
+          By increasing medical errors"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "By hindering accurate testing and treatment"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "By reducing patient access to medical equipment"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "By improving patient diagnosis and treatment",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "By increasing medical errors"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What role does technology play in patient education?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          It limits patient access to medical information
+        
+        
+          B
+          It personalizes patient education
+        
+        
+          C
+          It reduces patient engagement in healthcare
+        
+        
+          D
+          It promotes patient dependence on healthcare providers"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "It limits patient access to medical information"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "It personalizes patient education",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "C",
+                        "text": "It reduces patient engagement in healthcare"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "It promotes patient dependence on healthcare providers"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "How can data analytics benefit healthcare management?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          By creating more safety concerns for nurses
+        
+        
+          B
+          By failing to identify trends in patient population
+        
+        
+          C
+          By analyzing data to improve healthcare policies
+        
+        
+          D
+          By hindering access to public health trends"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "By creating more safety concerns for nurses"
+                  },
+                  {
+                        "letter": "B",
+                        "text": "By failing to identify trends in patient population"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "By analyzing data to improve healthcare policies",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "D",
+                        "text": "By hindering access to public health trends"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What are the basics of data communication?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          Data transmission between devices
+        
+        
+          B
+          Networking between different devices
+        
+        
+          C
+          Transmission media used for data transfer
+        
+        
+          D
+          Storing and organizing data on computing devices"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "Data transmission between devices",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Networking between different devices"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Transmission media used for data transfer"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Storing and organizing data on computing devices"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What is networking in the context of data communication?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          The process of connecting devices and enabling communication
+        
+        
+          B
+          The process of organizing and storing data
+        
+        
+          C
+          The process of analyzing data to extract insights
+        
+        
+          D
+          The process of accessing the internet"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "The process of connecting devices and enabling communication",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "The process of organizing and storing data"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "The process of analyzing data to extract insights"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "The process of accessing the internet"
+                  }
+            ],
+            "rationale": ""
+      },
+      {
+            "tag": "MCQ",
+            "dir": "ltr",
+            "question": "What are transmission media used for data communication?",
+            "options": [
+                  {
+                        "letter": "A",
+                        "text": "A
+          Physical channels for carrying data between devices
+        
+        
+          B
+          Software programs for data storage
+        
+        
+          C
+          Devices used to analyze network traffic
+        
+        
+          D
+          Protocols for transmitting data between devices"
+                  },
+                  {
+                        "letter": "A",
+                        "text": "Physical channels for carrying data between devices",
+                        "isCorrect": true
+                  },
+                  {
+                        "letter": "B",
+                        "text": "Software programs for data storage"
+                  },
+                  {
+                        "letter": "C",
+                        "text": "Devices used to analyze network traffic"
+                  },
+                  {
+                        "letter": "D",
+                        "text": "Protocols for transmitting data between devices"
+                  }
+            ],
+            "rationale": ""
+      }
+];
 
-      const options = card.querySelectorAll('.quiz-option');
-      const isCorrect = selectedOption.dataset.correct === 'true';
+    const SEARCHABLE_LECTURES = [
+      { id: "mn-1", subjectId: "maternal-nursing", subjectName: "تمريض نسا", icon: "🩺", title: "Menstrual Cycle" },
+      { id: "mn-2", subjectId: "maternal-nursing", subjectName: "تمريض نسا", icon: "🩺", title: "Preconception Care" },
+      { id: "ts-1", subjectId: "teaching-strategies", subjectName: "استراتيجيات تدريس", icon: "🎓", title: "Introduction to Learning – Teaching Process" },
+      { id: "ts-2", subjectId: "teaching-strategies", subjectName: "استراتيجيات تدريس", icon: "🎓", title: "Principles of learning & Conditions facilitate learning" },
+      { id: "ts-3", subjectId: "teaching-strategies", subjectName: "استراتيجيات تدريس", icon: "🎓", title: "Ed spiral & Ed objective" },
+      { id: "inf-1", subjectId: "informatics", subjectName: "معلوماتية", icon: "💻", title: "Introduction to Information Technology" },
+      { id: "inf-2", subjectId: "informatics", subjectName: "معلوماتية", icon: "💻", title: "Web-based educational tools" }
+    ];
 
-      options.forEach(opt => {
-        opt.classList.add('disabled');
-        if (opt.dataset.correct === 'true') {
-          opt.classList.add('correct');
+    const isEmbeddedFrame = window.self !== window.top;
+    if (isEmbeddedFrame) {
+      document.body.classList.add("in-iframe");
+    }
+
+    const scrollTopBtn = document.getElementById("scroll-top-btn");
+    const themeToggleBtn = document.getElementById("theme-toggle-btn");
+    const themeIconWrap = document.getElementById("theme-icon-wrap");
+    const searchLauncher = document.getElementById("search-launcher");
+    const searchLogoBtn = document.getElementById("search-logo-btn");
+    const glassSearchPopover = document.getElementById("glass-search-popover");
+    const headerSearchInput = document.getElementById("header-search-input");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+    const searchSuggestionsEl = document.getElementById("search-suggestions");
+    const questionNumbersGrid = document.getElementById("question-numbers-grid");
+    const examStage = document.getElementById("exam-stage");
+    const progressBadge = document.getElementById("progress-badge");
+
+    const MOON_SVG = `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+    const SUN_SVG = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+
+    let currentIndex = 0;
+    let visitedIndices = new Set([0]);
+    let selectedAnswers = {};
+    let viewMode = "question"; // "question" | "result" | "review"
+    let searchQuery = "";
+    let isSearchPopoverOpen = false;
+
+    function isDarkMode() {
+      return document.documentElement.getAttribute("data-theme") === "dark";
+    }
+
+    function syncThemeButton() {
+      const dark = isDarkMode();
+      if (themeIconWrap) themeIconWrap.innerHTML = dark ? SUN_SVG : MOON_SVG;
+      if (themeToggleBtn) {
+        themeToggleBtn.setAttribute("aria-pressed", String(dark));
+        themeToggleBtn.setAttribute("title", dark ? "الوضع النهاري" : "الوضع الداكن");
+        themeToggleBtn.setAttribute("aria-label", dark ? "تبديل إلى الوضع النهاري" : "تبديل إلى الوضع الداكن");
+      }
+    }
+
+    function toggleDarkMode() {
+      const nextDark = !isDarkMode();
+      if (nextDark) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      try {
+        localStorage.setItem("switch-theme", nextDark ? "dark" : "light");
+      } catch (e) {}
+      syncThemeButton();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderSuggestions() {
+      if (!searchSuggestionsEl) return;
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) {
+        searchSuggestionsEl.classList.remove("is-visible");
+        searchSuggestionsEl.innerHTML = "";
+        return;
+      }
+      searchSuggestionsEl.classList.add("is-visible");
+      const matches = SEARCHABLE_LECTURES.filter(item => item.title.toLowerCase().includes(q)).slice(0, 6);
+      if (matches.length === 0) {
+        searchSuggestionsEl.innerHTML = `<div class="suggestion-empty">لا توجد محاضرة بهذا الاسم: "<strong>${escapeHtml(searchQuery.trim())}</strong>"</div>`;
+        return;
+      }
+      let html = `<div class="suggestions-label">المحاضرات المطابقة (${matches.length})</div>`;
+      matches.forEach(item => {
+        const targetUrl = `../../index.html#lecture=${encodeURIComponent(item.subjectId + ":" + item.id)}`;
+        html += `
+          <button type="button" class="suggestion-item" onclick="window.location.href='${targetUrl}'">
+            <div class="suggestion-main">
+              <span class="suggestion-icon">${item.icon}</span>
+              <div class="suggestion-text-group">
+                <span class="suggestion-title">${escapeHtml(item.title)}</span>
+                <span class="suggestion-meta">${escapeHtml(item.subjectName)}</span>
+              </div>
+            </div>
+            <span class="suggestion-pill">محاضرة</span>
+          </button>
+        `;
+      });
+      searchSuggestionsEl.innerHTML = html;
+    }
+
+    function setSearchPopoverOpen(open) {
+      isSearchPopoverOpen = open;
+      glassSearchPopover?.classList.toggle("is-open", open);
+      searchLogoBtn?.classList.toggle("is-active", open);
+      searchLogoBtn?.setAttribute("aria-expanded", String(open));
+      if (open) {
+        renderSuggestions();
+        setTimeout(() => headerSearchInput?.focus(), 80);
+      }
+    }
+
+    function toggleSearchPopover(e) {
+      if (e) e.stopPropagation();
+      setSearchPopoverOpen(!isSearchPopoverOpen);
+    }
+
+    function handleHeaderSearch(val) {
+      searchQuery = val;
+      clearSearchBtn?.classList.toggle("is-visible", val.trim().length > 0);
+      renderSuggestions();
+    }
+
+    function clearHeaderSearch() {
+      searchQuery = "";
+      if (headerSearchInput) headerSearchInput.value = "";
+      clearSearchBtn?.classList.remove("is-visible");
+      renderSuggestions();
+      headerSearchInput?.focus();
+    }
+
+    function getSolvedCount() {
+      return Object.keys(selectedAnswers).length;
+    }
+
+    function updateProgressBadge() {
+      if (progressBadge) {
+        progressBadge.textContent = `${getSolvedCount()} / ${EXAM_QUESTIONS.length} محلول`;
+      }
+    }
+
+    function renderNavigator() {
+      if (!questionNumbersGrid) return;
+      questionNumbersGrid.innerHTML = EXAM_QUESTIONS.map((_, idx) => {
+        const isSolved = selectedAnswers[idx] !== undefined;
+        const isVisited = visitedIndices.has(idx);
+        const stateClass = isSolved ? "state-solved" : (isVisited ? "state-visited" : "state-unopened");
+        const currentClass = (viewMode === "question" && idx === currentIndex) ? "is-current" : "";
+        return `
+          <button
+            type="button"
+            class="q-nav-btn ${stateClass} ${currentClass}"
+            onclick="openQuestion(${idx})"
+            aria-label="السؤال ${idx + 1}"
+          >${idx + 1}</button>
+        `;
+      }).join("");
+    }
+
+    function openQuestion(index) {
+      if (index < 0 || index >= EXAM_QUESTIONS.length) return;
+      currentIndex = index;
+      visitedIndices.add(index);
+      viewMode = "question";
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function selectOption(qIndex, optIndex) {
+      selectedAnswers[qIndex] = optIndex;
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function goPrev() {
+      if (currentIndex > 0) {
+        openQuestion(currentIndex - 1);
+      }
+    }
+
+    function goNext() {
+      if (currentIndex < EXAM_QUESTIONS.length - 1) {
+        openQuestion(currentIndex + 1);
+      }
+    }
+
+    function submitExam() {
+      viewMode = "result";
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function openReview() {
+      viewMode = "review";
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function resetExam() {
+      currentIndex = 0;
+      visitedIndices = new Set([0]);
+      selectedAnswers = {};
+      viewMode = "question";
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function calculateResults() {
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+
+      const details = EXAM_QUESTIONS.map((q, idx) => {
+        const chosenIdx = selectedAnswers[idx];
+        const correctOptIndex = q.options.findIndex(o => o.isCorrect === true);
+        const chosenOpt = chosenIdx !== undefined ? q.options[chosenIdx] : null;
+        const correctOpt = correctOptIndex >= 0 ? q.options[correctOptIndex] : null;
+
+        let isCorrect = false;
+        if (chosenIdx === undefined) {
+          unansweredCount++;
+        } else if (chosenOpt && chosenOpt.isCorrect === true) {
+          correctCount++;
+          isCorrect = true;
+        } else {
+          wrongCount++;
         }
+
+        return {
+          index: idx,
+          questionObj: q,
+          chosenOpt,
+          correctOpt,
+          isCorrect,
+          isAnswered: chosenIdx !== undefined
+        };
       });
 
-      if (isCorrect) {
-        score++;
-        document.getElementById('score-val').textContent = score;
-        card.classList.add('answered-correct');
-      } else {
-        selectedOption.classList.add('wrong');
-        card.classList.add('answered-wrong');
+      const total = EXAM_QUESTIONS.length;
+      const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      return { correctCount, wrongCount, unansweredCount, total, percent, details };
+    }
+
+    async function downloadAnswersPdf(btnEl) {
+      const originalHtml = btnEl ? btnEl.innerHTML : "";
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerHTML = "⏳ جاري تجهيز الـ PDF...";
       }
 
-      // إظهار صندوق التفسير وتحديث ارتفاع الـ iframe
-      const rationale = card.querySelector('.quiz-rationale');
-      if (rationale) rationale.classList.add('show');
-      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
-    }
-
-    function resetQuiz() {
-      score = 0;
-      document.getElementById('score-val').textContent = '0';
-      document.querySelectorAll('.quiz-card').forEach(card => {
-        card.dataset.answered = 'false';
-        card.classList.remove('answered-correct', 'answered-wrong');
-        card.querySelectorAll('.quiz-option').forEach(opt => {
-          opt.classList.remove('disabled', 'correct', 'wrong');
-        });
-        const rationale = card.querySelector('.quiz-rationale');
-        if (rationale) rationale.classList.remove('show');
+      const { correctCount, wrongCount, unansweredCount, total, percent, details } = calculateResults();
+      const nowStr = new Date().toLocaleDateString("ar-EG", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
       });
-      if (typeof notifyHeight === 'function') setTimeout(notifyHeight, 50);
+
+      const safeFileLectureName = String(LECTURE_NAME || "Lecture")
+        .trim()
+        .replace(/[\\/:*?"<>|]+/g, "-")
+        .replace(/\s+/g, "-");
+
+      const questionsHtml = details.map(item => {
+        const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;
+        const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";
+        const userAnswerText = isAnswered
+          ? `${chosenOpt.letter} - ${chosenOpt.text}`
+          : "لم يتم اختيار إجابة";
+        const rightAnswerText = correctOpt
+          ? `${correctOpt.letter} - ${correctOpt.text}`
+          : "غير محدد";
+
+        return `
+          <div class="pdf-q-block ${isCorrect ? "is-right" : "is-wrong"}">
+            <div class="pdf-q-top">
+              <span class="pdf-q-title">السؤال ${index + 1} (${escapeHtml(questionObj.tag || "سؤال")})</span>
+              <span class="pdf-q-status ${isCorrect ? "right" : "wrong"}">
+                ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}
+              </span>
+            </div>
+            <div class="pdf-q-stem" ${dirAttr}>${escapeHtml(questionObj.question)}</div>
+            <div class="pdf-ans-row ${isCorrect ? "right" : "wrong"}">
+              إجابتك: ${escapeHtml(userAnswerText)}
+            </div>
+            ${!isCorrect ? `
+              <div class="pdf-ans-row right">
+                التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}
+              </div>
+            ` : ""}
+            ${questionObj.rationale ? `
+              <div class="pdf-rationale-box">
+                <strong style="color:#b45309;">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      const sandbox = document.createElement("div");
+      sandbox.className = "pdf-render-sandbox";
+      sandbox.innerHTML = `
+        <div class="switch-pdf-doc" id="switch-pdf-doc">
+          <div class="pdf-brand-header">
+            <div class="pdf-brand-left">
+              <div class="pdf-brand-badge">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
+                </svg>
+              </div>
+              <div>
+                <div class="pdf-brand-name">Switch</div>
+                <div class="pdf-brand-sub">${escapeHtml(EXAM_TITLE)} • Lecture: ${escapeHtml(LECTURE_NAME)}</div>
+              </div>
+            </div>
+            <div class="pdf-meta-box">
+              <div>Lecture: ${escapeHtml(LECTURE_NAME)}</div>
+              <div>${escapeHtml(nowStr)}</div>
+            </div>
+          </div>
+
+          <div class="pdf-summary-grid">
+            <div class="pdf-stat-card score">
+              <span class="pdf-stat-val">${correctCount} / ${total} (${percent}%)</span>
+              <span class="pdf-stat-lbl">النتيجة النهائية</span>
+            </div>
+            <div class="pdf-stat-card right">
+              <span class="pdf-stat-val">${correctCount}</span>
+              <span class="pdf-stat-lbl">إجابات صحيحة</span>
+            </div>
+            <div class="pdf-stat-card wrong">
+              <span class="pdf-stat-val">${wrongCount}</span>
+              <span class="pdf-stat-lbl">إجابات خاطئة</span>
+            </div>
+            <div class="pdf-stat-card unanswered">
+              <span class="pdf-stat-val">${unansweredCount}</span>
+              <span class="pdf-stat-lbl">غير مجاب</span>
+            </div>
+          </div>
+
+          ${questionsHtml}
+
+          <div class="pdf-doc-footer">
+            Lecture: ${escapeHtml(LECTURE_NAME)} • جميع الحقوق محفوظة &copy; 2026 - Switch • Developed by youssef
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(sandbox);
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        const element = sandbox.querySelector("#switch-pdf-doc");
+
+        if (typeof html2pdf !== "undefined") {
+          await html2pdf()
+            .set({
+              margin: [10, 10, 10, 10],
+              filename: `Switch-${safeFileLectureName}-Answers.pdf`,
+              image: { type: "jpeg", quality: 0.98 },
+              html2canvas: { scale: 2, useCORS: true, letterRendering: false },
+              jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+              pagebreak: { mode: ["avoid-all", "css", "legacy"] }
+            })
+            .from(element)
+            .save();
+        } else {
+          window.print();
+        }
+      } catch (err) {
+        console.error("PDF export error:", err);
+      } finally {
+        sandbox.remove();
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = originalHtml;
+        }
+      }
     }
 
-    // نفس سكريبت ضبط الارتفاع والوضع المستقل الموجود في قالب المحاضرات
+    function renderStage() {
+      if (!examStage) return;
+
+      if (viewMode === "question") {
+        const q = EXAM_QUESTIONS[currentIndex];
+        const chosenIdx = selectedAnswers[currentIndex];
+        const dirAttr = q.dir === "ltr" ? 'dir="ltr"' : "";
+
+        const optionsHtml = q.options.map((opt, oIdx) => {
+          const isSelected = chosenIdx === oIdx;
+          return `
+            <div
+              class="quiz-option ${isSelected ? "selected" : ""}"
+              onclick="selectOption(${currentIndex}, ${oIdx})"
+            >
+              <span class="opt-letter">${escapeHtml(opt.letter)}</span>
+              <span>${escapeHtml(opt.text)}</span>
+            </div>
+          `;
+        }).join("");
+
+        examStage.innerHTML = `
+          <article class="quiz-card">
+            <div class="quiz-q-header">
+              <span class="quiz-q-num">السؤال ${currentIndex + 1} من ${EXAM_QUESTIONS.length}</span>
+              <span class="quiz-q-tag">${escapeHtml(q.tag || "سؤال")}</span>
+            </div>
+
+            <div class="quiz-q-text" ${dirAttr}>${escapeHtml(q.question)}</div>
+
+            <div class="quiz-options" ${dirAttr}>
+              ${optionsHtml}
+            </div>
+
+            <div class="q-controls-bar">
+              <div class="nav-step-group">
+                <button type="button" class="btn-nav" onclick="goPrev()" ${currentIndex === 0 ? "disabled" : ""}>
+                  → السابق
+                </button>
+                <button type="button" class="btn-nav" onclick="goNext()" ${currentIndex === EXAM_QUESTIONS.length - 1 ? "disabled" : ""}>
+                  التالي ←
+                </button>
+              </div>
+
+              <button type="button" class="btn-submit" onclick="submitExam()">
+                ✓ تسليم الاختبار
+              </button>
+            </div>
+          </article>
+        `;
+        return;
+      }
+
+      if (viewMode === "result") {
+        const { correctCount, wrongCount, unansweredCount, total, percent } = calculateResults();
+        examStage.innerHTML = `
+          <section class="result-card" aria-label="نتيجة الاختبار">
+            <div class="result-badge">تم تسليم الاختبار</div>
+            <div class="result-score-main">نتيجتك: ${correctCount} من ${total}</div>
+            <div class="result-percent">النسبة المئوية: ${percent}%</div>
+
+            <div class="result-stats-row">
+              <div class="stat-box is-correct">
+                <span class="stat-num">${correctCount}</span>
+                <span class="stat-label">إجابات صحيحة</span>
+              </div>
+              <div class="stat-box is-wrong">
+                <span class="stat-num">${wrongCount}</span>
+                <span class="stat-label">إجابات خاطئة</span>
+              </div>
+              <div class="stat-box is-unanswered">
+                <span class="stat-num">${unansweredCount}</span>
+                <span class="stat-label">غير مجاب</span>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" class="btn-secondary" onclick="openReview()">
+                📋 راجع إجاباتك
+              </button>
+              <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">
+                📄 حفظ إجاباتي (PDF)
+              </button>
+              <button type="button" class="btn-submit" onclick="resetExam()">
+                ↺ إعادة الاختبار
+              </button>
+            </div>
+          </section>
+        `;
+        return;
+      }
+
+      if (viewMode === "review") {
+        const { correctCount, total, percent, details } = calculateResults();
+        const cardsHtml = details.map(item => {
+          const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;
+          const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";
+          const userAnswerText = isAnswered
+            ? `${chosenOpt.letter} - ${chosenOpt.text}`
+            : "لم يتم اختيار إجابة";
+          const rightAnswerText = correctOpt
+            ? `${correctOpt.letter} - ${correctOpt.text}`
+            : "غير محدد";
+
+          return `
+            <article class="review-q-card ${isCorrect ? "is-right" : "is-wrong"}">
+              <div class="quiz-q-header">
+                <span class="quiz-q-num">السؤال ${index + 1}</span>
+                <span class="review-status-pill ${isCorrect ? "pill-right" : "pill-wrong"}">
+                  ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}
+                </span>
+              </div>
+
+              <div class="quiz-q-text" ${dirAttr}>${escapeHtml(questionObj.question)}</div>
+
+              <div class="review-answers-summary">
+                <div class="answer-line ${isCorrect ? "user-correct" : "user-wrong"}">
+                  إجابتك: ${escapeHtml(userAnswerText)}
+                </div>
+                ${!isCorrect ? `
+                  <div class="answer-line right-model">
+                    التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}
+                  </div>
+                ` : ""}
+              </div>
+
+              ${questionObj.rationale ? `
+                <div class="quiz-rationale">
+                  <strong style="color: var(--amber);">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}
+                </div>
+              ` : ""}
+            </article>
+          `;
+        }).join("");
+
+        examStage.innerHTML = `
+          <section class="review-container" aria-label="مراجعة الإجابات">
+            <div class="review-topbar">
+              <div>
+                <h2 class="navigator-title">مراجعة الإجابات الكاملة (${correctCount} / ${total} • ${percent}%)</h2>
+              </div>
+              <div class="result-actions">
+                <button type="button" class="btn-nav" onclick="submitExam()">
+                  ← العودة للنتيجة
+                </button>
+                <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">
+                  📄 حفظ إجاباتي (PDF)
+                </button>
+                <button type="button" class="btn-submit" onclick="resetExam()">
+                  ↺ إعادة الاختبار
+                </button>
+              </div>
+            </div>
+            ${cardsHtml}
+          </section>
+        `;
+      }
+    }
+
+    function renderAll() {
+      updateProgressBadge();
+      renderNavigator();
+      renderStage();
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateScrollTopVisibility() {
+      if (!scrollTopBtn || isEmbeddedFrame) return;
+      if (window.scrollY > 180) {
+        scrollTopBtn.classList.add("is-visible");
+      } else {
+        scrollTopBtn.classList.remove("is-visible");
+      }
+    }
+
+    document.addEventListener("click", function (e) {
+      if (isSearchPopoverOpen && searchLauncher && !searchLauncher.contains(e.target)) {
+        setSearchPopoverOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isSearchPopoverOpen) {
+        setSearchPopoverOpen(false);
+      }
+    });
+
+    syncThemeButton();
+    renderAll();
+    updateScrollTopVisibility();
+    window.addEventListener("scroll", updateScrollTopVisibility, { passive: true });
+
     let notifyHeight;
-    if (window.self === window.top) {
-      document.body.classList.add('standalone');
-    } else {
+    if (isEmbeddedFrame) {
       let lastSentHeight = 0;
-      const wrapper = document.querySelector('.lecture-wrapper');
-      notifyHeight = function() {
+      const wrapper = document.querySelector(".lecture-wrapper");
+      notifyHeight = function () {
         const h = wrapper
-          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 28
           : document.body.offsetHeight;
         if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
           lastSentHeight = h;
-          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+          window.parent.postMessage({ type: "lecture-height", height: h }, "*");
         }
       };
-      window.addEventListener('load', notifyHeight);
-      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+      window.addEventListener("load", notifyHeight);
+      if (typeof ResizeObserver !== "undefined" && wrapper) {
         new ResizeObserver(notifyHeight).observe(wrapper);
       }
       setTimeout(notifyHeight, 150);

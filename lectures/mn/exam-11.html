@@ -3,262 +3,1371 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بنك الاختبارات التفاعلية</title>
+  <title>بنك الاختبارات التفاعلية - Switch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-hero: linear-gradient(145deg, #ffffff 0%, #f5fafc 100%);
+      --bg-subtle-btn: #f1f5f9;
+      --bg-hover-card: #f3fafe;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --amber: #b45309;
+      --amber-light: #fef3c7;
+      --solved-bg: #ecfdf5;
+      --solved-border: #10b981;
+      --solved-text: #065f46;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --dot-color: rgba(15, 110, 140, 0.14);
+      --orb-one: rgba(15, 110, 140, 0.42);
+      --orb-two: rgba(13, 148, 136, 0.38);
+      --orb-three: rgba(9, 76, 99, 0.26);
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 30px rgba(9, 76, 99, 0.1);
+      --shadow-lg: 0 16px 36px rgba(15, 110, 140, 0.16);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-hero: linear-gradient(145deg, #10202c 0%, #0b161f 100%);
+      --bg-subtle-btn: #162836;
+      --bg-hover-card: #132533;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --amber: #fbbf24;
+      --amber-light: rgba(251, 191, 36, 0.14);
+      --solved-bg: rgba(16, 185, 129, 0.18);
+      --solved-border: #34d399;
+      --solved-text: #a7f3d0;
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --dot-color: rgba(103, 197, 222, 0.12);
+      --orb-one: rgba(20, 136, 168, 0.36);
+      --orb-two: rgba(20, 184, 166, 0.32);
+      --orb-three: rgba(103, 197, 222, 0.2);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.48);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
-      color: #1e293b;
-      background: #ffffff;
-      line-height: 1.7;
-      font-size: 1.02rem;
-      padding: 4px 2px 24px;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(15, 110, 140, 0.15), transparent 44%),
+        radial-gradient(circle at 88% 82%, rgba(13, 148, 136, 0.15), transparent 46%),
+        radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: var(--text-main);
+      line-height: 1.78;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: clip;
+      position: relative;
+      transition: background-color 0.55s var(--ease-smooth), color 0.55s var(--ease-smooth);
     }
-    body.standalone {
-      max-width: 960px;
-      margin: 28px auto;
-      padding: 24px;
-      background: #f1f5f9;
+
+    body.in-iframe {
+      background: transparent;
+      background-image: none;
+      min-height: auto;
+      overflow: visible;
     }
-    body.standalone .lecture-wrapper {
-      background: #ffffff;
-      padding: 32px;
-      border-radius: 20px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    body.in-iframe .ambient-bg,
+    body.in-iframe > header,
+    body.in-iframe > footer,
+    body.in-iframe > .scroll-top-btn {
+      display: none;
     }
+    body.in-iframe .container {
+      margin: 0;
+      padding: 4px 2px 16px;
+      max-width: 100%;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(34px);
+      opacity: 0.92;
+      will-change: transform, opacity;
+      transition: background 0.6s var(--ease-smooth);
+    }
+
+    .ambient-orb--one {
+      width: 440px;
+      height: 440px;
+      top: 10%;
+      right: -90px;
+      background: radial-gradient(circle, var(--orb-one) 0%, rgba(15, 110, 140, 0.12) 48%, transparent 74%);
+      animation: orbFloatA 14s var(--ease-soft) infinite alternate;
+    }
+
+    .ambient-orb--two {
+      width: 470px;
+      height: 470px;
+      bottom: 4%;
+      left: -100px;
+      background: radial-gradient(circle, var(--orb-two) 0%, rgba(13, 148, 136, 0.12) 50%, transparent 74%);
+      animation: orbFloatB 16s var(--ease-soft) infinite alternate;
+    }
+
+    .ambient-orb--three {
+      width: 340px;
+      height: 340px;
+      top: 46%;
+      left: 36%;
+      background: radial-gradient(circle, var(--orb-three) 0%, rgba(13, 148, 136, 0.08) 50%, transparent 74%);
+      animation: orbFloatC 13s var(--ease-soft) infinite alternate;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #073b4f 0%, #094c63 52%, #0f6e8c 88%, #0d9488 115%);
+      color: #ffffff;
+      padding: 18px 20px;
+      box-shadow: 0 8px 24px rgba(9, 76, 99, 0.22);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: visible;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.09), transparent 45%);
+      pointer-events: none;
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      animation: fadeSlideDown 1s var(--ease-smooth) both;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+      padding: 4px 8px;
+      border-radius: 16px;
+      transition: transform 0.6s var(--ease-smooth), opacity 0.45s ease;
+    }
+
+    .brand-link:hover {
+      transform: translateY(-2px);
+    }
+
+    .brand-link:active {
+      transform: scale(0.98);
+    }
+
+    .brand-cap {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.65s var(--ease-smooth), background-color 0.5s var(--ease-soft), box-shadow 0.55s var(--ease-smooth);
+    }
+
+    .brand-link:hover .brand-cap {
+      transform: rotate(-6deg) scale(1.06);
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .brand-title {
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #ffffff 0%, #e0f7fa 48%, #99f6e4 52%, #ffffff 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleShimmer 9s var(--ease-soft) infinite alternate;
+      transition: letter-spacing 0.55s var(--ease-smooth);
+    }
+
+    .brand-link:hover .brand-title {
+      letter-spacing: 0.4px;
+    }
+
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      transition: transform 0.55s var(--ease-smooth), background-color 0.45s var(--ease-smooth), border-color 0.45s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth);
+    }
+
+    .header-icon-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+    }
+
+    .header-icon-btn.is-active {
+      background: rgba(255, 255, 255, 0.26);
+      border-color: rgba(153, 246, 228, 0.7);
+      transform: scale(0.97);
+    }
+
+    .header-icon-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .header-icon-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.55s var(--ease-smooth);
+    }
+
+    .header-pdf-btn {
+      width: auto;
+      padding: 0 14px;
+      gap: 7px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .header-pdf-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .search-launcher {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .glass-search-popover {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 0;
+      width: 370px;
+      max-width: calc(100vw - 28px);
+      background: rgba(9, 58, 76, 0.88);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 20px 44px rgba(4, 29, 39, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.97);
+      transform-origin: top left;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.45s var(--ease-smooth), transform 0.55s var(--ease-smooth), visibility 0.45s;
+      z-index: 60;
+    }
+
+    .glass-search-popover.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .glass-input-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .glass-input-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255, 255, 255, 0.85);
+      display: inline-flex;
+      pointer-events: none;
+    }
+
+    .glass-input-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .glass-search-input {
+      width: 100%;
+      padding: 10px 38px 10px 34px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .glass-search-input::placeholder {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .glass-search-input:focus {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(153, 246, 228, 0.75);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.25);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      left: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.74rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .clear-search-btn.is-visible {
+      display: inline-flex;
+    }
+
+    .search-suggestions {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      max-height: 290px;
+      overflow-y: auto;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .search-suggestions.is-visible {
+      display: flex;
+    }
+
+    .suggestions-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: rgba(153, 246, 228, 0.92);
+      padding: 0 6px 2px;
+    }
+
+    .suggestion-item {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 9px 12px;
+      text-align: right;
+      font-family: inherit;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+    }
+
+    .suggestion-item:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateX(-3px);
+    }
+
+    .suggestion-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .suggestion-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .suggestion-text-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .suggestion-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .suggestion-meta {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .suggestion-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(13, 148, 136, 0.35);
+      border: 1px solid rgba(153, 246, 228, 0.35);
+      color: #ccfbf1;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .suggestion-empty {
+      text-align: center;
+      padding: 16px 10px;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 32px auto 0;
+      padding: 0 18px 68px;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
     .lecture-wrapper {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 24px;
+      animation: viewFade 0.85s var(--ease-smooth) both;
     }
 
-    /* الهيدر العلوي بتدرج لوني وتصميم عصري */
     .quiz-hero {
       position: relative;
-      background: linear-gradient(135deg, #0F3D5E 0%, #16697A 100%);
-      color: #ffffff;
-      padding: 26px 24px;
-      border-radius: 18px;
+      background: var(--bg-hero);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
       overflow: hidden;
-      box-shadow: 0 8px 24px rgba(15, 61, 94, 0.18);
+      box-shadow: var(--shadow-md);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
+      transition: background 0.55s var(--ease-smooth), border-color 0.55s var(--ease-smooth), box-shadow 0.55s var(--ease-smooth), transform 0.55s var(--ease-smooth);
     }
+
+    .quiz-hero:hover {
+      border-color: rgba(15, 110, 140, 0.38);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+
     .quiz-hero::before {
       content: "";
       position: absolute;
-      top: -40px;
-      left: -40px;
-      width: 180px;
-      height: 180px;
-      background: rgba(255, 255, 255, 0.07);
+      top: -55px;
+      left: -55px;
+      width: 185px;
+      height: 185px;
       border-radius: 50%;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.16), transparent 72%);
+      pointer-events: none;
     }
-    .quiz-hero::after {
-      content: "";
-      position: absolute;
-      bottom: -60px;
-      left: 80px;
-      width: 140px;
-      height: 140px;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 50%;
-    }
+
     .hero-content {
       position: relative;
       z-index: 1;
+      max-width: 610px;
     }
+
     .hero-title {
-      font-size: 1.45rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-      letter-spacing: -0.2px;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      line-height: 1.32;
     }
+
     .hero-subtitle {
       font-size: 0.96rem;
-      color: #e0f2fe;
-      font-weight: 400;
+      color: var(--text-muted);
+      font-weight: 600;
     }
+
     .hero-stat-pill {
       position: relative;
       z-index: 1;
-      background: rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 10px 18px;
-      border-radius: 14px;
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 65%, #0d9488 125%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 12px 20px;
+      border-radius: 16px;
       text-align: center;
-      min-width: 120px;
-    }
-    .hero-stat-num {
-      display: block;
-      font-size: 1.35rem;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-    .hero-stat-label {
-      font-size: 0.8rem;
-      color: #e0f2fe;
+      min-width: 132px;
+      box-shadow: 0 8px 20px rgba(15, 110, 140, 0.22);
     }
 
-    /* قائمة البلوكات تحت بعض */
+    .hero-stat-num {
+      display: block;
+      font-size: 1.4rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 700;
+    }
+
     .quiz-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
-    /* تصميم البلوك الواحد */
     .quiz-card {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 18px;
-      background: #ffffff;
-      border: 1.5px solid #e2e8f0;
-      border-right: 5px solid #16697A;
-      border-radius: 15px;
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-right: 5px solid var(--primary);
+      border-radius: var(--radius-lg);
       padding: 18px 22px;
       text-decoration: none;
-      color: #1e293b;
-      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-    }
-    .quiz-card:hover {
-      transform: translateX(-4px);
-      border-color: #16697A;
-      background: #fafdfe;
-      box-shadow: 0 10px 24px rgba(15, 61, 94, 0.1);
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+      will-change: transform;
+      animation: quizCardFloat 5.2s var(--ease-soft) infinite alternate;
+      transition: border-color 0.5s var(--ease-smooth), background-color 0.5s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth);
     }
 
-    /* الجزء الأيمن: الأيقونة + النصوص */
+    .quiz-card:nth-child(2) {
+      animation-delay: 0.75s;
+    }
+
+    .quiz-card:nth-child(3) {
+      animation-delay: 1.5s;
+    }
+
+    .quiz-card:hover {
+      animation-play-state: paused;
+      transform: translateX(-6px) translateY(-2px);
+      border-color: var(--primary);
+      background: var(--bg-hover-card);
+      box-shadow: var(--shadow-md);
+    }
+
     .card-main {
       display: flex;
       align-items: center;
       gap: 16px;
       flex: 1;
+      min-width: 0;
     }
+
     .card-icon {
       flex-shrink: 0;
       width: 48px;
       height: 48px;
       border-radius: 13px;
-      background: #F0F7FA;
-      color: #0F3D5E;
+      background: var(--primary-light);
+      color: var(--primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.22s ease;
+      transition: transform 0.55s var(--ease-smooth), background-color 0.5s var(--ease-smooth), color 0.5s var(--ease-smooth);
     }
+
     .quiz-card:hover .card-icon {
-      background: #0F3D5E;
+      background: var(--primary);
       color: #ffffff;
-      transform: scale(1.05);
+      transform: scale(1.06);
     }
+
     .card-info {
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
+
     .card-title-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
     }
+
     .card-title {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 800;
-      color: #0F3D5E;
+      color: var(--primary-dark);
       line-height: 1.35;
     }
-    .card-badge {
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 999px;
-    }
-    .badge-lec {
-      background: #e0f2fe;
-      color: #0369a1;
-    }
-    .badge-exam {
-      background: #fef3c7;
-      color: #b45309;
-    }
+
     .card-desc {
       font-size: 0.9rem;
-      color: #64748b;
-      line-height: 1.5;
+      color: var(--text-muted);
+      line-height: 1.55;
     }
 
-    /* الجزء الأيسر: عدد الأسئلة + زر البدء */
     .card-actions {
       display: flex;
       align-items: center;
-      gap: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
       flex-shrink: 0;
     }
+
     .questions-count {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #475569;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+      background: var(--bg-subtle-btn);
+      border: 1px solid var(--border);
       padding: 6px 12px;
       border-radius: 10px;
       white-space: nowrap;
     }
+
     .start-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       font-size: 0.88rem;
-      font-weight: 700;
-      color: #16697A;
-      background: #F0F7FA;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-light);
       padding: 8px 15px;
-      border-radius: 10px;
-      transition: all 0.2s ease;
+      border-radius: 11px;
+      text-decoration: none;
+      transition: background-color 0.45s var(--ease-smooth), color 0.45s var(--ease-smooth), transform 0.45s var(--ease-smooth);
       white-space: nowrap;
     }
-    .quiz-card:hover .start-pill {
-      background: #16697A;
+
+    .start-pill:hover {
+      background: var(--accent);
       color: #ffffff;
     }
+
     .start-pill svg {
-      transition: transform 0.2s ease;
+      transition: transform 0.45s var(--ease-smooth);
     }
-    .quiz-card:hover .start-pill svg {
+
+    .start-pill:hover svg {
       transform: translateX(-3px);
     }
 
-    /* بلوك خاص بالمراجعة الشاملة بلون مميز */
-    .quiz-card.featured {
-      border-right-color: #B45309;
+    /* زر Answer بجانب زر الاختبار */
+    .answer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--accent-hover);
+      background: var(--accent-light);
+      border: 1.5px solid rgba(13, 148, 136, 0.32);
+      padding: 7px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.4s var(--ease-smooth), color 0.4s var(--ease-smooth), transform 0.4s var(--ease-smooth), border-color 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
     }
-    .quiz-card.featured:hover {
-      border-color: #B45309;
+
+    .answer-pill:hover {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: #ffffff;
+      border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(13, 148, 136, 0.25);
     }
-    .quiz-card.featured .card-icon {
-      background: #FEF9E7;
-      color: #B45309;
+
+    .answer-pill svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
-    .quiz-card.featured:hover .card-icon {
-      background: #B45309;
+
+    /* صفحة عرض جميع الأسئلة بالإجابة والتعليل */
+    .answers-view {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      animation: viewFade 0.65s var(--ease-smooth) both;
+    }
+
+    .answers-view.is-active {
+      display: flex;
+    }
+
+    .answers-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 70%, #0d9488 120%);
+      color: #ffffff;
+      padding: 18px 22px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .answers-banner-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .answers-banner-sub {
+      font-size: 0.88rem;
+      color: #ccfbf1;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .answers-banner-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-back-list {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background-color 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+    }
+
+    .btn-back-list:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-2px);
+    }
+
+    .btn-download-pdf-inline {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 9px 18px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: #ffffff;
+      color: #094c63;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+      transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth), opacity 0.3s ease;
+    }
+
+    .btn-download-pdf-inline:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-download-pdf-inline:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .answer-q-card {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-right: 5px solid var(--solved-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.5s var(--ease-smooth), border-color 0.5s var(--ease-smooth);
+    }
+
+    .answer-q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .answer-q-num {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .answer-q-tag {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 110, 140, 0.22);
+    }
+
+    .answer-q-stem {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+
+    .answer-q-stem[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+
+    .answer-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .answer-options-list[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+
+    .answer-opt-item {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .answer-opt-item.is-correct {
+      background: var(--solved-bg);
+      border-color: var(--solved-border);
+      color: var(--solved-text);
+      font-weight: 800;
+    }
+
+    .answer-opt-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .answer-opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .answer-opt-item.is-correct .answer-opt-letter {
+      background: var(--solved-border);
+      color: #ffffff;
+      border-color: var(--solved-border);
+    }
+
+    .correct-badge-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.2);
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .answer-rationale-box {
+      background: var(--amber-light);
+      border: 1.5px solid #f59e0b;
+      border-right: 5px solid var(--amber);
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    /* قالب PDF المخفي المتماشي مع هوية Switch */
+    .pdf-render-sandbox {
+      position: fixed;
+      left: -12000px;
+      top: 0;
+      width: 760px;
+      z-index: -10;
+      pointer-events: none;
+    }
+
+    .switch-pdf-doc {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      direction: rtl;
+      background: #ffffff;
+      color: #182230;
+      padding: 24px 26px;
+      line-height: 1.7;
+    }
+
+    .pdf-brand-header {
+      background: linear-gradient(135deg, #073b4f 0%, #094c63 55%, #0f6e8c 90%, #0d9488 120%);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pdf-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pdf-brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pdf-brand-name {
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.1;
       color: #ffffff;
     }
 
-    /* تجاوب مع شاشات الموبايل الصغيرة */
+    .pdf-brand-sub {
+      font-size: 0.85rem;
+      color: #ccfbf1;
+      font-weight: 700;
+    }
+
+    .pdf-meta-box {
+      text-align: left;
+      font-size: 0.82rem;
+      color: #e0f7fa;
+      font-weight: 700;
+    }
+
+    .pdf-summary-bar {
+      background: #e6f4f8;
+      border: 1.5px solid #0f6e8c;
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #094c63;
+    }
+
+    .pdf-q-block {
+      border: 1.5px solid #dce6f0;
+      border-right: 5px solid #10b981;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .pdf-q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .pdf-q-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #094c63;
+    }
+
+    .pdf-q-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #e6f4f8;
+      color: #094c63;
+    }
+
+    .pdf-q-stem {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #182230;
+      margin-bottom: 10px;
+    }
+
+    .pdf-q-stem[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+
+    .pdf-ans-row {
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .pdf-rationale-box {
+      background: #fef9e7;
+      border: 1px solid #fcd34d;
+      border-right: 4px solid #b45309;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      color: #182230;
+      margin-top: 6px;
+    }
+
+    .pdf-doc-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1.5px solid #dce6f0;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .quiz-card.featured {
+      border-right-color: var(--amber);
+    }
+
+    .quiz-card.featured:hover {
+      border-color: var(--amber);
+    }
+
+    .quiz-card.featured .card-icon {
+      background: var(--amber-light);
+      color: var(--amber);
+    }
+
+    .quiz-card.featured:hover .card-icon {
+      background: var(--amber);
+      color: #ffffff;
+    }
+
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      background: linear-gradient(135deg, #094c63, #0f6e8c 65%, #0d9488);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
+      z-index: 50;
+      opacity: 0;
+      transform: translateY(14px) scale(0.92);
+      pointer-events: none;
+      will-change: transform, box-shadow;
+      transition: opacity 0.45s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+    }
+
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      animation: scrollTopPulseFloat 2.4s var(--ease-soft) infinite;
+    }
+
+    .scroll-top-btn.is-visible:hover {
+      animation-play-state: paused;
+      transform: translateY(-6px) scale(1.07);
+      box-shadow: 0 16px 32px rgba(13, 148, 136, 0.42);
+    }
+
+    .scroll-top-btn:active {
+      transform: scale(0.95);
+    }
+
+    .scroll-top-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      position: relative;
+      z-index: 2;
+      transition: background-color 0.55s var(--ease-smooth), border-color 0.55s var(--ease-smooth);
+    }
+
+    .dev-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 4px;
+    }
+
+    .dev-signature-link {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.08rem;
+      font-weight: 400;
+      letter-spacing: 0.6px;
+      text-decoration: none;
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding: 0 4px;
+      display: inline-block;
+      border-bottom: 1.5px dashed rgba(13, 148, 136, 0.45);
+      transition: transform 0.45s var(--ease-smooth), border-color 0.45s var(--ease-smooth), opacity 0.45s var(--ease-smooth);
+    }
+
+    .dev-signature-link:hover {
+      transform: translateY(-2px) scale(1.06);
+      border-bottom-color: var(--accent);
+      opacity: 0.92;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes quizCardFloat {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-5px); }
+    }
+
+    @keyframes scrollTopPulseFloat {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
+      }
+      50% {
+        transform: translateY(-9px) scale(1.05);
+        box-shadow: 0 18px 32px rgba(13, 148, 136, 0.38);
+      }
+    }
+
+    @keyframes titleShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @keyframes orbFloatA {
+      0% { transform: translate(0, 0) scale(0.96); opacity: 0.78; }
+      50% { transform: translate(-45px, 38px) scale(1.14); opacity: 1; }
+      100% { transform: translate(22px, 68px) scale(1.04); opacity: 0.85; }
+    }
+
+    @keyframes orbFloatB {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.82; }
+      50% { transform: translate(52px, -44px) scale(1.15); opacity: 1; }
+      100% { transform: translate(-24px, -64px) scale(1.02); opacity: 0.84; }
+    }
+
+    @keyframes orbFloatC {
+      0% { transform: translate(0, 0) scale(0.92); opacity: 0.72; }
+      50% { transform: translate(-42px, -36px) scale(1.16); opacity: 0.98; }
+      100% { transform: translate(38px, 32px) scale(1.05); opacity: 0.8; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .quiz-card,
+      .scroll-top-btn.is-visible {
+        animation: none !important;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
     @media (max-width: 640px) {
+      header { padding: 14px 14px; }
+      .brand-title { font-size: 1.55rem; }
+      .brand-cap { width: 36px; height: 36px; }
+      .header-actions { gap: 6px; }
+      .header-icon-btn { width: 40px; height: 40px; border-radius: 12px; }
+      .header-pdf-btn { width: auto; padding: 0 10px; font-size: 0.78rem; }
+      .glass-search-popover { width: 320px; }
+      .container { margin-top: 22px; }
+      .quiz-hero { padding: 22px 18px; }
+      .hero-title { font-size: 1.32rem; }
       .quiz-card {
         flex-direction: column;
         align-items: stretch;
@@ -266,127 +1375,640 @@
         gap: 14px;
       }
       .card-actions {
-        border-top: 1px solid #f1f5f9;
+        border-top: 1px solid var(--border);
         padding-top: 12px;
-        justify-content: space-between;
+        justify-content: flex-end;
       }
+      .scroll-top-btn { bottom: 18px; left: 18px; width: 44px; height: 44px; }
     }
   </style>
 </head>
 <body>
-  <div class="lecture-wrapper">
 
-    <!-- 1. الهيدر العلوي -->
-    <div class="quiz-hero">
-      <div class="hero-content">
-        <h1 class="hero-title">صفحة الاختبارات التفاعلية</h1>
-        <p class="hero-subtitle">قيّم مستواك بعد كل محاضرة وتدرّب على أسئلة الامتحانات بنظام MCQ</p>
-      </div>
-      <div class="hero-stat-pill">
-        <span class="hero-stat-num" id="quiz-count">4</span>
-        <span class="hero-stat-label">اختبارات متاحة</span>
-      </div>
-    </div>
-
-    <!-- 2. قائمة بلوكات الاختبارات تحت بعض -->
-    <div class="quiz-list">
-
-      <!-- بلوك الاختبار 1 -->
-      <a href="quiz-1.html" class="quiz-card">
-        <div class="card-main">
-          <div class="card-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          </div>
-          <div class="card-info">
-            <div class="card-title-row">
-              <h3 class="card-title">راجع معلوماتك</h3>
-            </div>
-            <p class="card-desc">أسئلة تراجع بيها أهم المعلومات وتثبّت الأساسيات، وتتأكد إنك فاهم المحاضرة.</p>
-          </div>
-        </div>
-        <div class="card-actions">
-          <span class="questions-count">📝 20 سؤال</span>
-          <span class="start-pill">
-            ابدأ الآن
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-          </span>
-        </div>
-      </a>
-
-      <!-- بلوك الاختبار 2
-      <a href="quiz-2.html" class="quiz-card">
-        <div class="card-main">
-          <div class="card-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          </div>
-          <div class="card-info">
-            <div class="card-title-row">
-              <h3 class="card-title">اختبر نفسك</h3>
-            </div>
-            <p class="card-desc">أسئلة تخليك تربط المعلومات ببعض وتحللها، وتوصل للإجابة بالتفكير والاستنتاج.</p>
-          </div>
-        </div>
-        <div class="card-actions">
-          <span class="questions-count">📝 25 سؤال</span>
-          <span class="start-pill">
-            ابدأ الآن
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-          </span>
-        </div>
-      </a> -->
-
-      <!-- بلوك الاختبار الشامل (مميز باللون الذهبي) -->
-      <!-- <a href="quiz-final.html" class="quiz-card featured">
-        <div class="card-main">
-          <div class="card-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-          <div class="card-info">
-            <div class="card-title-row">
-              <h3 class="card-title">الاختبار الشامل على المنهج</h3>
-            </div>
-            <p class="card-desc">محاكاة كاملة للامتحان النهائي تشمل جميع المحاضرات بأسئلة متنوعة.</p>
-          </div>
-        </div>
-        <div class="card-actions">
-          <span class="questions-count">📝 50 سؤال</span>
-          <span class="start-pill">
-            ابدأ التحدي
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-          </span>
-        </div>
-      </a> -->
-
-    </div>
-
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb ambient-orb--one"></span>
+    <span class="ambient-orb ambient-orb--two"></span>
+    <span class="ambient-orb ambient-orb--three"></span>
   </div>
 
+  <header>
+    <div class="header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="Switch - العودة للصفحة الرئيسية">
+        <span class="brand-cap" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
+          </svg>
+        </span>
+        <span class="brand-title">Switch</span>
+      </a>
+
+      <div class="header-actions">
+        <!-- زر تحميل الإجابات PDF في أعلى الصفحة بجانب زر البحث -->
+        <button
+          type="button"
+          id="header-pdf-btn"
+          class="header-icon-btn header-pdf-btn"
+          aria-label="تحميل الإجابات PDF"
+          title="تحميل الإجابات PDF"
+          onclick="downloadAnswerKeyPdf(this)"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>تحميل PDF</span>
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="header-icon-btn"
+          aria-label="تبديل الوضع الداكن"
+          aria-pressed="false"
+          title="الوضع الداكن"
+          onclick="toggleDarkMode()"
+        >
+          <span id="theme-icon-wrap" aria-hidden="true"></span>
+        </button>
+
+        <div class="search-launcher" id="search-launcher">
+          <button
+            type="button"
+            id="search-logo-btn"
+            class="header-icon-btn"
+            aria-label="فتح البحث"
+            aria-expanded="false"
+            title="بحث"
+            onclick="toggleSearchPopover(event)"
+          >
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <div id="glass-search-popover" class="glass-search-popover" role="dialog" aria-label="نافذة البحث">
+            <div class="glass-input-row">
+              <span class="glass-input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="header-search-input"
+                class="glass-search-input"
+                placeholder="اكتب اسم المحاضرة..."
+                aria-label="اكتب اسم المحاضرة"
+                oninput="handleHeaderSearch(this.value)"
+              />
+              <button
+                type="button"
+                id="clear-search-btn"
+                class="clear-search-btn"
+                aria-label="مسح البحث"
+                title="مسح البحث"
+                onclick="clearHeaderSearch()"
+              >✕</button>
+            </div>
+
+            <div id="search-suggestions" class="search-suggestions"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="lecture-wrapper" id="main-quizzes-view">
+
+      <div class="quiz-hero">
+        <div class="hero-content">
+          <h1 class="hero-title">صفحة الاختبارات التفاعلية</h1>
+          <p class="hero-subtitle">قيّم مستواك بعد كل محاضرة وتدرّب على أسئلة الامتحانات بنظام MCQ</p>
+        </div>
+        <div class="hero-stat-pill">
+          <span class="hero-stat-num" id="quiz-count">1</span>
+          <span class="hero-stat-label">اختبارات متاحة</span>
+        </div>
+      </div>
+
+      <div class="quiz-list">
+
+        <div class="quiz-card">
+          <div class="card-main">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <div class="card-info">
+              <div class="card-title-row">
+                <h3 class="card-title">راجع معلوماتك</h3>
+              </div>
+              <p class="card-desc">أسئلة تراجع بيها أهم المعلومات وتثبّت الأساسيات، وتتأكد إنك فاهم المحاضرة.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <span class="questions-count" id="exam-11-1-count-badge">📝 20 سؤال</span>
+            <button type="button" class="answer-pill" onclick="openAnswersView('exam-11-1')">
+              <svg viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              Answer
+            </button>
+            <a href="exam-11-1.html" class="start-pill">
+              ابدأ الآن
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- شاشة عرض جميع الأسئلة بالإجابة النموذجية والتعليل -->
+    <section class="answers-view" id="answers-view" aria-label="بنك الأسئلة بالإجابة والتعليل"></section>
+  </main>
+
+  <button
+    type="button"
+    id="scroll-top-btn"
+    class="scroll-top-btn"
+    aria-label="العودة إلى الأعلى"
+    title="العودة إلى الأعلى"
+    onclick="scrollToTop()"
+  >
+    <svg viewBox="0 0 24 24">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; 2026 - Switch •
+    <span class="dev-credit">
+      <a id="dev-profile-link" href="https://wa.me/201006312072" class="dev-signature-link" target="_blank" rel="noopener noreferrer">youssef</a>
+      Developed by
+    </span>
+  </footer>
+
   <script>
-    // تحديث عداد الاختبارات تلقائياً
-    const quizCards = document.querySelectorAll('.quiz-card');
-    const quizCountEl = document.getElementById('quiz-count');
+    // ===================================================================
+    // بيانات المحاضرة والأسئلة بالإجابات والتعليل (لصفحة Answer وملف الـ PDF)
+    // ===================================================================
+    const LECTURE_NAME = "Menstrual Cycle";
+
+    const QUIZZES_ANSWER_DATA = {
+      "exam-11-1": {
+        title: "راجع معلوماتك",
+        lectureName: LECTURE_NAME,
+        questions: [
+          {
+            tag: "MCQ",
+            dir: "ltr",
+            question: "Write your English question stem here clearly and concisely?",
+            options: [
+              { letter: "A", text: "First distractor option" },
+              { letter: "B", text: "Correct answer option", isCorrect: true },
+              { letter: "C", text: "Second distractor option" },
+              { letter: "D", text: "Third distractor option" }
+            ],
+            rationale: "سبب اختيار الإجابة الصحيحة (B) وتوضيح الفكرة الأساسية للسؤال."
+          },
+          {
+            tag: "True / False",
+            dir: "ltr",
+            question: "Write a True or False statement here to test a specific concept from the lecture.",
+            options: [
+              { letter: "T", text: "True", isCorrect: true },
+              { letter: "F", text: "False" }
+            ],
+            rationale: "العبارة صحيحة لأن المفهوم المذكور يمثل القاعدة المعتمدة في المحاضرة."
+          },
+          {
+            tag: "سؤال عربي",
+            dir: "rtl",
+            question: "اكتب نص السؤال باللغة العربية هنا؟",
+            options: [
+              { letter: "أ", text: "الاختيار الأول" },
+              { letter: "ب", text: "الاختيار الثاني" },
+              { letter: "ج", text: "الاختيار الثالث (الإجابة الصحيحة)", isCorrect: true },
+              { letter: "د", text: "الاختيار الرابع" }
+            ],
+            rationale: "شرح سبب صحة الإجابة (ج) والفرق بينها وبين باقي الاختيارات."
+          }
+        ]
+      }
+    };
+
+    const SEARCHABLE_LECTURES = [
+      { id: "mn-1", subjectId: "maternal-nursing", subjectName: "تمريض نسا", icon: "🩺", title: "Menstrual Cycle" },
+      { id: "mn-2", subjectId: "maternal-nursing", subjectName: "تمريض نسا", icon: "🩺", title: "Preconception Care" },
+      { id: "ts-1", subjectId: "teaching-strategies", subjectName: "استراتيجيات تدريس", icon: "🎓", title: "Introduction to Learning – Teaching Process" },
+      { id: "ts-2", subjectId: "teaching-strategies", subjectName: "استراتيجيات تدريس", icon: "🎓", title: "Principles of learning & Conditions facilitate learning" },
+      { id: "ts-3", subjectId: "teaching-strategies", subjectName: "استراتيجيات تدريس", icon: "🎓", title: "Ed spiral & Ed objective" },
+      { id: "inf-1", subjectId: "informatics", subjectName: "معلوماتية", icon: "💻", title: "Introduction to Information Technology" },
+      { id: "inf-2", subjectId: "informatics", subjectName: "معلوماتية", icon: "💻", title: "Web-based educational tools" }
+    ];
+
+    const isEmbeddedFrame = window.self !== window.top;
+    if (isEmbeddedFrame) {
+      document.body.classList.add("in-iframe");
+    }
+
+    const scrollTopBtn = document.getElementById("scroll-top-btn");
+    const themeToggleBtn = document.getElementById("theme-toggle-btn");
+    const themeIconWrap = document.getElementById("theme-icon-wrap");
+    const searchLauncher = document.getElementById("search-launcher");
+    const searchLogoBtn = document.getElementById("search-logo-btn");
+    const glassSearchPopover = document.getElementById("glass-search-popover");
+    const headerSearchInput = document.getElementById("header-search-input");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+    const searchSuggestionsEl = document.getElementById("search-suggestions");
+    const mainQuizzesView = document.getElementById("main-quizzes-view");
+    const answersView = document.getElementById("answers-view");
+
+    const MOON_SVG = `
+      <svg viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    `;
+
+    const SUN_SVG = `
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+    `;
+
+    let searchQuery = "";
+    let isSearchPopoverOpen = false;
+    let activeQuizKey = "exam-11-1";
+
+    function isDarkMode() {
+      return document.documentElement.getAttribute("data-theme") === "dark";
+    }
+
+    function syncThemeButton() {
+      const dark = isDarkMode();
+      if (themeIconWrap) {
+        themeIconWrap.innerHTML = dark ? SUN_SVG : MOON_SVG;
+      }
+      if (themeToggleBtn) {
+        themeToggleBtn.setAttribute("aria-pressed", String(dark));
+        themeToggleBtn.setAttribute("title", dark ? "الوضع النهاري" : "الوضع الداكن");
+        themeToggleBtn.setAttribute("aria-label", dark ? "تبديل إلى الوضع النهاري" : "تبديل إلى الوضع الداكن");
+      }
+    }
+
+    function toggleDarkMode() {
+      const nextDark = !isDarkMode();
+      if (nextDark) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      try {
+        localStorage.setItem("switch-theme", nextDark ? "dark" : "light");
+      } catch (e) {}
+      syncThemeButton();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderSuggestions() {
+      if (!searchSuggestionsEl) return;
+      const q = searchQuery.trim().toLowerCase();
+
+      if (!q) {
+        searchSuggestionsEl.classList.remove("is-visible");
+        searchSuggestionsEl.innerHTML = "";
+        return;
+      }
+
+      searchSuggestionsEl.classList.add("is-visible");
+      const matches = SEARCHABLE_LECTURES.filter(item => item.title.toLowerCase().includes(q)).slice(0, 6);
+
+      if (matches.length === 0) {
+        searchSuggestionsEl.innerHTML = `
+          <div class="suggestion-empty">لا توجد محاضرة بهذا الاسم: "<strong>${escapeHtml(searchQuery.trim())}</strong>"</div>
+        `;
+        return;
+      }
+
+      let html = `<div class="suggestions-label">المحاضرات المطابقة (${matches.length})</div>`;
+      matches.forEach(item => {
+        const targetUrl = `../../index.html#lecture=${encodeURIComponent(item.subjectId + ":" + item.id)}`;
+        html += `
+          <button type="button" class="suggestion-item" onclick="window.location.href='${targetUrl}'">
+            <div class="suggestion-main">
+              <span class="suggestion-icon">${item.icon}</span>
+              <div class="suggestion-text-group">
+                <span class="suggestion-title">${escapeHtml(item.title)}</span>
+                <span class="suggestion-meta">${escapeHtml(item.subjectName)}</span>
+              </div>
+            </div>
+            <span class="suggestion-pill">محاضرة</span>
+          </button>
+        `;
+      });
+
+      searchSuggestionsEl.innerHTML = html;
+    }
+
+    function setSearchPopoverOpen(open) {
+      isSearchPopoverOpen = open;
+      glassSearchPopover?.classList.toggle("is-open", open);
+      searchLogoBtn?.classList.toggle("is-active", open);
+      searchLogoBtn?.setAttribute("aria-expanded", String(open));
+      if (open) {
+        renderSuggestions();
+        setTimeout(() => headerSearchInput?.focus(), 80);
+      }
+    }
+
+    function toggleSearchPopover(e) {
+      if (e) e.stopPropagation();
+      setSearchPopoverOpen(!isSearchPopoverOpen);
+    }
+
+    function handleHeaderSearch(val) {
+      searchQuery = val;
+      clearSearchBtn?.classList.toggle("is-visible", val.trim().length > 0);
+      renderSuggestions();
+    }
+
+    function clearHeaderSearch() {
+      searchQuery = "";
+      if (headerSearchInput) headerSearchInput.value = "";
+      clearSearchBtn?.classList.remove("is-visible");
+      renderSuggestions();
+      headerSearchInput?.focus();
+    }
+
+    function openAnswersView(quizKey) {
+      activeQuizKey = quizKey || "exam-11-1";
+      const quizObj = QUIZZES_ANSWER_DATA[activeQuizKey];
+      if (!quizObj || !answersView || !mainQuizzesView) return;
+
+      const cardsHtml = quizObj.questions.map((q, idx) => {
+        const dirAttr = q.dir === "ltr" ? 'dir="ltr"' : "";
+        const optionsHtml = q.options.map(opt => {
+          const isRight = opt.isCorrect === true;
+          return `
+            <div class="answer-opt-item ${isRight ? "is-correct" : ""}">
+              <div class="answer-opt-left">
+                <span class="answer-opt-letter">${escapeHtml(opt.letter)}</span>
+                <span>${escapeHtml(opt.text)}</span>
+              </div>
+              ${isRight ? `<span class="correct-badge-pill">✓ الإجابة الصحيحة</span>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="answer-q-card">
+            <div class="answer-q-header">
+              <span class="answer-q-num">السؤال ${idx + 1} من ${quizObj.questions.length}</span>
+              <span class="answer-q-tag">${escapeHtml(q.tag || "سؤال")}</span>
+            </div>
+
+            <div class="answer-q-stem" ${dirAttr}>${escapeHtml(q.question)}</div>
+
+            <div class="answer-options-list" ${dirAttr}>
+              ${optionsHtml}
+            </div>
+
+            ${q.rationale ? `
+              <div class="answer-rationale-box">
+                <strong style="color: var(--amber);">التعليل والتوضيح:</strong> ${escapeHtml(q.rationale)}
+              </div>
+            ` : ""}
+          </article>
+        `;
+      }).join("");
+
+      answersView.innerHTML = `
+        <div class="answers-banner">
+          <div>
+            <div class="answers-banner-title">نموذج الإجابة والتعليل — ${escapeHtml(quizObj.title)}</div>
+            <div class="answers-banner-sub">Lecture: ${escapeHtml(quizObj.lectureName || LECTURE_NAME)} • عدد الأسئلة: ${quizObj.questions.length}</div>
+          </div>
+          <div class="answers-banner-actions">
+            <button type="button" class="btn-download-pdf-inline" onclick="downloadAnswerKeyPdf(this, '${escapeHtml(activeQuizKey)}')">
+              📄 تحميل الإجابات PDF
+            </button>
+            <button type="button" class="btn-back-list" onclick="closeAnswersView()">
+              → العودة للاختبارات
+            </button>
+          </div>
+        </div>
+        ${cardsHtml}
+      `;
+
+      mainQuizzesView.style.display = "none";
+      answersView.classList.add("is-active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 60);
+    }
+
+    function closeAnswersView() {
+      if (!answersView || !mainQuizzesView) return;
+      answersView.classList.remove("is-active");
+      mainQuizzesView.style.display = "flex";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 60);
+    }
+
+    async function downloadAnswerKeyPdf(btnEl, quizKey) {
+      const targetKey = quizKey || activeQuizKey || "exam-11-1";
+      const quizObj = QUIZZES_ANSWER_DATA[targetKey];
+      if (!quizObj) return;
+
+      const originalHtml = btnEl ? btnEl.innerHTML : "";
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerHTML = "⏳ جاري التجهيز...";
+      }
+
+      const lectureTitle = quizObj.lectureName || LECTURE_NAME || "Lecture";
+      const nowStr = new Date().toLocaleDateString("ar-EG", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+
+      const safeFileLectureName = String(lectureTitle)
+        .trim()
+        .replace(/[\\/:*?"<>|]+/g, "-")
+        .replace(/\s+/g, "-");
+
+      const questionsHtml = quizObj.questions.map((q, idx) => {
+        const dirAttr = q.dir === "ltr" ? 'dir="ltr"' : "";
+        const correctOpt = q.options.find(o => o.isCorrect === true);
+        const rightAnswerText = correctOpt
+          ? `${correctOpt.letter} - ${correctOpt.text}`
+          : "غير محدد";
+
+        return `
+          <div class="pdf-q-block">
+            <div class="pdf-q-top">
+              <span class="pdf-q-title">السؤال ${idx + 1}</span>
+              <span class="pdf-q-tag">${escapeHtml(q.tag || "سؤال")}</span>
+            </div>
+            <div class="pdf-q-stem" ${dirAttr}>${escapeHtml(q.question)}</div>
+            <div class="pdf-ans-row">
+              ✓ الإجابة الصحيحة: ${escapeHtml(rightAnswerText)}
+            </div>
+            ${q.rationale ? `
+              <div class="pdf-rationale-box">
+                <strong style="color:#b45309;">التعليل والتوضيح:</strong> ${escapeHtml(q.rationale)}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      const sandbox = document.createElement("div");
+      sandbox.className = "pdf-render-sandbox";
+      sandbox.innerHTML = `
+        <div class="switch-pdf-doc" id="switch-pdf-doc">
+          <div class="pdf-brand-header">
+            <div class="pdf-brand-left">
+              <div class="pdf-brand-badge">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
+                </svg>
+              </div>
+              <div>
+                <div class="pdf-brand-name">Switch</div>
+                <div class="pdf-brand-sub">نموذج الإجابة والتعليل • Lecture: ${escapeHtml(lectureTitle)}</div>
+              </div>
+            </div>
+            <div class="pdf-meta-box">
+              <div>Lecture: ${escapeHtml(lectureTitle)}</div>
+              <div>${escapeHtml(nowStr)}</div>
+            </div>
+          </div>
+
+          <div class="pdf-summary-bar">
+            <span>الاختبار: ${escapeHtml(quizObj.title)}</span>
+            <span>إجمالي الأسئلة: ${quizObj.questions.length} سؤال</span>
+          </div>
+
+          ${questionsHtml}
+
+          <div class="pdf-doc-footer">
+            جميع الحقوق محفوظة &copy; 2026 - Switch • Developed by youssef
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(sandbox);
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        const element = sandbox.querySelector("#switch-pdf-doc");
+
+        if (typeof html2pdf !== "undefined") {
+          await html2pdf()
+            .set({
+              margin: [10, 10, 10, 10],
+              filename: `Switch-${safeFileLectureName}-Answer-Key.pdf`,
+              image: { type: "jpeg", quality: 0.98 },
+              html2canvas: { scale: 2, useCORS: true, letterRendering: false },
+              jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+              pagebreak: { mode: ["avoid-all", "css", "legacy"] }
+            })
+            .from(element)
+            .save();
+        } else {
+          window.print();
+        }
+      } catch (err) {
+        console.error("PDF export error:", err);
+      } finally {
+        sandbox.remove();
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = originalHtml;
+        }
+      }
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateScrollTopVisibility() {
+      if (!scrollTopBtn || isEmbeddedFrame) return;
+      if (window.scrollY > 180) {
+        scrollTopBtn.classList.add("is-visible");
+      } else {
+        scrollTopBtn.classList.remove("is-visible");
+      }
+    }
+
+    document.addEventListener("click", function (e) {
+      if (isSearchPopoverOpen && searchLauncher && !searchLauncher.contains(e.target)) {
+        setSearchPopoverOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isSearchPopoverOpen) {
+        setSearchPopoverOpen(false);
+      }
+    });
+
+    const quizCards = document.querySelectorAll(".quiz-card");
+    const quizCountEl = document.getElementById("quiz-count");
     if (quizCountEl) {
       quizCountEl.textContent = quizCards.length;
     }
 
-    // كود ضبط الارتفاع التلقائي للـ iframe
-    if (window.self === window.top) {
-      document.body.classList.add('standalone');
-    } else {
+    syncThemeButton();
+    updateScrollTopVisibility();
+    window.addEventListener("scroll", updateScrollTopVisibility, { passive: true });
+
+    let notifyHeight;
+    if (isEmbeddedFrame) {
       let lastSentHeight = 0;
-      const wrapper = document.querySelector('.lecture-wrapper');
-      function notifyHeight() {
-        const h = wrapper
-          ? Math.ceil(wrapper.getBoundingClientRect().height) + 28
+      const containerEl = document.querySelector(".container");
+      notifyHeight = function () {
+        const h = containerEl
+          ? Math.ceil(containerEl.getBoundingClientRect().height) + 28
           : document.body.offsetHeight;
         if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
           lastSentHeight = h;
-          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+          window.parent.postMessage({ type: "lecture-height", height: h }, "*");
         }
-      }
-      window.addEventListener('load', notifyHeight);
-      if (typeof ResizeObserver !== 'undefined' && wrapper) {
-        new ResizeObserver(notifyHeight).observe(wrapper);
+      };
+      window.addEventListener("load", notifyHeight);
+      if (typeof ResizeObserver !== "undefined" && containerEl) {
+        new ResizeObserver(notifyHeight).observe(containerEl);
       }
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);
