@@ -739,6 +739,9 @@
       border-color: var(--primary);
       transform: translateX(-3px);
     }
+    .quiz-options[dir="ltr"] .quiz-option:hover {
+      transform: translateX(3px);
+    }
 
     .quiz-option.selected {
       background: var(--primary-light);
@@ -1541,500 +1544,500 @@
 
     const EXAM_QUESTIONS = [
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "ما هو اليوم الأول من الدورة الشهرية (Day 1)؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "What is considered Day 1 of the menstrual cycle?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "أول يوم لنزول دم الحيض.",
+                        "letter": "A",
+                        "text": "The first day of menstrual bleeding.",
                         "isCorrect": true
                   },
                   {
-                        "letter": "ب",
-                        "text": "اليوم التالي لانتهاء دم الحيض."
+                        "letter": "B",
+                        "text": "The day after menstrual bleeding ends."
                   },
                   {
-                        "letter": "ج",
-                        "text": "يوم حدوث التبويض (Ovulation)."
+                        "letter": "C",
+                        "text": "The day ovulation occurs."
                   },
                   {
-                        "letter": "د",
-                        "text": "اليوم الرابع عشر من بداية الطمث."
+                        "letter": "D",
+                        "text": "The fourteenth day from the start of menstruation."
                   }
             ],
             "rationale": "يُحتسب اليوم الأول من الدورة الشهرية (Day 1) مع بداية نزول دم الحيض الفعلي، وهو يمثل بداية دورة الرحم ودورة المبيض معاً."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "ما هو المتوسط المعتاد لطول الدورة الشهرية؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "What is the typical average length of the menstrual cycle?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "14 يوماً (والمدى الطبيعي من 10 إلى 20 يوماً)."
+                        "letter": "A",
+                        "text": "14 days (normal range: 10 to 20 days)."
                   },
                   {
-                        "letter": "ب",
-                        "text": "28 يوماً (والمدى الطبيعي يتراوح بين 21 و 35 يوماً).",
+                        "letter": "B",
+                        "text": "28 days (normal range: 21 to 35 days).",
                         "isCorrect": true
                   },
                   {
-                        "letter": "ج",
-                        "text": "35 يوماً (والمدى الطبيعي من 30 إلى 45 يوماً)."
+                        "letter": "C",
+                        "text": "35 days (normal range: 30 to 45 days)."
                   },
                   {
-                        "letter": "د",
-                        "text": "21 يوماً (والمدى الطبيعي من 15 إلى 25 يوماً)."
+                        "letter": "D",
+                        "text": "21 days (normal range: 15 to 25 days)."
                   }
             ],
             "rationale": "المتوسط القياسي لطول الدورة الشهرية هو 28 يوماً، بينما يتراوح المدى الطبيعي بين 21 و 35 يوماً."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "أي هرمون يفرزه تحت المهاد (Hypothalamus) لبدء سلسلة التحكم الهرموني؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "Which hormone is secreted by the hypothalamus to initiate the hormonal control cascade?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "هرمون FSH."
+                        "letter": "A",
+                        "text": "FSH."
                   },
                   {
-                        "letter": "ب",
-                        "text": "هرمون LH."
+                        "letter": "B",
+                        "text": "LH."
                   },
                   {
-                        "letter": "ج",
-                        "text": "هرمون GnRH (ويُسمى أيضاً LHRH).",
+                        "letter": "C",
+                        "text": "GnRH (also known as LHRH).",
                         "isCorrect": true
                   },
                   {
-                        "letter": "د",
-                        "text": "هرمون Progesterone."
+                        "letter": "D",
+                        "text": "Progesterone."
                   }
             ],
             "rationale": "يبدأ المحور الهرموني بإفراز هرمون GnRH (Gonadotropin-Releasing Hormone) من تحت المهاد ليحفز الغدة النخامية الأمامية."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "ما الهرمونان الرئيسيان اللذان تفرزهما الغدة النخامية الأمامية (Anterior pituitary) للتحكم في المبيض؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "What are the two primary hormones secreted by the anterior pituitary gland to regulate the ovaries?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "Estrogen و Progesterone."
+                        "letter": "A",
+                        "text": "Estrogen and Progesterone."
                   },
                   {
-                        "letter": "ب",
-                        "text": "FSH و LH.",
+                        "letter": "B",
+                        "text": "FSH and LH.",
                         "isCorrect": true
                   },
                   {
-                        "letter": "ج",
-                        "text": "Prolactin و Oxytocin."
+                        "letter": "C",
+                        "text": "Prolactin and Oxytocin."
                   },
                   {
-                        "letter": "د",
-                        "text": "GnRH و hCG."
+                        "letter": "D",
+                        "text": "GnRH and hCG."
                   }
             ],
             "rationale": "تستجيب الغدة النخامية الأمامية لهرمون GnRH بإفراز هرموني FSH و LH اللذين ينظمان عمل المبيض."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "ما الوظيفة الأساسية لهرمون FSH في مرحلة Follicular phase؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "What is the primary function of FSH during the follicular phase?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "تحفيز نمو ونضج الحويصلات (Follicles) في المبيض.",
+                        "letter": "A",
+                        "text": "Stimulating the growth and maturation of ovarian follicles.",
                         "isCorrect": true
                   },
                   {
-                        "letter": "ب",
-                        "text": "تفجير الحويصلة الناضجة وإطلاق البويضة."
+                        "letter": "B",
+                        "text": "Rupturing the mature follicle and releasing the egg."
                   },
                   {
-                        "letter": "ج",
-                        "text": "تثبيت بطانة الرحم ومنع انقباضاته."
+                        "letter": "C",
+                        "text": "Maintaining the endometrium and preventing uterine contractions."
                   },
                   {
-                        "letter": "د",
-                        "text": "تحويل الجسم الأصفر إلى Corpus albicans."
+                        "letter": "D",
+                        "text": "Converting the corpus luteum into the corpus albicans."
                   }
             ],
             "rationale": "هرمون FSH (Follicle-Stimulating Hormone) مسؤول عن نمو وتطور الحويصلات المبيضية وإفراز هرمون Estrogen منها."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "حول أي يوم من الدورة يحدث التبويض (Ovulation) عادة؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "Around which day of the cycle does ovulation typically occur?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "اليوم 5 من الدورة الشهرية."
+                        "letter": "A",
+                        "text": "Day 5 of the menstrual cycle."
                   },
                   {
-                        "letter": "ب",
-                        "text": "اليوم 14 من الدورة الشهرية.",
+                        "letter": "B",
+                        "text": "Day 14 of the menstrual cycle.",
                         "isCorrect": true
                   },
                   {
-                        "letter": "ج",
-                        "text": "اليوم 21 من الدورة الشهرية."
+                        "letter": "C",
+                        "text": "Day 21 of the menstrual cycle."
                   },
                   {
-                        "letter": "د",
-                        "text": "اليوم 28 من الدورة الشهرية."
+                        "letter": "D",
+                        "text": "Day 28 of the menstrual cycle."
                   }
             ],
             "rationale": "في الدورة القياسية ذات الـ 28 يوماً، يحدث التبويض في منتصف الدورة تقريباً عند اليوم 14."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "ماذا يحدث للبويضة غير المخصبة بعد خروجها في التبويض إذا لم تُخصب؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "What happens to an unfertilized ovum after ovulation if fertilization does not occur?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "تستمر حية في قناة فالوب لمدة 5 أيام."
+                        "letter": "A",
+                        "text": "It remains viable in the fallopian tube for 5 days."
                   },
                   {
-                        "letter": "ب",
-                        "text": "تعود مرة أخرى إلى المبيض."
+                        "letter": "B",
+                        "text": "It returns back into the ovary."
                   },
                   {
-                        "letter": "ج",
-                        "text": "تعيش 24 ساعة أو أقل ثم تتحلل وتضمر.",
+                        "letter": "C",
+                        "text": "It survives for 24 hours or less and then degenerates.",
                         "isCorrect": true
                   },
                   {
-                        "letter": "د",
-                        "text": "تنغرس في بطانة الرحم مباشرة."
+                        "letter": "D",
+                        "text": "It implants directly into the endometrium."
                   }
             ],
             "rationale": "العمر الافتراضي للبويضة بعد التبويض قصير جداً (من 12 إلى 24 ساعة فقط)، وبعدها تتحلل وتضمر إذا لم يحدث إخصاب."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "ما التركيب الذي تتكون منه غدة Corpus luteum بعد التبويض؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "From which structure is the corpus luteum formed after ovulation?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "بقايا الحويصلة المهيمنة (Dominant follicle) بعد إطلاق البويضة.",
+                        "letter": "A",
+                        "text": "The remnants of the dominant follicle after releasing the egg.",
                         "isCorrect": true
                   },
                   {
-                        "letter": "ب",
-                        "text": "بطانة الرحم المتساقطة أثناء الطمث."
+                        "letter": "B",
+                        "text": "The shed endometrial lining during menstruation."
                   },
                   {
-                        "letter": "ج",
-                        "text": "الخلايا المغذية للبويضة المخصبة."
+                        "letter": "C",
+                        "text": "The trophoblast cells of a fertilized egg."
                   },
                   {
-                        "letter": "د",
-                        "text": "الطبقة القاعدية من جدار الرحم."
+                        "letter": "D",
+                        "text": "The basal layer of the uterine wall."
                   }
             ],
             "rationale": "بعد خروج البويضة، تتحول بقايا الحويصلة المهيمنة (Graafian follicle) تحت تأثير هرمون LH إلى الجسم الأصفر (Corpus luteum)."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "ماذا يحدث لـ Corpus luteum إذا لم يحدث حمل خلال أسبوعين تقريباً؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "What happens to the corpus luteum if pregnancy does not occur within approximately two weeks?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "يستمر في إفراز البروجسترون طوال الشهر التالي."
+                        "letter": "A",
+                        "text": "It continues secreting progesterone throughout the next month."
                   },
                   {
-                        "letter": "ب",
-                        "text": "يضمر ويتحول إلى Corpus albicans فتقل هرمونات المبيض.",
+                        "letter": "B",
+                        "text": "It degenerates into the corpus albicans, causing ovarian hormone levels to drop.",
                         "isCorrect": true
                   },
                   {
-                        "letter": "ج",
-                        "text": "ينتقل إلى قناة فالوب ليُخصّب."
+                        "letter": "C",
+                        "text": "It travels to the fallopian tube to be fertilized."
                   },
                   {
-                        "letter": "د",
-                        "text": "يتحول إلى حويصلة ناضجة جديدة."
+                        "letter": "D",
+                        "text": "It transforms into a new mature follicle."
                   }
             ],
             "rationale": "في غياب هرمون hCG الناتج عن الحمل، يضمر الجسم الأصفر ويتليف ليتحول إلى ندبة بيضاء تسمى Corpus albicans، مما يؤدي لهبوط الهرمونات."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "ما المقصود بـ Negative feedback في التنظيم الهرموني للدورة الشهرية؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "What is meant by negative feedback in the hormonal regulation of the menstrual cycle?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "زيادة إفراز جميع الهرمونات في وقت واحد."
+                        "letter": "A",
+                        "text": "An increase in the secretion of all hormones simultaneously."
                   },
                   {
-                        "letter": "ب",
-                        "text": "تغير مستوى هرمون يؤدي إلى نقص (تثبيط) إفراز هرمون آخر.",
+                        "letter": "B",
+                        "text": "A change in the level of one hormone leading to a decrease (inhibition) in the secretion of another hormone.",
                         "isCorrect": true
                   },
                   {
-                        "letter": "ج",
-                        "text": "توقف الغدة النخامية عن العمل تماماً."
+                        "letter": "C",
+                        "text": "Complete cessation of pituitary gland activity."
                   },
                   {
-                        "letter": "د",
-                        "text": "تحفيز الإستروجين لإفراز كميات مضاعفة من LH."
+                        "letter": "D",
+                        "text": "Estrogen stimulating the secretion of double amounts of LH."
                   }
             ],
             "rationale": "التغذية الراجعة السلبية (Negative feedback) تعني أن ارتفاع مستوى هرمون معين (مثل الإستروجين أو البروجسترون) يثبط إفراز الهرمونات المحفزة له (GnRH, FSH, LH) للحفاظ على التوازن."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "ما الذي يحفز الغدة النخامية الأمامية لإحداث ارتفاع مفاجئ في LH (LH surge) قبيل التبويض؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "What stimulates the anterior pituitary gland to trigger a sudden surge in LH (LH surge) just before ovulation?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "انخفاض مستوى البروجسترون إلى الصفر."
+                        "letter": "A",
+                        "text": "Progesterone levels dropping to zero."
                   },
                   {
-                        "letter": "ب",
-                        "text": "ارتفاع مستوى Estrogen إلى ذروته.",
+                        "letter": "B",
+                        "text": "Estrogen levels rising to their peak.",
                         "isCorrect": true
                   },
                   {
-                        "letter": "ج",
-                        "text": "زيادة إفراز هرمون Prolactin."
+                        "letter": "C",
+                        "text": "Increased secretion of prolactin."
                   },
                   {
-                        "letter": "د",
-                        "text": "ضمور الجسم الأصفر."
+                        "letter": "D",
+                        "text": "Degeneration of the corpus luteum."
                   }
             ],
             "rationale": "وصول هرمون Estrogen إلى ذروته المستمرة قبل التبويض يتحول إلى تغذية راجعة إيجابية (Positive feedback) تحفز الغدة النخامية لإطلاق موجة LH surge."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "ما هي المراحل الثلاث لدورة بطانة الرحم (Uterine / Endometrial cycle)؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "What are the three phases of the uterine (endometrial) cycle?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "Follicular و Ovulatory و Luteal."
+                        "letter": "A",
+                        "text": "Follicular, Ovulatory, and Luteal."
                   },
                   {
-                        "letter": "ب",
-                        "text": "Menstrual و Proliferative و Secretory.",
+                        "letter": "B",
+                        "text": "Menstrual, Proliferative, and Secretory.",
                         "isCorrect": true
                   },
                   {
-                        "letter": "ج",
-                        "text": "Menarche و Ovulation و Menopause."
+                        "letter": "C",
+                        "text": "Menarche, Ovulation, and Menopause."
                   },
                   {
-                        "letter": "د",
-                        "text": "Basal و Functional و Spiral."
+                        "letter": "D",
+                        "text": "Basal, Functional, and Spiral."
                   }
             ],
             "rationale": "تمر بطانة الرحم بثلاث مراحل متتابعة: مرحلة الحيض (Menstrual)، مرحلة التكاثر والنمو (Proliferative)، والمرحلة الإفرازية (Secretory)."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "أي هرمون يقود مرحلة Proliferative phase في بطانة الرحم؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "Which hormone drives the proliferative phase of the endometrium?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "هرمون Progesterone."
+                        "letter": "A",
+                        "text": "Progesterone."
                   },
                   {
-                        "letter": "ب",
-                        "text": "هرمون Estrogen.",
+                        "letter": "B",
+                        "text": "Estrogen.",
                         "isCorrect": true
                   },
                   {
-                        "letter": "ج",
-                        "text": "هرمون Prolactin."
+                        "letter": "C",
+                        "text": "Prolactin."
                   },
                   {
-                        "letter": "د",
-                        "text": "هرمون Oxytocin."
+                        "letter": "D",
+                        "text": "Oxytocin."
                   }
             ],
             "rationale": "يعمل هرمون Estrogen المفرز من الحويصلات النامية على إعادة بناء وتسميك الطبقة الوظيفية لبطانة الرحم خلال مرحلة Proliferative phase."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "ما دور Progesterone في مرحلة Secretory phase؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "What is the role of progesterone during the secretory phase?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "تفتيت بطانة الرحم وبدء النزيف الشهري."
+                        "letter": "A",
+                        "text": "Breaking down the endometrium and initiating monthly bleeding."
                   },
                   {
-                        "letter": "ب",
-                        "text": "جعل بطانة الرحم مهيأة ومستعدة لانغراس الجنين (Implantation).",
+                        "letter": "B",
+                        "text": "Preparing and maintaining the endometrium for embryo implantation.",
                         "isCorrect": true
                   },
                   {
-                        "letter": "ج",
-                        "text": "ترقيق مخاط عنق الرحم لتسهيل مرور الحيوانات المنوية."
+                        "letter": "C",
+                        "text": "Thinning cervical mucus to facilitate sperm passage."
                   },
                   {
-                        "letter": "د",
-                        "text": "تحفيز نمو حويصلات مبيضية جديدة."
+                        "letter": "D",
+                        "text": "Stimulating the growth of new ovarian follicles."
                   }
             ],
             "rationale": "يزيد Progesterone من إفرازات الغدد الرحمية والتروية الدموية ويُهدئ عضلة الرحم لتهيئة بيئة مثالية لانغراس البويضة المخصبة."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "ما السبب المباشر لبدء نزول دم الحيض (Menstruation)؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "What is the direct trigger for the onset of menstrual bleeding (menstruation)?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "ارتفاع هرمون LH بشكل مفاجئ."
+                        "letter": "A",
+                        "text": "A sudden surge in LH levels."
                   },
                   {
-                        "letter": "ب",
-                        "text": "انخفاض مستويات Estrogen و Progesterone بعد ضمور الجسم الأصفر.",
+                        "letter": "B",
+                        "text": "A drop in estrogen and progesterone levels following corpus luteum degeneration.",
                         "isCorrect": true
                   },
                   {
-                        "letter": "ج",
-                        "text": "زيادة إفراز هرمون hCG."
+                        "letter": "C",
+                        "text": "Increased secretion of hCG."
                   },
                   {
-                        "letter": "د",
-                        "text": "ارتفاع مستوى هرمون FSH."
+                        "letter": "D",
+                        "text": "Elevated FSH levels."
                   }
             ],
             "rationale": "هبوط مستويي Estrogen و Progesterone بسبب ضمور الجسم الأصفر يؤدي إلى انقباض الشرايين الحلزونية ونقص التروية وتساقط الطبقة الوظيفية للبطانة."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "ما هو اللون المعتاد لدم الحيض؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "What is the typical color of menstrual blood?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "أحمر فاتح جداً (Bright red) مع تجلطات كثيرة."
+                        "letter": "A",
+                        "text": "Very bright red with numerous clots."
                   },
                   {
-                        "letter": "ب",
-                        "text": "أحمر داكن (Dark red).",
+                        "letter": "B",
+                        "text": "Dark red.",
                         "isCorrect": true
                   },
                   {
-                        "letter": "ج",
-                        "text": "بني فاتح مائل للصفرة."
+                        "letter": "C",
+                        "text": "Light yellowish-brown."
                   },
                   {
-                        "letter": "د",
-                        "text": "وردي باهت طوال فترة الدورة."
+                        "letter": "D",
+                        "text": "Pale pink throughout the entire period."
                   }
             ],
             "rationale": "يتميز دم الحيض بلونه الأحمر الداكن (Dark red) وعدم تجلطه لاحتوائه على إنزيم Plasmin."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "ما تعريف مصطلح Menarche؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "What is the definition of the term menarche?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "التوقف الدائم للدورة الشهرية عند سن اليأس."
+                        "letter": "A",
+                        "text": "The permanent cessation of menstruation at menopause."
                   },
                   {
-                        "letter": "ب",
-                        "text": "أول دورة شهرية تحدث للفتاة عند البلوغ.",
+                        "letter": "B",
+                        "text": "The first menstrual period occurring at puberty.",
                         "isCorrect": true
                   },
                   {
-                        "letter": "ج",
-                        "text": "الألم المصاحب لنزول دم الحيض."
+                        "letter": "C",
+                        "text": "Pain associated with menstrual bleeding."
                   },
                   {
-                        "letter": "د",
-                        "text": "انقطاع الدورة الشهرية أثناء الرضاعة."
+                        "letter": "D",
+                        "text": "Absence of menstruation during breastfeeding."
                   }
             ],
             "rationale": "Menarche هو المصطلح الطبي لأول طمث يحدث للفتاة عند البلوغ، ويحدث عادة بين سن 12 و 13 سنة."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "ما الغرض الأساسي من حدوث الحيض (Purpose of menstruation)؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "What is the primary physiological purpose of menstruation?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "التخلص من السموم الزائدة في الجسم."
+                        "letter": "A",
+                        "text": "Eliminating excess toxins from the body."
                   },
                   {
-                        "letter": "ب",
-                        "text": "تنظيف وتجديد بطانة الرحم القديمة تمهيداً للدورة التالية.",
+                        "letter": "B",
+                        "text": "Shedding and renewing the old endometrial lining in preparation for the next cycle.",
                         "isCorrect": true
                   },
                   {
-                        "letter": "ج",
-                        "text": "تنشيط الغدة الدرقية والبنكرياس."
+                        "letter": "C",
+                        "text": "Stimulating the thyroid gland and pancreas."
                   },
                   {
-                        "letter": "د",
-                        "text": "خفض ضغط الدم المرتفع."
+                        "letter": "D",
+                        "text": "Lowering elevated blood pressure."
                   }
             ],
             "rationale": "الهدف الفسيولوجي من الحيض هو التخلص من الطبقة الوظيفية القديمة التي لم تستقبل حملاً، لتجديدها وبناء بطانة نضرة في الدورة الجديدة."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "ما أبرز إرشادات العناية الشخصية أثناء الدورة الشهرية (Menstrual hygiene)؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "What are the key personal care guidelines during menstruation (menstrual hygiene)?",
             "options": [
                   {
-                        "letter": "أ",
-                        "text": "تغيير الفوطة مرة واحدة فقط يومياً."
+                        "letter": "A",
+                        "text": "Changing sanitary pads only once per day."
                   },
                   {
-                        "letter": "ب",
-                        "text": "تغيير الفوط القطنية بانتظام (كل 4-6 ساعات) والحفاظ على نمط حياة متوازن وتقليل التوتر.",
+                        "letter": "B",
+                        "text": "Changing cotton pads regularly (every 4–6 hours), maintaining a balanced lifestyle, and reducing stress.",
                         "isCorrect": true
                   },
                   {
-                        "letter": "ج",
-                        "text": "تجنب الاستحمام طوال أيام نزول الدم."
+                        "letter": "C",
+                        "text": "Avoiding bathing throughout the days of menstrual bleeding."
                   },
                   {
-                        "letter": "د",
-                        "text": "الإكثار من المنبهات والسكريات لتعويض الدم."
+                        "letter": "D",
+                        "text": "Consuming excessive stimulants and sugars to compensate for blood loss."
                   }
             ],
             "rationale": "تغيير الفوط القطنية كل 4 إلى 6 ساعات يمنع نمو البكتيريا والالتهابات، مع أهمية الراحة وتقليل التوتر والنظافة الشخصية المنتظمة."
       },
       {
-            "tag": "مراجعة سريعة",
-            "dir": "rtl",
-            "question": "ما المصطلح الطبي الذي يُطلق على آلام الدورة الشهرية؟",
+            "tag": "Quick Review",
+            "dir": "ltr",
+            "question": "What is the medical term used to describe painful menstruation (menstrual cramps)?",
             "options": [
                   {
-                        "letter": "أ",
+                        "letter": "A",
                         "text": "Amenorrhea."
                   },
                   {
-                        "letter": "ب",
+                        "letter": "B",
                         "text": "Menorrhagia."
                   },
                   {
-                        "letter": "ج",
+                        "letter": "C",
                         "text": "Dysmenorrhea.",
                         "isCorrect": true
                   },
                   {
-                        "letter": "د",
+                        "letter": "D",
                         "text": "Menarche."
                   }
             ],
