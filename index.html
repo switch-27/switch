@@ -6,11 +6,24 @@
   <title>Switch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
-      --bg-main: #f3f7fa;
+      --bg-main: #eef5f9;
       --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-hero: linear-gradient(145deg, #ffffff 0%, #f5fafc 100%);
+      --bg-subtle-btn: #f1f5f9;
+      --bg-hover-card: #f3fafe;
       --primary: #0f6e8c;
       --primary-dark: #094c63;
       --primary-light: #e6f4f8;
@@ -19,14 +32,43 @@
       --accent-light: #e5f7f5;
       --text-main: #182230;
       --text-muted: #64748b;
-      --border: #e1e8f0;
-      --shadow-sm: 0 2px 10px rgba(9, 76, 99, 0.04);
-      --shadow-md: 0 10px 26px rgba(9, 76, 99, 0.08);
-      --shadow-lg: 0 14px 32px rgba(15, 110, 140, 0.14);
+      --border: #dce6f0;
+      --dot-color: rgba(15, 110, 140, 0.14);
+      --orb-one: rgba(15, 110, 140, 0.42);
+      --orb-two: rgba(13, 148, 136, 0.38);
+      --orb-three: rgba(9, 76, 99, 0.26);
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 30px rgba(9, 76, 99, 0.1);
+      --shadow-lg: 0 16px 36px rgba(15, 110, 140, 0.16);
       --radius-lg: 18px;
       --radius-md: 12px;
       --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-hero: linear-gradient(145deg, #10202c 0%, #0b161f 100%);
+      --bg-subtle-btn: #162836;
+      --bg-hover-card: #132533;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --dot-color: rgba(103, 197, 222, 0.12);
+      --orb-one: rgba(20, 136, 168, 0.36);
+      --orb-two: rgba(20, 184, 166, 0.32);
+      --orb-three: rgba(103, 197, 222, 0.2);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.48);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,23 +81,76 @@
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
       background-color: var(--bg-main);
       background-image:
-        radial-gradient(circle at 15% 12%, rgba(15, 110, 140, 0.06), transparent 35%),
-        radial-gradient(circle at 85% 88%, rgba(13, 148, 136, 0.06), transparent 35%);
+        radial-gradient(circle at 12% 14%, rgba(15, 110, 140, 0.15), transparent 44%),
+        radial-gradient(circle at 88% 82%, rgba(13, 148, 136, 0.15), transparent 46%),
+        radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
       color: var(--text-main);
-      line-height: 1.75;
+      line-height: 1.78;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: clip;
+      position: relative;
+      transition: background-color 0.55s var(--ease-smooth), color 0.55s var(--ease-smooth);
     }
 
-    /* هيدر حديث بحركة ناعمة */
-    header {
-      background: linear-gradient(135deg, #073b4f 0%, var(--primary-dark) 52%, var(--primary) 88%, var(--accent) 115%);
-      color: #ffffff;
-      padding: 36px 20px 54px;
-      box-shadow: var(--shadow-md);
-      position: relative;
+    /* إفيكتات خلفية وهالات أوضح ومتحركة طول الوقت */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
       overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(34px);
+      opacity: 0.92;
+      will-change: transform, opacity;
+      transition: background 0.6s var(--ease-smooth);
+    }
+
+    .ambient-orb--one {
+      width: 440px;
+      height: 440px;
+      top: 10%;
+      right: -90px;
+      background: radial-gradient(circle, var(--orb-one) 0%, rgba(15, 110, 140, 0.12) 48%, transparent 74%);
+      animation: orbFloatA 14s var(--ease-soft) infinite alternate;
+    }
+
+    .ambient-orb--two {
+      width: 470px;
+      height: 470px;
+      bottom: 4%;
+      left: -100px;
+      background: radial-gradient(circle, var(--orb-two) 0%, rgba(13, 148, 136, 0.12) 50%, transparent 74%);
+      animation: orbFloatB 16s var(--ease-soft) infinite alternate;
+    }
+
+    .ambient-orb--three {
+      width: 340px;
+      height: 340px;
+      top: 46%;
+      left: 36%;
+      background: radial-gradient(circle, var(--orb-three) 0%, rgba(13, 148, 136, 0.08) 50%, transparent 74%);
+      animation: orbFloatC 13s var(--ease-soft) infinite alternate;
+    }
+
+    /* هيدر ثابت أثناء التمرير */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #073b4f 0%, #094c63 52%, #0f6e8c 88%, #0d9488 115%);
+      color: #ffffff;
+      padding: 18px 20px;
+      box-shadow: 0 8px 24px rgba(9, 76, 99, 0.22);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: visible;
     }
 
     header::after {
@@ -72,11 +167,10 @@
       position: relative;
       z-index: 2;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      text-align: center;
-      gap: 8px;
-      animation: fadeSlideDown 0.65s var(--ease-smooth) both;
+      justify-content: space-between;
+      gap: 16px;
+      animation: fadeSlideDown 1s var(--ease-smooth) both;
     }
 
     .brand-link {
@@ -85,9 +179,9 @@
       gap: 12px;
       text-decoration: none;
       color: #ffffff;
-      padding: 4px 10px;
+      padding: 4px 8px;
       border-radius: 16px;
-      transition: transform 0.35s var(--ease-smooth), opacity 0.25s ease;
+      transition: transform 0.6s var(--ease-smooth), opacity 0.45s ease;
     }
 
     .brand-link:hover {
@@ -99,16 +193,16 @@
     }
 
     .brand-cap {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.24);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      transition: transform 0.4s var(--ease-smooth), background-color 0.3s var(--ease-soft), box-shadow 0.35s var(--ease-smooth);
+      transition: transform 0.65s var(--ease-smooth), background-color 0.5s var(--ease-soft), box-shadow 0.55s var(--ease-smooth);
     }
 
     .brand-link:hover .brand-cap {
@@ -118,7 +212,7 @@
     }
 
     .brand-title {
-      font-size: 2.15rem;
+      font-size: 1.85rem;
       font-weight: 900;
       letter-spacing: -0.3px;
       line-height: 1.15;
@@ -127,44 +221,464 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: titleShimmer 5.5s var(--ease-soft) infinite alternate;
-      transition: letter-spacing 0.35s var(--ease-smooth);
+      animation: titleShimmer 9s var(--ease-soft) infinite alternate;
+      transition: letter-spacing 0.55s var(--ease-smooth);
     }
 
     .brand-link:hover .brand-title {
       letter-spacing: 0.4px;
     }
 
-    header p {
-      font-size: 0.96rem;
-      color: rgba(255, 255, 255, 0.88);
-      max-width: 560px;
-      transition: opacity 0.3s ease;
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      transition: transform 0.55s var(--ease-smooth), background-color 0.45s var(--ease-smooth), border-color 0.45s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth);
+    }
+
+    .header-icon-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+    }
+
+    .header-icon-btn.is-active {
+      background: rgba(255, 255, 255, 0.26);
+      border-color: rgba(153, 246, 228, 0.7);
+      transform: scale(0.97);
+    }
+
+    .header-icon-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.55s var(--ease-smooth);
+    }
+
+    .header-icon-btn:hover svg {
+      transform: scale(1.06);
+    }
+
+    /* لوجو البحث والنافذة الزجاجية المنبثقة */
+    .search-launcher {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .glass-search-popover {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 0;
+      width: 370px;
+      max-width: calc(100vw - 28px);
+      background: rgba(9, 58, 76, 0.84);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 20px 44px rgba(4, 29, 39, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.97);
+      transform-origin: top left;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.45s var(--ease-smooth), transform 0.55s var(--ease-smooth), visibility 0.45s;
+      z-index: 60;
+    }
+
+    .glass-search-popover.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .glass-input-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .glass-input-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255, 255, 255, 0.85);
+      display: inline-flex;
+      pointer-events: none;
+    }
+
+    .glass-input-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .glass-search-input {
+      width: 100%;
+      padding: 10px 38px 10px 34px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: background-color 0.4s var(--ease-smooth), border-color 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+    }
+
+    .glass-search-input::placeholder {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .glass-search-input:focus {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(153, 246, 228, 0.75);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.25);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      left: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.74rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.35s ease, transform 0.35s ease;
+    }
+
+    .clear-search-btn.is-visible {
+      display: inline-flex;
+    }
+
+    .clear-search-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    /* اقتراحات البحث أسفل مربع السيرش */
+    .search-suggestions {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      max-height: 290px;
+      overflow-y: auto;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .search-suggestions.is-visible {
+      display: flex;
+    }
+
+    .search-suggestions::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .search-suggestions::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+    }
+
+    .suggestions-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: rgba(153, 246, 228, 0.92);
+      padding: 0 6px 2px;
+      letter-spacing: 0.2px;
+    }
+
+    .suggestion-item {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 9px 12px;
+      text-align: right;
+      font-family: inherit;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 0.38s var(--ease-smooth), border-color 0.38s var(--ease-smooth), transform 0.38s var(--ease-smooth);
+    }
+
+    .suggestion-item:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(153, 246, 228, 0.5);
+      transform: translateX(-3px);
+    }
+
+    .suggestion-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .suggestion-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .suggestion-text-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .suggestion-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .suggestion-meta {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .suggestion-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(13, 148, 136, 0.35);
+      border: 1px solid rgba(153, 246, 228, 0.35);
+      color: #ccfbf1;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .suggestion-empty {
+      text-align: center;
+      padding: 16px 10px;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.78);
     }
 
     .container {
       width: 100%;
       max-width: 900px;
-      margin: -26px auto 0;
-      padding: 0 18px 56px;
+      margin: 32px auto 0;
+      padding: 0 18px 68px;
       flex: 1;
       position: relative;
-      z-index: 3;
-      animation: fadeSlideUp 0.7s var(--ease-smooth) 0.1s both;
+      z-index: 2;
     }
 
     .view-transition {
-      animation: viewFade 0.42s var(--ease-smooth) both;
+      animation: viewFade 0.85s var(--ease-smooth) both;
+    }
+
+    /* أنيميشن موحد وبطيء يطبق على كل أجزاء الصفحة والمواد */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.95s var(--ease-smooth), transform 1.05s var(--ease-smooth);
+    }
+
+    .reveal-on-scroll.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* كارت الترحيب والتعريف قبل المواد */
+    .welcome-hero {
+      background: var(--bg-hero);
+      border-radius: var(--radius-lg);
+      padding: 34px 30px;
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 34px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.55s var(--ease-smooth), border-color 0.55s var(--ease-smooth), box-shadow 0.55s var(--ease-smooth), transform 0.55s var(--ease-smooth);
+    }
+
+    .welcome-hero:hover {
+      border-color: rgba(15, 110, 140, 0.38);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+
+    .welcome-hero::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      left: -60px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.14), transparent 72%);
+      pointer-events: none;
+    }
+
+    .welcome-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .welcome-badge-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, #0f6e8c, #0d9488);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(15, 110, 140, 0.22);
+      transition: transform 0.6s var(--ease-smooth), box-shadow 0.6s var(--ease-smooth);
+    }
+
+    .welcome-hero:hover .welcome-badge-icon {
+      transform: scale(1.05);
+      box-shadow: 0 12px 24px rgba(15, 110, 140, 0.28);
+    }
+
+    .welcome-badge-icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: currentColor;
+      stroke-width: 2.1;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .welcome-heading {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.32;
+      flex: 1;
+    }
+
+    .welcome-copy {
+      font-size: 1.04rem;
+      color: var(--text-main);
+      margin-bottom: 24px;
+      width: 100%;
+    }
+
+    .welcome-copy strong {
+      color: var(--primary-dark);
+    }
+
+    .welcome-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .highlight-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.55s var(--ease-smooth), transform 0.55s var(--ease-smooth), border-color 0.55s var(--ease-smooth), box-shadow 0.55s var(--ease-smooth);
+    }
+
+    .highlight-box:hover {
+      transform: translateY(-3px);
+      border-color: rgba(15, 110, 140, 0.42);
+      box-shadow: var(--shadow-md);
+    }
+
+    .highlight-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .highlight-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .welcome-footer-note {
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 600;
     }
 
     /* قسم مواد ترم نسا */
     .term-section {
       background: var(--bg-card);
       border-radius: var(--radius-lg);
-      padding: 26px;
-      border: 1px solid var(--border);
+      padding: 30px 28px;
+      border: 1.6px solid var(--border);
       box-shadow: var(--shadow-md);
-      transition: box-shadow 0.35s var(--ease-smooth);
+      transition: background-color 0.55s var(--ease-smooth), box-shadow 0.6s var(--ease-smooth), border-color 0.6s var(--ease-smooth);
+    }
+
+    .term-section:hover {
+      border-color: rgba(15, 110, 140, 0.28);
+      box-shadow: var(--shadow-lg);
     }
 
     .term-header {
@@ -173,13 +687,13 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
       border-bottom: 1.5px solid var(--border);
     }
 
     .section-title {
-      font-size: 1.28rem;
+      font-size: 1.24rem;
       font-weight: 800;
       color: var(--primary-dark);
       display: flex;
@@ -197,11 +711,11 @@
       align-items: center;
       justify-content: center;
       font-size: 1.15rem;
-      transition: transform 0.35s var(--ease-smooth);
+      transition: transform 0.6s var(--ease-smooth);
     }
 
     .term-section:hover .title-icon-wrap {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
     .term-stats {
@@ -217,25 +731,32 @@
     .subjects-stack {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 18px;
     }
 
     .subject-block {
-      background: #ffffff;
+      background: var(--bg-card);
       border: 1.6px solid var(--border);
       border-radius: var(--radius-lg);
       overflow: hidden;
-      transition: border-color 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+      transition: background-color 0.55s var(--ease-smooth), border-color 0.6s var(--ease-smooth), box-shadow 0.6s var(--ease-smooth), transform 0.6s var(--ease-smooth);
       box-shadow: var(--shadow-sm);
+      will-change: transform;
     }
 
-    .subject-block:hover {
+    .subject-block.is-revealed:not(.is-open) {
+      animation: subjectFloat 5.6s var(--ease-soft) infinite alternate;
+    }
+
+    .subject-block.is-revealed:not(.is-open):hover {
+      animation-play-state: paused;
       border-color: rgba(15, 110, 140, 0.42);
       box-shadow: var(--shadow-md);
-      transform: translateY(-1px);
+      transform: translateY(-3px);
     }
 
     .subject-block.is-open {
+      animation: none;
       border-color: var(--primary);
       box-shadow: var(--shadow-lg);
       transform: translateY(0);
@@ -243,9 +764,9 @@
 
     .subject-trigger {
       width: 100%;
-      background: #ffffff;
+      background: var(--bg-card);
       border: none;
-      padding: 16px 20px;
+      padding: 17px 22px;
       cursor: pointer;
       font-family: inherit;
       display: flex;
@@ -253,11 +774,11 @@
       justify-content: space-between;
       gap: 14px;
       text-align: right;
-      transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
+      transition: background-color 0.6s var(--ease-smooth), color 0.6s var(--ease-smooth);
     }
 
     .subject-block.is-open .subject-trigger {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 90%, var(--accent) 130%);
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 90%, #0d9488 130%);
       color: #ffffff;
     }
 
@@ -268,17 +789,17 @@
     }
 
     .subject-icon {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 13px;
       background: var(--primary-light);
       color: var(--primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.42rem;
+      font-size: 1.32rem;
       flex-shrink: 0;
-      transition: transform 0.38s var(--ease-smooth), background-color 0.35s var(--ease-smooth);
+      transition: transform 0.65s var(--ease-smooth), background-color 0.6s var(--ease-smooth);
     }
 
     .subject-trigger:hover .subject-icon {
@@ -291,10 +812,10 @@
     }
 
     .subject-name {
-      font-size: 1.1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--text-main);
-      transition: color 0.3s var(--ease-smooth);
+      transition: color 0.55s var(--ease-smooth);
     }
 
     .subject-block.is-open .subject-name {
@@ -308,14 +829,14 @@
     }
 
     .subject-count {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--primary-dark);
       background: var(--primary-light);
       padding: 4px 13px;
       border-radius: 999px;
       font-weight: 800;
       white-space: nowrap;
-      transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
+      transition: background-color 0.6s var(--ease-smooth), color 0.6s var(--ease-smooth);
     }
 
     .subject-count.is-empty {
@@ -337,7 +858,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.45s var(--ease-smooth), background-color 0.3s var(--ease-smooth), color 0.3s var(--ease-smooth);
+      transition: transform 0.75s var(--ease-smooth), background-color 0.55s var(--ease-smooth), color 0.55s var(--ease-smooth);
       flex-shrink: 0;
     }
 
@@ -357,11 +878,11 @@
       color: #ffffff;
     }
 
-    /* أنيميشن فتح وغلق القائمة المنسدلة بسلاسة */
+    /* أنيميشن فتح وغلق القائمة المنسدلة بسلاسة وبطء */
     .block-collapse {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.48s var(--ease-smooth);
+      transition: grid-template-rows 0.8s var(--ease-smooth);
     }
 
     .subject-block.is-open .block-collapse {
@@ -371,20 +892,21 @@
     .block-collapse-inner {
       overflow: hidden;
       opacity: 0;
-      transform: translateY(-6px);
-      transition: opacity 0.35s var(--ease-smooth), transform 0.45s var(--ease-smooth);
+      transform: translateY(-8px);
+      transition: opacity 0.6s var(--ease-smooth), transform 0.75s var(--ease-smooth);
     }
 
     .subject-block.is-open .block-collapse-inner {
       opacity: 1;
       transform: translateY(0);
-      transition-delay: 0.06s;
+      transition-delay: 0.1s;
     }
 
     .block-panel {
-      padding: 18px 20px 22px;
-      background: #f8fbfd;
+      padding: 20px 22px 24px;
+      background: var(--bg-surface-soft);
       border-top: 1px solid var(--border);
+      transition: background-color 0.55s var(--ease-smooth);
     }
 
     .panel-toolbar {
@@ -397,47 +919,15 @@
     }
 
     .panel-info-text {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
       font-weight: 700;
-    }
-
-    .search-wrap {
-      position: relative;
-      min-width: 240px;
-    }
-
-    .search-box {
-      width: 100%;
-      padding: 9px 36px 9px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      background: #ffffff;
-      outline: none;
-      transition: border-color 0.28s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth);
-    }
-
-    .search-box:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 110, 140, 0.12);
-    }
-
-    .search-icon {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      pointer-events: none;
     }
 
     .lectures-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .lecture-card {
@@ -448,26 +938,24 @@
       padding: 14px 18px;
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      background: #ffffff;
+      background: var(--bg-card);
       text-decoration: none;
       color: inherit;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.35s var(--ease-smooth), transform 0.32s var(--ease-smooth), border-color 0.28s var(--ease-smooth), background-color 0.28s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth);
+      will-change: transform;
+      transition: border-color 0.5s var(--ease-smooth), background-color 0.5s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth);
     }
 
     .subject-block.is-open .lecture-card {
-      opacity: 1;
-      transform: translateY(0);
-      transition-delay: calc(0.08s + var(--i, 0) * 55ms);
+      animation: lectureCardFloat 4.8s var(--ease-soft) infinite alternate;
+      animation-delay: calc(var(--i, 0) * 0.65s);
     }
 
     .subject-block.is-open .lecture-card:hover {
+      animation-play-state: paused;
       border-color: var(--primary);
-      background: #f3fafe;
-      transform: translateX(-4px);
+      background: var(--bg-hover-card);
+      transform: translateX(-6px);
       box-shadow: var(--shadow-sm);
-      transition-delay: 0s;
     }
 
     .lecture-info {
@@ -477,18 +965,18 @@
     }
 
     .lecture-num {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: var(--primary-light);
       color: var(--primary-dark);
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: 0.9rem;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: background-color 0.28s var(--ease-smooth), color 0.28s var(--ease-smooth);
+      transition: background-color 0.5s var(--ease-smooth), color 0.5s var(--ease-smooth);
     }
 
     .lecture-card:hover .lecture-num {
@@ -497,13 +985,13 @@
     }
 
     .lecture-title {
-      font-size: 1.02rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--text-main);
     }
 
     .lecture-sub {
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
@@ -512,10 +1000,10 @@
       color: var(--primary-dark);
       padding: 6px 14px;
       border-radius: 10px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       white-space: nowrap;
-      transition: background-color 0.28s var(--ease-smooth), color 0.28s var(--ease-smooth);
+      transition: background-color 0.5s var(--ease-smooth), color 0.5s var(--ease-smooth);
     }
 
     .lecture-card:hover .open-badge {
@@ -527,19 +1015,10 @@
       text-align: center;
       padding: 26px 18px;
       color: var(--text-muted);
-      background: #ffffff;
+      background: var(--bg-card);
       border-radius: var(--radius-md);
       border: 1.5px dashed var(--border);
-      font-size: 0.94rem;
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
-    }
-
-    .subject-block.is-open .empty-state {
-      opacity: 1;
-      transform: translateY(0);
-      transition-delay: 0.08s;
+      font-size: 0.92rem;
     }
 
     .empty-state-icon {
@@ -552,9 +1031,10 @@
     .lecture-detail-page {
       background: var(--bg-card);
       border-radius: var(--radius-lg);
-      padding: 30px 26px;
-      border: 1px solid var(--border);
+      padding: 32px 28px;
+      border: 1.6px solid var(--border);
       box-shadow: var(--shadow-md);
+      transition: background-color 0.55s var(--ease-smooth), border-color 0.55s var(--ease-smooth), box-shadow 0.55s var(--ease-smooth);
     }
 
     .breadcrumb {
@@ -563,7 +1043,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
@@ -573,12 +1053,12 @@
       color: var(--primary-dark);
       padding: 6px 16px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
     }
 
     .back-btn {
-      background: #f1f5f9;
+      background: var(--bg-subtle-btn);
       color: var(--text-main);
       border: 1px solid var(--border);
       padding: 8px 16px;
@@ -588,27 +1068,27 @@
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
-      transition: background-color 0.28s var(--ease-smooth), color 0.28s var(--ease-smooth), border-color 0.28s var(--ease-smooth), transform 0.25s var(--ease-smooth);
+      transition: background-color 0.5s var(--ease-smooth), color 0.5s var(--ease-smooth), border-color 0.5s var(--ease-smooth), transform 0.45s var(--ease-smooth);
     }
 
     .back-btn:hover {
       background: var(--primary-light);
       color: var(--primary-dark);
       border-color: var(--primary);
-      transform: translateX(2px);
+      transform: translateX(3px);
     }
 
     .detail-title {
-      font-size: 1.65rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: var(--primary-dark);
       margin-bottom: 6px;
     }
 
     .detail-meta {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .lecture-iframe {
@@ -620,19 +1100,25 @@
     }
 
     .quiz-cta-section {
-      margin-top: 28px;
-      padding: 26px 20px;
+      margin-top: 32px;
+      padding: 28px 22px;
       border-radius: var(--radius-md);
       background: var(--accent-light);
       border: 1.5px dashed var(--accent);
       text-align: center;
+      transition: transform 0.55s var(--ease-smooth), box-shadow 0.55s var(--ease-smooth);
+    }
+
+    .quiz-cta-section:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
     }
 
     .quiz-cta-section p {
       font-size: 0.98rem;
       color: var(--text-main);
       font-weight: 600;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .quiz-btn {
@@ -640,64 +1126,66 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      background: linear-gradient(135deg, #0d9488, #0f766e);
       color: #ffffff;
       font-family: inherit;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 800;
       padding: 14px 36px;
       border-radius: 14px;
       text-decoration: none;
       box-shadow: 0 8px 20px rgba(13, 148, 136, 0.26);
-      transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+      transition: transform 0.5s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth);
     }
 
     .quiz-btn:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       box-shadow: 0 12px 26px rgba(13, 148, 136, 0.34);
     }
 
-    /* زر السهم العائم للرجوع للأعلى */
+    /* زر السهم العائم للرجوع للأعلى في حركة مستمرة ملحوظة نسبياً */
     .scroll-top-btn {
       position: fixed;
       bottom: 24px;
       left: 24px;
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.28);
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary) 65%, var(--accent));
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      background: linear-gradient(135deg, #094c63, #0f6e8c 65%, #0d9488);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(9, 76, 99, 0.26);
+      box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
       z-index: 50;
       opacity: 0;
       transform: translateY(14px) scale(0.92);
       pointer-events: none;
-      transition: opacity 0.32s var(--ease-smooth), transform 0.35s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth);
+      will-change: transform, box-shadow;
+      transition: opacity 0.45s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
     }
 
     .scroll-top-btn.is-visible {
       opacity: 1;
-      transform: translateY(0) scale(1);
       pointer-events: auto;
+      animation: scrollTopPulseFloat 2.4s var(--ease-soft) infinite;
     }
 
-    .scroll-top-btn:hover {
-      transform: translateY(-3px) scale(1.04);
-      box-shadow: 0 14px 28px rgba(13, 148, 136, 0.34);
+    .scroll-top-btn.is-visible:hover {
+      animation-play-state: paused;
+      transform: translateY(-6px) scale(1.07);
+      box-shadow: 0 16px 32px rgba(13, 148, 136, 0.42);
     }
 
     .scroll-top-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     .scroll-top-btn svg {
-      width: 20px;
-      height: 20px;
+      width: 21px;
+      height: 21px;
       stroke: currentColor;
       stroke-width: 2.5;
       fill: none;
@@ -707,26 +1195,74 @@
 
     footer {
       text-align: center;
-      padding: 18px;
-      font-size: 0.86rem;
+      padding: 20px;
+      font-size: 0.88rem;
       color: var(--text-muted);
       border-top: 1px solid var(--border);
-      background: #ffffff;
+      background: var(--bg-card);
+      position: relative;
+      z-index: 2;
+      transition: background-color 0.55s var(--ease-smooth), border-color 0.55s var(--ease-smooth);
+    }
+
+    .dev-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 4px;
+    }
+
+    .dev-signature-link {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.08rem;
+      font-weight: 400;
+      letter-spacing: 0.6px;
+      text-decoration: none;
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding: 0 4px;
+      display: inline-block;
+      border-bottom: 1.5px dashed rgba(13, 148, 136, 0.45);
+      transition: transform 0.45s var(--ease-smooth), border-color 0.45s var(--ease-smooth), opacity 0.45s var(--ease-smooth);
+    }
+
+    .dev-signature-link:hover {
+      transform: translateY(-2px) scale(1.06);
+      border-bottom-color: var(--accent);
+      opacity: 0.92;
     }
 
     @keyframes fadeSlideDown {
-      from { opacity: 0; transform: translateY(-12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(-10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes viewFade {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes subjectFloat {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-5px); }
+    }
+
+    @keyframes lectureCardFloat {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-5px); }
+    }
+
+    @keyframes scrollTopPulseFloat {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
+      }
+      50% {
+        transform: translateY(-9px) scale(1.05);
+        box-shadow: 0 18px 32px rgba(13, 148, 136, 0.38);
+      }
     }
 
     @keyframes titleShimmer {
@@ -734,8 +1270,35 @@
       100% { background-position: 100% 50%; }
     }
 
+    @keyframes orbFloatA {
+      0% { transform: translate(0, 0) scale(0.96); opacity: 0.78; }
+      50% { transform: translate(-45px, 38px) scale(1.14); opacity: 1; }
+      100% { transform: translate(22px, 68px) scale(1.04); opacity: 0.85; }
+    }
+
+    @keyframes orbFloatB {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.82; }
+      50% { transform: translate(52px, -44px) scale(1.15); opacity: 1; }
+      100% { transform: translate(-24px, -64px) scale(1.02); opacity: 0.84; }
+    }
+
+    @keyframes orbFloatC {
+      0% { transform: translate(0, 0) scale(0.92); opacity: 0.72; }
+      50% { transform: translate(-42px, -36px) scale(1.16); opacity: 0.98; }
+      100% { transform: translate(38px, 32px) scale(1.05); opacity: 0.8; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .subject-block.is-revealed:not(.is-open),
+      .subject-block.is-open .lecture-card,
+      .scroll-top-btn.is-visible {
+        animation: none !important;
+      }
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
@@ -743,22 +1306,40 @@
       }
     }
 
+    @media (max-width: 760px) {
+      .welcome-highlights { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 600px) {
-      header { padding: 28px 14px 46px; }
-      .brand-title { font-size: 1.65rem; }
-      .brand-cap { width: 38px; height: 38px; }
-      .term-section { padding: 18px 14px; }
-      .subject-trigger { padding: 14px 14px; }
-      .subject-icon { width: 42px; height: 42px; font-size: 1.25rem; }
-      .search-wrap { width: 100%; }
+      header { padding: 14px 14px; }
+      .brand-title { font-size: 1.55rem; }
+      .brand-cap { width: 36px; height: 36px; }
+      .header-actions { gap: 8px; }
+      .header-icon-btn { width: 40px; height: 40px; border-radius: 12px; }
+      .glass-search-popover { width: 320px; }
+      .container { margin-top: 22px; }
+      .welcome-hero, .term-section { padding: 22px 16px; margin-bottom: 26px; }
+      .subjects-stack { gap: 15px; }
+      .welcome-badge-icon { width: 46px; height: 46px; border-radius: 14px; }
+      .welcome-heading { font-size: 1.38rem; }
+      .subject-trigger { padding: 15px 14px; }
+      .subject-icon { width: 40px; height: 40px; font-size: 1.18rem; }
+      .subject-name { font-size: 0.92rem; }
+      .lecture-title { font-size: 0.86rem; }
       .lecture-card { flex-direction: column; align-items: flex-start; }
       .open-badge { align-self: flex-end; }
-      .lecture-detail-page { padding: 20px 14px; }
-      .scroll-top-btn { bottom: 18px; left: 18px; width: 42px; height: 42px; }
+      .lecture-detail-page { padding: 22px 16px; }
+      .scroll-top-btn { bottom: 18px; left: 18px; width: 44px; height: 44px; }
     }
   </style>
 </head>
 <body>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb ambient-orb--one"></span>
+    <span class="ambient-orb ambient-orb--two"></span>
+    <span class="ambient-orb ambient-orb--three"></span>
+  </div>
 
   <header>
     <div class="header-inner">
@@ -772,7 +1353,66 @@
         </span>
         <span class="brand-title">Switch</span>
       </a>
-      <p>اختر المادة من قسم مواد ترم نسا لفتح قائمتها واستعراض المحاضرات والاختبارات</p>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="header-icon-btn"
+          aria-label="تبديل الوضع الداكن"
+          aria-pressed="false"
+          title="الوضع الداكن"
+          onclick="toggleDarkMode()"
+        >
+          <span id="theme-icon-wrap" aria-hidden="true"></span>
+        </button>
+
+        <div class="search-launcher" id="search-launcher">
+          <button
+            type="button"
+            id="search-logo-btn"
+            class="header-icon-btn"
+            aria-label="فتح البحث"
+            aria-expanded="false"
+            title="بحث"
+            onclick="toggleSearchPopover(event)"
+          >
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <div id="glass-search-popover" class="glass-search-popover" role="dialog" aria-label="نافذة البحث">
+            <div class="glass-input-row">
+              <span class="glass-input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="header-search-input"
+                class="glass-search-input"
+                placeholder="اكتب اسم المحاضرة..."
+                aria-label="اكتب اسم المحاضرة"
+                oninput="handleHeaderSearch(this.value)"
+              />
+              <button
+                type="button"
+                id="clear-search-btn"
+                class="clear-search-btn"
+                aria-label="مسح البحث"
+                title="مسح البحث"
+                onclick="clearHeaderSearch()"
+              >✕</button>
+            </div>
+
+            <div id="search-suggestions" class="search-suggestions"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -792,10 +1432,17 @@
   </button>
 
   <footer>
-    جميع الحقوق محفوظة &copy; 2026 - Switch
+    جميع الحقوق محفوظة &copy; 2026 - Switch •
+    <span class="dev-credit">
+      Developed by
+      <a id="dev-profile-link" href="#dev-profile" class="dev-signature-link" target="_blank" rel="noopener noreferrer">youssef</a>
+    </span>
   </footer>
 
   <script>
+    // غيّر اللينك هنا للصفحة اللي تحب اسمك يفتحها لما حد يضغط عليه
+    const DEV_PROFILE_URL = "#dev-profile";
+
     const SUBJECTS_DATA = [
       {
         id: "maternal-nursing",
@@ -809,13 +1456,13 @@
             fileUrl: "lectures/mn/mn-1.html",
             quizUrl: "lectures/mn/exam-1.html"
           },
-          // {
-          //   id: "mn-2",
-          //   title: "Preconception Care",
-          //   instructor: "تمريض النساء والتوليد",
-          //   fileUrl: "lectures/mn/mn-2.html",
-          //   quizUrl: "lectures/mn/exam-2.html"
-          // }
+          {
+            id: "mn-2",
+            title: "Preconception Care",
+            instructor: "تمريض النساء والتوليد",
+            fileUrl: "lectures/mn/mn-2.html",
+            quizUrl: "lectures/mn/exam-2.html"
+          }
         ]
       },
       {
@@ -836,20 +1483,20 @@
             fileUrl: "lectures/ts/ts-1.html",
             quizUrl: "lectures/ts/exam-1.html"
           },
-          // {
-          //   id: "ts-2",
-          //   title: "Principles of learning & Conditions facilitate learning",
-          //   instructor: "مهارات واستراتيجيات التدريس",
-          //   fileUrl: "lectures/ts/ts-2.html",
-          //   quizUrl: "lectures/ts/exam-2.html"
-          // },
-          // {
-          //   id: "ts-3",
-          //   title: "Ed spiral & Ed objective",
-          //   instructor: "مهارات واستراتيجيات التدريس",
-          //   fileUrl: "lectures/ts/ts-3.html",
-          //   quizUrl: "lectures/ts/exam-3.html"
-          // }
+          {
+            id: "ts-2",
+            title: "Principles of learning & Conditions facilitate learning",
+            instructor: "مهارات واستراتيجيات التدريس",
+            fileUrl: "lectures/ts/ts-2.html",
+            quizUrl: "lectures/ts/exam-2.html"
+          },
+          {
+            id: "ts-3",
+            title: "Ed spiral & Ed objective",
+            instructor: "مهارات واستراتيجيات التدريس",
+            fileUrl: "lectures/ts/ts-3.html",
+            quizUrl: "lectures/ts/exam-3.html"
+          }
         ]
       },
       {
@@ -864,13 +1511,13 @@
             fileUrl: "lectures/inf/inf-1.html",
             quizUrl: "lectures/inf/exam-1.html"
           },
-          // {
-          //   id: "inf-2",
-          //   title: "Web-based educational tools",
-          //   instructor: "المعلوماتية وتكنولوجيا التعليم في التمريض",
-          //   fileUrl: "lectures/inf/inf-2.html",
-          //   quizUrl: "lectures/inf/exam-2.html"
-          // }
+          {
+            id: "inf-2",
+            title: "Web-based educational tools",
+            instructor: "المعلوماتية وتكنولوجيا التعليم في التمريض",
+            fileUrl: "lectures/inf/inf-2.html",
+            quizUrl: "lectures/inf/exam-2.html"
+          }
         ]
       },
       {
@@ -883,9 +1530,41 @@
 
     const appRoot = document.getElementById("app-root");
     const scrollTopBtn = document.getElementById("scroll-top-btn");
+    const themeToggleBtn = document.getElementById("theme-toggle-btn");
+    const themeIconWrap = document.getElementById("theme-icon-wrap");
+    const devProfileLink = document.getElementById("dev-profile-link");
+    const searchLauncher = document.getElementById("search-launcher");
+    const searchLogoBtn = document.getElementById("search-logo-btn");
+    const glassSearchPopover = document.getElementById("glass-search-popover");
+    const headerSearchInput = document.getElementById("header-search-input");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+    const searchSuggestionsEl = document.getElementById("search-suggestions");
+
+    const MOON_SVG = `
+      <svg viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    `;
+
+    const SUN_SVG = `
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+    `;
+
     let openSubjectId = null;
     let searchQuery = "";
+    let isSearchPopoverOpen = false;
     let currentViewMode = null; // "home" | "detail"
+    let revealObserver = null;
 
     const CHEVRON_SVG = `
       <span class="chevron-icon" aria-hidden="true">
@@ -894,6 +1573,48 @@
         </svg>
       </span>
     `;
+
+    function syncDevProfileLink() {
+      if (!devProfileLink) return;
+      devProfileLink.setAttribute("href", DEV_PROFILE_URL);
+      const isExternal = /^https?:\/\//i.test(DEV_PROFILE_URL);
+      if (isExternal) {
+        devProfileLink.setAttribute("target", "_blank");
+        devProfileLink.setAttribute("rel", "noopener noreferrer");
+      } else {
+        devProfileLink.removeAttribute("target");
+        devProfileLink.removeAttribute("rel");
+      }
+    }
+
+    function isDarkMode() {
+      return document.documentElement.getAttribute("data-theme") === "dark";
+    }
+
+    function syncThemeButton() {
+      const dark = isDarkMode();
+      if (themeIconWrap) {
+        themeIconWrap.innerHTML = dark ? SUN_SVG : MOON_SVG;
+      }
+      if (themeToggleBtn) {
+        themeToggleBtn.setAttribute("aria-pressed", String(dark));
+        themeToggleBtn.setAttribute("title", dark ? "الوضع النهاري" : "الوضع الداكن");
+        themeToggleBtn.setAttribute("aria-label", dark ? "تبديل إلى الوضع النهاري" : "تبديل إلى الوضع الداكن");
+      }
+    }
+
+    function toggleDarkMode() {
+      const nextDark = !isDarkMode();
+      if (nextDark) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      try {
+        localStorage.setItem("switch-theme", nextDark ? "dark" : "light");
+      } catch (e) {}
+      syncThemeButton();
+    }
 
     function getLectureFromHash() {
       const hash = window.location.hash;
@@ -918,12 +1639,95 @@
       return url;
     }
 
-    function buildSubjectPanel(subject) {
-      const filteredLectures = subject.lectures.filter(lec =>
-        lec.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (lec.instructor || "").toLowerCase().includes(searchQuery.toLowerCase())
-      );
+    function getAllLecturesFlat() {
+      const items = [];
+      SUBJECTS_DATA.forEach(sub => {
+        sub.lectures.forEach(lec => {
+          items.push({ subject: sub, lecture: lec });
+        });
+      });
+      return items;
+    }
 
+    function getLectureTitleMatches(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) return [];
+      return getAllLecturesFlat().filter(({ lecture }) =>
+        lecture.title.toLowerCase().includes(q)
+      );
+    }
+
+    function renderSuggestions() {
+      if (!searchSuggestionsEl) return;
+      const q = searchQuery.trim();
+
+      if (!q) {
+        searchSuggestionsEl.classList.remove("is-visible");
+        searchSuggestionsEl.innerHTML = "";
+        return;
+      }
+
+      searchSuggestionsEl.classList.add("is-visible");
+      const matches = getLectureTitleMatches(q).slice(0, 6);
+
+      if (matches.length === 0) {
+        searchSuggestionsEl.innerHTML = `
+          <div class="suggestion-empty">لا توجد محاضرة بهذا الاسم: "<strong>${escapeHtml(q)}</strong>"</div>
+        `;
+        return;
+      }
+
+      let html = `<div class="suggestions-label">المحاضرات المطابقة (${matches.length})</div>`;
+      matches.forEach(({ subject, lecture }) => {
+        const href = `#lecture=${encodeURIComponent(subject.id + ":" + lecture.id)}`;
+        html += `
+          <button type="button" class="suggestion-item" onclick="selectLectureSuggestion('${href}')">
+            <div class="suggestion-main">
+              <span class="suggestion-icon">${subject.icon}</span>
+              <div class="suggestion-text-group">
+                <span class="suggestion-title">${escapeHtml(lecture.title)}</span>
+                <span class="suggestion-meta">${escapeHtml(subject.name)}</span>
+              </div>
+            </div>
+            <span class="suggestion-pill">محاضرة</span>
+          </button>
+        `;
+      });
+
+      searchSuggestionsEl.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function setSearchPopoverOpen(open) {
+      isSearchPopoverOpen = open;
+      glassSearchPopover.classList.toggle("is-open", open);
+      searchLogoBtn.classList.toggle("is-active", open);
+      searchLogoBtn.setAttribute("aria-expanded", String(open));
+      if (open) {
+        renderSuggestions();
+        setTimeout(() => headerSearchInput?.focus(), 80);
+      }
+    }
+
+    function toggleSearchPopover(e) {
+      if (e) e.stopPropagation();
+      setSearchPopoverOpen(!isSearchPopoverOpen);
+    }
+
+    function selectLectureSuggestion(hashHref) {
+      setSearchPopoverOpen(false);
+      window.location.hash = hashHref;
+    }
+
+    function buildSubjectPanel(subject) {
       let listHtml = "";
       if (subject.lectures.length === 0) {
         listHtml = `
@@ -932,15 +1736,8 @@
             جاري تجهيز وإضافة محاضرات مادة <strong>${subject.name}</strong> قريباً.
           </div>
         `;
-      } else if (filteredLectures.length === 0) {
-        listHtml = `
-          <div class="empty-state">
-            <span class="empty-state-icon">🔍</span>
-            لا توجد محاضرات مطابقة لبحثك حالياً.
-          </div>
-        `;
       } else {
-        listHtml = filteredLectures.map((lec, index) => `
+        listHtml = subject.lectures.map((lec, index) => `
           <a class="lecture-card"
              style="--i: ${index};"
              href="#lecture=${encodeURIComponent(subject.id + ':' + lec.id)}"
@@ -960,21 +1757,7 @@
       return `
         <div class="block-panel">
           <div class="panel-toolbar">
-            <div class="panel-info-text">
-              المحاضرات المتاحة: ${filteredLectures.length} من ${subject.lectures.length}
-            </div>
-            ${subject.lectures.length > 0 ? `
-              <div class="search-wrap">
-                <span class="search-icon">🔎</span>
-                <input
-                  type="text"
-                  class="search-box"
-                  placeholder="ابحث باسم المحاضرة..."
-                  value="${searchQuery}"
-                  oninput="handleSearch('${subject.id}', this.value)"
-                />
-              </div>
-            ` : ""}
+            <div class="panel-info-text">المحاضرات المتاحة: ${subject.lectures.length}</div>
           </div>
           <div class="lectures-list">
             ${listHtml}
@@ -983,18 +1766,57 @@
       `;
     }
 
+    function initScrollReveal() {
+      const elements = document.querySelectorAll(".reveal-on-scroll");
+      if (!elements.length) return;
+
+      if (revealObserver) {
+        revealObserver.disconnect();
+      }
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+        elements.forEach(el => el.classList.add("is-revealed"));
+        return;
+      }
+
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.08,
+          rootMargin: "0px 0px -28px 0px"
+        }
+      );
+
+      elements.forEach((el, idx) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.94) {
+          setTimeout(() => el.classList.add("is-revealed"), Math.min(idx * 90, 360));
+        } else {
+          revealObserver.observe(el);
+        }
+      });
+    }
+
     function renderHomePage() {
       document.title = "Switch";
       const totalLectures = SUBJECTS_DATA.reduce((sum, sub) => sum + sub.lectures.length, 0);
 
       if (currentViewMode !== "home") {
         currentViewMode = "home";
-        const blocksHtml = SUBJECTS_DATA.map(sub => {
+        const blocksHtml = SUBJECTS_DATA.map((sub, idx) => {
           const countLabel = sub.lectures.length > 0 ? `${sub.lectures.length} محاضرة` : "قريباً";
           const emptyClass = sub.lectures.length === 0 ? "is-empty" : "";
+          const floatDelay = `${(idx * 0.75).toFixed(2)}s`;
 
           return `
-            <article class="subject-block" id="block-${sub.id}">
+            <article class="subject-block reveal-on-scroll" style="transition-delay: ${Math.min(idx * 90, 360)}ms; animation-delay: ${floatDelay};" id="block-${sub.id}">
               <button
                 type="button"
                 class="subject-trigger"
@@ -1006,7 +1828,7 @@
                   <span class="subject-name">${sub.name}</span>
                 </div>
                 <div class="subject-right">
-                  <span class="subject-count ${emptyClass}">${countLabel}</span>
+                  <span class="subject-count ${emptyClass}" id="count-${sub.id}">${countLabel}</span>
                   ${CHEVRON_SVG}
                 </div>
               </button>
@@ -1019,7 +1841,48 @@
 
         appRoot.innerHTML = `
           <div class="view-transition">
-            <section class="term-section">
+            <section class="welcome-hero reveal-on-scroll" aria-label="ترحيب وتعريف بمنصة Switch">
+              <div class="welcome-top">
+                <span class="welcome-badge-icon" aria-hidden="true">
+                  <!-- أيقونة سرنجة -->
+                  <svg viewBox="0 0 24 24">
+                    <path d="M18 2l4 4"></path>
+                    <path d="M17 3l4 4"></path>
+                    <path d="M19 5l-9.5 9.5"></path>
+                    <path d="M7.5 11.5l5 5"></path>
+                    <path d="M14.5 6.5l3 3"></path>
+                    <path d="M11 13l-6.5 6.5"></path>
+                    <path d="M3 21l2.5-2.5"></path>
+                  </svg>
+                </span>
+                <h1 class="welcome-heading">أهلاً بيك في Switch.. مكانك الرايق للمذاكرة</h1>
+              </div>
+
+              <p class="welcome-copy">
+                الفكرة هنا بسيطة ومريحة: بدل ما تتوه بين ورق متبعثر وملفات كتير، <strong>Switch</strong> بيجمعلك محاضرات التيرم مترتبة ورايقة عشان تذاكر بفهم من غير كركبة، وتختبر نفسك أول بأول في كل درس تخلصه.
+              </p>
+
+              <div class="welcome-highlights">
+                <div class="highlight-box reveal-on-scroll" style="transition-delay: 80ms;">
+                  <div class="highlight-title"><span>🎯</span> ذاكر بهدوء</div>
+                  <p class="highlight-desc">كل مادة ليها مكانها الواضح من غير زحمة، تفتح المحاضرة اللي محتاجها في ثانية.</p>
+                </div>
+                <div class="highlight-box reveal-on-scroll" style="transition-delay: 160ms;">
+                  <div class="highlight-title"><span>🗂️</span> تنظيم رايق</div>
+                  <p class="highlight-desc">المحاضرات مترتبة حسب كل مادة عشان تتابع تقدمك وتراجع بتركيز من غير تشتيت.</p>
+                </div>
+                <div class="highlight-box reveal-on-scroll" style="transition-delay: 240ms;">
+                  <div class="highlight-title"><span>📝</span> قيّم نفسك</div>
+                  <p class="highlight-desc">بعد كل محاضرة هتلاقي زرار الاختبار جاهز عشان تتأكد إن المعلومة ثبتت.</p>
+                </div>
+              </div>
+
+              <div class="welcome-footer-note">
+                خد نفس عميق، اختار المادة اللي هتبدأ بيها، ويلا بينا ننجز خطوة كويسة النهاردة.
+              </div>
+            </section>
+
+            <section class="term-section reveal-on-scroll" id="subjects-list-section">
               <div class="term-header">
                 <h2 class="section-title">
                   <span class="title-icon-wrap">📚</span>
@@ -1033,6 +1896,8 @@
             </section>
           </div>
         `;
+
+        initScrollReveal();
       }
 
       syncDropdownStates();
@@ -1068,7 +1933,7 @@
 
       appRoot.innerHTML = `
         <div class="view-transition">
-          <article class="lecture-detail-page">
+          <article class="lecture-detail-page reveal-on-scroll">
             <div class="breadcrumb">
               <span class="subject-tag">${subject.icon} مواد ترم نسا / ${subject.name}</span>
               <a href="#" onclick="goHome(event)" class="back-btn">← العودة للصفحة الرئيسية</a>
@@ -1085,7 +1950,7 @@
               loading="lazy"
             ></iframe>
 
-            <div class="quiz-cta-section">
+            <div class="quiz-cta-section reveal-on-scroll" style="transition-delay: 120ms;">
               <p>انتهيت من مراجعة المحاضرة؟ قيّم فهمك الآن من خلال الأسئلة التدريبية</p>
               <a href="${lecture.quizUrl}" target="_blank" rel="noopener noreferrer" class="quiz-btn">
                 📝 اختبر نفسك
@@ -1094,6 +1959,8 @@
           </article>
         </div>
       `;
+
+      initScrollReveal();
     }
 
     window.addEventListener("message", function (event) {
@@ -1106,32 +1973,35 @@
     });
 
     function toggleSubject(subjectId) {
-      searchQuery = "";
       openSubjectId = (openSubjectId === subjectId) ? null : subjectId;
       syncDropdownStates();
     }
 
-    function handleSearch(subjectId, val) {
+    function handleHeaderSearch(val) {
       searchQuery = val;
-      const subject = SUBJECTS_DATA.find(s => s.id === subjectId);
-      const panelContainer = document.getElementById(`panel-${subjectId}`);
-      if (subject && panelContainer) {
-        panelContainer.innerHTML = buildSubjectPanel(subject);
-        const input = panelContainer.querySelector(".search-box");
-        if (input) {
-          input.focus();
-          input.setSelectionRange(val.length, val.length);
-        }
-      }
+      clearSearchBtn.classList.toggle("is-visible", val.trim().length > 0);
+      renderSuggestions();
+    }
+
+    function clearHeaderSearch() {
+      searchQuery = "";
+      headerSearchInput.value = "";
+      clearSearchBtn.classList.remove("is-visible");
+      renderSuggestions();
+      headerSearchInput.focus();
     }
 
     function goHome(e) {
       if (e) e.preventDefault();
+      setSearchPopoverOpen(false);
       if (window.location.hash) {
         window.location.hash = "";
       } else {
         openSubjectId = null;
         searchQuery = "";
+        headerSearchInput.value = "";
+        clearSearchBtn.classList.remove("is-visible");
+        renderSuggestions();
         renderHomePage();
       }
     }
@@ -1149,7 +2019,21 @@
       }
     }
 
+    document.addEventListener("click", function (e) {
+      if (isSearchPopoverOpen && searchLauncher && !searchLauncher.contains(e.target)) {
+        setSearchPopoverOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isSearchPopoverOpen) {
+        setSearchPopoverOpen(false);
+      }
+    });
+
     function initApp() {
+      syncDevProfileLink();
+      syncThemeButton();
       const lectureRoute = getLectureFromHash();
       if (lectureRoute) {
         renderLectureDetailPage(lectureRoute.subject, lectureRoute.lecture);
