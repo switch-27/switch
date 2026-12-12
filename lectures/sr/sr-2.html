@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أخلاقيات البحث العلمي في التمريض - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- عنوان المحاضرة والمقدمة -->
+    <div class="lec-section-banner">أخلاقيات البحث العلمي في التمريض (Ethical Issues in Nursing Research)</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الفكرة الأساسية للموضوع كله:</strong><b>"تحترم نفسك وأنت بتبحث 😂😂😂"</b> لما تيجي تعمل بحث تمريضي، أنت بتتعامل مع بني آدمين (<strong class="lec-keyword">Human subjects</strong>) مش أرقام ولا أجهزة! وعشان كده مينفعش تهدف إنك تطلع بنتيجة علمية على حساب كرامة المريض أو صحته أو خصوصيته، ولا ينفع تغش في النتائج. المحاضرة دي بتحطلك القواعد الذهبية اللي بتحمي المشاركين في البحث وبتحمي أمانة العلم نفسه.</p>
+
+    <!-- أولاً -->
+    <div class="lec-section-banner">أولاً | مجالات الاعتبارات الأخلاقية (Areas of ethical consideration)</div>
+    <p class="lec-subpoint">لما أي باحث يبدأ يصمم دراسة فيها بشر، فيه منطقتين أساسيتين لازم يبص عليهم ويأمنهم قبل ما يخطي خطوة واحدة:</p>
+
+    <h4 class="lec-term-heading">1. حقوق المشاركين من البشر (Rights of human subjects)</h4>
+    <p class="lec-subpoint">ودي معناها إن الشخص اللي داخل معاك البحث مش ملكك، ده إنسان ليه حقوق محمية بالقانون والأخلاق، وبتشمل 5 حاجات أساسية:</p>
+    <p class="lec-bullet">• <strong>إخفاء الهوية (<span class="lec-keyword">Anonymity</span>) والسرية (<span class="lec-keyword">Confidentiality</span>) وحماية البيانات (<span class="lec-keyword">Data protection</span>).</strong></p>
+    <p class="lec-bullet">• <strong>المشاركة التطوعية (<span class="lec-keyword">Voluntary participation</span>):</strong> يعني يشارك بمزاجه الكامل من غير أي ضغط أو إجبار.</p>
+    <p class="lec-bullet">• <strong>الحق في الانسحاب (<span class="lec-keyword">Right to withdraw</span>):</strong> من حقه يوقف مشاركته وينسحب من البحث في أي وقت ومن غير ما يبرر أو يتعاقب (مثلاً من غير ما يتأثر علاجه في المستشفى).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">💡 طب الحقوق دي كلها بنضمنها إزاي في الواقع؟</strong> بنضمنها عن طريق ورقة اسمها الموافقة المستنيرة (<strong>Informed consent</strong>) — يعني الورقة اللي بيمضي عليها المشارك بعد ما يفهم كل حقوقه دي كويس أوي (<em>This can be ensured through an informed consent</em>). خلي بالك لو جالك سؤال بيقولك: إيه الأداة اللي بتضمن حقوق المشاركين؟ الإجابة على طول هي <strong>Informed consent</strong>.
+    </div>
+
+    <h4 class="lec-term-heading">2. التحرر من الأذى / عدم إلحاق الضرر (Freedom from harm)</h4>
+    <p class="lec-subpoint">ودي واحدة من أهم القضايا في أخلاقيات البحث العلمي كله؛ إن المشاركين في الدراسة ميتعرضوش لأي أذى بسبب البحث.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">👀 بص كدا على أنواع الأذى (Harm) — الحتة دي موضع أسئلة!</strong><br/>
+      الناس دايماً بتفتكر إن الأذى معناه وجع في الجسم وبس، لكن المحاضرة بتقولك إن الأذى نوعين:<br/>
+      • <strong>أذى جسدي (Physical harm):</strong> وده واضح ومباشر، زي إنك تجرب عليهم دواء جديد (<em>new drug</em>) أو إجراء جراحي (<em>surgical procedure</em>) ممكن يضرهم.<br/>
+      • <strong>أذى نفسي (Psychological harm):</strong> وده لا يقل أهمية ولازم نتجنبه برضه، وبيشمل 3 حاجات تحديداً: الضغط النفسي (<em>psychological stress</em>)، الإحراج الشخصي (<em>personal embarrassment</em>)، والإهانة أو الإذلال (<em>humiliation</em>) — زي إنك تسأل مريض أسئلة محرجة قدام الناس أو تحسسه بالدونية.
+    </div>
+
+    <!-- ثانياً -->
+    <div class="lec-section-banner">ثانياً | السرية وإخفاء الهوية (Confidentiality &amp; Anonymity)</div>
+    <p class="lec-subpoint">المصطلحين دول شبه بعض في المعنى العام لكن الفرق بينهم جوهري جداً في الامتحانات. ركز في الكلمة المفتاحية في كل تعريف:</p>
+
+    <h4 class="lec-term-heading">1. Confidentiality — السرية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Refers to the researcher’s responsibility to <strong class="lec-keyword">protect all data</strong> gathered within the scope of the project from being <strong class="lec-keyword">divulged to others</strong>.
+    </div>
+
+    <h4 class="lec-term-heading">2. Anonymity — إخفاء الهوية / المجهولية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Refers to the act of keeping individuals <strong class="lec-keyword">nameless</strong> in relation to their participation in a research project.
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">🎯 إزاي تفرق بينهم في ثانية في أي سؤال موقف؟</strong><br/>
+      • <strong>في Anonymity (إخفاء الهوية):</strong> أنت أصلاً متعرفش مين صاحب الورقة أو الإجابة! يعني المشارك بيجاوب على استبيان من غير ما يكتب اسمه ولا رقمه القومي ولا أي علامة تدل عليه — حتى الباحث نفسه ميقدرش يربط الإجابة بالشخص (<em>nameless</em>).<br/>
+      • <strong>في Confidentiality (السرية):</strong> الباحث عارف هوية المشارك (مثلاً مريض في المستشفى وبياخد منه عينة دم أو بيعمل معاه مقابلة)، لكن الباحث مسؤول إنه يحمي البيانات دي وميفشيش بيها لأي حد برا البحث (<em>protect data from being divulged to others</em>) — يعني يحطها في ملفات مقفولة أو بأكواد سرية وميقولش لحد إن فلان قال كذا.
+    </div>
+
+    <!-- ثالثاً -->
+    <div class="lec-section-banner">ثالثاً | الموافقة المستنيرة (Informed Consent)</div>
+    <p class="lec-subpoint">كلمة <strong>Informed</strong> يعني «على علم ودراية»، و<strong>Consent</strong> يعني «موافقة». يعني مش مجرد إمضاء على ورقة وخلاص، لأ، دي موافقة مبنية على فهم كامل.</p>
+
+    <h4 class="lec-term-heading">Informed Consent — الموافقة المستنيرة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It is a fundamental responsibility of the investigator in human research to ensure research participants <strong class="lec-keyword">understand the nature of the project</strong> and the <strong class="lec-keyword">implications of participation</strong>, and ensure that the individual is able to <strong class="lec-keyword">decide freely</strong> whether to participate in a project, <strong class="lec-keyword">without fear</strong>, or not to participate.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب الموافقة المستنيرة دي بتشمل إيه عملياً؟ حاجتين أساسيتين:</strong></p>
+    <p class="lec-bullet">• <strong>تزويد المشاركين المحتملين بالمعلومات (Providing information):</strong> تشرحلهم طبيعة البحث، وإيه اللي هيترتب على مشاركتهم (<em>implications</em>)، وإيه حقوقهم ومسؤولياتهم جوه المشروع البحثي (<em>rights and responsibilities within the project</em>).</p>
+    <p class="lec-bullet">• <strong>توثيق الاتفاق (Documenting the nature of the agreement):</strong> إن الاتفاق ده يتوثق رسمياً (غالباً كتابةً بتوقيع المشارك) عشان يثبت إنه وافق وهو فاهم وبكامل إرادته من غير خوف.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">⚠️ خلي بالك من ربطة المنهج ببعضه!</strong><br/>
+      في محاضرات تصميم البحث (Research Design) وأدوات جمع البيانات (Data Collection)، هتلاقي إنك لما تيجي تعمل استبيان (Questionnaire) أو مقابلة (Interview)، لازم في المقدمة (Introduction) تعرف المشارك هدف الدراسة، وتأكدله على سرية المعلومات (Confidentiality)، وتوضحله إن المشاركة تطوعية (Voluntary) — ده هو التطبيق العملي للـ <strong>Informed Consent</strong>.
+    </div>
+
+    <!-- رابعاً -->
+    <div class="lec-section-banner">رابعاً | الحصول على موافقة حوكمة البحث العلمي (Gaining research governance approval)</div>
+    <p class="lec-subpoint">قبل ما تنزل المستشفى أو المجتمع تجمع بيانات، مينفعش تشتغل من دماغك؛ لازم تاخد موافقة رسمية من لجان الأخلاقيات وحوكمة البحث (<strong>Ethics &amp; Research Governance Committees</strong>) بناءً على بروتوكول مكتوب (<strong>Written Protocol</strong>). المعايير الحاكمة دي (<strong>Research governance standards</strong>) بتتقسم لـ 5 مجالات (<strong>Five domains</strong>):</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المجال (Domain)</th>
+          <th>المعنى بالعامية والزتونة</th>
+          <th>الكلمات المفتاحية في المحاضرة</th>
+        </tr>
+        <tr>
+          <td><strong>1. The ethics domain</strong><br/>(مجال الأخلاقيات)</td>
+          <td>المشارك فوق كل اعتبار: كرامته وحقوقه وسلامته وراحته هما رقم 1 قبل أي نتيجة علمية.</td>
+          <td dir="ltr">Dignity, rights, safety and well-being of participants are the <strong class="lec-keyword">primary consideration</strong>.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>2. The science domain</strong><br/>(المجال العلمي)</td>
+          <td>بلاش تكرار ملوش لازمة! إنك تعيد بحث اتعمل قبل كده من غير داعي ده غير أخلاقي؛ لازم بحث أصيل وجودته عالية.</td>
+          <td dir="ltr"><strong class="lec-keyword">Unnecessary research duplication is unethical</strong>; only original high quality research should be generated.</td>
+        </tr>
+        <tr>
+          <td><strong>3. The information domain</strong><br/>(مجال المعلومات)</td>
+          <td>العلم مش للدرج! نتائج البحث والمعلومات اللي طلعت منه لازم تتنشر وتكون متاحة للجمهور والناس تستفيد بيها.</td>
+          <td dir="ltr">Information and subsequent findings be <strong class="lec-keyword">accessible to the public through publication</strong>.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>4. The health, safety and employment domain</strong><br/>(الصحة والسلامة والتوظيف)</td>
+          <td>أمان المشاركين وفريق العمل (الطاقم البحثي) مضمون بالالتزام بقواعد الصحة والسلامة المهنية.</td>
+          <td dir="ltr">Safety of <strong class="lec-keyword">research participants and staff</strong> is assured by adhering to health and safety regulations.</td>
+        </tr>
+        <tr>
+          <td><strong>5. The finance and intellectual property domain</strong><br/>(التمويل والملكية الفكرية)</td>
+          <td>الفلوس وحقوق الملكية ليها قانون: الالتزام بالقوانين والقواعد المنظمة لصرف الأموال العامة وحقوق الملكية الفكرية.</td>
+          <td dir="ltr"><strong class="lec-keyword">Compliance</strong> (الامتثال) with the law and rules set for the use of public funds.</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">🧠 طب ده معناه إيه في أسئلة الامتحان؟</strong><br/>
+      • لو سألك: باحث عايز يعمل دراسة اتعملت 10 مرات بنفس الطريقة ومن غير إضافة جديدة، ده بيخالف أنهي مجال؟ ترد وتقوله: <strong>The science domain</strong> (لأن <em>unnecessary duplication is unethical</em>).<br/>
+      • لو سألك: إيه المجال اللي بيحمي سلامة الموظفين/الباحثين (<em>staff</em>) مش بس المشاركين؟ ده <strong>The health, safety and employment domain</strong>.<br/>
+      • لو سألك: نشر النتائج للجمهور (<em>publication</em>) تبع أنهي مجال؟ <strong>The information domain</strong>.
+    </div>
+
+    <!-- خامساً -->
+    <div class="lec-section-banner">خامساً | الفئات المستضعفة / الأكثر عرضة للخطر (People who are vulnerable)</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ يعني إيه Vulnerable people؟</strong> هما الناس اللي قدرتهم على حماية نفسهم أو اتخاذ قرار حر ومستقل بتكون ناقصة أو ضعيفة (زي الأطفال <strong>Children</strong>، أو فاقدي الأهلية، أو المرضى في حالات حرجة).</p>
+    <p class="lec-subpoint">المحاضرة ركزت هنا على الأطفال (<strong>Children as a vulnerable group</strong>) وحطت 3 قواعد ذهبية لازم تفهمهم كويس أوي:</p>
+    <p class="lec-bullet">• <strong>1. طلب الموافقة المزدوجة أو المناسبة (Child's and/or Parent's consent):</strong> أي بحث بيشمل أطفال لازم يطلب موافقة الطفل و/أو ولي الأمر (<em>parent's consent</em>) حسب ما يناسب عمر الطفل وإدراكه (<em>where appropriate</em>).</p>
+    <p class="lec-bullet">• <strong>2. قواعد البحث أشد صرامة من قواعد العلاج! (More demanding rule):</strong> خلي بالك من المقارنة دي: القواعد المفروضة لأخذ الموافقة على إشراك طفل في بحث علمي (<em>research</em>) بتكون أكثر تشدداً وصرامة (<em>more demanding</em>) مقارنةً بالموافقة المتعلقة بـ العلاج الطبي (<em>medical treatment</em>). ليه؟ لأن العلاج هدفه المباشر مصلحة الطفل، أما البحث فبيكون هدفه المعرفة وممكن ميعودش بنفع مباشر على الطفل نفسه.</p>
+    <p class="lec-bullet">• <strong>3. حتى لو الطفل صغير جداً، رفضه يُحترم! (Child does not object):</strong> لما يكون الطفل صغير جداً ومش قادر ياخد قرار لنفسه (<em>too young to decide for themselves</em>)، وولي الأمر أو الوصي (<em>parent or guardian</em>) هو اللي وافق بالنيابة عنه؛ الباحث ملزم على الأقل يتأكد إن الطفل مش معترض على المشاركة (<em>at least, also make sure that the child does not object to participation</em>). يعني لو الطفل بيعيط أو بيزق إيدك ورافض، مينفعش تجبره لمجرد إن أبوه مضى على الورقة!</p>
+
+    <!-- سادساً -->
+    <div class="lec-section-banner">سادساً | سوء السلوك البحثي / الغش العلمي (Research misconduct)</div>
+    <p class="lec-subpoint">دي الجرائم الأخلاقية اللي ممكن يرتكبها الباحث نفسه وهو بيقترح البحث (<strong>proposing</strong>)، أو بينفذه (<strong>performing</strong>)، أو بيراجعه (<strong>reviewing</strong>)، أو بينشر نتائجه (<strong>reporting</strong>). وبتتلخص في 3 مصطلحات شهيرة جداً (<strong>FFP</strong>):</p>
+
+    <h4 class="lec-term-heading">(a) Fabrication — التلفيق / الفبركة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Is <strong class="lec-keyword">making up data or results</strong> and recording or reporting them.
+    </div>
+
+    <h4 class="lec-term-heading">(b) Falsification — التزييف / التلاعب</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Is <strong class="lec-keyword">manipulating</strong> research materials, equipment, or processes, or <strong class="lec-keyword">changing or omitting</strong> data or results such that the research is not accurately represented in the research record.
+    </div>
+
+    <h4 class="lec-term-heading">(c) Plagiarism — السرقة العلمية / الانتحال</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Is the <strong class="lec-keyword">appropriation of another person's</strong> ideas, processes, results, or words <strong class="lec-keyword">without giving appropriate credit</strong>.
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">🔥 بص كدا على الفرق بين التلاتة عشان متتلخبطش أبداً!</strong><br/>
+      • <strong>Fabrication (فبركة من العدم):</strong> الباحث قاعد في بيته ومجمعش أي استبيانات ولا عمل تجارب، وقام مألف أرقام ونتائج من خياله (<em>making up data</em>) وسجلها كأنها حقيقية!<br/>
+      • <strong>Falsification (تلاعب في الموجود):</strong> الباحث فعلاً جمع بيانات أو عمل تجربة، بس النتائج معجبتوش؛ فقام لاعب في الأجهزة، أو عدّل في الأرقام، أو مسح/حذف (<em>omitting</em>) النتائج اللي مش على هواه عشان يطلع البحث بالشكل اللي هو عايزه!<br/>
+      • <strong>Plagiarism (سرقة مجهود غيرك):</strong> أخد كلام أو أفكار أو نتائج باحث تاني ونسبها لنفسه من غير ما يكتب المرجع أو يدي صاحبها حقه (<em>without giving appropriate credit</em>).
+    </div>
+
+    <h4 class="lec-term-heading">(d) استثناء مهم جداً في آخر سطر في المحاضرة — اوعى يقع منك!</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Research misconduct <strong class="lec-keyword">does NOT include</strong> <strong class="lec-keyword">honest error</strong> or <strong class="lec-keyword">differences of opinion</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ يعني إيه الكلام ده؟</strong> يعني لو باحث غلط غلطة غير مقصودة بحسن نية (<strong>honest error</strong>) وهو بيحسب أو بيجمع، أو اختلف في تفسير النتيجة مع باحث تاني (<strong>differences of opinion</strong>)، ده لا يُعتبر سوء سلوك بحثي (<strong>Research misconduct</strong>)! سوء السلوك البحثي شرطه التعمد والنية في الخداع أو السرقة.</p>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

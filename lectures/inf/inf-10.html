@@ -9,13 +9,42 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script>
     (function () {
-      try {
-        if (localStorage.getItem("switch-theme") === "dark") {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
       } catch (e) {}
     })();
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
   <style>
     :root {
       --bg-main: #eef5f9;
@@ -216,15 +245,11 @@
     }
 
     @media (max-width: 600px) {
-      body.standalone .lecture-wrapper {
-        padding: 20px 16px;
+      body.standalone .lecture-wrapper {padding: 20px 16px;
       }
-      .lec-section-banner {
-        font-size: 1.02rem;
-        padding: 12px 14px;
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
       }
-      .lec-term-heading {
-        font-size: 1.02rem;
+      .lec-term-heading {font-size: 1.02rem;
       }
     }
   </style>
@@ -308,37 +333,7 @@
     <p class="lec-table-caption">📊 ملخص مقارنة الاتجاهات الخمسة في تكنولوجيا التعليم التمريضي:</p>
 
     <div class="lec-table-wrap">
-      <table class="lec-table">
-        <tr>
-          <th>الاتجاه / الممارسة (Trend)</th>
-          <th>الكلمة المفتاحية المميزة (Keyword)</th>
-          <th>الهدف الأساسي منه (Core Purpose)</th>
-        </tr>
-        <tr>
-          <td><strong>Simulation-based training</strong></td>
-          <td>Mannequins, standardized patients, safe &amp; controlled environment</td>
-          <td>التدريب بأمان على سيناريوهات الواقع وتنمية التفكير النقدي والتواصل</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong>Gamification</strong></td>
-          <td>Points, badges, leaderboards, motivate &amp; engage</td>
-          <td>تحفيز الطلبة في تعليم جرعات الأدوية، تقييم المريض، وخطط الرعاية</td>
-        </tr>
-        <tr>
-          <td><strong>Remote Learning</strong></td>
-          <td>COVID-19, webinars, e-books, from anywhere</td>
-          <td>الوصول للمحتوى التعليمي والمكتبات الرقمية من أي مكان</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong>Adaptive learning</strong></td>
-          <td>Tailor (adapt), strengths &amp; weaknesses, personalized feedback, own pace</td>
-          <td>تفصيل الشرح والتقييم حسب نقاط قوة وضعف وسرعة كل طالب</td>
-        </tr>
-        <tr>
-          <td><strong>VR &amp; Augmented Reality</strong></td>
-          <td>Immersive environments, cost-effective, emergency situations</td>
-          <td>بيئة غامرة غير مكلفة للتدريب على حالات الطوارئ النادرة</td>
-        </tr>
+      <table class="lec-table"><tr>  <th>الاتجاه / الممارسة (Trend)</th>  <th>الكلمة المفتاحية المميزة (Keyword)</th>  <th>الهدف الأساسي منه (Core Purpose)</th></tr><tr>  <td><strong>Simulation-based training</strong></td>  <td>Mannequins, standardized patients, safe &amp; controlled environment</td>  <td>التدريب بأمان على سيناريوهات الواقع وتنمية التفكير النقدي والتواصل</td></tr><tr class="lec-tr-alt">  <td><strong>Gamification</strong></td>  <td>Points, badges, leaderboards, motivate &amp; engage</td>  <td>تحفيز الطلبة في تعليم جرعات الأدوية، تقييم المريض، وخطط الرعاية</td></tr><tr>  <td><strong>Remote Learning</strong></td>  <td>COVID-19, webinars, e-books, from anywhere</td>  <td>الوصول للمحتوى التعليمي والمكتبات الرقمية من أي مكان</td></tr><tr class="lec-tr-alt">  <td><strong>Adaptive learning</strong></td>  <td>Tailor (adapt), strengths &amp; weaknesses, personalized feedback, own pace</td>  <td>تفصيل الشرح والتقييم حسب نقاط قوة وضعف وسرعة كل طالب</td></tr><tr>  <td><strong>VR &amp; Augmented Reality</strong></td>  <td>Immersive environments, cost-effective, emergency situations</td>  <td>بيئة غامرة غير مكلفة للتدريب على حالات الطوارئ النادرة</td></tr>
       </table>
     </div>
 
@@ -582,52 +577,14 @@
     <p class="lec-table-caption">📊 ملخص مقارنة التكنولوجيات الناشئة الخمس في التعليم والممارسة الإكلينيكية:</p>
 
     <div class="lec-table-wrap">
-      <table class="lec-table">
-        <tr>
-          <th>التقنية الناشئة (Emerging Tech)</th>
-          <th>الكلمات المفتاحية (Keywords)</th>
-          <th>بتفيدنا في إيه؟ (Education &amp; Practice)</th>
-        </tr>
-        <tr>
-          <td><strong>Virtual Reality (VR)</strong></td>
-          <td>Simulate scenarios, controlled environment, cardiac arrest, invasive procedures</td>
-          <td>التدريب الافتراضي الآمن على الطوارئ والحالات المعقدة اللي فرصها قليلة</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong>Telehealth</strong></td>
-          <td>Remote location, remote communities, pandemics, health promotion, mental consultations</td>
-          <td>تقديم الرعاية والاستشارات النفسية والتوجيه الإكلينيكي للمناطق البعيدة ووقت الأوبئة</td>
-        </tr>
-        <tr>
-          <td><strong>Mobile Learning</strong></td>
-          <td>Smartphones and tablets, anywhere, within a cohort</td>
-          <td>الوصول للمراجع والمصادر والتعاون ومشاركة المعلومات بين الدفعة من أي مكان</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong>Artificial Intelligence (AI)</strong></td>
-          <td>Large patient data, early diagnosis, documentation, reduces error rates, chatbots</td>
-          <td>التشخيص المبكر، تقليل أخطاء السجلات وتوفير وقت التوثيق، ومساعدة الطالب بالشات بوت</td>
-        </tr>
-        <tr>
-          <td><strong>Augmented Reality (AR)</strong></td>
-          <td>Overlaying digital information on real-world situations, hands-on experience</td>
-          <td>دمج معلومات رقمية فوق الواقع الحقيقي لتنمية حل المشكلات والتفكير النقدي</td>
-        </tr>
+      <table class="lec-table"><tr>  <th>التقنية الناشئة (Emerging Tech)</th>  <th>الكلمات المفتاحية (Keywords)</th>  <th>بتفيدنا في إيه؟ (Education &amp; Practice)</th></tr><tr>  <td><strong>Virtual Reality (VR)</strong></td>  <td>Simulate scenarios, controlled environment, cardiac arrest, invasive procedures</td>  <td>التدريب الافتراضي الآمن على الطوارئ والحالات المعقدة اللي فرصها قليلة</td></tr><tr class="lec-tr-alt">  <td><strong>Telehealth</strong></td>  <td>Remote location, remote communities, pandemics, health promotion, mental consultations</td>  <td>تقديم الرعاية والاستشارات النفسية والتوجيه الإكلينيكي للمناطق البعيدة ووقت الأوبئة</td></tr><tr>  <td><strong>Mobile Learning</strong></td>  <td>Smartphones and tablets, anywhere, within a cohort</td>  <td>الوصول للمراجع والمصادر والتعاون ومشاركة المعلومات بين الدفعة من أي مكان</td></tr><tr class="lec-tr-alt">  <td><strong>Artificial Intelligence (AI)</strong></td>  <td>Large patient data, early diagnosis, documentation, reduces error rates, chatbots</td>  <td>التشخيص المبكر، تقليل أخطاء السجلات وتوفير وقت التوثيق، ومساعدة الطالب بالشات بوت</td></tr><tr>  <td><strong>Augmented Reality (AR)</strong></td>  <td>Overlaying digital information on real-world situations, hands-on experience</td>  <td>دمج معلومات رقمية فوق الواقع الحقيقي لتنمية حل المشكلات والتفكير النقدي</td></tr>
       </table>
     </div>
 
   </div>
   <script>
     function syncParentTheme() {
-      try {
-        if (window.parent && window.parent !== window && window.parent.document) {
-          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
-          if (parentTheme === "dark") {
-            document.documentElement.setAttribute("data-theme", "dark");
-          } else {
-            document.documentElement.removeAttribute("data-theme");
-          }
-        }
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
       } catch (e) {}
     }
 
@@ -638,31 +595,48 @@
     } else {
       let lastSentHeight = 0;
       const wrapper = document.querySelector('.lecture-wrapper');
-      function notifyHeight() {
-        syncParentTheme();
-        const h = wrapper
-          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
-          : document.body.offsetHeight;
-        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
-          lastSentHeight = h;
-          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
-        }
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
       }
       window.addEventListener('load', notifyHeight);
-      if (typeof ResizeObserver !== 'undefined' && wrapper) {
-        new ResizeObserver(notifyHeight).observe(wrapper);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
       }
-      if (window.parent && window.parent !== window && window.parent.document) {
-        try {
-          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
-            attributes: true,
-            attributeFilter: ['data-theme']
-          });
-        } catch (e) {}
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
       }
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);
     }
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
 </body>
 </html>

@@ -7,16 +7,77 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">  (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
   <script>
     (function () {
-      try {
-        if (localStorage.getItem("switch-theme") === "dark") {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
       } catch (e) {}
     })();
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
   <style>
     :root {
       --bg-main: #eef5f9;
@@ -106,10 +167,7 @@
     body {
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
       background-color: var(--bg-main);
-      background-image:
-        radial-gradient(circle at 12% 14%, rgba(15, 110, 140, 0.15), transparent 44%),
-        radial-gradient(circle at 88% 82%, rgba(13, 148, 136, 0.15), transparent 46%),
-        radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-image:radial-gradient(circle at 12% 14%, rgba(15, 110, 140, 0.15), transparent 44%),radial-gradient(circle at 88% 82%, rgba(13, 148, 136, 0.15), transparent 46%),radial-gradient(var(--dot-color) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 24px 24px;
       color: var(--text-main);
       line-height: 1.78;
@@ -1344,13 +1402,9 @@
     }
 
     @keyframes scrollTopPulseFloat {
-      0%, 100% {
-        transform: translateY(0) scale(1);
-        box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
+      0%, 100% {transform: translateY(0) scale(1);box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
       }
-      50% {
-        transform: translateY(-9px) scale(1.05);
-        box-shadow: 0 18px 32px rgba(13, 148, 136, 0.38);
+      50% {transform: translateY(-9px) scale(1.05);box-shadow: 0 18px 32px rgba(13, 148, 136, 0.38);
       }
     }
 
@@ -1380,10 +1434,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .scroll-top-btn.is-visible { animation: none !important; }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+      *, *::before, *::after {animation-duration: 0.01ms !important;animation-iteration-count: 1 !important;transition-duration: 0.01ms !important;
       }
     }
 
@@ -1412,74 +1463,13 @@
 
   <header>
     <div class="header-inner">
-      <a href="../../index.html" class="brand-link" aria-label="Switch - العودة للصفحة الرئيسية">
-        <span class="brand-cap" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-            <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
-          </svg>
-        </span>
-        <span class="brand-title">Switch</span>
+      <a href="../../index.html" class="brand-link" aria-label="Switch - العودة للصفحة الرئيسية"><span class="brand-cap" aria-hidden="true">  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>    <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>  </svg></span><span class="brand-title">Switch</span>
       </a>
 
-      <div class="header-actions">
-        <button
-          type="button"
-          id="theme-toggle-btn"
-          class="header-icon-btn"
-          aria-label="تبديل الوضع الداكن"
-          aria-pressed="false"
-          title="الوضع الداكن"
-          onclick="toggleDarkMode()"
-        >
-          <span id="theme-icon-wrap" aria-hidden="true"></span>
-        </button>
-
-        <div class="search-launcher" id="search-launcher">
-          <button
-            type="button"
-            id="search-logo-btn"
-            class="header-icon-btn"
-            aria-label="فتح البحث"
-            aria-expanded="false"
-            title="بحث"
-            onclick="toggleSearchPopover(event)"
-          >
-            <svg viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </button>
-
-          <div id="glass-search-popover" class="glass-search-popover" role="dialog" aria-label="نافذة البحث">
-            <div class="glass-input-row">
-              <span class="glass-input-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-              </span>
-              <input
-                type="text"
-                id="header-search-input"
-                class="glass-search-input"
-                placeholder="اكتب اسم lecture..."
-                aria-label="اكتب اسم lecture"
-                oninput="handleHeaderSearch(this.value)"
-              />
-              <button
-                type="button"
-                id="clear-search-btn"
-                class="clear-search-btn"
-                aria-label="مسح البحث"
-                title="مسح البحث"
-                onclick="clearHeaderSearch()"
-              >✕</button>
-            </div>
-
-            <div id="search-suggestions" class="search-suggestions"></div>
-          </div>
-        </div>
+      <div class="header-actions"><button  type="button"  id="theme-toggle-btn"  class="header-icon-btn"  aria-label="تبديل الوضع الداكن"  aria-pressed="false"  title="الوضع الداكن"  onclick="toggleDarkMode()">  <span id="theme-icon-wrap" aria-hidden="true"></span></button>
+<div class="search-launcher" id="search-launcher">  <button    type="button"    id="search-logo-btn"    class="header-icon-btn"    aria-label="فتح البحث"    aria-expanded="false"    title="بحث"    onclick="toggleSearchPopover(event)"  >    <svg viewBox="0 0 24 24">      <circle cx="11" cy="11" r="8"></circle>      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>    </svg>  </button>
+  <div id="glass-search-popover" class="glass-search-popover" role="dialog" aria-label="نافذة البحث">    <div class="glass-input-row">      <span class="glass-input-icon" aria-hidden="true">        <svg viewBox="0 0 24 24">          <circle cx="11" cy="11" r="8"></circle>          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>        </svg>      </span>      <input        type="text"        id="header-search-input"        class="glass-search-input"        placeholder="اكتب اسم lecture..."        aria-label="اكتب اسم lecture"        oninput="handleHeaderSearch(this.value)"      />      <button        type="button"        id="clear-search-btn"        class="clear-search-btn"        aria-label="مسح البحث"        title="مسح البحث"        onclick="clearHeaderSearch()"      >✕</button>    </div>
+    <div id="search-suggestions" class="search-suggestions"></div>  </div></div>
       </div>
     </div>
   </header>
@@ -1487,22 +1477,11 @@
   <main class="container">
     <div class="lecture-wrapper">
 
-      <div class="lec-section-banner">
-        <span>بنك أسئلة على محاضرة (Educational Spiral &amp; Educational Objectives)</span>
-        <span id="progress-badge" style="font-size: 0.9rem; font-weight: 700; opacity: 0.95;">0 / 0 محلول</span>
+      <div class="lec-section-banner"><span>بنك أسئلة على محاضرة (Educational Spiral &amp; Educational Objectives)</span><span id="progress-badge" style="font-size: 0.9rem; font-weight: 700; opacity: 0.95;">0 / 0 محلول</span>
       </div>
 
       <!-- مربع أرقام الأسئلة قبل بداية الأسئلة -->
-      <section class="navigator-box" aria-label="أرقام الأسئلة">
-        <div class="navigator-header">
-          <div class="navigator-title">أرقام الأسئلة (اضغط على أي رقم لفتح السؤال)</div>
-          <div class="navigator-legend">
-            <span class="legend-item"><span class="legend-swatch swatch-solved"></span> محلول</span>
-            <span class="legend-item"><span class="legend-swatch swatch-visited"></span> تم فتحه</span>
-            <span class="legend-item"><span class="legend-swatch swatch-unopened"></span> لم يُفتح بعد</span>
-          </div>
-        </div>
-        <div class="question-numbers-grid" id="question-numbers-grid"></div>
+      <section class="navigator-box" aria-label="أرقام الأسئلة"><div class="navigator-header">  <div class="navigator-title">أرقام الأسئلة (اضغط على أي رقم لفتح السؤال)</div>  <div class="navigator-legend">    <span class="legend-item"><span class="legend-swatch swatch-solved"></span> محلول</span>    <span class="legend-item"><span class="legend-swatch swatch-visited"></span> تم فتحه</span>    <span class="legend-item"><span class="legend-swatch swatch-unopened"></span> لم يُفتح بعد</span>  </div></div><div class="question-numbers-grid" id="question-numbers-grid"></div>
       </section>
 
       <!-- منطقة عرض السؤال الحالي / النتيجة / مراجعة الإجابات -->
@@ -1527,7 +1506,7 @@
   <footer>
     جميع الحقوق محفوظة &copy; 2026 - Switch •
     <span class="dev-credit">
-      <a id="dev-profile-link" href="https://wa.me/201006312072" class="dev-signature-link" target="_blank" rel="noopener noreferrer">youssef</a>
+      <a id="dev-profile-link" href="https://wa.me/201006312072" class="dev-signature-link"  rel="noopener noreferrer">youssef</a>
       Developed by
     </span>
   </footer>
@@ -1540,1455 +1519,105 @@
     const LECTURE_NAME = "Educational Spiral & Educational Objectives";
 
     const EXAM_QUESTIONS = [
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Educational spiral refers to:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Linear teaching process"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Linear teaching process"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Random learning activities"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "A circular, interrelated teaching–learning process",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Assessment only"
-                  }
-            ],
-            "rationale": "الحلزون التعليمي (Educational spiral) هو عملية دائرية مستمرة ومترابطة بين التدريس والتعلّم وليست خطية."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Educational spiral refers to:",    "options": [          {                "letter": "A",                "text": "Linear teaching process"          },          {                "letter": "A",                "text": "Linear teaching process"          },          {                "letter": "B",                "text": "Random learning activities"          },          {                "letter": "C",                "text": "A circular, interrelated teaching–learning process",                "isCorrect": true          },          {                "letter": "D",                "text": "Assessment only"          }    ],    "rationale": "الحلزون التعليمي (Educational spiral) هو عملية دائرية مستمرة ومترابطة بين التدريس والتعلّم وليست خطية."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Educational spiral gathers between:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Student and curriculum"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Student and curriculum"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Teacher and evaluation"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Learner and teacher",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Needs and assessment"
-                  }
-            ],
-            "rationale": "يجمع الحلزون التعليمي بين المتعلم (Learner) والمعلم (Teacher) في تفاعل مستمر."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Educational spiral gathers between:",    "options": [          {                "letter": "A",                "text": "Student and curriculum"          },          {                "letter": "A",                "text": "Student and curriculum"          },          {                "letter": "B",                "text": "Teacher and evaluation"          },          {                "letter": "C",                "text": "Learner and teacher",                "isCorrect": true          },          {                "letter": "D",                "text": "Needs and assessment"          }    ],    "rationale": "يجمع الحلزون التعليمي بين المتعلم (Learner) والمعلم (Teacher) في تفاعل مستمر."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Educational spiral is mainly based on:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Teaching methods"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Teaching methods"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Needs",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Evaluation"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Learning media"
-                  }
-            ],
-            "rationale": "يُبنى الحلزون التعليمي بشكل أساسي على تحديد الاحتياجات التعليمية (Needs) للمتعلم والمجتمع."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Educational spiral is mainly based on:",    "options": [          {                "letter": "A",                "text": "Teaching methods"          },          {                "letter": "A",                "text": "Teaching methods"          },          {                "letter": "B",                "text": "Needs",                "isCorrect": true          },          {                "letter": "C",                "text": "Evaluation"          },          {                "letter": "D",                "text": "Learning media"          }    ],    "rationale": "يُبنى الحلزون التعليمي بشكل أساسي على تحديد الاحتياجات التعليمية (Needs) للمتعلم والمجتمع."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Needs in educational spiral are formulated into:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Learning strategies"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Learning strategies"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Teaching materials"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Educational objectives",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Evaluation tools"
-                  }
-            ],
-            "rationale": "تُصاغ الاحتياجات التعليمية داخل الحلزون التعليمي في صورة أهداف تعليمية (Educational objectives) محددة."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Needs in educational spiral are formulated into:",    "options": [          {                "letter": "A",                "text": "Learning strategies"          },          {                "letter": "A",                "text": "Learning strategies"          },          {                "letter": "B",                "text": "Teaching materials"          },          {                "letter": "C",                "text": "Educational objectives",                "isCorrect": true          },          {                "letter": "D",                "text": "Evaluation tools"          }    ],    "rationale": "تُصاغ الاحتياجات التعليمية داخل الحلزون التعليمي في صورة أهداف تعليمية (Educational objectives) محددة."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Educational objectives are achieved through:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Evaluation only"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Evaluation only"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Learning strategies",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Needs assessment"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Curriculum design"
-                  }
-            ],
-            "rationale": "تتحقق الأهداف التعليمية من خلال اختيار وتنفيذ استراتيجيات التعلّم وطرق التدريس المناسبة (Learning strategies)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Educational objectives are achieved through:",    "options": [          {                "letter": "A",                "text": "Evaluation only"          },          {                "letter": "A",                "text": "Evaluation only"          },          {                "letter": "B",                "text": "Learning strategies",                "isCorrect": true          },          {                "letter": "C",                "text": "Needs assessment"          },          {                "letter": "D",                "text": "Curriculum design"          }    ],    "rationale": "تتحقق الأهداف التعليمية من خلال اختيار وتنفيذ استراتيجيات التعلّم وطرق التدريس المناسبة (Learning strategies)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Educational spiral ends with:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Teaching strategies"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Teaching strategies"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Needs"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Evaluation",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Objectives"
-                  }
-            ],
-            "rationale": "ينتهي الحلزون التعليمي بمرحلة التقويم (Evaluation) لقياس مدى تحقق الأهداف، والتي تغذي بدورها دورة جديدة من الاحتياجات."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Educational spiral ends with:",    "options": [          {                "letter": "A",                "text": "Teaching strategies"          },          {                "letter": "A",                "text": "Teaching strategies"          },          {                "letter": "B",                "text": "Needs"          },          {                "letter": "C",                "text": "Evaluation",                "isCorrect": true          },          {                "letter": "D",                "text": "Objectives"          }    ],    "rationale": "ينتهي الحلزون التعليمي بمرحلة التقويم (Evaluation) لقياس مدى تحقق الأهداف، والتي تغذي بدورها دورة جديدة من الاحتياجات."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "The elements of educational spiral are:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Independent"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Independent"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Isolated"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Interrelated",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Fixed"
-                  }
-            ],
-            "rationale": "عناصر الحلزون التعليمي مترابطة ومتداخلة (Interrelated) ويؤثر كل عنصر فيها على بقية العناصر."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "The elements of educational spiral are:",    "options": [          {                "letter": "A",                "text": "Independent"          },          {                "letter": "A",                "text": "Independent"          },          {                "letter": "B",                "text": "Isolated"          },          {                "letter": "C",                "text": "Interrelated",                "isCorrect": true          },          {                "letter": "D",                "text": "Fixed"          }    ],    "rationale": "عناصر الحلزون التعليمي مترابطة ومتداخلة (Interrelated) ويؤثر كل عنصر فيها على بقية العناصر."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "If a defect appears in one element of the educational spiral, we should:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Ignore it"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Ignore it"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Change objectives only"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Investigate other elements",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Stop teaching"
-                  }
-            ],
-            "rationale": "بما أن عناصر الحلزون مترابطة، فإن ظهور خلل في أحد العناصر يستدعي فحص ومراجعة بقية العناصر المرتبطة به."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "If a defect appears in one element of the educational spiral, we should:",    "options": [          {                "letter": "A",                "text": "Ignore it"          },          {                "letter": "A",                "text": "Ignore it"          },          {                "letter": "B",                "text": "Change objectives only"          },          {                "letter": "C",                "text": "Investigate other elements",                "isCorrect": true          },          {                "letter": "D",                "text": "Stop teaching"          }    ],    "rationale": "بما أن عناصر الحلزون مترابطة، فإن ظهور خلل في أحد العناصر يستدعي فحص ومراجعة بقية العناصر المرتبطة به."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Individual needs may include:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Family education"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Family education"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Community education"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Student needs",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "National needs"
-                  }
-            ],
-            "rationale": "الاحتياجات الفردية (Individual needs) تشمل احتياجات الطالب أو المريض الفردية مثل احتياجات الطلاب (Student needs)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Individual needs may include:",    "options": [          {                "letter": "A",                "text": "Family education"          },          {                "letter": "A",                "text": "Family education"          },          {                "letter": "B",                "text": "Community education"          },          {                "letter": "C",                "text": "Student needs",                "isCorrect": true          },          {                "letter": "D",                "text": "National needs"          }    ],    "rationale": "الاحتياجات الفردية (Individual needs) تشمل احتياجات الطالب أو المريض الفردية مثل احتياجات الطلاب (Student needs)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Community needs example includes:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Mother class"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Mother class"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Educating community on COVID-19",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Patient education"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Student training"
-                  }
-            ],
-            "rationale": "من أمثلة احتياجات المجتمع (Community needs) توعية المجتمع وتثقيفه حول الأمراض المعدية مثل كوفيد-19."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Community needs example includes:",    "options": [          {                "letter": "A",                "text": "Mother class"          },          {                "letter": "A",                "text": "Mother class"          },          {                "letter": "B",                "text": "Educating community on COVID-19",                "isCorrect": true          },          {                "letter": "C",                "text": "Patient education"          },          {                "letter": "D",                "text": "Student training"          }    ],    "rationale": "من أمثلة احتياجات المجتمع (Community needs) توعية المجتمع وتثقيفه حول الأمراض المعدية مثل كوفيد-19."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Educational objectives describe what learners should:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Teach"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Teach"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Know and do after a period of time",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Memorize only"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Evaluate"
-                  }
-            ],
-            "rationale": "تصف الأهداف التعليمية ما يُتوقع من المتعلم أن يعرفه ويؤديه (Know and do) بعد انتهاء فترة تعليمية محددة."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Educational objectives describe what learners should:",    "options": [          {                "letter": "A",                "text": "Teach"          },          {                "letter": "A",                "text": "Teach"          },          {                "letter": "B",                "text": "Know and do after a period of time",                "isCorrect": true          },          {                "letter": "C",                "text": "Memorize only"          },          {                "letter": "D",                "text": "Evaluate"          }    ],    "rationale": "تصف الأهداف التعليمية ما يُتوقع من المتعلم أن يعرفه ويؤديه (Know and do) بعد انتهاء فترة تعليمية محددة."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Educational objectives focus on learners’:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Teaching methods"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Teaching methods"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Performance",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Curriculum"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Classroom rules"
-                  }
-            ],
-            "rationale": "تركز الأهداف التعليمية على أداء المتعلم (Learners' performance) وسلوكه القابل للملاحظة والقياس."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Educational objectives focus on learners’:",    "options": [          {                "letter": "A",                "text": "Teaching methods"          },          {                "letter": "A",                "text": "Teaching methods"          },          {                "letter": "B",                "text": "Performance",                "isCorrect": true          },          {                "letter": "C",                "text": "Curriculum"          },          {                "letter": "D",                "text": "Classroom rules"          }    ],    "rationale": "تركز الأهداف التعليمية على أداء المتعلم (Learners' performance) وسلوكه القابل للملاحظة والقياس."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Educational objectives belong to:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Learning fields"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Learning fields"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Learning domains",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Teaching methods"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Learning styles"
-                  }
-            ],
-            "rationale": "تصنَّف الأهداف التعليمية ضمن مجالات التعلّم المعروفة (Learning domains)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Educational objectives belong to:",    "options": [          {                "letter": "A",                "text": "Learning fields"          },          {                "letter": "A",                "text": "Learning fields"          },          {                "letter": "B",                "text": "Learning domains",                "isCorrect": true          },          {                "letter": "C",                "text": "Teaching methods"          },          {                "letter": "D",                "text": "Learning styles"          }    ],    "rationale": "تصنَّف الأهداف التعليمية ضمن مجالات التعلّم المعروفة (Learning domains)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Number of educational objective domains is:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Two"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Two"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Three",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Four"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Five"
-                  }
-            ],
-            "rationale": "تنقسم مجالات الأهداف التعليمية (تصنيف بلوم) إلى ثلاثة مجالات رئيسية: المعرفي، والمهاري/النفسحركي، والوجداني."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Number of educational objective domains is:",    "options": [          {                "letter": "A",                "text": "Two"          },          {                "letter": "A",                "text": "Two"          },          {                "letter": "B",                "text": "Three",                "isCorrect": true          },          {                "letter": "C",                "text": "Four"          },          {                "letter": "D",                "text": "Five"          }    ],    "rationale": "تنقسم مجالات الأهداف التعليمية (تصنيف بلوم) إلى ثلاثة مجالات رئيسية: المعرفي، والمهاري/النفسحركي، والوجداني."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "The cognitive domain is concerned with:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Values and attitudes"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Values and attitudes"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Manual skills"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Knowledge and theory",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Emotions only"
-                  }
-            ],
-            "rationale": "المجال المعرفي (Cognitive domain) يختص بالمعارف والمعلومات النظرية والعمليات الذهنية."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "The cognitive domain is concerned with:",    "options": [          {                "letter": "A",                "text": "Values and attitudes"          },          {                "letter": "A",                "text": "Values and attitudes"          },          {                "letter": "B",                "text": "Manual skills"          },          {                "letter": "C",                "text": "Knowledge and theory",                "isCorrect": true          },          {                "letter": "D",                "text": "Emotions only"          }    ],    "rationale": "المجال المعرفي (Cognitive domain) يختص بالمعارف والمعلومات النظرية والعمليات الذهنية."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Psychomotor domain focuses on:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Thinking skills"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Thinking skills"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Values"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Manual skills",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Communication only"
-                  }
-            ],
-            "rationale": "المجال النفسحركي (Psychomotor domain) يركز على المهارات اليدوية والعملية (Manual skills) والتناسق العضلي العصبي."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Psychomotor domain focuses on:",    "options": [          {                "letter": "A",                "text": "Thinking skills"          },          {                "letter": "A",                "text": "Thinking skills"          },          {                "letter": "B",                "text": "Values"          },          {                "letter": "C",                "text": "Manual skills",                "isCorrect": true          },          {                "letter": "D",                "text": "Communication only"          }    ],    "rationale": "المجال النفسحركي (Psychomotor domain) يركز على المهارات اليدوية والعملية (Manual skills) والتناسق العضلي العصبي."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Affective domain is related to:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Knowledge"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Knowledge"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Skills"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Values and attitudes",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Performance speed"
-                  }
-            ],
-            "rationale": "المجال الوجداني (Affective domain) يتعلق بالقيم والاتجاهات والمشاعر والسلوكيات المهنية."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Affective domain is related to:",    "options": [          {                "letter": "A",                "text": "Knowledge"          },          {                "letter": "A",                "text": "Knowledge"          },          {                "letter": "B",                "text": "Skills"          },          {                "letter": "C",                "text": "Values and attitudes",                "isCorrect": true          },          {                "letter": "D",                "text": "Performance speed"          }    ],    "rationale": "المجال الوجداني (Affective domain) يتعلق بالقيم والاتجاهات والمشاعر والسلوكيات المهنية."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Knowledge level involves:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Solving problems"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Solving problems"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Using information"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Recall and description",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Judging values"
-                  }
-            ],
-            "rationale": "مستوى التذكر/المعرفة (Knowledge) يتضمن استدعاء المعلومات والحقائق ووصفها كما تم تعلمها."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Knowledge level involves:",    "options": [          {                "letter": "A",                "text": "Solving problems"          },          {                "letter": "A",                "text": "Solving problems"          },          {                "letter": "B",                "text": "Using information"          },          {                "letter": "C",                "text": "Recall and description",                "isCorrect": true          },          {                "letter": "D",                "text": "Judging values"          }    ],    "rationale": "مستوى التذكر/المعرفة (Knowledge) يتضمن استدعاء المعلومات والحقائق ووصفها كما تم تعلمها."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Comprehension level refers to:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Memorization"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Memorization"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Understanding meaning",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Creating new ideas"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Evaluation"
-                  }
-            ],
-            "rationale": "مستوى الفهم والاستيعاب (Comprehension) يشير إلى إدراك معنى المعلومات والقدرة على تفسيرها."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Comprehension level refers to:",    "options": [          {                "letter": "A",                "text": "Memorization"          },          {                "letter": "A",                "text": "Memorization"          },          {                "letter": "B",                "text": "Understanding meaning",                "isCorrect": true          },          {                "letter": "C",                "text": "Creating new ideas"          },          {                "letter": "D",                "text": "Evaluation"          }    ],    "rationale": "مستوى الفهم والاستيعاب (Comprehension) يشير إلى إدراك معنى المعلومات والقدرة على تفسيرها."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Application level means:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Remembering facts"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Remembering facts"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Understanding concepts"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Using knowledge in new situations",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Comparing ideas"
-                  }
-            ],
-            "rationale": "مستوى التطبيق (Application) يعني استخدام المعارف والمفاهيم في مواقف عملية جديدة."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Application level means:",    "options": [          {                "letter": "A",                "text": "Remembering facts"          },          {                "letter": "A",                "text": "Remembering facts"          },          {                "letter": "B",                "text": "Understanding concepts"          },          {                "letter": "C",                "text": "Using knowledge in new situations",                "isCorrect": true          },          {                "letter": "D",                "text": "Comparing ideas"          }    ],    "rationale": "مستوى التطبيق (Application) يعني استخدام المعارف والمفاهيم في مواقف عملية جديدة."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Analysis level focuses on:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Combining ideas"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Combining ideas"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Breaking information into parts",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Judging value"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Memorizing"
-                  }
-            ],
-            "rationale": "مستوى التحليل (Analysis) يركز على تفكيك المعلومات أو المشكلة إلى أجزائها المكونة لفهم العلاقات بينها."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Analysis level focuses on:",    "options": [          {                "letter": "A",                "text": "Combining ideas"          },          {                "letter": "A",                "text": "Combining ideas"          },          {                "letter": "B",                "text": "Breaking information into parts",                "isCorrect": true          },          {                "letter": "C",                "text": "Judging value"          },          {                "letter": "D",                "text": "Memorizing"          }    ],    "rationale": "مستوى التحليل (Analysis) يركز على تفكيك المعلومات أو المشكلة إلى أجزائها المكونة لفهم العلاقات بينها."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Synthesis level involves:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Dividing concepts"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Dividing concepts"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Creating new ideas",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Comparing theories"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Recalling information"
-                  }
-            ],
-            "rationale": "مستوى التركيب (Synthesis) يتضمن دمج العناصر لتكوين أفكار أو خطط أو حلول جديدة مبتكرة."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Synthesis level involves:",    "options": [          {                "letter": "A",                "text": "Dividing concepts"          },          {                "letter": "A",                "text": "Dividing concepts"          },          {                "letter": "B",                "text": "Creating new ideas",                "isCorrect": true          },          {                "letter": "C",                "text": "Comparing theories"          },          {                "letter": "D",                "text": "Recalling information"          }    ],    "rationale": "مستوى التركيب (Synthesis) يتضمن دمج العناصر لتكوين أفكار أو خطط أو حلول جديدة مبتكرة."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Evaluation level refers to:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Understanding"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Understanding"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Applying"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Judging and assessing",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Listing facts"
-                  }
-            ],
-            "rationale": "مستوى التقويم (Evaluation) يشير إلى إصدار الأحكام وتقييم الأفكار أو الإجراءات بناءً على معايير محددة."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Evaluation level refers to:",    "options": [          {                "letter": "A",                "text": "Understanding"          },          {                "letter": "A",                "text": "Understanding"          },          {                "letter": "B",                "text": "Applying"          },          {                "letter": "C",                "text": "Judging and assessing",                "isCorrect": true          },          {                "letter": "D",                "text": "Listing facts"          }    ],    "rationale": "مستوى التقويم (Evaluation) يشير إلى إصدار الأحكام وتقييم الأفكار أو الإجراءات بناءً على معايير محددة."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "“List” is an action verb mainly used in:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Evaluation"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Evaluation"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Knowledge",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Synthesis"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Analysis"
-                  }
-            ],
-            "rationale": "فعل 'يعدد / يذكر' (List) هو فعل سلوكي يُستخدم بشكل أساسي في مستوى المعرفة والتذكر (Knowledge)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "“List” is an action verb mainly used in:",    "options": [          {                "letter": "A",                "text": "Evaluation"          },          {                "letter": "A",                "text": "Evaluation"          },          {                "letter": "B",                "text": "Knowledge",                "isCorrect": true          },          {                "letter": "C",                "text": "Synthesis"          },          {                "letter": "D",                "text": "Analysis"          }    ],    "rationale": "فعل 'يعدد / يذكر' (List) هو فعل سلوكي يُستخدم بشكل أساسي في مستوى المعرفة والتذكر (Knowledge)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "“Compare” is commonly used in:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Knowledge"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Knowledge"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Application"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Analysis",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Comprehension"
-                  }
-            ],
-            "rationale": "فعل 'يقارن' (Compare) يُستخدم شائعاً في مستوى التحليل (Analysis) لتحديد أوجه الشبه والاختلاف."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "“Compare” is commonly used in:",    "options": [          {                "letter": "A",                "text": "Knowledge"          },          {                "letter": "A",                "text": "Knowledge"          },          {                "letter": "B",                "text": "Application"          },          {                "letter": "C",                "text": "Analysis",                "isCorrect": true          },          {                "letter": "D",                "text": "Comprehension"          }    ],    "rationale": "فعل 'يقارن' (Compare) يُستخدم شائعاً في مستوى التحليل (Analysis) لتحديد أوجه الشبه والاختلاف."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "The action verb in educational objectives is called:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Content"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Content"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Criteria"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Act",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Condition"
-                  }
-            ],
-            "rationale": "الفعل السلوكي (Action verb) في صياغة الهدف التعليمي يُسمى 'الأداء أو الفعل' (Act)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "The action verb in educational objectives is called:",    "options": [          {                "letter": "A",                "text": "Content"          },          {                "letter": "A",                "text": "Content"          },          {                "letter": "B",                "text": "Criteria"          },          {                "letter": "C",                "text": "Act",                "isCorrect": true          },          {                "letter": "D",                "text": "Condition"          }    ],    "rationale": "الفعل السلوكي (Action verb) في صياغة الهدف التعليمي يُسمى 'الأداء أو الفعل' (Act)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Content in educational objectives refers to:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "How learning occurs"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "How learning occurs"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "What the student should do",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Level of performance"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Learning environment"
-                  }
-            ],
-            "rationale": "المحتوى (Content) في الهدف التعليمي يشير إلى الموضوع أو المادة العلمية التي سيطبق عليها الطالب الفعل."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Content in educational objectives refers to:",    "options": [          {                "letter": "A",                "text": "How learning occurs"          },          {                "letter": "A",                "text": "How learning occurs"          },          {                "letter": "B",                "text": "What the student should do",                "isCorrect": true          },          {                "letter": "C",                "text": "Level of performance"          },          {                "letter": "D",                "text": "Learning environment"          }    ],    "rationale": "المحتوى (Content) في الهدف التعليمي يشير إلى الموضوع أو المادة العلمية التي سيطبق عليها الطالب الفعل."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Criteria indicate:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Action"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Action"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Content"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Performance level",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Time"
-                  }
-            ],
-            "rationale": "المعايير (Criteria) تحدد مستوى الأداء المقبول أو درجة الإتقان المطلوبة من المتعلم."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Criteria indicate:",    "options": [          {                "letter": "A",                "text": "Action"          },          {                "letter": "A",                "text": "Action"          },          {                "letter": "B",                "text": "Content"          },          {                "letter": "C",                "text": "Performance level",                "isCorrect": true          },          {                "letter": "D",                "text": "Time"          }    ],    "rationale": "المعايير (Criteria) تحدد مستوى الأداء المقبول أو درجة الإتقان المطلوبة من المتعلم."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Condition refers to:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Learning outcome"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Learning outcome"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Circumstances of performance",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Action verb"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Knowledge level"
-                  }
-            ],
-            "rationale": "الشرط أو الظرف (Condition) يشير إلى الظروف والأدوات أو القيود التي يتم في ظلها أداء السلوك."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Condition refers to:",    "options": [          {                "letter": "A",                "text": "Learning outcome"          },          {                "letter": "A",                "text": "Learning outcome"          },          {                "letter": "B",                "text": "Circumstances of performance",                "isCorrect": true          },          {                "letter": "C",                "text": "Action verb"          },          {                "letter": "D",                "text": "Knowledge level"          }    ],    "rationale": "الشرط أو الظرف (Condition) يشير إلى الظروف والأدوات أو القيود التي يتم في ظلها أداء السلوك."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Number of elements of educational objectives is:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Two"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Two"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Three"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Four",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Five"
-                  }
-            ],
-            "rationale": "يتكون الهدف التعليمي الجيد من أربعة عناصر أساسية: الفعل (Act)، والمحتوى (Content)، والشرط (Condition)، والمعيار (Criteria)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Number of elements of educational objectives is:",    "options": [          {                "letter": "A",                "text": "Two"          },          {                "letter": "A",                "text": "Two"          },          {                "letter": "B",                "text": "Three"          },          {                "letter": "C",                "text": "Four",                "isCorrect": true          },          {                "letter": "D",                "text": "Five"          }    ],    "rationale": "يتكون الهدف التعليمي الجيد من أربعة عناصر أساسية: الفعل (Act)، والمحتوى (Content)، والشرط (Condition)، والمعيار (Criteria)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "A correct educational objective should be:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Vague"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Vague"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Observable",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Hidden"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Complex"
-                  }
-            ],
-            "rationale": "يجب أن يكون الهدف التعليمي الصحيح قابلاً للملاحظة (Observable) حتى يمكن التحقق من تحققه."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "A correct educational objective should be:",    "options": [          {                "letter": "A",                "text": "Vague"          },          {                "letter": "A",                "text": "Vague"          },          {                "letter": "B",                "text": "Observable",                "isCorrect": true          },          {                "letter": "C",                "text": "Hidden"          },          {                "letter": "D",                "text": "Complex"          }    ],    "rationale": "يجب أن يكون الهدف التعليمي الصحيح قابلاً للملاحظة (Observable) حتى يمكن التحقق من تحققه."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Measurable objectives allow teachers to:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Guess performance"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Guess performance"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Assess learning outcomes",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Avoid evaluation"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Ignore students"
-                  }
-            ],
-            "rationale": "الأهداف القابلة للقياس (Measurable) تُمكّن المعلم من تقييم نواتج التعلّم بدقة وموضوعية."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Measurable objectives allow teachers to:",    "options": [          {                "letter": "A",                "text": "Guess performance"          },          {                "letter": "A",                "text": "Guess performance"          },          {                "letter": "B",                "text": "Assess learning outcomes",                "isCorrect": true          },          {                "letter": "C",                "text": "Avoid evaluation"          },          {                "letter": "D",                "text": "Ignore students"          }    ],    "rationale": "الأهداف القابلة للقياس (Measurable) تُمكّن المعلم من تقييم نواتج التعلّم بدقة وموضوعية."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Unequivocal objectives mean they are:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Ambiguous"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Ambiguous"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Clear and specific",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Difficult"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Long"
-                  }
-            ],
-            "rationale": "كون الهدف واضحاً لا لبس فيه (Unequivocal) يعني أنه محدد ودقيق (Clear and specific) ولا يحتمل أكثر من تفسير."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Unequivocal objectives mean they are:",    "options": [          {                "letter": "A",                "text": "Ambiguous"          },          {                "letter": "A",                "text": "Ambiguous"          },          {                "letter": "B",                "text": "Clear and specific",                "isCorrect": true          },          {                "letter": "C",                "text": "Difficult"          },          {                "letter": "D",                "text": "Long"          }    ],    "rationale": "كون الهدف واضحاً لا لبس فيه (Unequivocal) يعني أنه محدد ودقيق (Clear and specific) ولا يحتمل أكثر من تفسير."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Achievable objectives are those that are:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Impossible"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Impossible"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Easy only"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Realistic",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Optional"
-                  }
-            ],
-            "rationale": "الأهداف القابلة للتحقيق (Achievable) هي أهداف واقعية (Realistic) تتناسب مع قدرات المتعلمين والوقت المتاح."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Achievable objectives are those that are:",    "options": [          {                "letter": "A",                "text": "Impossible"          },          {                "letter": "A",                "text": "Impossible"          },          {                "letter": "B",                "text": "Easy only"          },          {                "letter": "C",                "text": "Realistic",                "isCorrect": true          },          {                "letter": "D",                "text": "Optional"          }    ],    "rationale": "الأهداف القابلة للتحقيق (Achievable) هي أهداف واقعية (Realistic) تتناسب مع قدرات المتعلمين والوقت المتاح."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Clear and concise objectives help in:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Confusing learners"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Confusing learners"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Guiding learning",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Increasing workload"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Reducing motivation"
-                  }
-            ],
-            "rationale": "الأهداف الواضحة والموجزة تساعد في توجيه عملية التعلّم (Guiding learning) لكل من المعلم والمتعلم."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Clear and concise objectives help in:",    "options": [          {                "letter": "A",                "text": "Confusing learners"          },          {                "letter": "A",                "text": "Confusing learners"          },          {                "letter": "B",                "text": "Guiding learning",                "isCorrect": true          },          {                "letter": "C",                "text": "Increasing workload"          },          {                "letter": "D",                "text": "Reducing motivation"          }    ],    "rationale": "الأهداف الواضحة والموجزة تساعد في توجيه عملية التعلّم (Guiding learning) لكل من المعلم والمتعلم."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "“List five common signs and symptoms of diabetes mellitus” belongs to:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Affective domain"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Affective domain"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Psychomotor domain"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Cognitive domain",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Emotional domain"
-                  }
-            ],
-            "rationale": "ذكر خمس علامات وأعراض لمرض السكري يتطلب استدعاء معلومات نظرية، لذا ينتمي للمجال المعرفي (Cognitive domain)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "“List five common signs and symptoms of diabetes mellitus” belongs to:",    "options": [          {                "letter": "A",                "text": "Affective domain"          },          {                "letter": "A",                "text": "Affective domain"          },          {                "letter": "B",                "text": "Psychomotor domain"          },          {                "letter": "C",                "text": "Cognitive domain",                "isCorrect": true          },          {                "letter": "D",                "text": "Emotional domain"          }    ],    "rationale": "ذكر خمس علامات وأعراض لمرض السكري يتطلب استدعاء معلومات نظرية، لذا ينتمي للمجال المعرفي (Cognitive domain)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "“Measure vital signs for cardiac patient” is an example of:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Cognitive domain"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Cognitive domain"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Affective domain"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Psychomotor domain",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Knowledge level"
-                  }
-            ],
-            "rationale": "قياس العلامات الحيوية لمريض القلب هو إجراء عملي يدوي، لذا يُعد مثالاً على المجال النفسحركي (Psychomotor domain)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "“Measure vital signs for cardiac patient” is an example of:",    "options": [          {                "letter": "A",                "text": "Cognitive domain"          },          {                "letter": "A",                "text": "Cognitive domain"          },          {                "letter": "B",                "text": "Affective domain"          },          {                "letter": "C",                "text": "Psychomotor domain",                "isCorrect": true          },          {                "letter": "D",                "text": "Knowledge level"          }    ],    "rationale": "قياس العلامات الحيوية لمريض القلب هو إجراء عملي يدوي، لذا يُعد مثالاً على المجال النفسحركي (Psychomotor domain)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "“Apply surgical wound dressing following aseptic technique” focuses on:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Knowledge"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Knowledge"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Values"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Manual skills",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Attitudes"
-                  }
-            ],
-            "rationale": "تطبيق غيار الجروح الجراحية باتباع أسلوب التعقيم يركز على المهارات اليدوية (Manual skills) في المجال النفسحركي."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "“Apply surgical wound dressing following aseptic technique” focuses on:",    "options": [          {                "letter": "A",                "text": "Knowledge"          },          {                "letter": "A",                "text": "Knowledge"          },          {                "letter": "B",                "text": "Values"          },          {                "letter": "C",                "text": "Manual skills",                "isCorrect": true          },          {                "letter": "D",                "text": "Attitudes"          }    ],    "rationale": "تطبيق غيار الجروح الجراحية باتباع أسلوب التعقيم يركز على المهارات اليدوية (Manual skills) في المجال النفسحركي."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "“Calculate intake and output for renal failure patients” belongs to:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Psychomotor only"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Psychomotor only"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Affective only"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Cognitive domain",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Emotional domain"
-                  }
-            ],
-            "rationale": "حساب السوائل الداخلة والخارجة لمريض الفشل الكلوي عملية ذهنية حسابية تنتمي للمجال المعرفي (Cognitive domain)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "“Calculate intake and output for renal failure patients” belongs to:",    "options": [          {                "letter": "A",                "text": "Psychomotor only"          },          {                "letter": "A",                "text": "Psychomotor only"          },          {                "letter": "B",                "text": "Affective only"          },          {                "letter": "C",                "text": "Cognitive domain",                "isCorrect": true          },          {                "letter": "D",                "text": "Emotional domain"          }    ],    "rationale": "حساب السوائل الداخلة والخارجة لمريض الفشل الكلوي عملية ذهنية حسابية تنتمي للمجال المعرفي (Cognitive domain)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "“Communicate effectively with the patient” represents:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Cognitive domain"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Cognitive domain"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Psychomotor domain"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Affective domain",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Knowledge level"
-                  }
-            ],
-            "rationale": "التواصل الفعّال مع المريض يعكس سلوكيات واتجاهات تفاعلية تمثل المجال الوجداني (Affective domain)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "“Communicate effectively with the patient” represents:",    "options": [          {                "letter": "A",                "text": "Cognitive domain"          },          {                "letter": "A",                "text": "Cognitive domain"          },          {                "letter": "B",                "text": "Psychomotor domain"          },          {                "letter": "C",                "text": "Affective domain",                "isCorrect": true          },          {                "letter": "D",                "text": "Knowledge level"          }    ],    "rationale": "التواصل الفعّال مع المريض يعكس سلوكيات واتجاهات تفاعلية تمثل المجال الوجداني (Affective domain)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "“Understand anatomy of heart” is considered:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Correct objective"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Correct objective"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Observable"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Wrong objective",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Measurable"
-                  }
-            ],
-            "rationale": "صياغة 'فهم تشريح القلب' (Understand) تُعد هدفاً خاطئاً (Wrong objective) لأن فعل 'يفهم' غير قابل للملاحظة أو القياس المباشر."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "“Understand anatomy of heart” is considered:",    "options": [          {                "letter": "A",                "text": "Correct objective"          },          {                "letter": "A",                "text": "Correct objective"          },          {                "letter": "B",                "text": "Observable"          },          {                "letter": "C",                "text": "Wrong objective",                "isCorrect": true          },          {                "letter": "D",                "text": "Measurable"          }    ],    "rationale": "صياغة 'فهم تشريح القلب' (Understand) تُعد هدفاً خاطئاً (Wrong objective) لأن فعل 'يفهم' غير قابل للملاحظة أو القياس المباشر."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "“Explain procedure to patient” mainly belongs to:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Psychomotor domain"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Psychomotor domain"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Cognitive domain",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Affective domain"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Emotional domain"
-                  }
-            ],
-            "rationale": "شرح الإجراء للمريض يتطلب توظيف المعرفة وتفسيرها، لذا ينتمي أساساً للمجال المعرفي (Cognitive domain)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "“Explain procedure to patient” mainly belongs to:",    "options": [          {                "letter": "A",                "text": "Psychomotor domain"          },          {                "letter": "A",                "text": "Psychomotor domain"          },          {                "letter": "B",                "text": "Cognitive domain",                "isCorrect": true          },          {                "letter": "C",                "text": "Affective domain"          },          {                "letter": "D",                "text": "Emotional domain"          }    ],    "rationale": "شرح الإجراء للمريض يتطلب توظيف المعرفة وتفسيرها، لذا ينتمي أساساً للمجال المعرفي (Cognitive domain)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "“Practice intramuscular injection following aseptic technique” is:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Wrong objective"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Wrong objective"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Cognitive"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Psychomotor",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Affective"
-                  }
-            ],
-            "rationale": "ممارسة الحقن العضلي باتباع أسلوب التعقيم هي مهارة عملية تطبيقية تنتمي للمجال النفسحركي (Psychomotor)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "“Practice intramuscular injection following aseptic technique” is:",    "options": [          {                "letter": "A",                "text": "Wrong objective"          },          {                "letter": "A",                "text": "Wrong objective"          },          {                "letter": "B",                "text": "Cognitive"          },          {                "letter": "C",                "text": "Psychomotor",                "isCorrect": true          },          {                "letter": "D",                "text": "Affective"          }    ],    "rationale": "ممارسة الحقن العضلي باتباع أسلوب التعقيم هي مهارة عملية تطبيقية تنتمي للمجال النفسحركي (Psychomotor)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "“Draw educational spiral” is an example of:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Knowledge level"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Knowledge level"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Psychomotor skill",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Affective skill"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Emotional skill"
-                  }
-            ],
-            "rationale": "رسم الحلزون التعليمي (Draw) يتطلب أداءً حركياً يدوياً، لذا يُعد مهارة نفسحركية (Psychomotor skill)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "“Draw educational spiral” is an example of:",    "options": [          {                "letter": "A",                "text": "Knowledge level"          },          {                "letter": "A",                "text": "Knowledge level"          },          {                "letter": "B",                "text": "Psychomotor skill",                "isCorrect": true          },          {                "letter": "C",                "text": "Affective skill"          },          {                "letter": "D",                "text": "Emotional skill"          }    ],    "rationale": "رسم الحلزون التعليمي (Draw) يتطلب أداءً حركياً يدوياً، لذا يُعد مهارة نفسحركية (Psychomotor skill)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "“Realize importance of infection control” is considered:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Measurable"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Measurable"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Observable"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Wrong objective",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Psychomotor"
-                  }
-            ],
-            "rationale": "صياغة 'إدراك أهمية مكافحة العدوى' (Realize) هدف خاطئ (Wrong objective) لأن 'الإدراك' عملية داخلية غير قابلة للقياس المباشر."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "“Realize importance of infection control” is considered:",    "options": [          {                "letter": "A",                "text": "Measurable"          },          {                "letter": "A",                "text": "Measurable"          },          {                "letter": "B",                "text": "Observable"          },          {                "letter": "C",                "text": "Wrong objective",                "isCorrect": true          },          {                "letter": "D",                "text": "Psychomotor"          }    ],    "rationale": "صياغة 'إدراك أهمية مكافحة العدوى' (Realize) هدف خاطئ (Wrong objective) لأن 'الإدراك' عملية داخلية غير قابلة للقياس المباشر."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Educational spiral emphasizes:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Memorization"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Memorization"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Interrelation of elements",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Teaching only"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Evaluation only"
-                  }
-            ],
-            "rationale": "يؤكد الحلزون التعليمي على الترابط والتكامل بين جميع عناصر العملية التعليمية (Interrelation of elements)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Educational spiral emphasizes:",    "options": [          {                "letter": "A",                "text": "Memorization"          },          {                "letter": "A",                "text": "Memorization"          },          {                "letter": "B",                "text": "Interrelation of elements",                "isCorrect": true          },          {                "letter": "C",                "text": "Teaching only"          },          {                "letter": "D",                "text": "Evaluation only"          }    ],    "rationale": "يؤكد الحلزون التعليمي على الترابط والتكامل بين جميع عناصر العملية التعليمية (Interrelation of elements)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Learning strategies in educational spiral include:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Needs assessment"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Needs assessment"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Teaching methods and media",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Evaluation criteria"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Objectives formulation"
-                  }
-            ],
-            "rationale": "تشمل استراتيجيات التعلّم في الحلزون التعليمي اختيار طرق التدريس والوسائل التعليمية (Teaching methods and media)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Learning strategies in educational spiral include:",    "options": [          {                "letter": "A",                "text": "Needs assessment"          },          {                "letter": "A",                "text": "Needs assessment"          },          {                "letter": "B",                "text": "Teaching methods and media",                "isCorrect": true          },          {                "letter": "C",                "text": "Evaluation criteria"          },          {                "letter": "D",                "text": "Objectives formulation"          }    ],    "rationale": "تشمل استراتيجيات التعلّم في الحلزون التعليمي اختيار طرق التدريس والوسائل التعليمية (Teaching methods and media)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Evaluation in educational spiral measures:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Learner performance only"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Learner performance only"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Teacher performance only"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Program quality and effectiveness",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Objectives only"
-                  }
-            ],
-            "rationale": "يقيس التقويم في الحلزون التعليمي جودة وفعالية البرنامج التعليمي ككل (Program quality and effectiveness) وليس أداء الطالب فقط."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Evaluation in educational spiral measures:",    "options": [          {                "letter": "A",                "text": "Learner performance only"          },          {                "letter": "A",                "text": "Learner performance only"          },          {                "letter": "B",                "text": "Teacher performance only"          },          {                "letter": "C",                "text": "Program quality and effectiveness",                "isCorrect": true          },          {                "letter": "D",                "text": "Objectives only"          }    ],    "rationale": "يقيس التقويم في الحلزون التعليمي جودة وفعالية البرنامج التعليمي ككل (Program quality and effectiveness) وليس أداء الطالب فقط."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Educational objectives guide:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Teaching and evaluation"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Teaching and evaluation",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Student behavior only"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Curriculum design only"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Classroom discipline"
-                  }
-            ],
-            "rationale": "تعمل الأهداف التعليمية كدليل يوجه كلاً من عملية التدريس وعملية التقويم (Teaching and evaluation)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Educational objectives guide:",    "options": [          {                "letter": "A",                "text": "Teaching and evaluation"          },          {                "letter": "A",                "text": "Teaching and evaluation",                "isCorrect": true          },          {                "letter": "B",                "text": "Student behavior only"          },          {                "letter": "C",                "text": "Curriculum design only"          },          {                "letter": "D",                "text": "Classroom discipline"          }    ],    "rationale": "تعمل الأهداف التعليمية كدليل يوجه كلاً من عملية التدريس وعملية التقويم (Teaching and evaluation)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "The main purpose of educational objectives is to:",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Limit learning"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Limit learning"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Clarify expected learner outcomes",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Increase workload"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Replace teaching"
-                  }
-            ],
-            "rationale": "الهدف الرئيسي من الأهداف التعليمية هو توضيح نواتج التعلّم المتوقعة من المتعلم بدقة (Clarify expected learner outcomes)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "The main purpose of educational objectives is to:",    "options": [          {                "letter": "A",                "text": "Limit learning"          },          {                "letter": "A",                "text": "Limit learning"          },          {                "letter": "B",                "text": "Clarify expected learner outcomes",                "isCorrect": true          },          {                "letter": "C",                "text": "Increase workload"          },          {                "letter": "D",                "text": "Replace teaching"          }    ],    "rationale": "الهدف الرئيسي من الأهداف التعليمية هو توضيح نواتج التعلّم المتوقعة من المتعلم بدقة (Clarify expected learner outcomes)."
       }
 ];
 
@@ -3037,64 +1666,35 @@
     function syncThemeButton() {
       const dark = isDarkMode();
       if (themeIconWrap) themeIconWrap.innerHTML = dark ? SUN_SVG : MOON_SVG;
-      if (themeToggleBtn) {
-        themeToggleBtn.setAttribute("aria-pressed", String(dark));
-        themeToggleBtn.setAttribute("title", dark ? "الوضع النهاري" : "الوضع الداكن");
-        themeToggleBtn.setAttribute("aria-label", dark ? "تبديل إلى الوضع النهاري" : "تبديل إلى الوضع الداكن");
+      if (themeToggleBtn) {themeToggleBtn.setAttribute("aria-pressed", String(dark));themeToggleBtn.setAttribute("title", dark ? "الوضع الفاتح" : "الوضع الداكن");themeToggleBtn.setAttribute("aria-label", dark ? "تبديل إلى الوضع الفاتح" : "تبديل إلى الوضع الداكن");
       }
     }
 
     function toggleDarkMode() {
       const nextDark = !isDarkMode();
-      if (nextDark) {
-        document.documentElement.setAttribute("data-theme", "dark");
-      } else {
-        document.documentElement.removeAttribute("data-theme");
+      if (nextDark) {document.documentElement.setAttribute("data-theme", "dark");
+      } else {document.documentElement.removeAttribute("data-theme");
       }
-      try {
-        localStorage.setItem("switch-theme", nextDark ? "dark" : "light");
+      try {localStorage.setItem("switch-theme", nextDark ? "dark" : "light");
       } catch (e) {}
       syncThemeButton();
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
     function renderSuggestions() {
       if (!searchSuggestionsEl) return;
       const q = searchQuery.trim().toLowerCase();
-      if (!q) {
-        searchSuggestionsEl.classList.remove("is-visible");
-        searchSuggestionsEl.innerHTML = "";
-        return;
+      if (!q) {searchSuggestionsEl.classList.remove("is-visible");searchSuggestionsEl.innerHTML = "";return;
       }
       searchSuggestionsEl.classList.add("is-visible");
       const matches = SEARCHABLE_LECTURES.filter(item => item.title.toLowerCase().includes(q)).slice(0, 6);
-      if (matches.length === 0) {
-        searchSuggestionsEl.innerHTML = `<div class="suggestion-empty">لا توجد محاضرة بهذا الاسم: "<strong>${escapeHtml(searchQuery.trim())}</strong>"</div>`;
-        return;
+      if (matches.length === 0) {searchSuggestionsEl.innerHTML = `<div class="suggestion-empty">لا توجد محاضرة بهذا الاسم: "<strong>${escapeHtml(searchQuery.trim())}</strong>"</div>`;return;
       }
       let html = `<div class="suggestions-label">المحاضرات المطابقة (${matches.length})</div>`;
-      matches.forEach(item => {
-        const targetUrl = `../../index.html#lecture=${encodeURIComponent(item.subjectId + ":" + item.id)}`;
-        html += `
-          <button type="button" class="suggestion-item" onclick="window.location.href='${targetUrl}'">
-            <div class="suggestion-main">
-              <span class="suggestion-icon">${item.icon}</span>
-              <div class="suggestion-text-group">
-                <span class="suggestion-title">${escapeHtml(item.title)}</span>
-                <span class="suggestion-meta">${escapeHtml(item.subjectName)}</span>
-              </div>
-            </div>
-            <span class="suggestion-pill">محاضرة</span>
-          </button>
-        `;
+      matches.forEach(item => {const targetUrl = `../../index.html#lecture=${encodeURIComponent(item.subjectId + ":" + item.id)}`;html += `  <button type="button" class="suggestion-item" onclick="window.location.href='${targetUrl}'">    <div class="suggestion-main">      <span class="suggestion-icon">${item.icon}</span>      <div class="suggestion-text-group">        <span class="suggestion-title">${escapeHtml(item.title)}</span>        <span class="suggestion-meta">${escapeHtml(item.subjectName)}</span>      </div>    </div>    <span class="suggestion-pill">محاضرة</span>  </button>`;
       });
       searchSuggestionsEl.innerHTML = html;
     }
@@ -3104,9 +1704,7 @@
       glassSearchPopover?.classList.toggle("is-open", open);
       searchLogoBtn?.classList.toggle("is-active", open);
       searchLogoBtn?.setAttribute("aria-expanded", String(open));
-      if (open) {
-        renderSuggestions();
-        setTimeout(() => headerSearchInput?.focus(), 80);
+      if (open) {renderSuggestions();setTimeout(() => headerSearchInput?.focus(), 80);
       }
     }
 
@@ -3134,26 +1732,13 @@
     }
 
     function updateProgressBadge() {
-      if (progressBadge) {
-        progressBadge.textContent = `${getSolvedCount()} / ${EXAM_QUESTIONS.length} محلول`;
+      if (progressBadge) {progressBadge.textContent = `${getSolvedCount()} / ${EXAM_QUESTIONS.length} محلول`;
       }
     }
 
     function renderNavigator() {
       if (!questionNumbersGrid) return;
-      questionNumbersGrid.innerHTML = EXAM_QUESTIONS.map((_, idx) => {
-        const isSolved = selectedAnswers[idx] !== undefined;
-        const isVisited = visitedIndices.has(idx);
-        const stateClass = isSolved ? "state-solved" : (isVisited ? "state-visited" : "state-unopened");
-        const currentClass = (viewMode === "question" && idx === currentIndex) ? "is-current" : "";
-        return `
-          <button
-            type="button"
-            class="q-nav-btn ${stateClass} ${currentClass}"
-            onclick="openQuestion(${idx})"
-            aria-label="السؤال ${idx + 1}"
-          >${idx + 1}</button>
-        `;
+      questionNumbersGrid.innerHTML = EXAM_QUESTIONS.map((_, idx) => {const isSolved = selectedAnswers[idx] !== undefined;const isVisited = visitedIndices.has(idx);const stateClass = isSolved ? "state-solved" : (isVisited ? "state-visited" : "state-unopened");const currentClass = (viewMode === "question" && idx === currentIndex) ? "is-current" : "";return `  <button    type="button"    class="q-nav-btn ${stateClass} ${currentClass}"    onclick="openQuestion(${idx})"    aria-label="السؤال ${idx + 1}"  >${idx + 1}</button>`;
       }).join("");
     }
 
@@ -3173,14 +1758,12 @@
     }
 
     function goPrev() {
-      if (currentIndex > 0) {
-        openQuestion(currentIndex - 1);
+      if (currentIndex > 0) {openQuestion(currentIndex - 1);
       }
     }
 
     function goNext() {
-      if (currentIndex < EXAM_QUESTIONS.length - 1) {
-        openQuestion(currentIndex + 1);
+      if (currentIndex < EXAM_QUESTIONS.length - 1) {openQuestion(currentIndex + 1);
       }
     }
 
@@ -3210,30 +1793,9 @@
       let wrongCount = 0;
       let unansweredCount = 0;
 
-      const details = EXAM_QUESTIONS.map((q, idx) => {
-        const chosenIdx = selectedAnswers[idx];
-        const correctOptIndex = q.options.findIndex(o => o.isCorrect === true);
-        const chosenOpt = chosenIdx !== undefined ? q.options[chosenIdx] : null;
-        const correctOpt = correctOptIndex >= 0 ? q.options[correctOptIndex] : null;
-
-        let isCorrect = false;
-        if (chosenIdx === undefined) {
-          unansweredCount++;
-        } else if (chosenOpt && chosenOpt.isCorrect === true) {
-          correctCount++;
-          isCorrect = true;
-        } else {
-          wrongCount++;
-        }
-
-        return {
-          index: idx,
-          questionObj: q,
-          chosenOpt,
-          correctOpt,
-          isCorrect,
-          isAnswered: chosenIdx !== undefined
-        };
+      const details = EXAM_QUESTIONS.map((q, idx) => {const chosenIdx = selectedAnswers[idx];const correctOptIndex = q.options.findIndex(o => o.isCorrect === true);const chosenOpt = chosenIdx !== undefined ? q.options[chosenIdx] : null;const correctOpt = correctOptIndex >= 0 ? q.options[correctOptIndex] : null;
+let isCorrect = false;if (chosenIdx === undefined) {  unansweredCount++;} else if (chosenOpt && chosenOpt.isCorrect === true) {  correctCount++;  isCorrect = true;} else {  wrongCount++;}
+return {  index: idx,  questionObj: q,  chosenOpt,  correctOpt,  isCorrect,  isAnswered: chosenIdx !== undefined};
       });
 
       const total = EXAM_QUESTIONS.length;
@@ -3243,299 +1805,59 @@
 
     async function downloadAnswersPdf(btnEl) {
       const originalHtml = btnEl ? btnEl.innerHTML : "";
-      if (btnEl) {
-        btnEl.disabled = true;
-        btnEl.innerHTML = "⏳ جاري تجهيز الـ PDF...";
+      if (btnEl) {btnEl.disabled = true;btnEl.innerHTML = "⏳ جاري تجهيز الـ PDF...";
       }
 
       const { correctCount, wrongCount, unansweredCount, total, percent, details } = calculateResults();
-      const nowStr = new Date().toLocaleDateString("ar-EG", {
-        year: "numeric",
-        month: "long",
-        day: "numeric"
+      const nowStr = new Date().toLocaleDateString("ar-EG", {year: "numeric",month: "long",day: "numeric"
       });
 
-      const safeFileLectureName = String(LECTURE_NAME || "Lecture")
-        .trim()
-        .replace(/[\\/:*?"<>|]+/g, "-")
-        .replace(/\s+/g, "-");
+      const safeFileLectureName = String(LECTURE_NAME || "Lecture").trim().replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, "-");
 
-      const questionsHtml = details.map(item => {
-        const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;
-        const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";
-        const userAnswerText = isAnswered
-          ? `${chosenOpt.letter} - ${chosenOpt.text}`
-          : "لم يتم اختيار إجابة";
-        const rightAnswerText = correctOpt
-          ? `${correctOpt.letter} - ${correctOpt.text}`
-          : "غير محدد";
-
-        return `
-          <div class="pdf-q-block ${isCorrect ? "is-right" : "is-wrong"}">
-            <div class="pdf-q-top">
-              <span class="pdf-q-title">السؤال ${index + 1} (${escapeHtml(questionObj.tag || "سؤال")})</span>
-              <span class="pdf-q-status ${isCorrect ? "right" : "wrong"}">
-                ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}
-              </span>
-            </div>
-            <div class="pdf-q-stem" ${dirAttr}>${escapeHtml(questionObj.question)}</div>
-            <div class="pdf-ans-row ${isCorrect ? "right" : "wrong"}">
-              إجابتك: ${escapeHtml(userAnswerText)}
-            </div>
-            ${!isCorrect ? `
-              <div class="pdf-ans-row right">
-                التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}
-              </div>
-            ` : ""}
-            ${questionObj.rationale ? `
-              <div class="pdf-rationale-box">
-                <strong style="color:#b45309;">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}
-              </div>
-            ` : ""}
-          </div>
-        `;
+      const questionsHtml = details.map(item => {const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";const userAnswerText = isAnswered  ? `${chosenOpt.letter} - ${chosenOpt.text}`  : "لم يتم اختيار إجابة";const rightAnswerText = correctOpt  ? `${correctOpt.letter} - ${correctOpt.text}`  : "غير محدد";
+return `  <div class="pdf-q-block ${isCorrect ? "is-right" : "is-wrong"}">    <div class="pdf-q-top">      <span class="pdf-q-title">السؤال ${index + 1} (${escapeHtml(questionObj.tag || "سؤال")})</span>      <span class="pdf-q-status ${isCorrect ? "right" : "wrong"}">        ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}      </span>    </div>    <div class="pdf-q-stem" ${dirAttr}>${escapeHtml(questionObj.question)}</div>    <div class="pdf-ans-row ${isCorrect ? "right" : "wrong"}">      إجابتك: ${escapeHtml(userAnswerText)}    </div>    ${!isCorrect ? `      <div class="pdf-ans-row right">        التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}      </div>    ` : ""}    ${questionObj.rationale ? `      <div class="pdf-rationale-box">        <strong style="color:#b45309;">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}      </div>    ` : ""}  </div>`;
       }).join("");
 
       const sandbox = document.createElement("div");
       sandbox.className = "pdf-render-sandbox";
-      sandbox.innerHTML = `
-        <div class="switch-pdf-doc" id="switch-pdf-doc">
-          <div class="pdf-brand-header">
-            <div class="pdf-brand-left">
-              <div class="pdf-brand-badge">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                  <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
-                </svg>
-              </div>
-              <div>
-                <div class="pdf-brand-name">Switch</div>
-                <div class="pdf-brand-sub">${escapeHtml(EXAM_TITLE)} • Lecture: ${escapeHtml(LECTURE_NAME)}</div>
-              </div>
-            </div>
-            <div class="pdf-meta-box">
-              <div>Lecture: ${escapeHtml(LECTURE_NAME)}</div>
-              <div>${escapeHtml(nowStr)}</div>
-            </div>
-          </div>
-
-          <div class="pdf-summary-grid">
-            <div class="pdf-stat-card score">
-              <span class="pdf-stat-val">${correctCount} / ${total} (${percent}%)</span>
-              <span class="pdf-stat-lbl">النتيجة النهائية</span>
-            </div>
-            <div class="pdf-stat-card right">
-              <span class="pdf-stat-val">${correctCount}</span>
-              <span class="pdf-stat-lbl">إجابات صحيحة</span>
-            </div>
-            <div class="pdf-stat-card wrong">
-              <span class="pdf-stat-val">${wrongCount}</span>
-              <span class="pdf-stat-lbl">إجابات خاطئة</span>
-            </div>
-            <div class="pdf-stat-card unanswered">
-              <span class="pdf-stat-val">${unansweredCount}</span>
-              <span class="pdf-stat-lbl">غير مجاب</span>
-            </div>
-          </div>
-
-          ${questionsHtml}
-
-          <div class="pdf-doc-footer">
-            Lecture: ${escapeHtml(LECTURE_NAME)} • جميع الحقوق محفوظة &copy; 2026 - Switch • Developed by youssef
-          </div>
-        </div>
+      sandbox.innerHTML = `<div class="switch-pdf-doc" id="switch-pdf-doc">  <div class="pdf-brand-header">    <div class="pdf-brand-left">      <div class="pdf-brand-badge">        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>          <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>        </svg>      </div>      <div>        <div class="pdf-brand-name">Switch</div>        <div class="pdf-brand-sub">${escapeHtml(EXAM_TITLE)} • Lecture: ${escapeHtml(LECTURE_NAME)}</div>      </div>    </div>    <div class="pdf-meta-box">      <div>Lecture: ${escapeHtml(LECTURE_NAME)}</div>      <div>${escapeHtml(nowStr)}</div>    </div>  </div>
+  <div class="pdf-summary-grid">    <div class="pdf-stat-card score">      <span class="pdf-stat-val">${correctCount} / ${total} (${percent}%)</span>      <span class="pdf-stat-lbl">النتيجة النهائية</span>    </div>    <div class="pdf-stat-card right">      <span class="pdf-stat-val">${correctCount}</span>      <span class="pdf-stat-lbl">إجابات صحيحة</span>    </div>    <div class="pdf-stat-card wrong">      <span class="pdf-stat-val">${wrongCount}</span>      <span class="pdf-stat-lbl">إجابات خاطئة</span>    </div>    <div class="pdf-stat-card unanswered">      <span class="pdf-stat-val">${unansweredCount}</span>      <span class="pdf-stat-lbl">غير مجاب</span>    </div>  </div>
+  ${questionsHtml}
+  <div class="pdf-doc-footer">    Lecture: ${escapeHtml(LECTURE_NAME)} • جميع الحقوق محفوظة &copy; 2026 - Switch • Developed by youssef  </div></div>
       `;
 
       document.body.appendChild(sandbox);
 
-      try {
-        if (document.fonts && document.fonts.ready) {
-          await document.fonts.ready;
-        }
-        const element = sandbox.querySelector("#switch-pdf-doc");
-
-        if (typeof html2pdf !== "undefined") {
-          await html2pdf()
-            .set({
-              margin: [10, 10, 10, 10],
-              filename: `Switch-${safeFileLectureName}-Answers.pdf`,
-              image: { type: "jpeg", quality: 0.98 },
-              html2canvas: { scale: 2, useCORS: true, letterRendering: false },
-              jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-              pagebreak: { mode: ["avoid-all", "css", "legacy"] }
-            })
-            .from(element)
-            .save();
-        } else {
-          window.print();
-        }
-      } catch (err) {
-        console.error("PDF export error:", err);
-      } finally {
-        sandbox.remove();
-        if (btnEl) {
-          btnEl.disabled = false;
-          btnEl.innerHTML = originalHtml;
-        }
+      try {if (document.fonts && document.fonts.ready) {  await document.fonts.ready;}const element = sandbox.querySelector("#switch-pdf-doc");
+if (typeof html2pdf !== "undefined") {  await html2pdf()    .set({      margin: [10, 10, 10, 10],      filename: `Switch-${safeFileLectureName}-Answers.pdf`,      image: { type: "jpeg", quality: 0.98 },      html2canvas: { scale: 2, useCORS: true, letterRendering: false },      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },      pagebreak: { mode: ["avoid-all", "css", "legacy"] }    })    .from(element)    .save();} else {  window.print();}
+      } catch (err) {console.error("PDF export error:", err);
+      } finally {sandbox.remove();if (btnEl) {  btnEl.disabled = false;  btnEl.innerHTML = originalHtml;}
       }
     }
 
     function renderStage() {
       if (!examStage) return;
 
-      if (viewMode === "question") {
-        const q = EXAM_QUESTIONS[currentIndex];
-        const chosenIdx = selectedAnswers[currentIndex];
-        const dirAttr = q.dir === "ltr" ? 'dir="ltr"' : "";
-
-        const optionsHtml = q.options.map((opt, oIdx) => {
-          const isSelected = chosenIdx === oIdx;
-          return `
-            <div
-              class="quiz-option ${isSelected ? "selected" : ""}"
-              onclick="selectOption(${currentIndex}, ${oIdx})"
-            >
-              <span class="opt-letter">${escapeHtml(opt.letter)}</span>
-              <span>${escapeHtml(opt.text)}</span>
-            </div>
-          `;
-        }).join("");
-
-        examStage.innerHTML = `
-          <article class="quiz-card">
-            <div class="quiz-q-header">
-              <span class="quiz-q-num">السؤال ${currentIndex + 1} من ${EXAM_QUESTIONS.length}</span>
-              <span class="quiz-q-tag">${escapeHtml(q.tag || "سؤال")}</span>
-            </div>
-
-            <div class="quiz-q-text" ${dirAttr}>${escapeHtml(q.question)}</div>
-
-            <div class="quiz-options" ${dirAttr}>
-              ${optionsHtml}
-            </div>
-
-            <div class="q-controls-bar">
-              <div class="nav-step-group">
-                <button type="button" class="btn-nav" onclick="goPrev()" ${currentIndex === 0 ? "disabled" : ""}>
-                  → السابق
-                </button>
-                <button type="button" class="btn-nav" onclick="goNext()" ${currentIndex === EXAM_QUESTIONS.length - 1 ? "disabled" : ""}>
-                  التالي ←
-                </button>
-              </div>
-
-              <button type="button" class="btn-submit" onclick="submitExam()">
-                ✓ تسليم الاختبار
-              </button>
-            </div>
-          </article>
-        `;
-        return;
+      if (viewMode === "question") {const q = EXAM_QUESTIONS[currentIndex];const chosenIdx = selectedAnswers[currentIndex];const dirAttr = q.dir === "ltr" ? 'dir="ltr"' : "";
+const optionsHtml = q.options.map((opt, oIdx) => {  const isSelected = chosenIdx === oIdx;  return `    <div      class="quiz-option ${isSelected ? "selected" : ""}"      onclick="selectOption(${currentIndex}, ${oIdx})"    >      <span class="opt-letter">${escapeHtml(opt.letter)}</span>      <span>${escapeHtml(opt.text)}</span>    </div>  `;}).join("");
+examStage.innerHTML = `  <article class="quiz-card">    <div class="quiz-q-header">      <span class="quiz-q-num">السؤال ${currentIndex + 1} من ${EXAM_QUESTIONS.length}</span>      <span class="quiz-q-tag">${escapeHtml(q.tag || "سؤال")}</span>    </div>
+    <div class="quiz-q-text" ${dirAttr}>${escapeHtml(q.question)}</div>
+    <div class="quiz-options" ${dirAttr}>      ${optionsHtml}    </div>
+    <div class="q-controls-bar">      <div class="nav-step-group">        <button type="button" class="btn-nav" onclick="goPrev()" ${currentIndex === 0 ? "disabled" : ""}>          → السابق        </button>        <button type="button" class="btn-nav" onclick="goNext()" ${currentIndex === EXAM_QUESTIONS.length - 1 ? "disabled" : ""}>          التالي ←        </button>      </div>
+      <button type="button" class="btn-submit" onclick="submitExam()">        ✓ تسليم الاختبار      </button>    </div>  </article>`;return;
       }
 
-      if (viewMode === "result") {
-        const { correctCount, wrongCount, unansweredCount, total, percent } = calculateResults();
-        examStage.innerHTML = `
-          <section class="result-card" aria-label="نتيجة الاختبار">
-            <div class="result-badge">تم تسليم الاختبار</div>
-            <div class="result-score-main">نتيجتك: ${correctCount} من ${total}</div>
-            <div class="result-percent">النسبة المئوية: ${percent}%</div>
-
-            <div class="result-stats-row">
-              <div class="stat-box is-correct">
-                <span class="stat-num">${correctCount}</span>
-                <span class="stat-label">إجابات صحيحة</span>
-              </div>
-              <div class="stat-box is-wrong">
-                <span class="stat-num">${wrongCount}</span>
-                <span class="stat-label">إجابات خاطئة</span>
-              </div>
-              <div class="stat-box is-unanswered">
-                <span class="stat-num">${unansweredCount}</span>
-                <span class="stat-label">غير مجاب</span>
-              </div>
-            </div>
-
-            <div class="result-actions">
-              <button type="button" class="btn-secondary" onclick="openReview()">
-                📋 راجع إجاباتك
-              </button>
-              <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">
-                📄 حفظ إجاباتي (PDF)
-              </button>
-              <button type="button" class="btn-submit" onclick="resetExam()">
-                ↺ إعادة الاختبار
-              </button>
-            </div>
-          </section>
-        `;
-        return;
+      if (viewMode === "result") {const { correctCount, wrongCount, unansweredCount, total, percent } = calculateResults();examStage.innerHTML = `  <section class="result-card" aria-label="نتيجة الاختبار">    <div class="result-badge">تم تسليم الاختبار</div>    <div class="result-score-main">نتيجتك: ${correctCount} من ${total}</div>    <div class="result-percent">النسبة المئوية: ${percent}%</div>
+    <div class="result-stats-row">      <div class="stat-box is-correct">        <span class="stat-num">${correctCount}</span>        <span class="stat-label">إجابات صحيحة</span>      </div>      <div class="stat-box is-wrong">        <span class="stat-num">${wrongCount}</span>        <span class="stat-label">إجابات خاطئة</span>      </div>      <div class="stat-box is-unanswered">        <span class="stat-num">${unansweredCount}</span>        <span class="stat-label">غير مجاب</span>      </div>    </div>
+    <div class="result-actions">      <button type="button" class="btn-secondary" onclick="openReview()">        📋 راجع إجاباتك      </button>      <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">        📄 حفظ إجاباتي (PDF)      </button>      <button type="button" class="btn-submit" onclick="resetExam()">        ↺ إعادة الاختبار      </button>    </div>  </section>`;return;
       }
 
-      if (viewMode === "review") {
-        const { correctCount, total, percent, details } = calculateResults();
-        const cardsHtml = details.map(item => {
-          const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;
-          const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";
-          const userAnswerText = isAnswered
-            ? `${chosenOpt.letter} - ${chosenOpt.text}`
-            : "لم يتم اختيار إجابة";
-          const rightAnswerText = correctOpt
-            ? `${correctOpt.letter} - ${correctOpt.text}`
-            : "غير محدد";
-
-          return `
-            <article class="review-q-card ${isCorrect ? "is-right" : "is-wrong"}">
-              <div class="quiz-q-header">
-                <span class="quiz-q-num">السؤال ${index + 1}</span>
-                <span class="review-status-pill ${isCorrect ? "pill-right" : "pill-wrong"}">
-                  ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}
-                </span>
-              </div>
-
-              <div class="quiz-q-text" ${dirAttr}>${escapeHtml(questionObj.question)}</div>
-
-              <div class="review-answers-summary">
-                <div class="answer-line ${isCorrect ? "user-correct" : "user-wrong"}">
-                  إجابتك: ${escapeHtml(userAnswerText)}
-                </div>
-                ${!isCorrect ? `
-                  <div class="answer-line right-model">
-                    التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}
-                  </div>
-                ` : ""}
-              </div>
-
-              ${questionObj.rationale ? `
-                <div class="quiz-rationale">
-                  <strong style="color: var(--amber);">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}
-                </div>
-              ` : ""}
-            </article>
-          `;
-        }).join("");
-
-        examStage.innerHTML = `
-          <section class="review-container" aria-label="مراجعة الإجابات">
-            <div class="review-topbar">
-              <div>
-                <h2 class="navigator-title">مراجعة الإجابات الكاملة (${correctCount} / ${total} • ${percent}%)</h2>
-              </div>
-              <div class="result-actions">
-                <button type="button" class="btn-nav" onclick="submitExam()">
-                  ← العودة للنتيجة
-                </button>
-                <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">
-                  📄 حفظ إجاباتي (PDF)
-                </button>
-                <button type="button" class="btn-submit" onclick="resetExam()">
-                  ↺ إعادة الاختبار
-                </button>
-              </div>
-            </div>
-            ${cardsHtml}
-          </section>
-        `;
+      if (viewMode === "review") {const { correctCount, total, percent, details } = calculateResults();const cardsHtml = details.map(item => {  const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;  const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";  const userAnswerText = isAnswered    ? `${chosenOpt.letter} - ${chosenOpt.text}`    : "لم يتم اختيار إجابة";  const rightAnswerText = correctOpt    ? `${correctOpt.letter} - ${correctOpt.text}`    : "غير محدد";
+  return `    <article class="review-q-card ${isCorrect ? "is-right" : "is-wrong"}">      <div class="quiz-q-header">        <span class="quiz-q-num">السؤال ${index + 1}</span>        <span class="review-status-pill ${isCorrect ? "pill-right" : "pill-wrong"}">          ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}        </span>      </div>
+      <div class="quiz-q-text" ${dirAttr}>${escapeHtml(questionObj.question)}</div>
+      <div class="review-answers-summary">        <div class="answer-line ${isCorrect ? "user-correct" : "user-wrong"}">          إجابتك: ${escapeHtml(userAnswerText)}        </div>        ${!isCorrect ? `          <div class="answer-line right-model">            التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}          </div>        ` : ""}      </div>
+      ${questionObj.rationale ? `        <div class="quiz-rationale">          <strong style="color: var(--amber);">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}        </div>      ` : ""}    </article>  `;}).join("");
+examStage.innerHTML = `  <section class="review-container" aria-label="مراجعة الإجابات">    <div class="review-topbar">      <div>        <h2 class="navigator-title">مراجعة الإجابات الكاملة (${correctCount} / ${total} • ${percent}%)</h2>      </div>      <div class="result-actions">        <button type="button" class="btn-nav" onclick="submitExam()">          ← العودة للنتيجة        </button>        <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">          📄 حفظ إجاباتي (PDF)        </button>        <button type="button" class="btn-submit" onclick="resetExam()">          ↺ إعادة الاختبار        </button>      </div>    </div>    ${cardsHtml}  </section>`;
       }
     }
 
@@ -3551,22 +1873,18 @@
 
     function updateScrollTopVisibility() {
       if (!scrollTopBtn || isEmbeddedFrame) return;
-      if (window.scrollY > 180) {
-        scrollTopBtn.classList.add("is-visible");
-      } else {
-        scrollTopBtn.classList.remove("is-visible");
+      if (window.scrollY > 180) {scrollTopBtn.classList.add("is-visible");
+      } else {scrollTopBtn.classList.remove("is-visible");
       }
     }
 
     document.addEventListener("click", function (e) {
-      if (isSearchPopoverOpen && searchLauncher && !searchLauncher.contains(e.target)) {
-        setSearchPopoverOpen(false);
+      if (isSearchPopoverOpen && searchLauncher && !searchLauncher.contains(e.target)) {setSearchPopoverOpen(false);
       }
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && isSearchPopoverOpen) {
-        setSearchPopoverOpen(false);
+      if (e.key === "Escape" && isSearchPopoverOpen) {setSearchPopoverOpen(false);
       }
     });
 
@@ -3579,22 +1897,46 @@
     if (isEmbeddedFrame) {
       let lastSentHeight = 0;
       const wrapper = document.querySelector(".lecture-wrapper");
-      notifyHeight = function () {
-        const h = wrapper
-          ? Math.ceil(wrapper.getBoundingClientRect().height) + 28
-          : document.body.offsetHeight;
-        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
-          lastSentHeight = h;
-          window.parent.postMessage({ type: "lecture-height", height: h }, "*");
-        }
+      notifyHeight = function () {const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 28  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: "lecture-height", height: h }, "*");}
       };
       window.addEventListener("load", notifyHeight);
-      if (typeof ResizeObserver !== "undefined" && wrapper) {
-        new ResizeObserver(notifyHeight).observe(wrapper);
+      if (typeof ResizeObserver !== "undefined" && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
       }
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);
     }
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
 </body>
 </html>

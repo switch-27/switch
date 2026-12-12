@@ -7,7 +7,39 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">  (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
   <script>
     (function () {
       try {
@@ -16,7 +48,39 @@
         }
       } catch (e) {}
     })();
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
   <style>
     :root {
       --bg-main: #eef5f9;
@@ -1527,7 +1591,7 @@
   <footer>
     جميع الحقوق محفوظة &copy; 2026 - Switch •
     <span class="dev-credit">
-      <a id="dev-profile-link" href="https://wa.me/201006312072" class="dev-signature-link" target="_blank" rel="noopener noreferrer">youssef</a>
+      <a id="dev-profile-link" href="https://wa.me/201006312072" class="dev-signature-link"  rel="noopener noreferrer">youssef</a>
       Developed by
     </span>
   </footer>
@@ -1537,7 +1601,6 @@
     // أضف أو عدّل أسئلة الامتحان هنا بسهولة
     // ===================================================================
     const EXAM_TITLE = "امتحان شامل على محاضرة الدورة الشهرية (Menstrual Cycle)";
-    const LECTURE_NAME = "Menstrual Cycle";
 
     const EXAM_QUESTIONS = [
       {
@@ -2589,8 +2652,8 @@
       if (themeIconWrap) themeIconWrap.innerHTML = dark ? SUN_SVG : MOON_SVG;
       if (themeToggleBtn) {
         themeToggleBtn.setAttribute("aria-pressed", String(dark));
-        themeToggleBtn.setAttribute("title", dark ? "الوضع النهاري" : "الوضع الداكن");
-        themeToggleBtn.setAttribute("aria-label", dark ? "تبديل إلى الوضع النهاري" : "تبديل إلى الوضع الداكن");
+        themeToggleBtn.setAttribute("title", dark ? "الوضع الفاتح" : "الوضع الداكن");
+        themeToggleBtn.setAttribute("aria-label", dark ? "تبديل إلى الوضع الفاتح" : "تبديل إلى الوضع الداكن");
       }
     }
 
@@ -3145,6 +3208,38 @@
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);
     }
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
 </body>
 </html>

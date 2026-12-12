@@ -7,16 +7,77 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">  (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
   <script>
     (function () {
-      try {
-        if (localStorage.getItem("switch-theme") === "dark") {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
       } catch (e) {}
     })();
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
   <style>
     :root {
       --bg-main: #eef5f9;
@@ -106,10 +167,7 @@
     body {
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
       background-color: var(--bg-main);
-      background-image:
-        radial-gradient(circle at 12% 14%, rgba(15, 110, 140, 0.15), transparent 44%),
-        radial-gradient(circle at 88% 82%, rgba(13, 148, 136, 0.15), transparent 46%),
-        radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-image:radial-gradient(circle at 12% 14%, rgba(15, 110, 140, 0.15), transparent 44%),radial-gradient(circle at 88% 82%, rgba(13, 148, 136, 0.15), transparent 46%),radial-gradient(var(--dot-color) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 24px 24px;
       color: var(--text-main);
       line-height: 1.78;
@@ -1347,13 +1405,9 @@
     }
 
     @keyframes scrollTopPulseFloat {
-      0%, 100% {
-        transform: translateY(0) scale(1);
-        box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
+      0%, 100% {transform: translateY(0) scale(1);box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
       }
-      50% {
-        transform: translateY(-9px) scale(1.05);
-        box-shadow: 0 18px 32px rgba(13, 148, 136, 0.38);
+      50% {transform: translateY(-9px) scale(1.05);box-shadow: 0 18px 32px rgba(13, 148, 136, 0.38);
       }
     }
 
@@ -1383,10 +1437,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .scroll-top-btn.is-visible { animation: none !important; }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+      *, *::before, *::after {animation-duration: 0.01ms !important;animation-iteration-count: 1 !important;transition-duration: 0.01ms !important;
       }
     }
 
@@ -1415,74 +1466,13 @@
 
   <header>
     <div class="header-inner">
-      <a href="../../index.html" class="brand-link" aria-label="Switch - العودة للصفحة الرئيسية">
-        <span class="brand-cap" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-            <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
-          </svg>
-        </span>
-        <span class="brand-title">Switch</span>
+      <a href="../../index.html" class="brand-link" aria-label="Switch - العودة للصفحة الرئيسية"><span class="brand-cap" aria-hidden="true">  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>    <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>  </svg></span><span class="brand-title">Switch</span>
       </a>
 
-      <div class="header-actions">
-        <button
-          type="button"
-          id="theme-toggle-btn"
-          class="header-icon-btn"
-          aria-label="تبديل الوضع الداكن"
-          aria-pressed="false"
-          title="الوضع الداكن"
-          onclick="toggleDarkMode()"
-        >
-          <span id="theme-icon-wrap" aria-hidden="true"></span>
-        </button>
-
-        <div class="search-launcher" id="search-launcher">
-          <button
-            type="button"
-            id="search-logo-btn"
-            class="header-icon-btn"
-            aria-label="فتح البحث"
-            aria-expanded="false"
-            title="بحث"
-            onclick="toggleSearchPopover(event)"
-          >
-            <svg viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </button>
-
-          <div id="glass-search-popover" class="glass-search-popover" role="dialog" aria-label="نافذة البحث">
-            <div class="glass-input-row">
-              <span class="glass-input-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-              </span>
-              <input
-                type="text"
-                id="header-search-input"
-                class="glass-search-input"
-                placeholder="اكتب اسم lecture..."
-                aria-label="اكتب اسم lecture"
-                oninput="handleHeaderSearch(this.value)"
-              />
-              <button
-                type="button"
-                id="clear-search-btn"
-                class="clear-search-btn"
-                aria-label="مسح البحث"
-                title="مسح البحث"
-                onclick="clearHeaderSearch()"
-              >✕</button>
-            </div>
-
-            <div id="search-suggestions" class="search-suggestions"></div>
-          </div>
-        </div>
+      <div class="header-actions"><button  type="button"  id="theme-toggle-btn"  class="header-icon-btn"  aria-label="تبديل الوضع الداكن"  aria-pressed="false"  title="الوضع الداكن"  onclick="toggleDarkMode()">  <span id="theme-icon-wrap" aria-hidden="true"></span></button>
+<div class="search-launcher" id="search-launcher">  <button    type="button"    id="search-logo-btn"    class="header-icon-btn"    aria-label="فتح البحث"    aria-expanded="false"    title="بحث"    onclick="toggleSearchPopover(event)"  >    <svg viewBox="0 0 24 24">      <circle cx="11" cy="11" r="8"></circle>      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>    </svg>  </button>
+  <div id="glass-search-popover" class="glass-search-popover" role="dialog" aria-label="نافذة البحث">    <div class="glass-input-row">      <span class="glass-input-icon" aria-hidden="true">        <svg viewBox="0 0 24 24">          <circle cx="11" cy="11" r="8"></circle>          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>        </svg>      </span>      <input        type="text"        id="header-search-input"        class="glass-search-input"        placeholder="اكتب اسم lecture..."        aria-label="اكتب اسم lecture"        oninput="handleHeaderSearch(this.value)"      />      <button        type="button"        id="clear-search-btn"        class="clear-search-btn"        aria-label="مسح البحث"        title="مسح البحث"        onclick="clearHeaderSearch()"      >✕</button>    </div>
+    <div id="search-suggestions" class="search-suggestions"></div>  </div></div>
       </div>
     </div>
   </header>
@@ -1490,22 +1480,11 @@
   <main class="container">
     <div class="lecture-wrapper">
 
-      <div class="lec-section-banner">
-        <span>أسئلة مراجعة سريعة على محاضرة الدورة الشهرية (Menstrual Cycle)</span>
-        <span id="progress-badge" style="font-size: 0.9rem; font-weight: 700; opacity: 0.95;">0 / 0 محلول</span>
+      <div class="lec-section-banner"><span>أسئلة مراجعة سريعة على محاضرة الدورة الشهرية (Menstrual Cycle)</span><span id="progress-badge" style="font-size: 0.9rem; font-weight: 700; opacity: 0.95;">0 / 0 محلول</span>
       </div>
 
       <!-- مربع أرقام الأسئلة قبل بداية الأسئلة -->
-      <section class="navigator-box" aria-label="أرقام الأسئلة">
-        <div class="navigator-header">
-          <div class="navigator-title">أرقام الأسئلة (اضغط على أي رقم لفتح السؤال)</div>
-          <div class="navigator-legend">
-            <span class="legend-item"><span class="legend-swatch swatch-solved"></span> محلول</span>
-            <span class="legend-item"><span class="legend-swatch swatch-visited"></span> تم فتحه</span>
-            <span class="legend-item"><span class="legend-swatch swatch-unopened"></span> لم يُفتح بعد</span>
-          </div>
-        </div>
-        <div class="question-numbers-grid" id="question-numbers-grid"></div>
+      <section class="navigator-box" aria-label="أرقام الأسئلة"><div class="navigator-header">  <div class="navigator-title">أرقام الأسئلة (اضغط على أي رقم لفتح السؤال)</div>  <div class="navigator-legend">    <span class="legend-item"><span class="legend-swatch swatch-solved"></span> محلول</span>    <span class="legend-item"><span class="legend-swatch swatch-visited"></span> تم فتحه</span>    <span class="legend-item"><span class="legend-swatch swatch-unopened"></span> لم يُفتح بعد</span>  </div></div><div class="question-numbers-grid" id="question-numbers-grid"></div>
       </section>
 
       <!-- منطقة عرض السؤال الحالي / النتيجة / مراجعة الإجابات -->
@@ -1530,7 +1509,7 @@
   <footer>
     جميع الحقوق محفوظة &copy; 2026 - Switch •
     <span class="dev-credit">
-      <a id="dev-profile-link" href="https://wa.me/201006312072" class="dev-signature-link" target="_blank" rel="noopener noreferrer">youssef</a>
+      <a id="dev-profile-link" href="https://wa.me/201006312072" class="dev-signature-link"  rel="noopener noreferrer">youssef</a>
       Developed by
     </span>
   </footer>
@@ -1540,508 +1519,47 @@
     // أضف أو عدّل أسئلة الامتحان هنا بسهولة
     // ===================================================================
     const EXAM_TITLE = "أسئلة مراجعة سريعة على محاضرة الدورة الشهرية (Menstrual Cycle)";
-    const LECTURE_NAME = "Menstrual Cycle";
 
     const EXAM_QUESTIONS = [
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "What is considered Day 1 of the menstrual cycle?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "The first day of menstrual bleeding.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "B",
-                        "text": "The day after menstrual bleeding ends."
-                  },
-                  {
-                        "letter": "C",
-                        "text": "The day ovulation occurs."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "The fourteenth day from the start of menstruation."
-                  }
-            ],
-            "rationale": "يُحتسب اليوم الأول من الدورة الشهرية (Day 1) مع بداية نزول دم الحيض الفعلي، وهو يمثل بداية دورة الرحم ودورة المبيض معاً."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "What is considered Day 1 of the menstrual cycle?",    "options": [          {                "letter": "A",                "text": "The first day of menstrual bleeding.",                "isCorrect": true          },          {                "letter": "B",                "text": "The day after menstrual bleeding ends."          },          {                "letter": "C",                "text": "The day ovulation occurs."          },          {                "letter": "D",                "text": "The fourteenth day from the start of menstruation."          }    ],    "rationale": "يُحتسب اليوم الأول من الدورة الشهرية (Day 1) مع بداية نزول دم الحيض الفعلي، وهو يمثل بداية دورة الرحم ودورة المبيض معاً."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "What is the typical average length of the menstrual cycle?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "14 days (normal range: 10 to 20 days)."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "28 days (normal range: 21 to 35 days).",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "35 days (normal range: 30 to 45 days)."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "21 days (normal range: 15 to 25 days)."
-                  }
-            ],
-            "rationale": "المتوسط القياسي لطول الدورة الشهرية هو 28 يوماً، بينما يتراوح المدى الطبيعي بين 21 و 35 يوماً."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "What is the typical average length of the menstrual cycle?",    "options": [          {                "letter": "A",                "text": "14 days (normal range: 10 to 20 days)."          },          {                "letter": "B",                "text": "28 days (normal range: 21 to 35 days).",                "isCorrect": true          },          {                "letter": "C",                "text": "35 days (normal range: 30 to 45 days)."          },          {                "letter": "D",                "text": "21 days (normal range: 15 to 25 days)."          }    ],    "rationale": "المتوسط القياسي لطول الدورة الشهرية هو 28 يوماً، بينما يتراوح المدى الطبيعي بين 21 و 35 يوماً."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "Which hormone is secreted by the hypothalamus to initiate the hormonal control cascade?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "FSH."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "LH."
-                  },
-                  {
-                        "letter": "C",
-                        "text": "GnRH (also known as LHRH).",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Progesterone."
-                  }
-            ],
-            "rationale": "يبدأ المحور الهرموني بإفراز هرمون GnRH (Gonadotropin-Releasing Hormone) من تحت المهاد ليحفز الغدة النخامية الأمامية."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "Which hormone is secreted by the hypothalamus to initiate the hormonal control cascade?",    "options": [          {                "letter": "A",                "text": "FSH."          },          {                "letter": "B",                "text": "LH."          },          {                "letter": "C",                "text": "GnRH (also known as LHRH).",                "isCorrect": true          },          {                "letter": "D",                "text": "Progesterone."          }    ],    "rationale": "يبدأ المحور الهرموني بإفراز هرمون GnRH (Gonadotropin-Releasing Hormone) من تحت المهاد ليحفز الغدة النخامية الأمامية."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "What are the two primary hormones secreted by the anterior pituitary gland to regulate the ovaries?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Estrogen and Progesterone."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "FSH and LH.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Prolactin and Oxytocin."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "GnRH and hCG."
-                  }
-            ],
-            "rationale": "تستجيب الغدة النخامية الأمامية لهرمون GnRH بإفراز هرموني FSH و LH اللذين ينظمان عمل المبيض."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "What are the two primary hormones secreted by the anterior pituitary gland to regulate the ovaries?",    "options": [          {                "letter": "A",                "text": "Estrogen and Progesterone."          },          {                "letter": "B",                "text": "FSH and LH.",                "isCorrect": true          },          {                "letter": "C",                "text": "Prolactin and Oxytocin."          },          {                "letter": "D",                "text": "GnRH and hCG."          }    ],    "rationale": "تستجيب الغدة النخامية الأمامية لهرمون GnRH بإفراز هرموني FSH و LH اللذين ينظمان عمل المبيض."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "What is the primary function of FSH during the follicular phase?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Stimulating the growth and maturation of ovarian follicles.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Rupturing the mature follicle and releasing the egg."
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Maintaining the endometrium and preventing uterine contractions."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Converting the corpus luteum into the corpus albicans."
-                  }
-            ],
-            "rationale": "هرمون FSH (Follicle-Stimulating Hormone) مسؤول عن نمو وتطور الحويصلات المبيضية وإفراز هرمون Estrogen منها."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "What is the primary function of FSH during the follicular phase?",    "options": [          {                "letter": "A",                "text": "Stimulating the growth and maturation of ovarian follicles.",                "isCorrect": true          },          {                "letter": "B",                "text": "Rupturing the mature follicle and releasing the egg."          },          {                "letter": "C",                "text": "Maintaining the endometrium and preventing uterine contractions."          },          {                "letter": "D",                "text": "Converting the corpus luteum into the corpus albicans."          }    ],    "rationale": "هرمون FSH (Follicle-Stimulating Hormone) مسؤول عن نمو وتطور الحويصلات المبيضية وإفراز هرمون Estrogen منها."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "Around which day of the cycle does ovulation typically occur?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Day 5 of the menstrual cycle."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Day 14 of the menstrual cycle.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Day 21 of the menstrual cycle."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Day 28 of the menstrual cycle."
-                  }
-            ],
-            "rationale": "في الدورة القياسية ذات الـ 28 يوماً، يحدث التبويض في منتصف الدورة تقريباً عند اليوم 14."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "Around which day of the cycle does ovulation typically occur?",    "options": [          {                "letter": "A",                "text": "Day 5 of the menstrual cycle."          },          {                "letter": "B",                "text": "Day 14 of the menstrual cycle.",                "isCorrect": true          },          {                "letter": "C",                "text": "Day 21 of the menstrual cycle."          },          {                "letter": "D",                "text": "Day 28 of the menstrual cycle."          }    ],    "rationale": "في الدورة القياسية ذات الـ 28 يوماً، يحدث التبويض في منتصف الدورة تقريباً عند اليوم 14."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "What happens to an unfertilized ovum after ovulation if fertilization does not occur?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "It remains viable in the fallopian tube for 5 days."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "It returns back into the ovary."
-                  },
-                  {
-                        "letter": "C",
-                        "text": "It survives for 24 hours or less and then degenerates.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "It implants directly into the endometrium."
-                  }
-            ],
-            "rationale": "العمر الافتراضي للبويضة بعد التبويض قصير جداً (من 12 إلى 24 ساعة فقط)، وبعدها تتحلل وتضمر إذا لم يحدث إخصاب."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "What happens to an unfertilized ovum after ovulation if fertilization does not occur?",    "options": [          {                "letter": "A",                "text": "It remains viable in the fallopian tube for 5 days."          },          {                "letter": "B",                "text": "It returns back into the ovary."          },          {                "letter": "C",                "text": "It survives for 24 hours or less and then degenerates.",                "isCorrect": true          },          {                "letter": "D",                "text": "It implants directly into the endometrium."          }    ],    "rationale": "العمر الافتراضي للبويضة بعد التبويض قصير جداً (من 12 إلى 24 ساعة فقط)، وبعدها تتحلل وتضمر إذا لم يحدث إخصاب."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "From which structure is the corpus luteum formed after ovulation?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "The remnants of the dominant follicle after releasing the egg.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "B",
-                        "text": "The shed endometrial lining during menstruation."
-                  },
-                  {
-                        "letter": "C",
-                        "text": "The trophoblast cells of a fertilized egg."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "The basal layer of the uterine wall."
-                  }
-            ],
-            "rationale": "بعد خروج البويضة، تتحول بقايا الحويصلة المهيمنة (Graafian follicle) تحت تأثير هرمون LH إلى الجسم الأصفر (Corpus luteum)."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "From which structure is the corpus luteum formed after ovulation?",    "options": [          {                "letter": "A",                "text": "The remnants of the dominant follicle after releasing the egg.",                "isCorrect": true          },          {                "letter": "B",                "text": "The shed endometrial lining during menstruation."          },          {                "letter": "C",                "text": "The trophoblast cells of a fertilized egg."          },          {                "letter": "D",                "text": "The basal layer of the uterine wall."          }    ],    "rationale": "بعد خروج البويضة، تتحول بقايا الحويصلة المهيمنة (Graafian follicle) تحت تأثير هرمون LH إلى الجسم الأصفر (Corpus luteum)."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "What happens to the corpus luteum if pregnancy does not occur within approximately two weeks?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "It continues secreting progesterone throughout the next month."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "It degenerates into the corpus albicans, causing ovarian hormone levels to drop.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "It travels to the fallopian tube to be fertilized."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "It transforms into a new mature follicle."
-                  }
-            ],
-            "rationale": "في غياب هرمون hCG الناتج عن الحمل، يضمر الجسم الأصفر ويتليف ليتحول إلى ندبة بيضاء تسمى Corpus albicans، مما يؤدي لهبوط الهرمونات."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "What happens to the corpus luteum if pregnancy does not occur within approximately two weeks?",    "options": [          {                "letter": "A",                "text": "It continues secreting progesterone throughout the next month."          },          {                "letter": "B",                "text": "It degenerates into the corpus albicans, causing ovarian hormone levels to drop.",                "isCorrect": true          },          {                "letter": "C",                "text": "It travels to the fallopian tube to be fertilized."          },          {                "letter": "D",                "text": "It transforms into a new mature follicle."          }    ],    "rationale": "في غياب هرمون hCG الناتج عن الحمل، يضمر الجسم الأصفر ويتليف ليتحول إلى ندبة بيضاء تسمى Corpus albicans، مما يؤدي لهبوط الهرمونات."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "What is meant by negative feedback in the hormonal regulation of the menstrual cycle?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "An increase in the secretion of all hormones simultaneously."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "A change in the level of one hormone leading to a decrease (inhibition) in the secretion of another hormone.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Complete cessation of pituitary gland activity."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Estrogen stimulating the secretion of double amounts of LH."
-                  }
-            ],
-            "rationale": "التغذية الراجعة السلبية (Negative feedback) تعني أن ارتفاع مستوى هرمون معين (مثل الإستروجين أو البروجسترون) يثبط إفراز الهرمونات المحفزة له (GnRH, FSH, LH) للحفاظ على التوازن."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "What is meant by negative feedback in the hormonal regulation of the menstrual cycle?",    "options": [          {                "letter": "A",                "text": "An increase in the secretion of all hormones simultaneously."          },          {                "letter": "B",                "text": "A change in the level of one hormone leading to a decrease (inhibition) in the secretion of another hormone.",                "isCorrect": true          },          {                "letter": "C",                "text": "Complete cessation of pituitary gland activity."          },          {                "letter": "D",                "text": "Estrogen stimulating the secretion of double amounts of LH."          }    ],    "rationale": "التغذية الراجعة السلبية (Negative feedback) تعني أن ارتفاع مستوى هرمون معين (مثل الإستروجين أو البروجسترون) يثبط إفراز الهرمونات المحفزة له (GnRH, FSH, LH) للحفاظ على التوازن."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "What stimulates the anterior pituitary gland to trigger a sudden surge in LH (LH surge) just before ovulation?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Progesterone levels dropping to zero."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Estrogen levels rising to their peak.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Increased secretion of prolactin."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Degeneration of the corpus luteum."
-                  }
-            ],
-            "rationale": "وصول هرمون Estrogen إلى ذروته المستمرة قبل التبويض يتحول إلى تغذية راجعة إيجابية (Positive feedback) تحفز الغدة النخامية لإطلاق موجة LH surge."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "What stimulates the anterior pituitary gland to trigger a sudden surge in LH (LH surge) just before ovulation?",    "options": [          {                "letter": "A",                "text": "Progesterone levels dropping to zero."          },          {                "letter": "B",                "text": "Estrogen levels rising to their peak.",                "isCorrect": true          },          {                "letter": "C",                "text": "Increased secretion of prolactin."          },          {                "letter": "D",                "text": "Degeneration of the corpus luteum."          }    ],    "rationale": "وصول هرمون Estrogen إلى ذروته المستمرة قبل التبويض يتحول إلى تغذية راجعة إيجابية (Positive feedback) تحفز الغدة النخامية لإطلاق موجة LH surge."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "What are the three phases of the uterine (endometrial) cycle?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Follicular, Ovulatory, and Luteal."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Menstrual, Proliferative, and Secretory.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Menarche, Ovulation, and Menopause."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Basal, Functional, and Spiral."
-                  }
-            ],
-            "rationale": "تمر بطانة الرحم بثلاث مراحل متتابعة: مرحلة الحيض (Menstrual)، مرحلة التكاثر والنمو (Proliferative)، والمرحلة الإفرازية (Secretory)."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "What are the three phases of the uterine (endometrial) cycle?",    "options": [          {                "letter": "A",                "text": "Follicular, Ovulatory, and Luteal."          },          {                "letter": "B",                "text": "Menstrual, Proliferative, and Secretory.",                "isCorrect": true          },          {                "letter": "C",                "text": "Menarche, Ovulation, and Menopause."          },          {                "letter": "D",                "text": "Basal, Functional, and Spiral."          }    ],    "rationale": "تمر بطانة الرحم بثلاث مراحل متتابعة: مرحلة الحيض (Menstrual)، مرحلة التكاثر والنمو (Proliferative)، والمرحلة الإفرازية (Secretory)."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "Which hormone drives the proliferative phase of the endometrium?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Progesterone."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Estrogen.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Prolactin."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Oxytocin."
-                  }
-            ],
-            "rationale": "يعمل هرمون Estrogen المفرز من الحويصلات النامية على إعادة بناء وتسميك الطبقة الوظيفية لبطانة الرحم خلال مرحلة Proliferative phase."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "Which hormone drives the proliferative phase of the endometrium?",    "options": [          {                "letter": "A",                "text": "Progesterone."          },          {                "letter": "B",                "text": "Estrogen.",                "isCorrect": true          },          {                "letter": "C",                "text": "Prolactin."          },          {                "letter": "D",                "text": "Oxytocin."          }    ],    "rationale": "يعمل هرمون Estrogen المفرز من الحويصلات النامية على إعادة بناء وتسميك الطبقة الوظيفية لبطانة الرحم خلال مرحلة Proliferative phase."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "What is the role of progesterone during the secretory phase?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Breaking down the endometrium and initiating monthly bleeding."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Preparing and maintaining the endometrium for embryo implantation.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Thinning cervical mucus to facilitate sperm passage."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Stimulating the growth of new ovarian follicles."
-                  }
-            ],
-            "rationale": "يزيد Progesterone من إفرازات الغدد الرحمية والتروية الدموية ويُهدئ عضلة الرحم لتهيئة بيئة مثالية لانغراس البويضة المخصبة."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "What is the role of progesterone during the secretory phase?",    "options": [          {                "letter": "A",                "text": "Breaking down the endometrium and initiating monthly bleeding."          },          {                "letter": "B",                "text": "Preparing and maintaining the endometrium for embryo implantation.",                "isCorrect": true          },          {                "letter": "C",                "text": "Thinning cervical mucus to facilitate sperm passage."          },          {                "letter": "D",                "text": "Stimulating the growth of new ovarian follicles."          }    ],    "rationale": "يزيد Progesterone من إفرازات الغدد الرحمية والتروية الدموية ويُهدئ عضلة الرحم لتهيئة بيئة مثالية لانغراس البويضة المخصبة."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "What is the direct trigger for the onset of menstrual bleeding (menstruation)?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "A sudden surge in LH levels."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "A drop in estrogen and progesterone levels following corpus luteum degeneration.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Increased secretion of hCG."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Elevated FSH levels."
-                  }
-            ],
-            "rationale": "هبوط مستويي Estrogen و Progesterone بسبب ضمور الجسم الأصفر يؤدي إلى انقباض الشرايين الحلزونية ونقص التروية وتساقط الطبقة الوظيفية للبطانة."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "What is the direct trigger for the onset of menstrual bleeding (menstruation)?",    "options": [          {                "letter": "A",                "text": "A sudden surge in LH levels."          },          {                "letter": "B",                "text": "A drop in estrogen and progesterone levels following corpus luteum degeneration.",                "isCorrect": true          },          {                "letter": "C",                "text": "Increased secretion of hCG."          },          {                "letter": "D",                "text": "Elevated FSH levels."          }    ],    "rationale": "هبوط مستويي Estrogen و Progesterone بسبب ضمور الجسم الأصفر يؤدي إلى انقباض الشرايين الحلزونية ونقص التروية وتساقط الطبقة الوظيفية للبطانة."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "What is the typical color of menstrual blood?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Very bright red with numerous clots."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Dark red.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Light yellowish-brown."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Pale pink throughout the entire period."
-                  }
-            ],
-            "rationale": "يتميز دم الحيض بلونه الأحمر الداكن (Dark red) وعدم تجلطه لاحتوائه على إنزيم Plasmin."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "What is the typical color of menstrual blood?",    "options": [          {                "letter": "A",                "text": "Very bright red with numerous clots."          },          {                "letter": "B",                "text": "Dark red.",                "isCorrect": true          },          {                "letter": "C",                "text": "Light yellowish-brown."          },          {                "letter": "D",                "text": "Pale pink throughout the entire period."          }    ],    "rationale": "يتميز دم الحيض بلونه الأحمر الداكن (Dark red) وعدم تجلطه لاحتوائه على إنزيم Plasmin."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "What is the definition of the term menarche?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "The permanent cessation of menstruation at menopause."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "The first menstrual period occurring at puberty.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Pain associated with menstrual bleeding."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Absence of menstruation during breastfeeding."
-                  }
-            ],
-            "rationale": "Menarche هو المصطلح الطبي لأول طمث يحدث للفتاة عند البلوغ، ويحدث عادة بين سن 12 و 13 سنة."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "What is the definition of the term menarche?",    "options": [          {                "letter": "A",                "text": "The permanent cessation of menstruation at menopause."          },          {                "letter": "B",                "text": "The first menstrual period occurring at puberty.",                "isCorrect": true          },          {                "letter": "C",                "text": "Pain associated with menstrual bleeding."          },          {                "letter": "D",                "text": "Absence of menstruation during breastfeeding."          }    ],    "rationale": "Menarche هو المصطلح الطبي لأول طمث يحدث للفتاة عند البلوغ، ويحدث عادة بين سن 12 و 13 سنة."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "What is the primary physiological purpose of menstruation?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Eliminating excess toxins from the body."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Shedding and renewing the old endometrial lining in preparation for the next cycle.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Stimulating the thyroid gland and pancreas."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Lowering elevated blood pressure."
-                  }
-            ],
-            "rationale": "الهدف الفسيولوجي من الحيض هو التخلص من الطبقة الوظيفية القديمة التي لم تستقبل حملاً، لتجديدها وبناء بطانة نضرة في الدورة الجديدة."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "What is the primary physiological purpose of menstruation?",    "options": [          {                "letter": "A",                "text": "Eliminating excess toxins from the body."          },          {                "letter": "B",                "text": "Shedding and renewing the old endometrial lining in preparation for the next cycle.",                "isCorrect": true          },          {                "letter": "C",                "text": "Stimulating the thyroid gland and pancreas."          },          {                "letter": "D",                "text": "Lowering elevated blood pressure."          }    ],    "rationale": "الهدف الفسيولوجي من الحيض هو التخلص من الطبقة الوظيفية القديمة التي لم تستقبل حملاً، لتجديدها وبناء بطانة نضرة في الدورة الجديدة."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "What are the key personal care guidelines during menstruation (menstrual hygiene)?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Changing sanitary pads only once per day."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Changing cotton pads regularly (every 4–6 hours), maintaining a balanced lifestyle, and reducing stress.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Avoiding bathing throughout the days of menstrual bleeding."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Consuming excessive stimulants and sugars to compensate for blood loss."
-                  }
-            ],
-            "rationale": "تغيير الفوط القطنية كل 4 إلى 6 ساعات يمنع نمو البكتيريا والالتهابات، مع أهمية الراحة وتقليل التوتر والنظافة الشخصية المنتظمة."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "What are the key personal care guidelines during menstruation (menstrual hygiene)?",    "options": [          {                "letter": "A",                "text": "Changing sanitary pads only once per day."          },          {                "letter": "B",                "text": "Changing cotton pads regularly (every 4–6 hours), maintaining a balanced lifestyle, and reducing stress.",                "isCorrect": true          },          {                "letter": "C",                "text": "Avoiding bathing throughout the days of menstrual bleeding."          },          {                "letter": "D",                "text": "Consuming excessive stimulants and sugars to compensate for blood loss."          }    ],    "rationale": "تغيير الفوط القطنية كل 4 إلى 6 ساعات يمنع نمو البكتيريا والالتهابات، مع أهمية الراحة وتقليل التوتر والنظافة الشخصية المنتظمة."
       },
-      {
-            "tag": "Quick Review",
-            "dir": "ltr",
-            "question": "What is the medical term used to describe painful menstruation (menstrual cramps)?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Amenorrhea."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Menorrhagia."
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Dysmenorrhea.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Menarche."
-                  }
-            ],
-            "rationale": "Dysmenorrhea تعني عسر الطمث أو آلام الدورة الشهرية (حيث البادئة Dys- تعني ألم أو صعوبة)."
+      {    "tag": "Quick Review",    "dir": "ltr",    "question": "What is the medical term used to describe painful menstruation (menstrual cramps)?",    "options": [          {                "letter": "A",                "text": "Amenorrhea."          },          {                "letter": "B",                "text": "Menorrhagia."          },          {                "letter": "C",                "text": "Dysmenorrhea.",                "isCorrect": true          },          {                "letter": "D",                "text": "Menarche."          }    ],    "rationale": "Dysmenorrhea تعني عسر الطمث أو آلام الدورة الشهرية (حيث البادئة Dys- تعني ألم أو صعوبة)."
       }
 ];
 
@@ -2090,64 +1608,35 @@
     function syncThemeButton() {
       const dark = isDarkMode();
       if (themeIconWrap) themeIconWrap.innerHTML = dark ? SUN_SVG : MOON_SVG;
-      if (themeToggleBtn) {
-        themeToggleBtn.setAttribute("aria-pressed", String(dark));
-        themeToggleBtn.setAttribute("title", dark ? "الوضع النهاري" : "الوضع الداكن");
-        themeToggleBtn.setAttribute("aria-label", dark ? "تبديل إلى الوضع النهاري" : "تبديل إلى الوضع الداكن");
+      if (themeToggleBtn) {themeToggleBtn.setAttribute("aria-pressed", String(dark));themeToggleBtn.setAttribute("title", dark ? "الوضع الفاتح" : "الوضع الداكن");themeToggleBtn.setAttribute("aria-label", dark ? "تبديل إلى الوضع الفاتح" : "تبديل إلى الوضع الداكن");
       }
     }
 
     function toggleDarkMode() {
       const nextDark = !isDarkMode();
-      if (nextDark) {
-        document.documentElement.setAttribute("data-theme", "dark");
-      } else {
-        document.documentElement.removeAttribute("data-theme");
+      if (nextDark) {document.documentElement.setAttribute("data-theme", "dark");
+      } else {document.documentElement.removeAttribute("data-theme");
       }
-      try {
-        localStorage.setItem("switch-theme", nextDark ? "dark" : "light");
+      try {localStorage.setItem("switch-theme", nextDark ? "dark" : "light");
       } catch (e) {}
       syncThemeButton();
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
     function renderSuggestions() {
       if (!searchSuggestionsEl) return;
       const q = searchQuery.trim().toLowerCase();
-      if (!q) {
-        searchSuggestionsEl.classList.remove("is-visible");
-        searchSuggestionsEl.innerHTML = "";
-        return;
+      if (!q) {searchSuggestionsEl.classList.remove("is-visible");searchSuggestionsEl.innerHTML = "";return;
       }
       searchSuggestionsEl.classList.add("is-visible");
       const matches = SEARCHABLE_LECTURES.filter(item => item.title.toLowerCase().includes(q)).slice(0, 6);
-      if (matches.length === 0) {
-        searchSuggestionsEl.innerHTML = `<div class="suggestion-empty">لا توجد محاضرة بهذا الاسم: "<strong>${escapeHtml(searchQuery.trim())}</strong>"</div>`;
-        return;
+      if (matches.length === 0) {searchSuggestionsEl.innerHTML = `<div class="suggestion-empty">لا توجد محاضرة بهذا الاسم: "<strong>${escapeHtml(searchQuery.trim())}</strong>"</div>`;return;
       }
       let html = `<div class="suggestions-label">المحاضرات المطابقة (${matches.length})</div>`;
-      matches.forEach(item => {
-        const targetUrl = `../../index.html#lecture=${encodeURIComponent(item.subjectId + ":" + item.id)}`;
-        html += `
-          <button type="button" class="suggestion-item" onclick="window.location.href='${targetUrl}'">
-            <div class="suggestion-main">
-              <span class="suggestion-icon">${item.icon}</span>
-              <div class="suggestion-text-group">
-                <span class="suggestion-title">${escapeHtml(item.title)}</span>
-                <span class="suggestion-meta">${escapeHtml(item.subjectName)}</span>
-              </div>
-            </div>
-            <span class="suggestion-pill">محاضرة</span>
-          </button>
-        `;
+      matches.forEach(item => {const targetUrl = `../../index.html#lecture=${encodeURIComponent(item.subjectId + ":" + item.id)}`;html += `  <button type="button" class="suggestion-item" onclick="window.location.href='${targetUrl}'">    <div class="suggestion-main">      <span class="suggestion-icon">${item.icon}</span>      <div class="suggestion-text-group">        <span class="suggestion-title">${escapeHtml(item.title)}</span>        <span class="suggestion-meta">${escapeHtml(item.subjectName)}</span>      </div>    </div>    <span class="suggestion-pill">محاضرة</span>  </button>`;
       });
       searchSuggestionsEl.innerHTML = html;
     }
@@ -2157,9 +1646,7 @@
       glassSearchPopover?.classList.toggle("is-open", open);
       searchLogoBtn?.classList.toggle("is-active", open);
       searchLogoBtn?.setAttribute("aria-expanded", String(open));
-      if (open) {
-        renderSuggestions();
-        setTimeout(() => headerSearchInput?.focus(), 80);
+      if (open) {renderSuggestions();setTimeout(() => headerSearchInput?.focus(), 80);
       }
     }
 
@@ -2187,26 +1674,13 @@
     }
 
     function updateProgressBadge() {
-      if (progressBadge) {
-        progressBadge.textContent = `${getSolvedCount()} / ${EXAM_QUESTIONS.length} محلول`;
+      if (progressBadge) {progressBadge.textContent = `${getSolvedCount()} / ${EXAM_QUESTIONS.length} محلول`;
       }
     }
 
     function renderNavigator() {
       if (!questionNumbersGrid) return;
-      questionNumbersGrid.innerHTML = EXAM_QUESTIONS.map((_, idx) => {
-        const isSolved = selectedAnswers[idx] !== undefined;
-        const isVisited = visitedIndices.has(idx);
-        const stateClass = isSolved ? "state-solved" : (isVisited ? "state-visited" : "state-unopened");
-        const currentClass = (viewMode === "question" && idx === currentIndex) ? "is-current" : "";
-        return `
-          <button
-            type="button"
-            class="q-nav-btn ${stateClass} ${currentClass}"
-            onclick="openQuestion(${idx})"
-            aria-label="السؤال ${idx + 1}"
-          >${idx + 1}</button>
-        `;
+      questionNumbersGrid.innerHTML = EXAM_QUESTIONS.map((_, idx) => {const isSolved = selectedAnswers[idx] !== undefined;const isVisited = visitedIndices.has(idx);const stateClass = isSolved ? "state-solved" : (isVisited ? "state-visited" : "state-unopened");const currentClass = (viewMode === "question" && idx === currentIndex) ? "is-current" : "";return `  <button    type="button"    class="q-nav-btn ${stateClass} ${currentClass}"    onclick="openQuestion(${idx})"    aria-label="السؤال ${idx + 1}"  >${idx + 1}</button>`;
       }).join("");
     }
 
@@ -2226,14 +1700,12 @@
     }
 
     function goPrev() {
-      if (currentIndex > 0) {
-        openQuestion(currentIndex - 1);
+      if (currentIndex > 0) {openQuestion(currentIndex - 1);
       }
     }
 
     function goNext() {
-      if (currentIndex < EXAM_QUESTIONS.length - 1) {
-        openQuestion(currentIndex + 1);
+      if (currentIndex < EXAM_QUESTIONS.length - 1) {openQuestion(currentIndex + 1);
       }
     }
 
@@ -2263,30 +1735,9 @@
       let wrongCount = 0;
       let unansweredCount = 0;
 
-      const details = EXAM_QUESTIONS.map((q, idx) => {
-        const chosenIdx = selectedAnswers[idx];
-        const correctOptIndex = q.options.findIndex(o => o.isCorrect === true);
-        const chosenOpt = chosenIdx !== undefined ? q.options[chosenIdx] : null;
-        const correctOpt = correctOptIndex >= 0 ? q.options[correctOptIndex] : null;
-
-        let isCorrect = false;
-        if (chosenIdx === undefined) {
-          unansweredCount++;
-        } else if (chosenOpt && chosenOpt.isCorrect === true) {
-          correctCount++;
-          isCorrect = true;
-        } else {
-          wrongCount++;
-        }
-
-        return {
-          index: idx,
-          questionObj: q,
-          chosenOpt,
-          correctOpt,
-          isCorrect,
-          isAnswered: chosenIdx !== undefined
-        };
+      const details = EXAM_QUESTIONS.map((q, idx) => {const chosenIdx = selectedAnswers[idx];const correctOptIndex = q.options.findIndex(o => o.isCorrect === true);const chosenOpt = chosenIdx !== undefined ? q.options[chosenIdx] : null;const correctOpt = correctOptIndex >= 0 ? q.options[correctOptIndex] : null;
+let isCorrect = false;if (chosenIdx === undefined) {  unansweredCount++;} else if (chosenOpt && chosenOpt.isCorrect === true) {  correctCount++;  isCorrect = true;} else {  wrongCount++;}
+return {  index: idx,  questionObj: q,  chosenOpt,  correctOpt,  isCorrect,  isAnswered: chosenIdx !== undefined};
       });
 
       const total = EXAM_QUESTIONS.length;
@@ -2296,299 +1747,59 @@
 
     async function downloadAnswersPdf(btnEl) {
       const originalHtml = btnEl ? btnEl.innerHTML : "";
-      if (btnEl) {
-        btnEl.disabled = true;
-        btnEl.innerHTML = "⏳ جاري تجهيز الـ PDF...";
+      if (btnEl) {btnEl.disabled = true;btnEl.innerHTML = "⏳ جاري تجهيز الـ PDF...";
       }
 
       const { correctCount, wrongCount, unansweredCount, total, percent, details } = calculateResults();
-      const nowStr = new Date().toLocaleDateString("ar-EG", {
-        year: "numeric",
-        month: "long",
-        day: "numeric"
+      const nowStr = new Date().toLocaleDateString("ar-EG", {year: "numeric",month: "long",day: "numeric"
       });
 
-      const safeFileLectureName = String(LECTURE_NAME || "Lecture")
-        .trim()
-        .replace(/[\\/:*?"<>|]+/g, "-")
-        .replace(/\s+/g, "-");
+      const safeFileLectureName = String(LECTURE_NAME || "Lecture").trim().replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, "-");
 
-      const questionsHtml = details.map(item => {
-        const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;
-        const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";
-        const userAnswerText = isAnswered
-          ? `${chosenOpt.letter} - ${chosenOpt.text}`
-          : "لم يتم اختيار إجابة";
-        const rightAnswerText = correctOpt
-          ? `${correctOpt.letter} - ${correctOpt.text}`
-          : "غير محدد";
-
-        return `
-          <div class="pdf-q-block ${isCorrect ? "is-right" : "is-wrong"}">
-            <div class="pdf-q-top">
-              <span class="pdf-q-title">السؤال ${index + 1} (${escapeHtml(questionObj.tag || "سؤال")})</span>
-              <span class="pdf-q-status ${isCorrect ? "right" : "wrong"}">
-                ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}
-              </span>
-            </div>
-            <div class="pdf-q-stem" ${dirAttr}>${escapeHtml(questionObj.question)}</div>
-            <div class="pdf-ans-row ${isCorrect ? "right" : "wrong"}">
-              إجابتك: ${escapeHtml(userAnswerText)}
-            </div>
-            ${!isCorrect ? `
-              <div class="pdf-ans-row right">
-                التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}
-              </div>
-            ` : ""}
-            ${questionObj.rationale ? `
-              <div class="pdf-rationale-box">
-                <strong style="color:#b45309;">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}
-              </div>
-            ` : ""}
-          </div>
-        `;
+      const questionsHtml = details.map(item => {const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";const userAnswerText = isAnswered  ? `${chosenOpt.letter} - ${chosenOpt.text}`  : "لم يتم اختيار إجابة";const rightAnswerText = correctOpt  ? `${correctOpt.letter} - ${correctOpt.text}`  : "غير محدد";
+return `  <div class="pdf-q-block ${isCorrect ? "is-right" : "is-wrong"}">    <div class="pdf-q-top">      <span class="pdf-q-title">السؤال ${index + 1} (${escapeHtml(questionObj.tag || "سؤال")})</span>      <span class="pdf-q-status ${isCorrect ? "right" : "wrong"}">        ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}      </span>    </div>    <div class="pdf-q-stem" ${dirAttr}>${escapeHtml(questionObj.question)}</div>    <div class="pdf-ans-row ${isCorrect ? "right" : "wrong"}">      إجابتك: ${escapeHtml(userAnswerText)}    </div>    ${!isCorrect ? `      <div class="pdf-ans-row right">        التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}      </div>    ` : ""}    ${questionObj.rationale ? `      <div class="pdf-rationale-box">        <strong style="color:#b45309;">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}      </div>    ` : ""}  </div>`;
       }).join("");
 
       const sandbox = document.createElement("div");
       sandbox.className = "pdf-render-sandbox";
-      sandbox.innerHTML = `
-        <div class="switch-pdf-doc" id="switch-pdf-doc">
-          <div class="pdf-brand-header">
-            <div class="pdf-brand-left">
-              <div class="pdf-brand-badge">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                  <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
-                </svg>
-              </div>
-              <div>
-                <div class="pdf-brand-name">Switch</div>
-                <div class="pdf-brand-sub">${escapeHtml(EXAM_TITLE)} • Lecture: ${escapeHtml(LECTURE_NAME)}</div>
-              </div>
-            </div>
-            <div class="pdf-meta-box">
-              <div>Lecture: ${escapeHtml(LECTURE_NAME)}</div>
-              <div>${escapeHtml(nowStr)}</div>
-            </div>
-          </div>
-
-          <div class="pdf-summary-grid">
-            <div class="pdf-stat-card score">
-              <span class="pdf-stat-val">${correctCount} / ${total} (${percent}%)</span>
-              <span class="pdf-stat-lbl">النتيجة النهائية</span>
-            </div>
-            <div class="pdf-stat-card right">
-              <span class="pdf-stat-val">${correctCount}</span>
-              <span class="pdf-stat-lbl">إجابات صحيحة</span>
-            </div>
-            <div class="pdf-stat-card wrong">
-              <span class="pdf-stat-val">${wrongCount}</span>
-              <span class="pdf-stat-lbl">إجابات خاطئة</span>
-            </div>
-            <div class="pdf-stat-card unanswered">
-              <span class="pdf-stat-val">${unansweredCount}</span>
-              <span class="pdf-stat-lbl">غير مجاب</span>
-            </div>
-          </div>
-
-          ${questionsHtml}
-
-          <div class="pdf-doc-footer">
-            Lecture: ${escapeHtml(LECTURE_NAME)} • جميع الحقوق محفوظة &copy; 2026 - Switch • Developed by youssef
-          </div>
-        </div>
+      sandbox.innerHTML = `<div class="switch-pdf-doc" id="switch-pdf-doc">  <div class="pdf-brand-header">    <div class="pdf-brand-left">      <div class="pdf-brand-badge">        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>          <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>        </svg>      </div>      <div>        <div class="pdf-brand-name">Switch</div>        <div class="pdf-brand-sub">${escapeHtml(EXAM_TITLE)} • Lecture: ${escapeHtml(LECTURE_NAME)}</div>      </div>    </div>    <div class="pdf-meta-box">      <div>Lecture: ${escapeHtml(LECTURE_NAME)}</div>      <div>${escapeHtml(nowStr)}</div>    </div>  </div>
+  <div class="pdf-summary-grid">    <div class="pdf-stat-card score">      <span class="pdf-stat-val">${correctCount} / ${total} (${percent}%)</span>      <span class="pdf-stat-lbl">النتيجة النهائية</span>    </div>    <div class="pdf-stat-card right">      <span class="pdf-stat-val">${correctCount}</span>      <span class="pdf-stat-lbl">إجابات صحيحة</span>    </div>    <div class="pdf-stat-card wrong">      <span class="pdf-stat-val">${wrongCount}</span>      <span class="pdf-stat-lbl">إجابات خاطئة</span>    </div>    <div class="pdf-stat-card unanswered">      <span class="pdf-stat-val">${unansweredCount}</span>      <span class="pdf-stat-lbl">غير مجاب</span>    </div>  </div>
+  ${questionsHtml}
+  <div class="pdf-doc-footer">    Lecture: ${escapeHtml(LECTURE_NAME)} • جميع الحقوق محفوظة &copy; 2026 - Switch • Developed by youssef  </div></div>
       `;
 
       document.body.appendChild(sandbox);
 
-      try {
-        if (document.fonts && document.fonts.ready) {
-          await document.fonts.ready;
-        }
-        const element = sandbox.querySelector("#switch-pdf-doc");
-
-        if (typeof html2pdf !== "undefined") {
-          await html2pdf()
-            .set({
-              margin: [10, 10, 10, 10],
-              filename: `Switch-${safeFileLectureName}-Answers.pdf`,
-              image: { type: "jpeg", quality: 0.98 },
-              html2canvas: { scale: 2, useCORS: true, letterRendering: false },
-              jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-              pagebreak: { mode: ["avoid-all", "css", "legacy"] }
-            })
-            .from(element)
-            .save();
-        } else {
-          window.print();
-        }
-      } catch (err) {
-        console.error("PDF export error:", err);
-      } finally {
-        sandbox.remove();
-        if (btnEl) {
-          btnEl.disabled = false;
-          btnEl.innerHTML = originalHtml;
-        }
+      try {if (document.fonts && document.fonts.ready) {  await document.fonts.ready;}const element = sandbox.querySelector("#switch-pdf-doc");
+if (typeof html2pdf !== "undefined") {  await html2pdf()    .set({      margin: [10, 10, 10, 10],      filename: `Switch-${safeFileLectureName}-Answers.pdf`,      image: { type: "jpeg", quality: 0.98 },      html2canvas: { scale: 2, useCORS: true, letterRendering: false },      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },      pagebreak: { mode: ["avoid-all", "css", "legacy"] }    })    .from(element)    .save();} else {  window.print();}
+      } catch (err) {console.error("PDF export error:", err);
+      } finally {sandbox.remove();if (btnEl) {  btnEl.disabled = false;  btnEl.innerHTML = originalHtml;}
       }
     }
 
     function renderStage() {
       if (!examStage) return;
 
-      if (viewMode === "question") {
-        const q = EXAM_QUESTIONS[currentIndex];
-        const chosenIdx = selectedAnswers[currentIndex];
-        const dirAttr = q.dir === "ltr" ? 'dir="ltr"' : "";
-
-        const optionsHtml = q.options.map((opt, oIdx) => {
-          const isSelected = chosenIdx === oIdx;
-          return `
-            <div
-              class="quiz-option ${isSelected ? "selected" : ""}"
-              onclick="selectOption(${currentIndex}, ${oIdx})"
-            >
-              <span class="opt-letter">${escapeHtml(opt.letter)}</span>
-              <span>${escapeHtml(opt.text)}</span>
-            </div>
-          `;
-        }).join("");
-
-        examStage.innerHTML = `
-          <article class="quiz-card">
-            <div class="quiz-q-header">
-              <span class="quiz-q-num">السؤال ${currentIndex + 1} من ${EXAM_QUESTIONS.length}</span>
-              <span class="quiz-q-tag">${escapeHtml(q.tag || "سؤال")}</span>
-            </div>
-
-            <div class="quiz-q-text" ${dirAttr}>${escapeHtml(q.question)}</div>
-
-            <div class="quiz-options" ${dirAttr}>
-              ${optionsHtml}
-            </div>
-
-            <div class="q-controls-bar">
-              <div class="nav-step-group">
-                <button type="button" class="btn-nav" onclick="goPrev()" ${currentIndex === 0 ? "disabled" : ""}>
-                  → السابق
-                </button>
-                <button type="button" class="btn-nav" onclick="goNext()" ${currentIndex === EXAM_QUESTIONS.length - 1 ? "disabled" : ""}>
-                  التالي ←
-                </button>
-              </div>
-
-              <button type="button" class="btn-submit" onclick="submitExam()">
-                ✓ تسليم الاختبار
-              </button>
-            </div>
-          </article>
-        `;
-        return;
+      if (viewMode === "question") {const q = EXAM_QUESTIONS[currentIndex];const chosenIdx = selectedAnswers[currentIndex];const dirAttr = q.dir === "ltr" ? 'dir="ltr"' : "";
+const optionsHtml = q.options.map((opt, oIdx) => {  const isSelected = chosenIdx === oIdx;  return `    <div      class="quiz-option ${isSelected ? "selected" : ""}"      onclick="selectOption(${currentIndex}, ${oIdx})"    >      <span class="opt-letter">${escapeHtml(opt.letter)}</span>      <span>${escapeHtml(opt.text)}</span>    </div>  `;}).join("");
+examStage.innerHTML = `  <article class="quiz-card">    <div class="quiz-q-header">      <span class="quiz-q-num">السؤال ${currentIndex + 1} من ${EXAM_QUESTIONS.length}</span>      <span class="quiz-q-tag">${escapeHtml(q.tag || "سؤال")}</span>    </div>
+    <div class="quiz-q-text" ${dirAttr}>${escapeHtml(q.question)}</div>
+    <div class="quiz-options" ${dirAttr}>      ${optionsHtml}    </div>
+    <div class="q-controls-bar">      <div class="nav-step-group">        <button type="button" class="btn-nav" onclick="goPrev()" ${currentIndex === 0 ? "disabled" : ""}>          → السابق        </button>        <button type="button" class="btn-nav" onclick="goNext()" ${currentIndex === EXAM_QUESTIONS.length - 1 ? "disabled" : ""}>          التالي ←        </button>      </div>
+      <button type="button" class="btn-submit" onclick="submitExam()">        ✓ تسليم الاختبار      </button>    </div>  </article>`;return;
       }
 
-      if (viewMode === "result") {
-        const { correctCount, wrongCount, unansweredCount, total, percent } = calculateResults();
-        examStage.innerHTML = `
-          <section class="result-card" aria-label="نتيجة الاختبار">
-            <div class="result-badge">تم تسليم الاختبار</div>
-            <div class="result-score-main">نتيجتك: ${correctCount} من ${total}</div>
-            <div class="result-percent">النسبة المئوية: ${percent}%</div>
-
-            <div class="result-stats-row">
-              <div class="stat-box is-correct">
-                <span class="stat-num">${correctCount}</span>
-                <span class="stat-label">إجابات صحيحة</span>
-              </div>
-              <div class="stat-box is-wrong">
-                <span class="stat-num">${wrongCount}</span>
-                <span class="stat-label">إجابات خاطئة</span>
-              </div>
-              <div class="stat-box is-unanswered">
-                <span class="stat-num">${unansweredCount}</span>
-                <span class="stat-label">غير مجاب</span>
-              </div>
-            </div>
-
-            <div class="result-actions">
-              <button type="button" class="btn-secondary" onclick="openReview()">
-                📋 راجع إجاباتك
-              </button>
-              <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">
-                📄 حفظ إجاباتي (PDF)
-              </button>
-              <button type="button" class="btn-submit" onclick="resetExam()">
-                ↺ إعادة الاختبار
-              </button>
-            </div>
-          </section>
-        `;
-        return;
+      if (viewMode === "result") {const { correctCount, wrongCount, unansweredCount, total, percent } = calculateResults();examStage.innerHTML = `  <section class="result-card" aria-label="نتيجة الاختبار">    <div class="result-badge">تم تسليم الاختبار</div>    <div class="result-score-main">نتيجتك: ${correctCount} من ${total}</div>    <div class="result-percent">النسبة المئوية: ${percent}%</div>
+    <div class="result-stats-row">      <div class="stat-box is-correct">        <span class="stat-num">${correctCount}</span>        <span class="stat-label">إجابات صحيحة</span>      </div>      <div class="stat-box is-wrong">        <span class="stat-num">${wrongCount}</span>        <span class="stat-label">إجابات خاطئة</span>      </div>      <div class="stat-box is-unanswered">        <span class="stat-num">${unansweredCount}</span>        <span class="stat-label">غير مجاب</span>      </div>    </div>
+    <div class="result-actions">      <button type="button" class="btn-secondary" onclick="openReview()">        📋 راجع إجاباتك      </button>      <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">        📄 حفظ إجاباتي (PDF)      </button>      <button type="button" class="btn-submit" onclick="resetExam()">        ↺ إعادة الاختبار      </button>    </div>  </section>`;return;
       }
 
-      if (viewMode === "review") {
-        const { correctCount, total, percent, details } = calculateResults();
-        const cardsHtml = details.map(item => {
-          const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;
-          const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";
-          const userAnswerText = isAnswered
-            ? `${chosenOpt.letter} - ${chosenOpt.text}`
-            : "لم يتم اختيار إجابة";
-          const rightAnswerText = correctOpt
-            ? `${correctOpt.letter} - ${correctOpt.text}`
-            : "غير محدد";
-
-          return `
-            <article class="review-q-card ${isCorrect ? "is-right" : "is-wrong"}">
-              <div class="quiz-q-header">
-                <span class="quiz-q-num">السؤال ${index + 1}</span>
-                <span class="review-status-pill ${isCorrect ? "pill-right" : "pill-wrong"}">
-                  ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}
-                </span>
-              </div>
-
-              <div class="quiz-q-text" ${dirAttr}>${escapeHtml(questionObj.question)}</div>
-
-              <div class="review-answers-summary">
-                <div class="answer-line ${isCorrect ? "user-correct" : "user-wrong"}">
-                  إجابتك: ${escapeHtml(userAnswerText)}
-                </div>
-                ${!isCorrect ? `
-                  <div class="answer-line right-model">
-                    التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}
-                  </div>
-                ` : ""}
-              </div>
-
-              ${questionObj.rationale ? `
-                <div class="quiz-rationale">
-                  <strong style="color: var(--amber);">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}
-                </div>
-              ` : ""}
-            </article>
-          `;
-        }).join("");
-
-        examStage.innerHTML = `
-          <section class="review-container" aria-label="مراجعة الإجابات">
-            <div class="review-topbar">
-              <div>
-                <h2 class="navigator-title">مراجعة الإجابات الكاملة (${correctCount} / ${total} • ${percent}%)</h2>
-              </div>
-              <div class="result-actions">
-                <button type="button" class="btn-nav" onclick="submitExam()">
-                  ← العودة للنتيجة
-                </button>
-                <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">
-                  📄 حفظ إجاباتي (PDF)
-                </button>
-                <button type="button" class="btn-submit" onclick="resetExam()">
-                  ↺ إعادة الاختبار
-                </button>
-              </div>
-            </div>
-            ${cardsHtml}
-          </section>
-        `;
+      if (viewMode === "review") {const { correctCount, total, percent, details } = calculateResults();const cardsHtml = details.map(item => {  const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;  const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";  const userAnswerText = isAnswered    ? `${chosenOpt.letter} - ${chosenOpt.text}`    : "لم يتم اختيار إجابة";  const rightAnswerText = correctOpt    ? `${correctOpt.letter} - ${correctOpt.text}`    : "غير محدد";
+  return `    <article class="review-q-card ${isCorrect ? "is-right" : "is-wrong"}">      <div class="quiz-q-header">        <span class="quiz-q-num">السؤال ${index + 1}</span>        <span class="review-status-pill ${isCorrect ? "pill-right" : "pill-wrong"}">          ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}        </span>      </div>
+      <div class="quiz-q-text" ${dirAttr}>${escapeHtml(questionObj.question)}</div>
+      <div class="review-answers-summary">        <div class="answer-line ${isCorrect ? "user-correct" : "user-wrong"}">          إجابتك: ${escapeHtml(userAnswerText)}        </div>        ${!isCorrect ? `          <div class="answer-line right-model">            التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}          </div>        ` : ""}      </div>
+      ${questionObj.rationale ? `        <div class="quiz-rationale">          <strong style="color: var(--amber);">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}        </div>      ` : ""}    </article>  `;}).join("");
+examStage.innerHTML = `  <section class="review-container" aria-label="مراجعة الإجابات">    <div class="review-topbar">      <div>        <h2 class="navigator-title">مراجعة الإجابات الكاملة (${correctCount} / ${total} • ${percent}%)</h2>      </div>      <div class="result-actions">        <button type="button" class="btn-nav" onclick="submitExam()">          ← العودة للنتيجة        </button>        <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">          📄 حفظ إجاباتي (PDF)        </button>        <button type="button" class="btn-submit" onclick="resetExam()">          ↺ إعادة الاختبار        </button>      </div>    </div>    ${cardsHtml}  </section>`;
       }
     }
 
@@ -2604,22 +1815,18 @@
 
     function updateScrollTopVisibility() {
       if (!scrollTopBtn || isEmbeddedFrame) return;
-      if (window.scrollY > 180) {
-        scrollTopBtn.classList.add("is-visible");
-      } else {
-        scrollTopBtn.classList.remove("is-visible");
+      if (window.scrollY > 180) {scrollTopBtn.classList.add("is-visible");
+      } else {scrollTopBtn.classList.remove("is-visible");
       }
     }
 
     document.addEventListener("click", function (e) {
-      if (isSearchPopoverOpen && searchLauncher && !searchLauncher.contains(e.target)) {
-        setSearchPopoverOpen(false);
+      if (isSearchPopoverOpen && searchLauncher && !searchLauncher.contains(e.target)) {setSearchPopoverOpen(false);
       }
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && isSearchPopoverOpen) {
-        setSearchPopoverOpen(false);
+      if (e.key === "Escape" && isSearchPopoverOpen) {setSearchPopoverOpen(false);
       }
     });
 
@@ -2632,22 +1839,46 @@
     if (isEmbeddedFrame) {
       let lastSentHeight = 0;
       const wrapper = document.querySelector(".lecture-wrapper");
-      notifyHeight = function () {
-        const h = wrapper
-          ? Math.ceil(wrapper.getBoundingClientRect().height) + 28
-          : document.body.offsetHeight;
-        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
-          lastSentHeight = h;
-          window.parent.postMessage({ type: "lecture-height", height: h }, "*");
-        }
+      notifyHeight = function () {const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 28  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: "lecture-height", height: h }, "*");}
       };
       window.addEventListener("load", notifyHeight);
-      if (typeof ResizeObserver !== "undefined" && wrapper) {
-        new ResizeObserver(notifyHeight).observe(wrapper);
+      if (typeof ResizeObserver !== "undefined" && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
       }
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);
     }
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
 </body>
 </html>

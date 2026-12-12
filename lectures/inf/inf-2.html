@@ -9,13 +9,42 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script>
     (function () {
-      try {
-        if (localStorage.getItem("switch-theme") === "dark") {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
       } catch (e) {}
     })();
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
   <style>
     :root {
       --bg-main: #eef5f9;
@@ -216,15 +245,11 @@
     }
 
     @media (max-width: 600px) {
-      body.standalone .lecture-wrapper {
-        padding: 20px 16px;
+      body.standalone .lecture-wrapper {padding: 20px 16px;
       }
-      .lec-section-banner {
-        font-size: 1.02rem;
-        padding: 12px 14px;
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
       }
-      .lec-term-heading {
-        font-size: 1.02rem;
+      .lec-term-heading {font-size: 1.02rem;
       }
     }
   
@@ -323,32 +348,7 @@
     <p class="lec-subpoint"><strong style="color:var(--primary-dark)">📈 بص كدا على التدرج ده..</strong> الأنشطة دي متدرجة من <strong>"أقل اعتماد على الإنترنت"</strong> لحد <strong>"اعتماد كامل 100% على الإنترنت"</strong>. ركز في الكلمة المفتاحية لكل نوع:</p>
 
     <div class="lec-table-wrap">
-      <table class="lec-table">
-        <tr>
-          <th>النوع (Type)</th>
-          <th>التعريف والكلمة المفتاحية</th>
-          <th>طب ده معناه إيه؟ (مثال عملي)</th>
-        </tr>
-        <tr>
-          <td><strong dir="ltr">Web-supported</strong></td>
-          <td dir="ltr" style="text-align:left;"><span class="kw">posting or distributing materials</span> in a face-to-face course</td>
-          <td>الكورس حضوري عادي، بس الدكتور بيرفع ملفات المحاضرة (PDF أو باوربوينت) على موقع عشان الطلاب يحملوها. مجرد توزيع مواد.</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong dir="ltr">Web-enhanced</strong></td>
-          <td dir="ltr" style="text-align:left;"><span class="kw">improve</span> a face-to-face course with <span class="kw">Internet resources</span></td>
-          <td>الكورس حضوري برضه، بس الدكتور بيحسّنه ويطوره بإضافة مصادر من الإنترنت (زي فيديوهات شرح، مقالات، روابط خارجية).</td>
-        </tr>
-        <tr>
-          <td><strong dir="ltr">Web-enabled</strong></td>
-          <td dir="ltr" style="text-align:left;"><span class="kw">supports</span> face-to-face courses with <span class="kw">online learning activities</span></td>
-          <td>هنا الدرجة أعلى شوية: الكورس حضوري بس مدعوم بأنشطة تفاعلية أونلاين (زي كويزات أونلاين، منتديات نقاش، تسليم واجبات).</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong dir="ltr">Web-delivered</strong></td>
-          <td dir="ltr" style="text-align:left;"><span class="kw">completely online</span></td>
-          <td>الكورس كله من أوله لآخره أونلاين 100% ومفيش أي حضور في الجامعة.</td>
-        </tr>
+      <table class="lec-table"><tr>  <th>النوع (Type)</th>  <th>التعريف والكلمة المفتاحية</th>  <th>طب ده معناه إيه؟ (مثال عملي)</th></tr><tr>  <td><strong dir="ltr">Web-supported</strong></td>  <td dir="ltr" style="text-align:left;"><span class="kw">posting or distributing materials</span> in a face-to-face course</td>  <td>الكورس حضوري عادي، بس الدكتور بيرفع ملفات المحاضرة (PDF أو باوربوينت) على موقع عشان الطلاب يحملوها. مجرد توزيع مواد.</td></tr><tr class="lec-tr-alt">  <td><strong dir="ltr">Web-enhanced</strong></td>  <td dir="ltr" style="text-align:left;"><span class="kw">improve</span> a face-to-face course with <span class="kw">Internet resources</span></td>  <td>الكورس حضوري برضه، بس الدكتور بيحسّنه ويطوره بإضافة مصادر من الإنترنت (زي فيديوهات شرح، مقالات، روابط خارجية).</td></tr><tr>  <td><strong dir="ltr">Web-enabled</strong></td>  <td dir="ltr" style="text-align:left;"><span class="kw">supports</span> face-to-face courses with <span class="kw">online learning activities</span></td>  <td>هنا الدرجة أعلى شوية: الكورس حضوري بس مدعوم بأنشطة تفاعلية أونلاين (زي كويزات أونلاين، منتديات نقاش، تسليم واجبات).</td></tr><tr class="lec-tr-alt">  <td><strong dir="ltr">Web-delivered</strong></td>  <td dir="ltr" style="text-align:left;"><span class="kw">completely online</span></td>  <td>الكورس كله من أوله لآخره أونلاين 100% ومفيش أي حضور في الجامعة.</td></tr>
       </table>
     </div>
 
@@ -455,57 +455,7 @@
     <p class="lec-subpoint"><strong style="color:var(--primary-dark)">🎯 بص كدا على الـ 9 أدوات دول..</strong> في الامتحان بيجيبلك وصف الأداة أو وظيفتها ويسألك دي أداة إيه، فركز على <span class="kw">الكلمة المميزة</span> لكل أداة:</p>
 
     <div class="lec-table-wrap">
-      <table class="lec-table">
-        <tr>
-          <th>الأداة (Tool)</th>
-          <th>الوصف الرسمي والكلمة المفتاحية</th>
-          <th>افهمها في كلمة (الخلاصة)</th>
-        </tr>
-        <tr>
-          <td><strong dir="ltr">1. BLOGGER</strong></td>
-          <td dir="ltr" style="text-align:left;">Blogs allow educators and students to collaborate, share instructional resources, create content, and <span class="kw">connect to mainstream social media channels</span> (YouTube, podcasts, other blogs, tweets, social bookmarks) <span class="kw">all on a single centralized page</span>.</td>
-          <td>مدونة بتجمعلك كل قنوات السوشيال ميديا (يوتيوب، بودكاست، تويتات) في صفحة واحدة مركزية عشان تتشارك المحتوى.</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong dir="ltr">2. VOKI</strong></td>
-          <td dir="ltr" style="text-align:left;">Great way to have students share their knowledge of a topic in <span class="kw">60 seconds or less</span>. It makes the students organize their thoughts to focus on key details.</td>
-          <td>أداة بتعمل شخصية كرتونية بتتكلم، بتخلي الطالب يلخص اللي فهمه في 60 ثانية أو أقل، فبتعلمه ينظم أفكاره ويركز على التفاصيل المهمة.</td>
-        </tr>
-        <tr>
-          <td><strong dir="ltr">3. EYEJOT</strong></td>
-          <td dir="ltr" style="text-align:left;">Great way to share a <span class="kw">quick video message</span> and allows for the <span class="kw">nonverbal message</span> to be heard with the written.</td>
-          <td>إيميل فيديو سريع! بيخليك تبعت رسالة فيديو سريعة فتجمع بين الكلام المكتوب وبين تعبيرات وشك ونبرة صوتك (Nonverbal message).</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong dir="ltr">4. ANIMOTO</strong></td>
-          <td dir="ltr" style="text-align:left;">Great tool to use for <span class="kw">turning photos and short video clips into great videos</span>.</td>
-          <td>أداة مونتاج سهلة بتحول الصور ومقاطع الفيديو القصيرة لفيديو احترافي كامل.</td>
-        </tr>
-        <tr>
-          <td><strong dir="ltr">5. EDMODO</strong></td>
-          <td dir="ltr" style="text-align:left;">The <span class="kw">look and feel of Facebook</span> with an educational perspective such as polls, assignments, a grade book, and quizzes.</td>
-          <td>منصة شكلها وطريقة استخدامها شبه الفيسبوك بالظبط بس تعليمية (فيها استطلاعات رأي، واجبات، دفتر درجات، وكويزات).</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong dir="ltr">6. TRIPITCO</strong></td>
-          <td dir="ltr" style="text-align:left;">Gives the tools to <span class="kw">create learning activities for any subject or level</span>.</td>
-          <td>أداة مرنة بتدي المعلم أدوات يعمل بيها أنشطة تعليمية تفاعلية لأي مادة ولأي مرحلة دراسية.</td>
-        </tr>
-        <tr>
-          <td><strong dir="ltr">7. KIDBLOG</strong></td>
-          <td dir="ltr" style="text-align:left;">Designed for <span class="kw">elementary and middle school teachers</span> who want to provide each student with an <span class="kw">individual blog</span>.</td>
-          <td>من اسمها (Kid): معمولة لمدرسين الابتدائي والإعدادي عشان يدوا كل طالب مدونة خاصة بيه لوحده في بيئة آمنة.</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong dir="ltr">8. Egyptian Knowledge Bank (EKB)</strong></td>
-          <td dir="ltr" style="text-align:left;">A <span class="kw">database</span> that provides learners of different ages with <span class="kw">huge scientific resources in all specialties</span>.</td>
-          <td>بنك المعرفة المصري: قاعدة بيانات ضخمة بتوفر للمتعلمين من كل الأعمار مصادر علمية هائلة في كل التخصصات.</td>
-        </tr>
-        <tr>
-          <td><strong dir="ltr">9. Microsoft Teams</strong></td>
-          <td dir="ltr" style="text-align:left;">A platform that enables instructors to conduct online lectures and give assignments. It represents a <span class="kw">virtual classroom</span>.</td>
-          <td>يمثل فصل دراسي افتراضي (Virtual classroom) بيخلي الدكتور يدي محاضرات أونلاين ويبعت واجبات.</td>
-        </tr>
+      <table class="lec-table"><tr>  <th>الأداة (Tool)</th>  <th>الوصف الرسمي والكلمة المفتاحية</th>  <th>افهمها في كلمة (الخلاصة)</th></tr><tr>  <td><strong dir="ltr">1. BLOGGER</strong></td>  <td dir="ltr" style="text-align:left;">Blogs allow educators and students to collaborate, share instructional resources, create content, and <span class="kw">connect to mainstream social media channels</span> (YouTube, podcasts, other blogs, tweets, social bookmarks) <span class="kw">all on a single centralized page</span>.</td>  <td>مدونة بتجمعلك كل قنوات السوشيال ميديا (يوتيوب، بودكاست، تويتات) في صفحة واحدة مركزية عشان تتشارك المحتوى.</td></tr><tr class="lec-tr-alt">  <td><strong dir="ltr">2. VOKI</strong></td>  <td dir="ltr" style="text-align:left;">Great way to have students share their knowledge of a topic in <span class="kw">60 seconds or less</span>. It makes the students organize their thoughts to focus on key details.</td>  <td>أداة بتعمل شخصية كرتونية بتتكلم، بتخلي الطالب يلخص اللي فهمه في 60 ثانية أو أقل، فبتعلمه ينظم أفكاره ويركز على التفاصيل المهمة.</td></tr><tr>  <td><strong dir="ltr">3. EYEJOT</strong></td>  <td dir="ltr" style="text-align:left;">Great way to share a <span class="kw">quick video message</span> and allows for the <span class="kw">nonverbal message</span> to be heard with the written.</td>  <td>إيميل فيديو سريع! بيخليك تبعت رسالة فيديو سريعة فتجمع بين الكلام المكتوب وبين تعبيرات وشك ونبرة صوتك (Nonverbal message).</td></tr><tr class="lec-tr-alt">  <td><strong dir="ltr">4. ANIMOTO</strong></td>  <td dir="ltr" style="text-align:left;">Great tool to use for <span class="kw">turning photos and short video clips into great videos</span>.</td>  <td>أداة مونتاج سهلة بتحول الصور ومقاطع الفيديو القصيرة لفيديو احترافي كامل.</td></tr><tr>  <td><strong dir="ltr">5. EDMODO</strong></td>  <td dir="ltr" style="text-align:left;">The <span class="kw">look and feel of Facebook</span> with an educational perspective such as polls, assignments, a grade book, and quizzes.</td>  <td>منصة شكلها وطريقة استخدامها شبه الفيسبوك بالظبط بس تعليمية (فيها استطلاعات رأي، واجبات، دفتر درجات، وكويزات).</td></tr><tr class="lec-tr-alt">  <td><strong dir="ltr">6. TRIPITCO</strong></td>  <td dir="ltr" style="text-align:left;">Gives the tools to <span class="kw">create learning activities for any subject or level</span>.</td>  <td>أداة مرنة بتدي المعلم أدوات يعمل بيها أنشطة تعليمية تفاعلية لأي مادة ولأي مرحلة دراسية.</td></tr><tr>  <td><strong dir="ltr">7. KIDBLOG</strong></td>  <td dir="ltr" style="text-align:left;">Designed for <span class="kw">elementary and middle school teachers</span> who want to provide each student with an <span class="kw">individual blog</span>.</td>  <td>من اسمها (Kid): معمولة لمدرسين الابتدائي والإعدادي عشان يدوا كل طالب مدونة خاصة بيه لوحده في بيئة آمنة.</td></tr><tr class="lec-tr-alt">  <td><strong dir="ltr">8. Egyptian Knowledge Bank (EKB)</strong></td>  <td dir="ltr" style="text-align:left;">A <span class="kw">database</span> that provides learners of different ages with <span class="kw">huge scientific resources in all specialties</span>.</td>  <td>بنك المعرفة المصري: قاعدة بيانات ضخمة بتوفر للمتعلمين من كل الأعمار مصادر علمية هائلة في كل التخصصات.</td></tr><tr>  <td><strong dir="ltr">9. Microsoft Teams</strong></td>  <td dir="ltr" style="text-align:left;">A platform that enables instructors to conduct online lectures and give assignments. It represents a <span class="kw">virtual classroom</span>.</td>  <td>يمثل فصل دراسي افتراضي (Virtual classroom) بيخلي الدكتور يدي محاضرات أونلاين ويبعت واجبات.</td></tr>
       </table>
     </div>
 
@@ -527,15 +477,7 @@
   </div>
   <script>
     function syncParentTheme() {
-      try {
-        if (window.parent && window.parent !== window && window.parent.document) {
-          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
-          if (parentTheme === "dark") {
-            document.documentElement.setAttribute("data-theme", "dark");
-          } else {
-            document.documentElement.removeAttribute("data-theme");
-          }
-        }
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
       } catch (e) {}
     }
 
@@ -546,31 +488,48 @@
     } else {
       let lastSentHeight = 0;
       const wrapper = document.querySelector('.lecture-wrapper');
-      function notifyHeight() {
-        syncParentTheme();
-        const h = wrapper
-          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
-          : document.body.offsetHeight;
-        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
-          lastSentHeight = h;
-          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
-        }
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
       }
       window.addEventListener('load', notifyHeight);
-      if (typeof ResizeObserver !== 'undefined' && wrapper) {
-        new ResizeObserver(notifyHeight).observe(wrapper);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
       }
-      if (window.parent && window.parent !== window && window.parent.document) {
-        try {
-          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
-            attributes: true,
-            attributeFilter: ['data-theme']
-          });
-        } catch (e) {}
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
       }
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);
     }
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
 </body>
 </html>

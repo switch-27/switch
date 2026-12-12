@@ -9,13 +9,42 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script>
     (function () {
-      try {
-        if (localStorage.getItem("switch-theme") === "dark") {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
       } catch (e) {}
     })();
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
   <style>
     :root {
       --bg-main: #eef5f9;
@@ -216,15 +245,11 @@
     }
 
     @media (max-width: 600px) {
-      body.standalone .lecture-wrapper {
-        padding: 20px 16px;
+      body.standalone .lecture-wrapper {padding: 20px 16px;
       }
-      .lec-section-banner {
-        font-size: 1.02rem;
-        padding: 12px 14px;
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
       }
-      .lec-term-heading {
-        font-size: 1.02rem;
+      .lec-term-heading {font-size: 1.02rem;
       }
     }
   </style>
@@ -548,47 +573,7 @@
 
     <p class="lec-table-caption">📊 جدول المقارنة السريعة بين الأنواع السبعة (للمراجعة السريعة)</p>
     <div class="lec-table-wrap">
-      <table class="lec-table">
-        <tr>
-          <th>النظام (System)</th>
-          <th>الفئة المستهدفة / الوظيفة الأساسية</th>
-          <th>الكلمة المفتاحية في الامتحان</th>
-        </tr>
-        <tr>
-          <td><strong>TPS</strong></td>
-          <td>تسجيل المعاملات اليومية الروتينية (تشغيل يومي)</td>
-          <td dir="ltr"><strong>Day-to-day transactions</strong></td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong>MIS</strong></td>
-          <td>تقارير دورية للمديرين (تشغيل، مالية، HR، تسويق)</td>
-          <td dir="ltr"><strong>Reports on operations, finance, HR, marketing</strong></td>
-        </tr>
-        <tr>
-          <td><strong>DSS</strong></td>
-          <td>تحليل البيانات المعقدة للمساعدة في قرارات غير روتينية</td>
-          <td dir="ltr"><strong>Complex data / Interactive software &amp; models</strong></td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong>EIS</strong></td>
-          <td>شاشات ملخصة للإدارة العليا للأهداف الاستراتيجية</td>
-          <td dir="ltr"><strong>Top-level executives / Strategic goals</strong></td>
-        </tr>
-        <tr>
-          <td><strong>ERP</strong></td>
-          <td>ربط وتوحيد كل أقسام وعمليات المؤسسة في نظام واحد</td>
-          <td dir="ltr"><strong>Integrate core processes / Single unified system</strong></td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong>SCM</strong></td>
-          <td>إدارة سلسلة الإمداد من المادة الخام للمنتج النهائي</td>
-          <td dir="ltr"><strong>Raw materials to finished products / Inventory &amp; logistics</strong></td>
-        </tr>
-        <tr>
-          <td><strong>CRM</strong></td>
-          <td>إدارة التفاعل مع العملاء والمبيعات وخدمة العملاء</td>
-          <td dir="ltr"><strong>Interaction with customers / Customer service</strong></td>
-        </tr>
+      <table class="lec-table"><tr>  <th>النظام (System)</th>  <th>الفئة المستهدفة / الوظيفة الأساسية</th>  <th>الكلمة المفتاحية في الامتحان</th></tr><tr>  <td><strong>TPS</strong></td>  <td>تسجيل المعاملات اليومية الروتينية (تشغيل يومي)</td>  <td dir="ltr"><strong>Day-to-day transactions</strong></td></tr><tr class="lec-tr-alt">  <td><strong>MIS</strong></td>  <td>تقارير دورية للمديرين (تشغيل، مالية، HR، تسويق)</td>  <td dir="ltr"><strong>Reports on operations, finance, HR, marketing</strong></td></tr><tr>  <td><strong>DSS</strong></td>  <td>تحليل البيانات المعقدة للمساعدة في قرارات غير روتينية</td>  <td dir="ltr"><strong>Complex data / Interactive software &amp; models</strong></td></tr><tr class="lec-tr-alt">  <td><strong>EIS</strong></td>  <td>شاشات ملخصة للإدارة العليا للأهداف الاستراتيجية</td>  <td dir="ltr"><strong>Top-level executives / Strategic goals</strong></td></tr><tr>  <td><strong>ERP</strong></td>  <td>ربط وتوحيد كل أقسام وعمليات المؤسسة في نظام واحد</td>  <td dir="ltr"><strong>Integrate core processes / Single unified system</strong></td></tr><tr class="lec-tr-alt">  <td><strong>SCM</strong></td>  <td>إدارة سلسلة الإمداد من المادة الخام للمنتج النهائي</td>  <td dir="ltr"><strong>Raw materials to finished products / Inventory &amp; logistics</strong></td></tr><tr>  <td><strong>CRM</strong></td>  <td>إدارة التفاعل مع العملاء والمبيعات وخدمة العملاء</td>  <td dir="ltr"><strong>Interaction with customers / Customer service</strong></td></tr>
       </table>
     </div>
 
@@ -680,15 +665,7 @@
   </div>
   <script>
     function syncParentTheme() {
-      try {
-        if (window.parent && window.parent !== window && window.parent.document) {
-          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
-          if (parentTheme === "dark") {
-            document.documentElement.setAttribute("data-theme", "dark");
-          } else {
-            document.documentElement.removeAttribute("data-theme");
-          }
-        }
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
       } catch (e) {}
     }
 
@@ -699,31 +676,48 @@
     } else {
       let lastSentHeight = 0;
       const wrapper = document.querySelector('.lecture-wrapper');
-      function notifyHeight() {
-        syncParentTheme();
-        const h = wrapper
-          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
-          : document.body.offsetHeight;
-        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
-          lastSentHeight = h;
-          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
-        }
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
       }
       window.addEventListener('load', notifyHeight);
-      if (typeof ResizeObserver !== 'undefined' && wrapper) {
-        new ResizeObserver(notifyHeight).observe(wrapper);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
       }
-      if (window.parent && window.parent !== window && window.parent.document) {
-        try {
-          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
-            attributes: true,
-            attributeFilter: ['data-theme']
-          });
-        } catch (e) {}
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
       }
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);
     }
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
 </body>
 </html>

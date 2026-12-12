@@ -9,13 +9,42 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script>
     (function () {
-      try {
-        if (localStorage.getItem("switch-theme") === "dark") {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
       } catch (e) {}
     })();
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
   <style>
     :root {
       --bg-main: #eef5f9;
@@ -216,15 +245,11 @@
     }
 
     @media (max-width: 600px) {
-      body.standalone .lecture-wrapper {
-        padding: 20px 16px;
+      body.standalone .lecture-wrapper {padding: 20px 16px;
       }
-      .lec-section-banner {
-        font-size: 1.02rem;
-        padding: 12px 14px;
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
       }
-      .lec-term-heading {
-        font-size: 1.02rem;
+      .lec-term-heading {font-size: 1.02rem;
       }
     }
   </style>
@@ -530,67 +555,14 @@
     <div class="lec-section-banner">مقارنات سريعة عشان متتلخبطش في أسئلة الـ MCQ | Quick Exam Cheat-Sheet</div>
 
     <div class="lec-table-wrap">
-      <table class="lec-table">
-        <tr>
-          <th>المصطلح (Term)</th>
-          <th>الكلمة المفتاحية (Keyword)</th>
-          <th>الزتونة بالفهم</th>
-        </tr>
-        <tr>
-          <td><strong dir="ltr">Confidentiality</strong></td>
-          <td dir="ltr">Private &amp; secure / Unauthorized access</td>
-          <td>حماية الأسرار من أي حد مش مسموح له يشوفها.</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong dir="ltr">Integrity</strong></td>
-          <td dir="ltr">Accuracy, completeness, consistency</td>
-          <td>البيانات سليمة ودقيقة ومحدش لعب فيها أو غيرها.</td>
-        </tr>
-        <tr>
-          <td><strong dir="ltr">Availability</strong></td>
-          <td dir="ltr">Timely &amp; reliable access when needed</td>
-          <td>البيانات موجودة وجاهزة وقت ما نحتاجها (بالـ Backups).</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong dir="ltr">Privacy</strong></td>
-          <td dir="ltr">Right to control access</td>
-          <td>حق المريض نفسه يتحكم مين يشوف بياناته.</td>
-        </tr>
-        <tr>
-          <td><strong dir="ltr">Accountability</strong></td>
-          <td dir="ltr">Taking responsibility</td>
-          <td>كل واحد مسؤول ويتحاسب على استخدامه للبيانات.</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong dir="ltr">Compliance</strong></td>
-          <td dir="ltr">Regulatory &amp; legal (HIPAA)</td>
-          <td>الالتزام بالقوانين واللوائح المنظمة زي HIPAA.</td>
-        </tr>
-        <tr>
-          <td><strong dir="ltr">Identity Theft</strong></td>
-          <td dir="ltr">PII / Financial fraud</td>
-          <td>سرقة الهوية الشخصية واستغلالها في جرائم مالية.</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong dir="ltr">Medical Fraud</strong></td>
-          <td dir="ltr">Tampered with / Medical errors</td>
-          <td>التلاعب في الملف الطبي فيسبب أخطاء طبية أو سرقة تأمين.</td>
-        </tr>
+      <table class="lec-table"><tr>  <th>المصطلح (Term)</th>  <th>الكلمة المفتاحية (Keyword)</th>  <th>الزتونة بالفهم</th></tr><tr>  <td><strong dir="ltr">Confidentiality</strong></td>  <td dir="ltr">Private &amp; secure / Unauthorized access</td>  <td>حماية الأسرار من أي حد مش مسموح له يشوفها.</td></tr><tr class="lec-tr-alt">  <td><strong dir="ltr">Integrity</strong></td>  <td dir="ltr">Accuracy, completeness, consistency</td>  <td>البيانات سليمة ودقيقة ومحدش لعب فيها أو غيرها.</td></tr><tr>  <td><strong dir="ltr">Availability</strong></td>  <td dir="ltr">Timely &amp; reliable access when needed</td>  <td>البيانات موجودة وجاهزة وقت ما نحتاجها (بالـ Backups).</td></tr><tr class="lec-tr-alt">  <td><strong dir="ltr">Privacy</strong></td>  <td dir="ltr">Right to control access</td>  <td>حق المريض نفسه يتحكم مين يشوف بياناته.</td></tr><tr>  <td><strong dir="ltr">Accountability</strong></td>  <td dir="ltr">Taking responsibility</td>  <td>كل واحد مسؤول ويتحاسب على استخدامه للبيانات.</td></tr><tr class="lec-tr-alt">  <td><strong dir="ltr">Compliance</strong></td>  <td dir="ltr">Regulatory &amp; legal (HIPAA)</td>  <td>الالتزام بالقوانين واللوائح المنظمة زي HIPAA.</td></tr><tr>  <td><strong dir="ltr">Identity Theft</strong></td>  <td dir="ltr">PII / Financial fraud</td>  <td>سرقة الهوية الشخصية واستغلالها في جرائم مالية.</td></tr><tr class="lec-tr-alt">  <td><strong dir="ltr">Medical Fraud</strong></td>  <td dir="ltr">Tampered with / Medical errors</td>  <td>التلاعب في الملف الطبي فيسبب أخطاء طبية أو سرقة تأمين.</td></tr>
       </table>
     </div>
 
   </div>
   <script>
     function syncParentTheme() {
-      try {
-        if (window.parent && window.parent !== window && window.parent.document) {
-          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
-          if (parentTheme === "dark") {
-            document.documentElement.setAttribute("data-theme", "dark");
-          } else {
-            document.documentElement.removeAttribute("data-theme");
-          }
-        }
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
       } catch (e) {}
     }
 
@@ -601,31 +573,48 @@
     } else {
       let lastSentHeight = 0;
       const wrapper = document.querySelector('.lecture-wrapper');
-      function notifyHeight() {
-        syncParentTheme();
-        const h = wrapper
-          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
-          : document.body.offsetHeight;
-        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
-          lastSentHeight = h;
-          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
-        }
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
       }
       window.addEventListener('load', notifyHeight);
-      if (typeof ResizeObserver !== 'undefined' && wrapper) {
-        new ResizeObserver(notifyHeight).observe(wrapper);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
       }
-      if (window.parent && window.parent !== window && window.parent.document) {
-        try {
-          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
-            attributes: true,
-            attributeFilter: ['data-theme']
-          });
-        } catch (e) {}
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
       }
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);
     }
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
 </body>
 </html>

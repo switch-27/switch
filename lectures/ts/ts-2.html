@@ -9,13 +9,42 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script>
     (function () {
-      try {
-        if (localStorage.getItem("switch-theme") === "dark") {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
       } catch (e) {}
     })();
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
   <style>
     :root {
       --bg-main: #eef5f9;
@@ -216,15 +245,11 @@
     }
 
     @media (max-width: 600px) {
-      body.standalone .lecture-wrapper {
-        padding: 20px 16px;
+      body.standalone .lecture-wrapper {padding: 20px 16px;
       }
-      .lec-section-banner {
-        font-size: 1.02rem;
-        padding: 12px 14px;
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
       }
-      .lec-term-heading {
-        font-size: 1.02rem;
+      .lec-term-heading {font-size: 1.02rem;
       }
     }
   
@@ -570,27 +595,7 @@
 
     <div class="lec-table-caption">جدول مقارنة سريع بين Principles of Learning و Conditions Facilitate Learning:</div>
     <div class="lec-table-wrap">
-      <table class="lec-table">
-        <tr>
-          <th>وجه المقارنة</th>
-          <th>Principles of Learning (5)</th>
-          <th>Conditions Facilitate Learning (10)</th>
-        </tr>
-        <tr>
-          <td><strong>التعريف الجوهري</strong></td>
-          <td><strong>Core elements for effective learning</strong> (العناصر الجوهرية للتعلُّم الفعّال).</td>
-          <td><strong>Environmental and psychological factors</strong> that support and maximize these principles (العوامل البيئية والنفسية الداعمة).</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong>العدد</strong></td>
-          <td><strong>5 مبادئ أساسية</strong> (Individual, Motivation, Feedback, Relevance, Active participation).</td>
-          <td><strong>10 شروط مسهّلة</strong> (Active, Personal nature, Difference desirable, Mistakes, Imperfection, Openness/Self-trust, Respected, Discovery, Self-evaluation/Cooperation, Confrontation of ideas).</td>
-        </tr>
-        <tr>
-          <td><strong>التشبيه المبسط</strong></td>
-          <td>البذرة والجذور الأساسية لعملية التعلُّم.</td>
-          <td>التربة والمناخ والجو المناسب لنمو البذرة بأقصى كفاءة.</td>
-        </tr>
+      <table class="lec-table"><tr>  <th>وجه المقارنة</th>  <th>Principles of Learning (5)</th>  <th>Conditions Facilitate Learning (10)</th></tr><tr>  <td><strong>التعريف الجوهري</strong></td>  <td><strong>Core elements for effective learning</strong> (العناصر الجوهرية للتعلُّم الفعّال).</td>  <td><strong>Environmental and psychological factors</strong> that support and maximize these principles (العوامل البيئية والنفسية الداعمة).</td></tr><tr class="lec-tr-alt">  <td><strong>العدد</strong></td>  <td><strong>5 مبادئ أساسية</strong> (Individual, Motivation, Feedback, Relevance, Active participation).</td>  <td><strong>10 شروط مسهّلة</strong> (Active, Personal nature, Difference desirable, Mistakes, Imperfection, Openness/Self-trust, Respected, Discovery, Self-evaluation/Cooperation, Confrontation of ideas).</td></tr><tr>  <td><strong>التشبيه المبسط</strong></td>  <td>البذرة والجذور الأساسية لعملية التعلُّم.</td>  <td>التربة والمناخ والجو المناسب لنمو البذرة بأقصى كفاءة.</td></tr>
       </table>
     </div>
 
@@ -612,15 +617,7 @@
   </div>
   <script>
     function syncParentTheme() {
-      try {
-        if (window.parent && window.parent !== window && window.parent.document) {
-          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
-          if (parentTheme === "dark") {
-            document.documentElement.setAttribute("data-theme", "dark");
-          } else {
-            document.documentElement.removeAttribute("data-theme");
-          }
-        }
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
       } catch (e) {}
     }
 
@@ -631,31 +628,48 @@
     } else {
       let lastSentHeight = 0;
       const wrapper = document.querySelector('.lecture-wrapper');
-      function notifyHeight() {
-        syncParentTheme();
-        const h = wrapper
-          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
-          : document.body.offsetHeight;
-        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
-          lastSentHeight = h;
-          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
-        }
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
       }
       window.addEventListener('load', notifyHeight);
-      if (typeof ResizeObserver !== 'undefined' && wrapper) {
-        new ResizeObserver(notifyHeight).observe(wrapper);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
       }
-      if (window.parent && window.parent !== window && window.parent.document) {
-        try {
-          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
-            attributes: true,
-            attributeFilter: ['data-theme']
-          });
-        } catch (e) {}
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
       }
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);
     }
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
 </body>
 </html>

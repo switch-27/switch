@@ -1,0 +1,3442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنك أسئلة Pre-Conceptual Care - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">  (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-hero: linear-gradient(145deg, #ffffff 0%, #f5fafc 100%);
+      --bg-subtle-btn: #f1f5f9;
+      --bg-hover-card: #f3fafe;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --amber: #b45309;
+      --amber-light: #fef3c7;
+      --visited-bg: #fff7ed;
+      --visited-border: #f59e0b;
+      --visited-text: #b45309;
+      --solved-bg: #ecfdf5;
+      --solved-border: #10b981;
+      --solved-text: #065f46;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #ef4444;
+      --wrong-text: #991b1b;
+      --unopened-bg: #f1f5f9;
+      --unopened-border: #cbd5e1;
+      --unopened-text: #64748b;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --dot-color: rgba(15, 110, 140, 0.14);
+      --orb-one: rgba(15, 110, 140, 0.42);
+      --orb-two: rgba(13, 148, 136, 0.38);
+      --orb-three: rgba(9, 76, 99, 0.26);
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 30px rgba(9, 76, 99, 0.1);
+      --shadow-lg: 0 16px 36px rgba(15, 110, 140, 0.16);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-hero: linear-gradient(145deg, #10202c 0%, #0b161f 100%);
+      --bg-subtle-btn: #162836;
+      --bg-hover-card: #132533;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --amber: #fbbf24;
+      --amber-light: rgba(251, 191, 36, 0.14);
+      --visited-bg: rgba(245, 158, 11, 0.16);
+      --visited-border: #fbbf24;
+      --visited-text: #fde68a;
+      --solved-bg: rgba(16, 185, 129, 0.18);
+      --solved-border: #34d399;
+      --solved-text: #a7f3d0;
+      --wrong-bg: rgba(239, 68, 68, 0.18);
+      --wrong-border: #f87171;
+      --wrong-text: #fecaca;
+      --unopened-bg: #152532;
+      --unopened-border: #2c4356;
+      --unopened-text: #93a8b8;
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --dot-color: rgba(103, 197, 222, 0.12);
+      --orb-one: rgba(20, 136, 168, 0.36);
+      --orb-two: rgba(20, 184, 166, 0.32);
+      --orb-three: rgba(103, 197, 222, 0.2);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.48);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      background-color: var(--bg-main);
+      background-image:radial-gradient(circle at 12% 14%, rgba(15, 110, 140, 0.15), transparent 44%),radial-gradient(circle at 88% 82%, rgba(13, 148, 136, 0.15), transparent 46%),radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: var(--text-main);
+      line-height: 1.78;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: clip;
+      position: relative;
+      transition: background-color 0.55s var(--ease-smooth), color 0.55s var(--ease-smooth);
+    }
+
+    body.in-iframe {
+      background: transparent;
+      background-image: none;
+      min-height: auto;
+      overflow: visible;
+    }
+    body.in-iframe .ambient-bg,
+    body.in-iframe > header,
+    body.in-iframe > footer,
+    body.in-iframe > .scroll-top-btn {
+      display: none;
+    }
+    body.in-iframe .container {
+      margin: 0;
+      padding: 4px 2px 16px;
+      max-width: 100%;
+    }
+
+    /* هالات الخلفية المتحركة */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(34px);
+      opacity: 0.92;
+      will-change: transform, opacity;
+      transition: background 0.6s var(--ease-smooth);
+    }
+
+    .ambient-orb--one {
+      width: 440px;
+      height: 440px;
+      top: 10%;
+      right: -90px;
+      background: radial-gradient(circle, var(--orb-one) 0%, rgba(15, 110, 140, 0.12) 48%, transparent 74%);
+      animation: orbFloatA 14s var(--ease-soft) infinite alternate;
+    }
+
+    .ambient-orb--two {
+      width: 470px;
+      height: 470px;
+      bottom: 4%;
+      left: -100px;
+      background: radial-gradient(circle, var(--orb-two) 0%, rgba(13, 148, 136, 0.12) 50%, transparent 74%);
+      animation: orbFloatB 16s var(--ease-soft) infinite alternate;
+    }
+
+    .ambient-orb--three {
+      width: 340px;
+      height: 340px;
+      top: 46%;
+      left: 36%;
+      background: radial-gradient(circle, var(--orb-three) 0%, rgba(13, 148, 136, 0.08) 50%, transparent 74%);
+      animation: orbFloatC 13s var(--ease-soft) infinite alternate;
+    }
+
+    /* الهيدر العلوي الثابت */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #073b4f 0%, #094c63 52%, #0f6e8c 88%, #0d9488 115%);
+      color: #ffffff;
+      padding: 18px 20px;
+      box-shadow: 0 8px 24px rgba(9, 76, 99, 0.22);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: visible;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.09), transparent 45%);
+      pointer-events: none;
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      animation: fadeSlideDown 1s var(--ease-smooth) both;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+      padding: 4px 8px;
+      border-radius: 16px;
+      transition: transform 0.6s var(--ease-smooth), opacity 0.45s ease;
+    }
+
+    .brand-link:hover { transform: translateY(-2px); }
+    .brand-link:active { transform: scale(0.98); }
+
+    .brand-cap {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.65s var(--ease-smooth), background-color 0.5s var(--ease-soft), box-shadow 0.55s var(--ease-smooth);
+    }
+
+    .brand-link:hover .brand-cap {
+      transform: rotate(-6deg) scale(1.06);
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .brand-title {
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #ffffff 0%, #e0f7fa 48%, #99f6e4 52%, #ffffff 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleShimmer 9s var(--ease-soft) infinite alternate;
+      transition: letter-spacing 0.55s var(--ease-smooth);
+    }
+
+    .brand-link:hover .brand-title { letter-spacing: 0.4px; }
+
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      transition: transform 0.55s var(--ease-smooth), background-color 0.45s var(--ease-smooth), border-color 0.45s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth);
+    }
+
+    .header-icon-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+    }
+
+    .header-icon-btn.is-active {
+      background: rgba(255, 255, 255, 0.26);
+      border-color: rgba(153, 246, 228, 0.7);
+      transform: scale(0.97);
+    }
+
+    .header-icon-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.55s var(--ease-smooth);
+    }
+
+    .search-launcher {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .glass-search-popover {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 0;
+      width: 370px;
+      max-width: calc(100vw - 28px);
+      background: rgba(9, 58, 76, 0.88);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 20px 44px rgba(4, 29, 39, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.97);
+      transform-origin: top left;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.45s var(--ease-smooth), transform 0.55s var(--ease-smooth), visibility 0.45s;
+      z-index: 60;
+    }
+
+    .glass-search-popover.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .glass-input-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .glass-input-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255, 255, 255, 0.85);
+      display: inline-flex;
+      pointer-events: none;
+    }
+
+    .glass-input-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .glass-search-input {
+      width: 100%;
+      padding: 10px 38px 10px 34px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .glass-search-input::placeholder { color: rgba(255, 255, 255, 0.72); }
+
+    .glass-search-input:focus {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(153, 246, 228, 0.75);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.25);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      left: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.74rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .clear-search-btn.is-visible { display: inline-flex; }
+
+    .search-suggestions {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      max-height: 290px;
+      overflow-y: auto;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .search-suggestions.is-visible { display: flex; }
+
+    .suggestions-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: rgba(153, 246, 228, 0.92);
+      padding: 0 6px 2px;
+    }
+
+    .suggestion-item {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 9px 12px;
+      text-align: right;
+      font-family: inherit;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+    }
+
+    .suggestion-item:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateX(-3px);
+    }
+
+    .suggestion-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .suggestion-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .suggestion-text-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .suggestion-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .suggestion-meta {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .suggestion-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(13, 148, 136, 0.35);
+      border: 1px solid rgba(153, 246, 228, 0.35);
+      color: #ccfbf1;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .suggestion-empty {
+      text-align: center;
+      padding: 16px 10px;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 32px auto 0;
+      padding: 0 18px 68px;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      animation: viewFade 0.85s var(--ease-smooth) both;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 70%, #0d9488 120%);
+      color: #ffffff;
+      padding: 15px 20px;
+      border-radius: var(--radius-lg);
+      font-size: 1.15rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* مربع أرقام الأسئلة */
+    .navigator-box {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      transition: background-color 0.5s var(--ease-smooth), border-color 0.5s var(--ease-smooth);
+    }
+
+    .navigator-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navigator-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .navigator-legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 5px;
+      border: 1.5px solid transparent;
+      display: inline-block;
+    }
+
+    .swatch-solved { background: var(--solved-bg); border-color: var(--solved-border); }
+    .swatch-visited { background: var(--visited-bg); border-color: var(--visited-border); }
+    .swatch-unopened { background: var(--unopened-bg); border-color: var(--unopened-border); }
+
+    .question-numbers-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .q-nav-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--unopened-bg);
+      border: 1.5px solid var(--unopened-border);
+      color: var(--unopened-text);
+      transition: transform 0.35s var(--ease-smooth), background-color 0.35s var(--ease-smooth), border-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+    }
+
+    .q-nav-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-nav-btn.state-unopened {
+      background: var(--unopened-bg);
+      border-color: var(--unopened-border);
+      color: var(--unopened-text);
+    }
+
+    .q-nav-btn.state-visited {
+      background: var(--visited-bg);
+      border-color: var(--visited-border);
+      color: var(--visited-text);
+    }
+
+    .q-nav-btn.state-solved {
+      background: var(--solved-bg);
+      border-color: var(--solved-border);
+      color: var(--solved-text);
+    }
+
+    .q-nav-btn.is-current {
+      box-shadow: 0 0 0 3px rgba(15, 110, 140, 0.28);
+      transform: scale(1.06);
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    /* كارت السؤال الواحد */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-md);
+      animation: viewFade 0.55s var(--ease-smooth) both;
+      transition: background-color 0.5s var(--ease-smooth), border-color 0.5s var(--ease-smooth);
+    }
+
+    .quiz-q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .quiz-q-num {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .quiz-q-tag {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 110, 140, 0.22);
+    }
+
+    .quiz-q-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .quiz-q-text[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-options[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+
+    .quiz-option {
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      transition: transform 0.35s var(--ease-smooth), background-color 0.35s var(--ease-smooth), border-color 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+      user-select: none;
+    }
+
+    .quiz-option:hover {
+      background: var(--bg-hover-card);
+      border-color: var(--primary);
+      transform: translateX(-3px);
+    }
+
+    .quiz-option.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .opt-letter {
+      background: var(--bg-card);
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+      transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
+    }
+
+    .quiz-option.selected .opt-letter {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .q-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-step-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-nav,
+    .btn-submit,
+    .btn-secondary,
+    .btn-pdf {
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.38s var(--ease-smooth), background-color 0.38s var(--ease-smooth), border-color 0.38s var(--ease-smooth), box-shadow 0.38s var(--ease-smooth), opacity 0.3s ease;
+    }
+
+    .btn-nav {
+      background: var(--bg-subtle-btn);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(13, 148, 136, 0.34);
+    }
+
+    .btn-secondary {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: rgba(15, 110, 140, 0.28);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-pdf {
+      background: linear-gradient(135deg, #094c63, #0f6e8c);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.24);
+    }
+
+    .btn-pdf:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(15, 110, 140, 0.34);
+    }
+
+    .btn-pdf:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    /* شاشة النتيجة بعد التسليم */
+    .result-card {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      animation: viewFade 0.65s var(--ease-smooth) both;
+    }
+
+    .result-badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent-hover);
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .result-score-main {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .result-percent {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .result-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface-soft);
+    }
+
+    .stat-box.is-correct {
+      background: var(--solved-bg);
+      border-color: var(--solved-border);
+      color: var(--solved-text);
+    }
+
+    .stat-box.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .stat-box.is-unanswered {
+      background: var(--visited-bg);
+      border-color: var(--visited-border);
+      color: var(--visited-text);
+    }
+
+    .stat-num {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* صفحة مراجعة الإجابات الكاملة */
+    .review-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: viewFade 0.65s var(--ease-smooth) both;
+    }
+
+    .review-topbar {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .review-q-card {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-q-card.is-right { border-right: 5px solid var(--solved-border); }
+    .review-q-card.is-wrong { border-right: 5px solid var(--wrong-border); }
+
+    .review-status-pill {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .pill-right { background: var(--solved-bg); color: var(--solved-text); }
+    .pill-wrong { background: var(--wrong-bg); color: var(--wrong-text); }
+
+    .review-answers-summary {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.94rem;
+    }
+
+    .answer-line {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-soft);
+      font-weight: 700;
+    }
+
+    .answer-line.user-correct {
+      background: var(--solved-bg);
+      border-color: var(--solved-border);
+      color: var(--solved-text);
+    }
+
+    .answer-line.user-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .answer-line.right-model {
+      background: var(--solved-bg);
+      border-color: var(--solved-border);
+      color: var(--solved-text);
+    }
+
+    .quiz-rationale {
+      background: var(--amber-light);
+      border: 1.5px solid #f59e0b;
+      border-right: 5px solid var(--amber);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 12px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    /* قالب PDF المخفي بنفس هوية Switch */
+    .pdf-render-sandbox {
+      position: fixed;
+      left: -12000px;
+      top: 0;
+      width: 760px;
+      z-index: -10;
+      pointer-events: none;
+    }
+
+    .switch-pdf-doc {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      direction: rtl;
+      background: #ffffff;
+      color: #182230;
+      padding: 24px 26px;
+      line-height: 1.7;
+    }
+
+    .pdf-brand-header {
+      background: linear-gradient(135deg, #073b4f 0%, #094c63 55%, #0f6e8c 90%, #0d9488 120%);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pdf-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pdf-brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pdf-brand-name {
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .pdf-brand-sub {
+      font-size: 0.85rem;
+      color: #ccfbf1;
+      font-weight: 700;
+    }
+
+    .pdf-meta-box {
+      text-align: left;
+      font-size: 0.82rem;
+      color: #e0f7fa;
+      font-weight: 700;
+    }
+
+    .pdf-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pdf-stat-card {
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      border: 1.5px solid #dce6f0;
+      background: #f8fbfd;
+    }
+
+    .pdf-stat-card.score {
+      background: #e6f4f8;
+      border-color: #0f6e8c;
+      color: #094c63;
+    }
+
+    .pdf-stat-card.right {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .pdf-stat-card.wrong {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .pdf-stat-card.unanswered {
+      background: #fff7ed;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+
+    .pdf-stat-val {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .pdf-stat-lbl {
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pdf-q-block {
+      border: 1.5px solid #dce6f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .pdf-q-block.is-right { border-right: 5px solid #10b981; }
+    .pdf-q-block.is-wrong { border-right: 5px solid #ef4444; }
+
+    .pdf-q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .pdf-q-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #094c63;
+    }
+
+    .pdf-q-status {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .pdf-q-status.right { background: #ecfdf5; color: #065f46; }
+    .pdf-q-status.wrong { background: #fef2f2; color: #991b1b; }
+
+    .pdf-q-stem {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #182230;
+      margin-bottom: 10px;
+    }
+
+    .pdf-q-stem[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+
+    .pdf-ans-row {
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .pdf-ans-row.right {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .pdf-ans-row.wrong {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .pdf-rationale-box {
+      background: #fef9e7;
+      border: 1px solid #fcd34d;
+      border-right: 4px solid #b45309;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #182230;
+      margin-top: 6px;
+    }
+
+    .pdf-doc-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1.5px solid #dce6f0;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    /* زر الرجوع للأعلى */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      background: linear-gradient(135deg, #094c63, #0f6e8c 65%, #0d9488);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
+      z-index: 50;
+      opacity: 0;
+      transform: translateY(14px) scale(0.92);
+      pointer-events: none;
+      will-change: transform, box-shadow;
+      transition: opacity 0.45s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+    }
+
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      animation: scrollTopPulseFloat 2.4s var(--ease-soft) infinite;
+    }
+
+    .scroll-top-btn.is-visible:hover {
+      animation-play-state: paused;
+      transform: translateY(-6px) scale(1.07);
+      box-shadow: 0 16px 32px rgba(13, 148, 136, 0.42);
+    }
+
+    .scroll-top-btn:active { transform: scale(0.95); }
+
+    .scroll-top-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* الفوتر */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      position: relative;
+      z-index: 2;
+      transition: background-color 0.55s var(--ease-smooth), border-color 0.55s var(--ease-smooth);
+    }
+
+    .dev-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 4px;
+    }
+
+    .dev-signature-link {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.08rem;
+      font-weight: 400;
+      letter-spacing: 0.6px;
+      text-decoration: none;
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding: 0 4px;
+      display: inline-block;
+      border-bottom: 1.5px dashed rgba(13, 148, 136, 0.45);
+      transition: transform 0.45s var(--ease-smooth), border-color 0.45s var(--ease-smooth), opacity 0.45s var(--ease-smooth);
+    }
+
+    .dev-signature-link:hover {
+      transform: translateY(-2px) scale(1.06);
+      border-bottom-color: var(--accent);
+      opacity: 0.92;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollTopPulseFloat {
+      0%, 100% {transform: translateY(0) scale(1);box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
+      }
+      50% {transform: translateY(-9px) scale(1.05);box-shadow: 0 18px 32px rgba(13, 148, 136, 0.38);
+      }
+    }
+
+    @keyframes titleShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @keyframes orbFloatA {
+      0% { transform: translate(0, 0) scale(0.96); opacity: 0.78; }
+      50% { transform: translate(-45px, 38px) scale(1.14); opacity: 1; }
+      100% { transform: translate(22px, 68px) scale(1.04); opacity: 0.85; }
+    }
+
+    @keyframes orbFloatB {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.82; }
+      50% { transform: translate(52px, -44px) scale(1.15); opacity: 1; }
+      100% { transform: translate(-24px, -64px) scale(1.02); opacity: 0.84; }
+    }
+
+    @keyframes orbFloatC {
+      0% { transform: translate(0, 0) scale(0.92); opacity: 0.72; }
+      50% { transform: translate(-42px, -36px) scale(1.16); opacity: 0.98; }
+      100% { transform: translate(38px, 32px) scale(1.05); opacity: 0.8; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scroll-top-btn.is-visible { animation: none !important; }
+      *, *::before, *::after {animation-duration: 0.01ms !important;animation-iteration-count: 1 !important;transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 14px 14px; }
+      .brand-title { font-size: 1.55rem; }
+      .brand-cap { width: 36px; height: 36px; }
+      .header-actions { gap: 8px; }
+      .header-icon-btn { width: 40px; height: 40px; border-radius: 12px; }
+      .glass-search-popover { width: 320px; }
+      .container { margin-top: 22px; }
+      .result-stats-row { grid-template-columns: 1fr; }
+      .q-controls-bar { flex-direction: column; align-items: stretch; }
+      .nav-step-group { justify-content: space-between; }
+      .scroll-top-btn { bottom: 18px; left: 18px; width: 44px; height: 44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb ambient-orb--one"></span>
+    <span class="ambient-orb ambient-orb--two"></span>
+    <span class="ambient-orb ambient-orb--three"></span>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="Switch - العودة للصفحة الرئيسية"><span class="brand-cap" aria-hidden="true">  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>    <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>  </svg></span><span class="brand-title">Switch</span>
+      </a>
+
+      <div class="header-actions"><button  type="button"  id="theme-toggle-btn"  class="header-icon-btn"  aria-label="تبديل الوضع الداكن"  aria-pressed="false"  title="الوضع الداكن"  onclick="toggleDarkMode()">  <span id="theme-icon-wrap" aria-hidden="true"></span></button>
+<div class="search-launcher" id="search-launcher">  <button    type="button"    id="search-logo-btn"    class="header-icon-btn"    aria-label="فتح البحث"    aria-expanded="false"    title="بحث"    onclick="toggleSearchPopover(event)"  >    <svg viewBox="0 0 24 24">      <circle cx="11" cy="11" r="8"></circle>      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>    </svg>  </button>
+  <div id="glass-search-popover" class="glass-search-popover" role="dialog" aria-label="نافذة البحث">    <div class="glass-input-row">      <span class="glass-input-icon" aria-hidden="true">        <svg viewBox="0 0 24 24">          <circle cx="11" cy="11" r="8"></circle>          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>        </svg>      </span>      <input        type="text"        id="header-search-input"        class="glass-search-input"        placeholder="اكتب اسم lecture..."        aria-label="اكتب اسم lecture"        oninput="handleHeaderSearch(this.value)"      />      <button        type="button"        id="clear-search-btn"        class="clear-search-btn"        aria-label="مسح البحث"        title="مسح البحث"        onclick="clearHeaderSearch()"      >✕</button>    </div>
+    <div id="search-suggestions" class="search-suggestions"></div>  </div></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="lecture-wrapper">
+
+      <div class="lec-section-banner"><span>اختبار Pre-Conceptual Care التفاعلي</span><span id="progress-badge" style="font-size: 0.9rem; font-weight: 700; opacity: 0.95;">0 / 0 محلول</span>
+      </div>
+
+      <!-- مربع أرقام الأسئلة قبل بداية الأسئلة -->
+      <section class="navigator-box" aria-label="أرقام الأسئلة"><div class="navigator-header">  <div class="navigator-title">أرقام الأسئلة (اضغط على أي رقم لفتح السؤال)</div>  <div class="navigator-legend">    <span class="legend-item"><span class="legend-swatch swatch-solved"></span> محلول</span>    <span class="legend-item"><span class="legend-swatch swatch-visited"></span> تم فتحه</span>    <span class="legend-item"><span class="legend-swatch swatch-unopened"></span> لم يُفتح بعد</span>  </div></div><div class="question-numbers-grid" id="question-numbers-grid"></div>
+      </section>
+
+      <!-- منطقة عرض السؤال الحالي / النتيجة / مراجعة الإجابات -->
+      <div id="exam-stage"></div>
+
+    </div>
+  </main>
+
+  <button
+    type="button"
+    id="scroll-top-btn"
+    class="scroll-top-btn"
+    aria-label="العودة إلى الأعلى"
+    title="العودة إلى الأعلى"
+    onclick="scrollToTop()"
+  >
+    <svg viewBox="0 0 24 24">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; 2026 - Switch •
+    <span class="dev-credit">
+      <a id="dev-profile-link" href="https://wa.me/201006312072" class="dev-signature-link"  rel="noopener noreferrer">youssef</a>
+      Developed by
+    </span>
+  </footer>
+
+  <script>
+    // ===================================================================
+    // أضف أو عدّل أسئلة الامتحان هنا بسهولة
+    // ===================================================================
+    const LECTURE_NAME = "Pre-Conceptual Care";
+    const EXAM_TITLE = "اختبار Pre-Conceptual Care التفاعلي";
+
+    const EXAM_QUESTIONS = [
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "When should pre-conceptual care ideally start?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "One month before planning to conceive"
+      },
+      {
+        "letter": "B",
+        "text": "At least three months before planning to conceive",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Six months before planning to conceive"
+      },
+      {
+        "letter": "D",
+        "text": "As soon as the couple decides to conceive"
+      }
+    ],
+    "rationale": "يُنصح ببدء الرعاية قبل الحمل بثلاثة أشهر على الأقل لتحسين صحة الأم وتهيئة البويضات والحيوانات المنوية."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "What is the recommended daily dose of folic acid for a woman planning a pregnancy?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "100-200 micrograms"
+      },
+      {
+        "letter": "B",
+        "text": "200-400 micrograms"
+      },
+      {
+        "letter": "C",
+        "text": "400-800 micrograms",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "1000 micrograms (1 mg) or more"
+      }
+    ],
+    "rationale": "الجرعة اليومية الموصى بها من حمض الفوليك قبل الحمل هي 400-800 ميكروجرام للوقاية من عيوب الأنبوب العصبي."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "Which of the following foods should be avoided due to high mercury content?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Salmon and carrots"
+      },
+      {
+        "letter": "B",
+        "text": "Chicken and spinach"
+      },
+      {
+        "letter": "C",
+        "text": "Shark and tuna",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Red meat and full-fat cheese"
+      }
+    ],
+    "rationale": "يجب تجنب الأسماك عالية الزئبق مثل سمك القرش والتونة لتأثير الزئبق السام على الجهاز العصبي للجنين."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "Why is it advised to avoid large amounts of liver before and during pregnancy?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Because it is high in saturated fat"
+      },
+      {
+        "letter": "B",
+        "text": "Because it is a rich source of preformed vitamin A",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Because it may contain harmful bacteria"
+      },
+      {
+        "letter": "D",
+        "text": "Because it lacks essential nutrients"
+      }
+    ],
+    "rationale": "الكبد غني بفيتامين A الجاهز (Preformed vitamin A / Retinol) والذي قد يسبب تشوهات جنينية عند تناوله بكميات كبيرة."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "How long should a woman wait to conceive after receiving a live vaccine (like the rubella vaccine)?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "One week"
+      },
+      {
+        "letter": "B",
+        "text": "At least one month",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Three months"
+      },
+      {
+        "letter": "D",
+        "text": "There is no need to wait"
+      }
+    ],
+    "rationale": "بعد تلقي اللقاحات الحية المضعفة مثل لقاح الحصبة الألمانية (Rubella)، يجب الانتظار شهراً واحداً على الأقل قبل الحمل."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "Which of the following is a known risk associated with smoking before and during pregnancy?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Increased birth weight"
+      },
+      {
+        "letter": "B",
+        "text": "Lower risk of premature birth"
+      },
+      {
+        "letter": "C",
+        "text": "Low birth weight and prematurity",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Improved placental function"
+      }
+    ],
+    "rationale": "التدخين يزيد من خطر انخفاض وزن الجنين عند الولادة (Low birth weight) والولادة المبكرة (Prematurity)."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "What is the primary goal of a medication review during pre-conceptual care?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "To ensure the woman is taking enough vitamins"
+      },
+      {
+        "letter": "B",
+        "text": "To identify teratogenic drugs and prescribe safe alternatives",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "To increase the dosage of all current medications"
+      },
+      {
+        "letter": "D",
+        "text": "To stop all medications completely"
+      }
+    ],
+    "rationale": "مراجعة الأدوية تهدف لاكتشاف الأدوية المسببة للتشوهات (Teratogenic drugs) واستبدالها ببدائل آمنة."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "What is the healthy Body Mass Index (BMI) range recommended to achieve before pregnancy?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Below 18.5"
+      },
+      {
+        "letter": "B",
+        "text": "18.5-24.9",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "25-29.9"
+      },
+      {
+        "letter": "D",
+        "text": "30 or higher"
+      }
+    ],
+    "rationale": "مؤشر كتلة الجسم الصحي الموصى به قبل الحمل يتراوح بين 18.5 و 24.9."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "What is the advice regarding contraceptive pills before planning a pregnancy?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Continue taking them until conception occurs"
+      },
+      {
+        "letter": "B",
+        "text": "Stop them one month before planning to conceive"
+      },
+      {
+        "letter": "C",
+        "text": "Stop them at least three months before planning to conceive",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Double the dose to increase fertility after stopping"
+      }
+    ],
+    "rationale": "يُفضل إيقاف حبوب منع الحمل قبل التخطيط للحمل بثلاثة أشهر على الأقل لعودة انتظام التبويض والدورة الشهرية."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "What is the main role of fertility awareness education?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "To guarantee a twin pregnancy"
+      },
+      {
+        "letter": "B",
+        "text": "To help couples understand ovulation timing and its signs",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "To cure all causes of infertility"
+      },
+      {
+        "letter": "D",
+        "text": "To select the gender of the baby"
+      }
+    ],
+    "rationale": "التوعية بالخصوبة تساعد الزوجين على فهم توقيت الإباضة وعلاماتها لزيادة فرص حدوث الحمل."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "What is the primary goal of pre-conceptual care for a couple?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "To ensure conception as quickly as possible"
+      },
+      {
+        "letter": "B",
+        "text": "To increase the chance of having twins"
+      },
+      {
+        "letter": "C",
+        "text": "To reach an optimal state of physical and emotional health to increase the possibility of a healthy embryo",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "To permanently cure all chronic diseases"
+      }
+    ],
+    "rationale": "الهدف الأساسي هو الوصول لأفضل حالة صحية جسدية ونفسية لزيادة احتمالية تكوين جنين سليم."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "Which of the following is not a benefit of having healthy sperm and ova before conception?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Improved chances of fertility"
+      },
+      {
+        "letter": "B",
+        "text": "Reduced birth defects"
+      },
+      {
+        "letter": "C",
+        "text": "Reduced chances of recurrent spontaneous abortion"
+      },
+      {
+        "letter": "D",
+        "text": "Determining the baby's gender",
+        "isCorrect": true
+      }
+    ],
+    "rationale": "صحة الحيوانات المنوية والبويضات تحسن الخصوبة وتقلل التشوهات والإجهاض المتكرر، ولا تحدد جنس الجنين."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "When taking a woman's medical history, which of the following chronic conditions requires special attention?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Seasonal allergies"
+      },
+      {
+        "letter": "B",
+        "text": "Acne"
+      },
+      {
+        "letter": "C",
+        "text": "Diabetes, hypertension, and thyroid disorders",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Frequent common colds"
+      }
+    ],
+    "rationale": "الأمراض المزمنة مثل السكري وارتفاع ضغط الدم واضطرابات الغدة الدرقية تتطلب ضبطاً ومتابعة دقيقة قبل الحمل."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "Why is a pelvic examination a vital part of pre-conceptual care?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "To assess bone health and strength"
+      },
+      {
+        "letter": "B",
+        "text": "To assess cervical health, uterine size, and signs of infection",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "To check for digestive system problems"
+      },
+      {
+        "letter": "D",
+        "text": "To measure the fetal heart rate"
+      }
+    ],
+    "rationale": "فحص الحوض يقيّم صحة عنق الرحم وحجم الرحم ويكشف عن أي علامات عدوى قبل الحمل."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "What can a skin inspection during the physical exam potentially reveal?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Vitamin C deficiency"
+      },
+      {
+        "letter": "B",
+        "text": "A sun allergy"
+      },
+      {
+        "letter": "C",
+        "text": "Pallor (anemia) or jaundice (liver dysfunction)",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "The person's blood type"
+      }
+    ],
+    "rationale": "فحص الجلد قد يكشف عن الشحوب (علامة على الأنيميا) أو اليرقان/الصفراء (علامة على خلل في وظائف الكبد)."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "Which of the following laboratory investigations might be ordered based on clinical findings?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Vision and hearing tests"
+      },
+      {
+        "letter": "B",
+        "text": "Complete blood count, fasting glucose, and thyroid profile",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Food allergy testing"
+      },
+      {
+        "letter": "D",
+        "text": "Bone density scan"
+      }
+    ],
+    "rationale": "تشمل الفحوصات المخبرية الأساسية صورة الدم الكاملة (CBC) وسكر الصائم ووظائف الغدة الدرقية."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "What are the risks associated with being overweight (obesity) on pregnancy?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "It decreases the risk of gestational diabetes"
+      },
+      {
+        "letter": "B",
+        "text": "It can increase the risk of pregnancy complications",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "It leads to having a smaller than normal baby"
+      },
+      {
+        "letter": "D",
+        "text": "There are no risks associated with it"
+      }
+    ],
+    "rationale": "السمنة تزيد من خطر مضاعفات الحمل مثل سكري الحمل وتسمم الحمل."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "Why should foods high in saturated fats, like excessive red meat, be limited?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Because they only cause weight gain"
+      },
+      {
+        "letter": "B",
+        "text": "Because they can increase inflammation, disrupt hormone production, and negatively impact ovulation",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Because they contain high levels of mercury"
+      },
+      {
+        "letter": "D",
+        "text": "Because they lack protein"
+      }
+    ],
+    "rationale": "الدهون المشبعة قد تزيد الالتهابات وتؤثر سلباً على إنتاج الهرمونات وعملية التبويض."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "What is a potential outcome if a mother is infected with Rubella during early pregnancy?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Down syndrome"
+      },
+      {
+        "letter": "B",
+        "text": "Congenital rubella syndrome",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Spina bifida"
+      },
+      {
+        "letter": "D",
+        "text": "There is no effect on the fetus"
+      }
+    ],
+    "rationale": "الإصابة بالحصبة الألمانية في بداية الحمل قد تسبب متلازمة الحصبة الألمانية الخلقية (Congenital rubella syndrome)."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "Consuming alcohol before and during pregnancy increases the risk of the baby developing:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Turner syndrome"
+      },
+      {
+        "letter": "B",
+        "text": "Cystic fibrosis"
+      },
+      {
+        "letter": "C",
+        "text": "Fetal alcohol spectrum disorders",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Sickle cell anemia"
+      }
+    ],
+    "rationale": "تناول الكحول يزيد خطر إصابة الجنين باضطرابات طيف الكحول الجنيني (Fetal alcohol spectrum disorders)."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "Regarding mental health, what should nurses screen for in a woman preparing for pregnancy?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Her emotional intelligence level"
+      },
+      {
+        "letter": "B",
+        "text": "Depression, anxiety, and stress",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Her social communication skills"
+      },
+      {
+        "letter": "D",
+        "text": "Her career ambitions"
+      }
+    ],
+    "rationale": "يجب تقييم الصحة النفسية وفحص علامات الاكتئاب والقلق والتوتر قبل الحمل."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "When is genetic counseling indicated for a couple?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "If the couple is from two different countries"
+      },
+      {
+        "letter": "B",
+        "text": "If they have a family history of an inherited disorder like cystic fibrosis",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "If they want to have twins"
+      },
+      {
+        "letter": "D",
+        "text": "If the woman is over 25 years old"
+      }
+    ],
+    "rationale": "الاستشارة الوراثية ضرورية عند وجود تاريخ عائلي لأمراض وراثية مثل التليف الكيسي (Cystic fibrosis)."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "What advice is given to a couple regarding the timing of intercourse to increase the chance of conception?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Have intercourse daily throughout the month"
+      },
+      {
+        "letter": "B",
+        "text": "Abstain from intercourse for at least 3 days before expected ovulation, then have intercourse at the time of ovulation",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Have intercourse only immediately after the menstrual period ends"
+      },
+      {
+        "letter": "D",
+        "text": "Abstain from intercourse for a week after ovulation"
+      }
+    ],
+    "rationale": "يُنصح بالامتناع عن الجماع لمدة 3 أيام على الأقل قبل الإباضة المتوقعة لزيادة تركيز الحيوانات المنوية، ثم الجماع وقت الإباضة."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "What is the purpose of encouraging partner involvement in pre-conceptual care?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "To ensure he pays for the healthcare costs"
+      },
+      {
+        "letter": "B",
+        "text": "To discuss shared responsibilities, encourage STI screening, and check sperm quality",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "To force him to follow the same diet as the woman"
+      },
+      {
+        "letter": "D",
+        "text": "To determine who is responsible for any fertility issues"
+      }
+    ],
+    "rationale": "مشاركة الزوج مهمة لمناقشة المسؤوليات المشتركة، وفحص الأمراض المنقولة جنسياً، وتقييم جودة الحيوانات المنوية."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "Which foods are considered safe sources of vitamin A from beta-carotene, as opposed to liver?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Red meat and cheese"
+      },
+      {
+        "letter": "B",
+        "text": "Carrots and sweet potatoes",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Tuna and shark"
+      },
+      {
+        "letter": "D",
+        "text": "White bread and rice"
+      }
+    ],
+    "rationale": "الجزر والبطاطا الحلوة مصادر آمنة لفيتامين A على هيئة بيتا كاروتين (Beta-carotene)."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "What are the three main components of pre-conceptual care?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Surgery, Medication, and Physical Therapy"
+      },
+      {
+        "letter": "B",
+        "text": "History Taking, Physical Examination, and Health Education/Counseling",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Diet, Exercise, and Vitamin Supplementation"
+      },
+      {
+        "letter": "D",
+        "text": "Genetic Screening, Fertility Treatment, and Psychological Support"
+      }
+    ],
+    "rationale": "المكونات الثلاثة الرئيسية للرعاية قبل الحمل هي: أخذ التاريخ الصحي، الفحص البدني، والتثقيف والمشورة الصحية."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "Preconception health care is defined as care given to a couple to manage conditions and behaviors that could be a risk to whom?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only the woman"
+      },
+      {
+        "letter": "B",
+        "text": "Only the baby"
+      },
+      {
+        "letter": "C",
+        "text": "The woman or her baby",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "The extended family"
+      }
+    ],
+    "rationale": "الرعاية قبل الحمل تهدف لإدارة الحالات والسلوكيات التي قد تشكل خطراً على المرأة أو جنينها."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "In taking obstetric history, which of the following past complications is important to note?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Seasonal allergies"
+      },
+      {
+        "letter": "B",
+        "text": "Preeclampsia or gestational diabetes",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Common colds"
+      },
+      {
+        "letter": "D",
+        "text": "Minor skin rashes"
+      }
+    ],
+    "rationale": "من المهم تسجيل مضاعفات الحمل السابقة مثل تسمم الحمل (Preeclampsia) أو سكري الحمل (Gestational diabetes)."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "Why is assessing family history for consanguinity important?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "To understand family traditions"
+      },
+      {
+        "letter": "B",
+        "text": "It can indicate a higher risk for certain genetic disorders",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "To determine the family's socioeconomic status"
+      },
+      {
+        "letter": "D",
+        "text": "To predict the baby's gender"
+      }
+    ],
+    "rationale": "زواج الأقارب (Consanguinity) قد يزيد من احتمالية ظهور الاضطرابات الوراثية المتنحية."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "What information can a woman's menstrual history provide in preconception care?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Her blood type"
+      },
+      {
+        "letter": "B",
+        "text": "Her risk for cardiovascular disease"
+      },
+      {
+        "letter": "C",
+        "text": "Insight into cycle regularity and ovulation",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Her immunity to certain viruses"
+      }
+    ],
+    "rationale": "تاريخ الدورة الشهرية يعطي مؤشراً على انتظام الدورة وحدوث الإباضة."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "Besides folic acid, which nutrients should a balanced pre-conception diet be rich in?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Vitamin C, Potassium, and Fiber"
+      },
+      {
+        "letter": "B",
+        "text": "Iron, calcium, vitamin D, and omega-3 fatty acids",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Vitamin B12, Magnesium, and Zinc"
+      },
+      {
+        "letter": "D",
+        "text": "Sodium, Cholesterol, and Saturated Fats"
+      }
+    ],
+    "rationale": "النظام الغذائي المتوازن قبل الحمل يجب أن يكون غنياً بالحديد والكالسيوم وفيتامين D وأحماض أوميجا 3 الدهنية."
+  },
+  {
+    "tag": "Basic MCQ",
+    "dir": "ltr",
+    "question": "According to the safety counseling section, what else should be reviewed besides prescription medications?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "The woman's driving record"
+      },
+      {
+        "letter": "B",
+        "text": "Her diet and exercise log"
+      },
+      {
+        "letter": "C",
+        "text": "Over-the-counter drugs, supplements, and herbal remedies",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Her immunization records"
+      }
+    ],
+    "rationale": "يجب مراجعة الأدوية التي تُصرف بدون وصفة طبية (OTC) والمكملات الغذائية والأعشاب الطبية."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "A couple informs the nurse they wish to conceive within the next year. To maximize the chances of a healthy embryo, the nurse's primary advice should be based on the principle that pre-conceptual care should begin:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "As soon as a positive pregnancy test is achieved."
+      },
+      {
+        "letter": "B",
+        "text": "At least three months prior to attempting conception to optimize gamete quality.",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Six months prior to conception, primarily focusing on the mother's diet."
+      },
+      {
+        "letter": "D",
+        "text": "One month before conception, which is sufficient for folic acid loading."
+      }
+    ],
+    "rationale": "بدء الرعاية قبل 3 أشهر على الأقل يساعد في تحسين جودة الأمشاج (البويضات والحيوانات المنوية) قبل الإخصاب."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "A 25-year-old female is 2 months away from her planned conception date. To minimize the risk for conditions like anencephaly, what is the evidence-based daily dosage of folic acid she should already be taking?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "100 mcg, as found in a standard multivitamin."
+      },
+      {
+        "letter": "B",
+        "text": "2000 mcg (2 mg), reserved for high-risk patients."
+      },
+      {
+        "letter": "C",
+        "text": "A dose between 400 and 800 mcg.",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Folic acid is only necessary after conception is confirmed."
+      }
+    ],
+    "rationale": "الجرعة الوقائية القياسية لتقليل خطر عيوب الأنبوب العصبي مثل انعدام الدماغ (Anencephaly) هي 400–800 ميكروجرام يومياً."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "A client in preconception counseling mentions she loves seafood and eats it several times a week. The nurse's most accurate guidance would be to avoid shark and tuna specifically. What is the primary teratogenic risk associated with these types of fish?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "High levels of saturated fat disrupting hormone production."
+      },
+      {
+        "letter": "B",
+        "text": "Bacterial contamination leading to uterine infections."
+      },
+      {
+        "letter": "C",
+        "text": "Exposure to mercury, which can cause long-term cognitive and motor impairments in the child.",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Excessive iodine content, which can affect the mother's thyroid function."
+      }
+    ],
+    "rationale": "التعرض للزئبق الموجود بتركيز عالٍ في القرش والتونة يسبب أضراراً عصبية وإدراكية وحركية طويلة الأمد للجنين."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "A client states she eats liver twice a week for its iron content. The nurse advises against this due to the high risk of teratogenicity from which specific substance?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "An excess of beta-carotene."
+      },
+      {
+        "letter": "B",
+        "text": "High levels of heme-iron."
+      },
+      {
+        "letter": "C",
+        "text": "Preformed vitamin A (retinol).",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Heavy metal contaminants like lead."
+      }
+    ],
+    "rationale": "فيتامين A الجاهز (Retinol) الموجود بتركيز مرتفع في الكبد له تأثير ماسخ للأجنة (Teratogenic)."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "A woman requires a varicella vaccination during her preconception visit. What is the most critical instruction the nurse must provide regarding the timing of conception?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "She can attempt conception immediately as the vaccine is inactive."
+      },
+      {
+        "letter": "B",
+        "text": "She must wait at least one month after the live vaccine administration before attempting to conceive.",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "She should wait until after the first trimester of pregnancy to receive the vaccine."
+      },
+      {
+        "letter": "D",
+        "text": "A waiting period of one week is sufficient for the virus to clear."
+      }
+    ],
+    "rationale": "لقاح الجديري المائي (Varicella) لقاح حي مضعف، لذا يجب الانتظار شهراً واحداً على الأقل قبل محاولة الحمل."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "A pregnant woman in her first trimester has a partner who smokes heavily inside their home. Which fetal outcome is this mother's passive smoke inhalation directly associated with?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "An increased risk of congenital heart defects."
+      },
+      {
+        "letter": "B",
+        "text": "A higher likelihood of macrosomia."
+      },
+      {
+        "letter": "C",
+        "text": "An increased risk of low birth weight and prematurity.",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "A decreased risk of gestational diabetes."
+      }
+    ],
+    "rationale": "التدخين السلبي يرتبط مباشرةً بزيادة خطر انخفاض وزن الولادة (Low birth weight) والولادة المبكرة (Prematurity)."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "A woman with a history of epilepsy, managed with valproic acid, presents for preconception care. The medication review is the most critical initial step for what reason?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "To increase the dose of valproic acid to prevent seizures during pregnancy."
+      },
+      {
+        "letter": "B",
+        "text": "To identify valproic acid as a teratogenic agent and collaborate with a physician for a safer alternative.",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "To add a folic acid supplement, which counteracts all risks of valproic acid."
+      },
+      {
+        "letter": "D",
+        "text": "To stop all epilepsy medication immediately to protect the fetus."
+      }
+    ],
+    "rationale": "حمض الفالبرويك (Valproic acid) دواء ماسخ للأجنة، لذا يجب التنسيق مع الطبيب لاستبداله بدواء أكثر أماناً قبل الحمل."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "A woman with a BMI of 31 presents for preconception counseling. The nurse should prioritize education on weight management primarily because obesity increases the risk of which pregnancy complication?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Anemia."
+      },
+      {
+        "letter": "B",
+        "text": "Preterm labor."
+      },
+      {
+        "letter": "C",
+        "text": "Hyperemesis gravidarum."
+      },
+      {
+        "letter": "D",
+        "text": "Gestational diabetes and preeclampsia.",
+        "isCorrect": true
+      }
+    ],
+    "rationale": "السمنة (BMI ≥ 30) ترفع بشكل ملحوظ خطر الإصابة بسكري الحمل (Gestational diabetes) وتسمم الحمل (Preeclampsia)."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "A woman who has been on a combined oral contraceptive pill for 5 years plans to conceive. What is the recommended management for her contraception?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Continue the pill until she misses a period to confirm pregnancy."
+      },
+      {
+        "letter": "B",
+        "text": "Discontinue the pill at least three months before attempting conception to allow for the return of normal ovulatory cycles.",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Switch to a progesterone-only injection."
+      },
+      {
+        "letter": "D",
+        "text": "Stop the pill one month before conception."
+      }
+    ],
+    "rationale": "يُنصح بإيقاف أقراص منع الحمل المركبة قبل 3 أشهر على الأقل للسماح بعودة الدورات الإباضية الطبيعية."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "A couple has been trying to conceive for six months without success. The first step in fertility awareness education would be to teach the client to identify the peri-ovulatory period by monitoring what?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Basal body temperature shifts."
+      },
+      {
+        "letter": "B",
+        "text": "Changes in cervical mucus.",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Daily caloric intake."
+      },
+      {
+        "letter": "D",
+        "text": "Heart rate variability."
+      }
+    ],
+    "rationale": "مراقبة التغيرات في مخاط عنق الرحم (Cervical mucus) تساعد في تحديد فترة الخصوبة المحيطة بالإباضة بدقة."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "The ultimate objective of providing preconception care to a couple is to achieve an optimal state of health before conception. What is the primary intended outcome of this?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "To ensure a rapid conception."
+      },
+      {
+        "letter": "B",
+        "text": "To increase the probability of producing high-quality gametes that develop into a healthy embryo.",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "To allow for genetic selection of desirable traits."
+      },
+      {
+        "letter": "D",
+        "text": "To guarantee a complication-free delivery."
+      }
+    ],
+    "rationale": "النتيجة المستهدفة هي إنتاج أمشاج عالية الجودة تتطور إلى جنين سليم."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "Optimizing the health of sperm and ova through preconception care leads to several benefits. All of the following are direct benefits EXCEPT:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Reduction in recurrent miscarriages."
+      },
+      {
+        "letter": "B",
+        "text": "Improvement in fertility."
+      },
+      {
+        "letter": "C",
+        "text": "Decreased risk of birth defects."
+      },
+      {
+        "letter": "D",
+        "text": "Ability to influence the baby's gender.",
+        "isCorrect": true
+      }
+    ],
+    "rationale": "تحسين صحة الأمشاج لا يؤثر على تحديد جنس الجنين."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "During a history intake, a client reports a previous pregnancy was complicated by preeclampsia. This information is part of which component of the preconception history?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Medical history."
+      },
+      {
+        "letter": "B",
+        "text": "Obstetric history.",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Family history."
+      },
+      {
+        "letter": "D",
+        "text": "Sexual history."
+      }
+    ],
+    "rationale": "مضاعفات الحمل السابقة مثل تسمم الحمل تُسجل ضمن التاريخ التوليدي (Obstetric history)."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "A pelvic exam is performed as part of a preconception physical assessment. Which finding would be of most immediate concern?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Retroverted uterus."
+      },
+      {
+        "letter": "B",
+        "text": "Surgical scars on the abdomen."
+      },
+      {
+        "letter": "C",
+        "text": "Abnormal vaginal discharge and cervical inflammation.",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Regular, non-tender uterus."
+      }
+    ],
+    "rationale": "الإفرازات المهبلية غير الطبيعية والتهاب عنق الرحم يشيران لوجود عدوى تتطلب العلاج الفوري قبل الحمل."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "During a physical examination, the nurse observes pallor in the client's conjunctiva and nail beds. Which lab test should be ordered?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Thyroid profile."
+      },
+      {
+        "letter": "B",
+        "text": "Rubella titer."
+      },
+      {
+        "letter": "C",
+        "text": "Complete blood count (CBC).",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Fasting blood glucose."
+      }
+    ],
+    "rationale": "شحوب الملتحمة وأسرّة الأظافر علامة سريرية لفقر الدم، لذا يُطلب تحليل صورة الدم الكاملة (CBC)."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "A systematic review of a client's health during preconception care may include several labs. Which panel best assesses metabolic, endocrine, and hematologic status?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "STI screen, Pap smear, varicella titer."
+      },
+      {
+        "letter": "B",
+        "text": "CBC, fasting glucose, and thyroid profile.",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Blood type, Rh factor, antibody screen."
+      },
+      {
+        "letter": "D",
+        "text": "Liver function tests and lipid panel."
+      }
+    ],
+    "rationale": "صورة الدم الكاملة (دم)، وسكر الصائم (أيض)، ووظائف الغدة الدرقية (غدد صماء) تقيّم هذه الجوانب الثلاثة معاً."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "A woman with a BMI of 17.8 seeks counseling. Being underweight poses a risk for what?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Gestational diabetes."
+      },
+      {
+        "letter": "B",
+        "text": "Fetal macrosomia."
+      },
+      {
+        "letter": "C",
+        "text": "Infertility and reduced birth weight.",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Preeclampsia."
+      }
+    ],
+    "rationale": "نقص الوزن (BMI < 18.5) يزيد من خطر العقم وانخفاض وزن المولود."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "A client asks about diet and fertility. Why should foods high in saturated fats be limited?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "They increase inflammation and disrupt hormone production, affecting ovulation.",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "They are a source of mercury."
+      },
+      {
+        "letter": "C",
+        "text": "They raise folic acid too quickly."
+      },
+      {
+        "letter": "D",
+        "text": "They decrease cervical mucus quality."
+      }
+    ],
+    "rationale": "الدهون المشبعة تزيد الالتهاب وتسبب خللاً هرمونياً يؤثر سلباً على الإباضة."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "A non-immune woman is exposed to rubella at 8 weeks gestation. What is the major fetal risk?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Fetal varicella syndrome."
+      },
+      {
+        "letter": "B",
+        "text": "Congenital rubella syndrome with severe birth defects.",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Neural tube defect such as spina bifida."
+      },
+      {
+        "letter": "D",
+        "text": "Minimal risk due to indirect exposure."
+      }
+    ],
+    "rationale": "الإصابة بالحصبة الألمانية في الثلث الأول تسبب متلازمة الحصبة الألمانية الخلقية المصحوبة بتشوهات خلقية شديدة."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "During lifestyle counseling, the nurse explains alcohol must be avoided. Why?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "It causes cystic fibrosis."
+      },
+      {
+        "letter": "B",
+        "text": "It leads to fetal alcohol spectrum disorders.",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "It causes congenital heart disease."
+      },
+      {
+        "letter": "D",
+        "text": "It triggers Down syndrome."
+      }
+    ],
+    "rationale": "الكحول يسبب اضطرابات طيف الكحول الجنيني (Fetal alcohol spectrum disorders)."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "A client appears withdrawn and hopeless during a preconception visit. The nurse should:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Recommend exercise."
+      },
+      {
+        "letter": "B",
+        "text": "Screen for depression and anxiety.",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Advise delaying pregnancy."
+      },
+      {
+        "letter": "D",
+        "text": "Focus on physical exam only."
+      }
+    ],
+    "rationale": "الانسحاب وفقدان الأمل علامات تستدعي فحص الاكتئاب والقلق وتقديم الدعم النفسي."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "Genetic counseling is indicated for which couple?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Woman over 30."
+      },
+      {
+        "letter": "B",
+        "text": "Previous child with muscular dystrophy.",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Different ethnic backgrounds."
+      },
+      {
+        "letter": "D",
+        "text": "History of infertility."
+      }
+    ],
+    "rationale": "وجود طفل سابق مصاب بمرض وراثي مثل الضمور العضلي (Muscular dystrophy) يستدعي الاستشارة الوراثية."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "To maximize conception, the best timed intercourse strategy is:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Daily during the cycle."
+      },
+      {
+        "letter": "B",
+        "text": "On the day of positive ovulation test only."
+      },
+      {
+        "letter": "C",
+        "text": "Abstain for 3 days before ovulation, then intercourse at ovulation.",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "During the week after menstruation."
+      }
+    ],
+    "rationale": "الامتناع لمدة 3 أيام قبل الإباضة ثم الجماع وقت الإباضة يعزز جودة وكمية الحيوانات المنوية في التوقيت الأمثل."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "Why should the male partner attend preconception counseling?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "To identify infertility causes."
+      },
+      {
+        "letter": "B",
+        "text": "To sign consents."
+      },
+      {
+        "letter": "C",
+        "text": "To discuss shared health, STI screening, and sperm quality.",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "To understand costs."
+      }
+    ],
+    "rationale": "حضور الزوج يتيح مناقشة الصحة المشتركة، وفحص العدوى المنقولة جنسياً، وتحسين جودة الحيوانات المنوية."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "Safe sources of Vitamin A from beta-carotene include:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cheese and butter."
+      },
+      {
+        "letter": "B",
+        "text": "Tuna and salmon."
+      },
+      {
+        "letter": "C",
+        "text": "Carrots and sweet potatoes.",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Red meat and eggs."
+      }
+    ],
+    "rationale": "الجزر والبطاطا الحلوة غنيان بالبيتا كاروتين الآمن مقارنة بفيتامين A الحيواني الجاهز."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "A preconception care clinic should be built around which core components?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Genetic screening, fertility treatment, psychological support."
+      },
+      {
+        "letter": "B",
+        "text": "Diet, exercise, vitamin supplementation."
+      },
+      {
+        "letter": "C",
+        "text": "History taking, physical examination, and health education/counseling.",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Surgery, medication, physical therapy."
+      }
+    ],
+    "rationale": "الركائز الأساسية للرعاية قبل الحمل هي أخذ التاريخ الصحي، الفحص البدني، والتثقيف والمشورة."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "Preconception care aims to reduce risks for:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "The woman's fertility only."
+      },
+      {
+        "letter": "B",
+        "text": "Both the woman and her baby.",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Family finances."
+      },
+      {
+        "letter": "D",
+        "text": "The baby's health only."
+      }
+    ],
+    "rationale": "تهدف الرعاية قبل الحمل إلى تقليل المخاطر الصحية لكلٍ من المرأة وجنينها."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "Why is consanguinity (blood relation) important to ask about in family history?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "To identify cultural background."
+      },
+      {
+        "letter": "B",
+        "text": "For legal documentation."
+      },
+      {
+        "letter": "C",
+        "text": "Because it increases the risk of recessive genetic disorders.",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "To predict twins."
+      }
+    ],
+    "rationale": "صلة القرابة بين الزوجين ترفع احتمالية وراثة الأمراض الوراثية المتنحية."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "Why is menstrual history part of the preconception assessment?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "It helps predict gestational diabetes."
+      },
+      {
+        "letter": "B",
+        "text": "It assesses cardiovascular health."
+      },
+      {
+        "letter": "C",
+        "text": "It reveals cycle regularity and likelihood of ovulation.",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "It checks STI immunity."
+      }
+    ],
+    "rationale": "التاريخ الطمثي يوضح مدى انتظام الدورة الشهرية واحتمالية حدوث التبويض بانتظام."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "When counseling on a healthy pre-conception diet, which micronutrients are emphasized?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Sodium, potassium, and chloride."
+      },
+      {
+        "letter": "B",
+        "text": "Iron, calcium, and vitamin D.",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Vitamin K, magnesium, and selenium."
+      },
+      {
+        "letter": "D",
+        "text": "Vitamin C, B12, and zinc."
+      }
+    ],
+    "rationale": "يتم التركيز على الحديد والكالسيوم وفيتامين D إلى جانب حمض الفوليك لدعم صحة الأم والجنين."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "Medication safety counseling before conception should include all the following EXCEPT:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Prescription antihypertensives."
+      },
+      {
+        "letter": "B",
+        "text": "Over-the-counter allergy medications."
+      },
+      {
+        "letter": "C",
+        "text": "Herbal remedies like St. John's Wort."
+      },
+      {
+        "letter": "D",
+        "text": "Medications discontinued over a year ago.",
+        "isCorrect": true
+      }
+    ],
+    "rationale": "تُراجع الأدوية الحالية (الموصوفة وبدون وصفة والأعشاب)، بينما الأدوية المتوقفة منذ أكثر من عام لا تشكل خطراً حالياً."
+  },
+  {
+    "tag": "Advanced MCQ",
+    "dir": "ltr",
+    "question": "A palpable thyroid nodule is found during exam. The appropriate action is:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Immediate referral for thyroid profile and further evaluation.",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Recommend an iodine-rich diet."
+      },
+      {
+        "letter": "C",
+        "text": "Recheck in one year."
+      },
+      {
+        "letter": "D",
+        "text": "Attribute to hormonal changes."
+      }
+    ],
+    "rationale": "اكتشاف عقدة محسوسة في الغدة الدرقية يتطلب إحالة فورية لإجراء فحوصات الغدة الدرقية والتقييم الطبي."
+  }
+];
+
+    const SEARCHABLE_LECTURES = [
+      { id: "mn-1", subjectId: "maternal-nursing", subjectName: "تمريض نسا", icon: "🩺", title: "Menstrual Cycle" },
+      { id: "mn-2", subjectId: "maternal-nursing", subjectName: "تمريض نسا", icon: "🩺", title: "Preconception Care" },
+      { id: "ts-1", subjectId: "teaching-strategies", subjectName: "استراتيجيات تدريس", icon: "🎓", title: "Introduction to Learning – Teaching Process" },
+      { id: "ts-2", subjectId: "teaching-strategies", subjectName: "استراتيجيات تدريس", icon: "🎓", title: "Principles of learning & Conditions facilitate learning" },
+      { id: "ts-3", subjectId: "teaching-strategies", subjectName: "استراتيجيات تدريس", icon: "🎓", title: "Ed spiral & Ed objective" },
+      { id: "inf-1", subjectId: "informatics", subjectName: "معلوماتية", icon: "💻", title: "Introduction to Information Technology" },
+      { id: "inf-2", subjectId: "informatics", subjectName: "معلوماتية", icon: "💻", title: "Web-based educational tools" }
+    ];
+
+    const isEmbeddedFrame = window.self !== window.top;
+    if (isEmbeddedFrame) {
+      document.body.classList.add("in-iframe");
+    }
+
+    const scrollTopBtn = document.getElementById("scroll-top-btn");
+    const themeToggleBtn = document.getElementById("theme-toggle-btn");
+    const themeIconWrap = document.getElementById("theme-icon-wrap");
+    const searchLauncher = document.getElementById("search-launcher");
+    const searchLogoBtn = document.getElementById("search-logo-btn");
+    const glassSearchPopover = document.getElementById("glass-search-popover");
+    const headerSearchInput = document.getElementById("header-search-input");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+    const searchSuggestionsEl = document.getElementById("search-suggestions");
+    const questionNumbersGrid = document.getElementById("question-numbers-grid");
+    const examStage = document.getElementById("exam-stage");
+    const progressBadge = document.getElementById("progress-badge");
+
+    const MOON_SVG = `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+    const SUN_SVG = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+
+    let currentIndex = 0;
+    let visitedIndices = new Set([0]);
+    let selectedAnswers = {};
+    let viewMode = "question"; // "question" | "result" | "review"
+    let searchQuery = "";
+    let isSearchPopoverOpen = false;
+
+    function isDarkMode() {
+      return document.documentElement.getAttribute("data-theme") === "dark";
+    }
+
+    function syncThemeButton() {
+      const dark = isDarkMode();
+      if (themeIconWrap) themeIconWrap.innerHTML = dark ? SUN_SVG : MOON_SVG;
+      if (themeToggleBtn) {themeToggleBtn.setAttribute("aria-pressed", String(dark));themeToggleBtn.setAttribute("title", dark ? "الوضع الفاتح" : "الوضع الداكن");themeToggleBtn.setAttribute("aria-label", dark ? "تبديل إلى الوضع الفاتح" : "تبديل إلى الوضع الداكن");
+      }
+    }
+
+    function toggleDarkMode() {
+      const nextDark = !isDarkMode();
+      if (nextDark) {document.documentElement.setAttribute("data-theme", "dark");
+      } else {document.documentElement.removeAttribute("data-theme");
+      }
+      try {localStorage.setItem("switch-theme", nextDark ? "dark" : "light");
+      } catch (e) {}
+      syncThemeButton();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function renderSuggestions() {
+      if (!searchSuggestionsEl) return;
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) {searchSuggestionsEl.classList.remove("is-visible");searchSuggestionsEl.innerHTML = "";return;
+      }
+      searchSuggestionsEl.classList.add("is-visible");
+      const matches = SEARCHABLE_LECTURES.filter(item => item.title.toLowerCase().includes(q)).slice(0, 6);
+      if (matches.length === 0) {searchSuggestionsEl.innerHTML = `<div class="suggestion-empty">لا توجد محاضرة بهذا الاسم: "<strong>${escapeHtml(searchQuery.trim())}</strong>"</div>`;return;
+      }
+      let html = `<div class="suggestions-label">المحاضرات المطابقة (${matches.length})</div>`;
+      matches.forEach(item => {const targetUrl = `../../index.html#lecture=${encodeURIComponent(item.subjectId + ":" + item.id)}`;html += `  <button type="button" class="suggestion-item" onclick="window.location.href='${targetUrl}'">    <div class="suggestion-main">      <span class="suggestion-icon">${item.icon}</span>      <div class="suggestion-text-group">        <span class="suggestion-title">${escapeHtml(item.title)}</span>        <span class="suggestion-meta">${escapeHtml(item.subjectName)}</span>      </div>    </div>    <span class="suggestion-pill">محاضرة</span>  </button>`;
+      });
+      searchSuggestionsEl.innerHTML = html;
+    }
+
+    function setSearchPopoverOpen(open) {
+      isSearchPopoverOpen = open;
+      glassSearchPopover?.classList.toggle("is-open", open);
+      searchLogoBtn?.classList.toggle("is-active", open);
+      searchLogoBtn?.setAttribute("aria-expanded", String(open));
+      if (open) {renderSuggestions();setTimeout(() => headerSearchInput?.focus(), 80);
+      }
+    }
+
+    function toggleSearchPopover(e) {
+      if (e) e.stopPropagation();
+      setSearchPopoverOpen(!isSearchPopoverOpen);
+    }
+
+    function handleHeaderSearch(val) {
+      searchQuery = val;
+      clearSearchBtn?.classList.toggle("is-visible", val.trim().length > 0);
+      renderSuggestions();
+    }
+
+    function clearHeaderSearch() {
+      searchQuery = "";
+      if (headerSearchInput) headerSearchInput.value = "";
+      clearSearchBtn?.classList.remove("is-visible");
+      renderSuggestions();
+      headerSearchInput?.focus();
+    }
+
+    function getSolvedCount() {
+      return Object.keys(selectedAnswers).length;
+    }
+
+    function updateProgressBadge() {
+      if (progressBadge) {progressBadge.textContent = `${getSolvedCount()} / ${EXAM_QUESTIONS.length} محلول`;
+      }
+    }
+
+    function renderNavigator() {
+      if (!questionNumbersGrid) return;
+      questionNumbersGrid.innerHTML = EXAM_QUESTIONS.map((_, idx) => {const isSolved = selectedAnswers[idx] !== undefined;const isVisited = visitedIndices.has(idx);const stateClass = isSolved ? "state-solved" : (isVisited ? "state-visited" : "state-unopened");const currentClass = (viewMode === "question" && idx === currentIndex) ? "is-current" : "";return `  <button    type="button"    class="q-nav-btn ${stateClass} ${currentClass}"    onclick="openQuestion(${idx})"    aria-label="السؤال ${idx + 1}"  >${idx + 1}</button>`;
+      }).join("");
+    }
+
+    function openQuestion(index) {
+      if (index < 0 || index >= EXAM_QUESTIONS.length) return;
+      currentIndex = index;
+      visitedIndices.add(index);
+      viewMode = "question";
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function selectOption(qIndex, optIndex) {
+      selectedAnswers[qIndex] = optIndex;
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function goPrev() {
+      if (currentIndex > 0) {openQuestion(currentIndex - 1);
+      }
+    }
+
+    function goNext() {
+      if (currentIndex < EXAM_QUESTIONS.length - 1) {openQuestion(currentIndex + 1);
+      }
+    }
+
+    function submitExam() {
+      viewMode = "result";
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function openReview() {
+      viewMode = "review";
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function resetExam() {
+      currentIndex = 0;
+      visitedIndices = new Set([0]);
+      selectedAnswers = {};
+      viewMode = "question";
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function calculateResults() {
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+
+      const details = EXAM_QUESTIONS.map((q, idx) => {const chosenIdx = selectedAnswers[idx];const correctOptIndex = q.options.findIndex(o => o.isCorrect === true);const chosenOpt = chosenIdx !== undefined ? q.options[chosenIdx] : null;const correctOpt = correctOptIndex >= 0 ? q.options[correctOptIndex] : null;
+let isCorrect = false;if (chosenIdx === undefined) {  unansweredCount++;} else if (chosenOpt && chosenOpt.isCorrect === true) {  correctCount++;  isCorrect = true;} else {  wrongCount++;}
+return {  index: idx,  questionObj: q,  chosenOpt,  correctOpt,  isCorrect,  isAnswered: chosenIdx !== undefined};
+      });
+
+      const total = EXAM_QUESTIONS.length;
+      const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      return { correctCount, wrongCount, unansweredCount, total, percent, details };
+    }
+
+    async function downloadAnswersPdf(btnEl) {
+      const originalHtml = btnEl ? btnEl.innerHTML : "";
+      if (btnEl) {btnEl.disabled = true;btnEl.innerHTML = "⏳ جاري تجهيز الـ PDF...";
+      }
+
+      const { correctCount, wrongCount, unansweredCount, total, percent, details } = calculateResults();
+      const nowStr = new Date().toLocaleDateString("ar-EG", {year: "numeric",month: "long",day: "numeric"
+      });
+
+      const safeFileLectureName = String(LECTURE_NAME || "Lecture").trim().replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, "-");
+
+      const questionsHtml = details.map(item => {const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";const userAnswerText = isAnswered  ? `${chosenOpt.letter} - ${chosenOpt.text}`  : "لم يتم اختيار إجابة";const rightAnswerText = correctOpt  ? `${correctOpt.letter} - ${correctOpt.text}`  : "غير محدد";
+return `  <div class="pdf-q-block ${isCorrect ? "is-right" : "is-wrong"}">    <div class="pdf-q-top">      <span class="pdf-q-title">السؤال ${index + 1} (${escapeHtml(questionObj.tag || "سؤال")})</span>      <span class="pdf-q-status ${isCorrect ? "right" : "wrong"}">        ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}      </span>    </div>    <div class="pdf-q-stem" ${dirAttr}>${escapeHtml(questionObj.question)}</div>    <div class="pdf-ans-row ${isCorrect ? "right" : "wrong"}">      إجابتك: ${escapeHtml(userAnswerText)}    </div>    ${!isCorrect ? `      <div class="pdf-ans-row right">        التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}      </div>    ` : ""}    ${questionObj.rationale ? `      <div class="pdf-rationale-box">        <strong style="color:#b45309;">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}      </div>    ` : ""}  </div>`;
+      }).join("");
+
+      const sandbox = document.createElement("div");
+      sandbox.className = "pdf-render-sandbox";
+      sandbox.innerHTML = `<div class="switch-pdf-doc" id="switch-pdf-doc">  <div class="pdf-brand-header">    <div class="pdf-brand-left">      <div class="pdf-brand-badge">        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>          <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>        </svg>      </div>      <div>        <div class="pdf-brand-name">Switch</div>        <div class="pdf-brand-sub">${escapeHtml(EXAM_TITLE)} • Lecture: ${escapeHtml(LECTURE_NAME)}</div>      </div>    </div>    <div class="pdf-meta-box">      <div>Lecture: ${escapeHtml(LECTURE_NAME)}</div>      <div>${escapeHtml(nowStr)}</div>    </div>  </div>
+  <div class="pdf-summary-grid">    <div class="pdf-stat-card score">      <span class="pdf-stat-val">${correctCount} / ${total} (${percent}%)</span>      <span class="pdf-stat-lbl">النتيجة النهائية</span>    </div>    <div class="pdf-stat-card right">      <span class="pdf-stat-val">${correctCount}</span>      <span class="pdf-stat-lbl">إجابات صحيحة</span>    </div>    <div class="pdf-stat-card wrong">      <span class="pdf-stat-val">${wrongCount}</span>      <span class="pdf-stat-lbl">إجابات خاطئة</span>    </div>    <div class="pdf-stat-card unanswered">      <span class="pdf-stat-val">${unansweredCount}</span>      <span class="pdf-stat-lbl">غير مجاب</span>    </div>  </div>
+  ${questionsHtml}
+  <div class="pdf-doc-footer">    Lecture: ${escapeHtml(LECTURE_NAME)} • جميع الحقوق محفوظة &copy; 2026 - Switch • Developed by youssef  </div></div>
+      `;
+
+      document.body.appendChild(sandbox);
+
+      try {if (document.fonts && document.fonts.ready) {  await document.fonts.ready;}const element = sandbox.querySelector("#switch-pdf-doc");
+if (typeof html2pdf !== "undefined") {  await html2pdf()    .set({      margin: [10, 10, 10, 10],      filename: `Switch-${safeFileLectureName}-Answers.pdf`,      image: { type: "jpeg", quality: 0.98 },      html2canvas: { scale: 2, useCORS: true, letterRendering: false },      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },      pagebreak: { mode: ["avoid-all", "css", "legacy"] }    })    .from(element)    .save();} else {  window.print();}
+      } catch (err) {console.error("PDF export error:", err);
+      } finally {sandbox.remove();if (btnEl) {  btnEl.disabled = false;  btnEl.innerHTML = originalHtml;}
+      }
+    }
+
+    function renderStage() {
+      if (!examStage) return;
+
+      if (viewMode === "question") {const q = EXAM_QUESTIONS[currentIndex];const chosenIdx = selectedAnswers[currentIndex];const dirAttr = q.dir === "ltr" ? 'dir="ltr"' : "";
+const optionsHtml = q.options.map((opt, oIdx) => {  const isSelected = chosenIdx === oIdx;  return `    <div      class="quiz-option ${isSelected ? "selected" : ""}"      onclick="selectOption(${currentIndex}, ${oIdx})"    >      <span class="opt-letter">${escapeHtml(opt.letter)}</span>      <span>${escapeHtml(opt.text)}</span>    </div>  `;}).join("");
+examStage.innerHTML = `  <article class="quiz-card">    <div class="quiz-q-header">      <span class="quiz-q-num">السؤال ${currentIndex + 1} من ${EXAM_QUESTIONS.length}</span>      <span class="quiz-q-tag">${escapeHtml(q.tag || "سؤال")}</span>    </div>
+    <div class="quiz-q-text" ${dirAttr}>${escapeHtml(q.question)}</div>
+    <div class="quiz-options" ${dirAttr}>      ${optionsHtml}    </div>
+    <div class="q-controls-bar">      <div class="nav-step-group">        <button type="button" class="btn-nav" onclick="goPrev()" ${currentIndex === 0 ? "disabled" : ""}>          → السابق        </button>        <button type="button" class="btn-nav" onclick="goNext()" ${currentIndex === EXAM_QUESTIONS.length - 1 ? "disabled" : ""}>          التالي ←        </button>      </div>
+      <button type="button" class="btn-submit" onclick="submitExam()">        ✓ تسليم الاختبار      </button>    </div>  </article>`;return;
+      }
+
+      if (viewMode === "result") {const { correctCount, wrongCount, unansweredCount, total, percent } = calculateResults();examStage.innerHTML = `  <section class="result-card" aria-label="نتيجة الاختبار">    <div class="result-badge">تم تسليم الاختبار</div>    <div class="result-score-main">نتيجتك: ${correctCount} من ${total}</div>    <div class="result-percent">النسبة المئوية: ${percent}%</div>
+    <div class="result-stats-row">      <div class="stat-box is-correct">        <span class="stat-num">${correctCount}</span>        <span class="stat-label">إجابات صحيحة</span>      </div>      <div class="stat-box is-wrong">        <span class="stat-num">${wrongCount}</span>        <span class="stat-label">إجابات خاطئة</span>      </div>      <div class="stat-box is-unanswered">        <span class="stat-num">${unansweredCount}</span>        <span class="stat-label">غير مجاب</span>      </div>    </div>
+    <div class="result-actions">      <button type="button" class="btn-secondary" onclick="openReview()">        📋 راجع إجاباتك      </button>      <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">        📄 حفظ إجاباتي (PDF)      </button>      <button type="button" class="btn-submit" onclick="resetExam()">        ↺ إعادة الاختبار      </button>    </div>  </section>`;return;
+      }
+
+      if (viewMode === "review") {const { correctCount, total, percent, details } = calculateResults();const cardsHtml = details.map(item => {  const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;  const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";  const userAnswerText = isAnswered    ? `${chosenOpt.letter} - ${chosenOpt.text}`    : "لم يتم اختيار إجابة";  const rightAnswerText = correctOpt    ? `${correctOpt.letter} - ${correctOpt.text}`    : "غير محدد";
+  return `    <article class="review-q-card ${isCorrect ? "is-right" : "is-wrong"}">      <div class="quiz-q-header">        <span class="quiz-q-num">السؤال ${index + 1}</span>        <span class="review-status-pill ${isCorrect ? "pill-right" : "pill-wrong"}">          ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}        </span>      </div>
+      <div class="quiz-q-text" ${dirAttr}>${escapeHtml(questionObj.question)}</div>
+      <div class="review-answers-summary">        <div class="answer-line ${isCorrect ? "user-correct" : "user-wrong"}">          إجابتك: ${escapeHtml(userAnswerText)}        </div>        ${!isCorrect ? `          <div class="answer-line right-model">            التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}          </div>        ` : ""}      </div>
+      ${questionObj.rationale ? `        <div class="quiz-rationale">          <strong style="color: var(--amber);">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}        </div>      ` : ""}    </article>  `;}).join("");
+examStage.innerHTML = `  <section class="review-container" aria-label="مراجعة الإجابات">    <div class="review-topbar">      <div>        <h2 class="navigator-title">مراجعة الإجابات الكاملة (${correctCount} / ${total} • ${percent}%)</h2>      </div>      <div class="result-actions">        <button type="button" class="btn-nav" onclick="submitExam()">          ← العودة للنتيجة        </button>        <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">          📄 حفظ إجاباتي (PDF)        </button>        <button type="button" class="btn-submit" onclick="resetExam()">          ↺ إعادة الاختبار        </button>      </div>    </div>    ${cardsHtml}  </section>`;
+      }
+    }
+
+    function renderAll() {
+      updateProgressBadge();
+      renderNavigator();
+      renderStage();
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateScrollTopVisibility() {
+      if (!scrollTopBtn || isEmbeddedFrame) return;
+      if (window.scrollY > 180) {scrollTopBtn.classList.add("is-visible");
+      } else {scrollTopBtn.classList.remove("is-visible");
+      }
+    }
+
+    document.addEventListener("click", function (e) {
+      if (isSearchPopoverOpen && searchLauncher && !searchLauncher.contains(e.target)) {setSearchPopoverOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isSearchPopoverOpen) {setSearchPopoverOpen(false);
+      }
+    });
+
+    syncThemeButton();
+    renderAll();
+    updateScrollTopVisibility();
+    window.addEventListener("scroll", updateScrollTopVisibility, { passive: true });
+
+    let notifyHeight;
+    if (isEmbeddedFrame) {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector(".lecture-wrapper");
+      notifyHeight = function () {const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 28  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: "lecture-height", height: h }, "*");}
+      };
+      window.addEventListener("load", notifyHeight);
+      if (typeof ResizeObserver !== "undefined" && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

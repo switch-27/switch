@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction to Nursing Research - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+          (e.ctrlKey && ["u", "s", "c"].includes(key))
+        ) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper { padding: 20px 16px; }
+      .lec-section-banner { font-size: 1.02rem; padding: 12px 14px; }
+      .lec-term-heading { font-size: 1.02rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- ==================== أولاً: المقدمة ==================== -->
+    <div class="lec-section-banner">أولاً | المقدمة (Introduction)</div>
+
+    <h4 class="lec-term-heading">النص الأساسي في المحاضرة (Core Principle)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • The <strong class="lec-keyword">quality of nursing practice</strong> depends on the <strong class="lec-keyword">quality of knowledge</strong> learned. Thus one needs to ask about the <strong class="lec-keyword">sources</strong>, <strong class="lec-keyword">quality</strong> and <strong class="lec-keyword">credibility</strong> of new knowledge in nursing.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> بص يا سيدي، جملة البداية دي هي الأساس اللي بتقوم عليه المادة كلها. ببساطة: شطارتك وجودة شغلك كممرض مع المريض (<strong class="lec-keyword">Quality of nursing practice</strong>) متوقفة بنسبة 100% على جودة المعلومات والمعرفة اللي إنت اتعلمتها (<strong class="lec-keyword">Quality of knowledge</strong>).</p>
+    <p class="lec-subpoint">عشان كده مينفعش تاخد أي معلومة وخلاص؛ لازم تسأل نفسك <strong>3 أسئلة</strong> قبل ما تطبقها على مريض:</p>
+    <p class="lec-bullet">• <strong>المصدر (Sources):</strong> المعلومة دي جاية منين؟</p>
+    <p class="lec-bullet">• <strong>الجودة (Quality):</strong> جودتها ومدى دقتها إيه؟</p>
+    <p class="lec-bullet">• <strong>المصداقية (Credibility):</strong> وهل ليها مصداقية وموثوقة ولا لأ؟</p>
+
+    <!-- ==================== ثانياً: مصادر المعرفة في التمريض ==================== -->
+    <div class="lec-section-banner">ثانياً | مصادر المعرفة في التمريض (Sources of knowledge in nursing)</div>
+
+    <p class="lec-subpoint">إحنا بنجيب معلوماتنا في التمريض من <strong>8 مصادر</strong>، متقسمين لـ <strong>7 مصادر تقليدية أو غير علمية</strong> (ممكن تصيب وممكن تخيب)، ومصدر واحد بس هو الأدق والأضمن (<strong>البحث العلمي</strong>). تعالى نفهم كل واحد عشان لو جالك موقف في الامتحان تعرف تطلع نوع المصدر فوراً:</p>
+
+    <h4 class="lec-term-heading">1. العادات والتقاليد (Traditions)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It includes beliefs that are based on <strong class="lec-keyword">customs</strong> and <strong class="lec-keyword">past trends</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بص كدا على الفكرة دي:</strong> دي الحاجات اللي اتوارثناها في المستشفيات من زمان لمجرد إن "إحنا لقينا اللي قبلنا بيعملوا كدا" من غير ما حد يسأل ليه أو يختبرها علمياً. زي مثلاً إننا نغير ملايات السرير كل يوم الصبح في ميعاد ثابت لكل المرضى حتى لو الملاية نضيفة والمريض نايم ومرتاح.</p>
+
+    <h4 class="lec-term-heading">2. أهل الخبرة والسلطة (Authority)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • An authority is a person with <strong class="lec-keyword">expertise</strong> and <strong class="lec-keyword">power</strong> who is able to <strong class="lec-keyword">influence opinion and behavior</strong> and he knows more in a given area than others.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> الشخص ده معاه حاجتين: خبرة (<strong class="lec-keyword">Expertise</strong>) وسلطة/نفوذ (<strong class="lec-keyword">Power</strong>) يقدر يأثر بيهم على رأيك وتصرفاتك، وبيكون عارف في مجاله أكتر من غيره. زي مشرفة القسم (Head Nurse) أو دكتور كبير في التخصص أو أستاذك في الكلية لما يقولك اعمل الإجراء الفلاني بالطريقة الفلانية فإنت بتسمع كلامه وتنفذه.
+    </div>
+
+    <h4 class="lec-term-heading">3. الاستعارة من علوم تانية (Borrowing)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It involves the use of knowledge from <strong class="lec-keyword">other fields</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> التمريض علم منفتح، فإحنا بناخد نظريات ومعلومات من مجالات تانية (<strong class="lec-keyword">Other fields</strong>) ونطبقها عندنا. زي إننا ناخد معلومات من علم النفس (Psychology) عشان نفهم نفسية المريض، أو من علم الاجتماع (Sociology)، أو من الطب (Medicine) وعلم وظائف الأعضاء (Physiology).</p>
+
+    <h4 class="lec-term-heading">4. المحاولة والخطأ (Trial and error)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It is an approach with <strong class="lec-keyword">unknown outcomes</strong> that is used in a <strong class="lec-keyword">situation of uncertainty</strong>, in which <strong class="lec-keyword">other sources of knowledge are unavailable</strong>.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من الكلمات المفتاحية هنا:</strong> إمتى بنلجأ للمحاولة والخطأ؟ لما نكون في موقف مش متأكدين منه (<strong class="lec-keyword">Situation of uncertainty</strong>)، ومفيش أي مصدر تاني للمعرفة متاح قدامنا (<strong class="lec-keyword">Other sources unavailable</strong>)، والنتيجة بتكون مجهولة (<strong class="lec-keyword">Unknown outcomes</strong>). يعني بتجرب طريقة مع المريض؛ لو نفعت تمام، ولو منفعتش تجرب طريقة تانية. ودي طبعاً طريقة خطيرة ومكلفة ومينفعش نعتمد عليها في التمريض.
+    </div>
+
+    <h4 class="lec-term-heading">5. الخبرة الشخصية (Personal experience)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It involves gaining knowledge by being <strong class="lec-keyword">personally involved</strong> in an event, situation, or circumstance.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بص كدا على الفرق:</strong> هنا إنت بتتعلم المعلومة عشان إنت بنفسك اتحطيت في الموقف ده وعشته (<strong class="lec-keyword">Personally involved</strong>). زي ممرض شغال في الرعاية بقى له 10 سنين، فبيعرف يلقط علامات تدهور المريض بمجرد النظر من كتر الحالات اللي مر بيها بنفسه.</p>
+
+    <h4 class="lec-term-heading">6. القدوة والمحاكاة (Role Modeling)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It is learning by <strong class="lec-keyword">imitating the behaviors</strong> of an expert.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك متلخبطش بينها وبين Authority:</strong> في الـ <strong>Authority</strong> الشخص الكبير بيقولك اعمل كذا (أمر/توجيه). أما في الـ <strong>Role Modeling</strong> إنت بتتعلم عن طريق إنك بتقلد (<strong class="lec-keyword">Imitating</strong>) تصرفات وشغل حد خبير وشاطر إنت شايفه قدوة ليك، زي طالب امتياز بيراقب ممرض شاطر وهو بيركب كانيولا أو بيتعامل مع مريض وبيقلده.
+    </div>
+
+    <h4 class="lec-term-heading">7. التفكير المنطقي والاستنتاج (Reasoning)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It is the <strong class="lec-keyword">processing and organizing the ideas</strong> in order to reach <strong class="lec-keyword">logical conclusions</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> إنك بتشغل دماغك وترتب الأفكار والمقدمات اللي قدامك عشان توصل لاستنتاج منطقي سليم (<strong class="lec-keyword">Logical conclusions</strong>). يعني بتربط الأعراض ببعضها وتفكر بالمنطق عشان تفهم الحالة.</p>
+
+    <h4 class="lec-term-heading">8. البحث العلمي (Scientific research)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It is the source of <strong class="lec-keyword">accurate scientific information</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الخلاصة في المصادر:</strong> ده بقى "الكنج" بتاع المصادر كلها؛ لأنه المصدر الوحيد اللي بيدينا معلومات علمية دقيقة وموثوقة (<strong class="lec-keyword">Accurate scientific information</strong>) مبنية على تجربة ودليل مش مجرد تخمين أو عادات.</p>
+
+    <!-- ==================== ثالثاً: تعريف البحث والبحث العلمي ==================== -->
+    <div class="lec-section-banner">ثالثاً | تعريف البحث والبحث العلمي (Definition of Research)</div>
+
+    <h4 class="lec-term-heading">1. ما هو البحث؟ (What is a Research?)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Word research means <strong class="lec-keyword">search again</strong> or to <strong class="lec-keyword">examine carefully</strong>. Research can be defined as the search for knowledge, or as any <strong class="lec-keyword">systematic investigation</strong>, to establish <strong class="lec-keyword">novel facts</strong>, solve new or existing problems, prove new ideas, or develop new theories, usually using a scientific method.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بص كدا على أصل الكلمة:</strong> كلمة (<strong>Re-search</strong>) متقسمة نصين: (<strong>Re</strong>) يعني تاني، و(<strong>Search</strong>) يعني يبحث، يعني تدور تاني وتفحص بدقة (<strong class="lec-keyword">Examine carefully</strong>). وده معناه إننا بنعمل فحص منظم (<strong class="lec-keyword">Systematic investigation</strong>) عشان نوصل لحقائق جديدة (<strong class="lec-keyword">Novel facts</strong>)، أو نحل مشكلة موجودة، أو نثبت فكرة جديدة، أو نطور نظرية، وده بيتم باستخدام المنهج العلمي.</p>
+
+    <h4 class="lec-term-heading">2. ما هو البحث العلمي؟ (What is a Scientific research?)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Scientific research involves using the <strong class="lec-keyword">scientific method</strong> at its core. The scientific method is defined as a <strong class="lec-keyword">fairly rigorous structure</strong> that should be followed. This research provides scientific information and theories. It makes <strong class="lec-keyword">practical applications</strong> possible.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من الكلمة دي في الامتحان:</strong> قلب البحث العلمي هو الـ <strong>Scientific method</strong>، وده عبارة عن خطوات وهيكل صارم ومنضبط نسبياً (<strong class="lec-keyword">Fairly rigorous structure</strong>) لازم الباحث يمشي عليه بالترتيب مينفعش يألف فيه. والنتيجة إنه بيدينا معلومات ونظريات علمية نقدر نطبقها في الواقع العملي (<strong class="lec-keyword">Practical applications</strong>).
+    </div>
+
+    <!-- ==================== رابعاً: تعريف البحث التمريضي ==================== -->
+    <div class="lec-section-banner">رابعاً | تعريف البحث التمريضي (Definition of Nursing research)</div>
+
+    <h4 class="lec-term-heading">Nursing Research — البحث التمريضي</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It is the application of <strong class="lec-keyword">scientific inquiry</strong> to the phenomena of concern to nursing. It is a scientific process that <strong class="lec-keyword">validates and refines existing knowledge</strong> and <strong class="lec-keyword">generates new knowledge</strong>. The <strong class="lec-keyword">ultimate goal</strong> of research is the development of body of knowledge that directly or indirectly influences <strong class="lec-keyword">nursing practice</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟ (مهم جداً):</strong> البحث التمريضي بيعمل حاجتين أساسيتين في المعرفة:</p>
+    <p class="lec-bullet">• <strong>1) مراجعة وتطوير القديم:</strong> بيراجع المعلومات اللي موجودة أصلاً ويتأكد من صحتها ويحسنها (<strong class="lec-keyword">Validates and refines existing knowledge</strong>).</p>
+    <p class="lec-bullet">• <strong>2) إنتاج الجديد:</strong> بيطلع لنا معلومات جديدة مكنتش موجودة (<strong class="lec-keyword">Generates new knowledge</strong>).</p>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">الهدف النهائي (Ultimate Goal):</strong> الهدف من كل اللفة دي مش إننا نركن الأبحاث على الرف، لأ؛ الهدف إننا نبني حصيلة علمية قوية للتمريض تأثر بشكل مباشر أو غير مباشر على ممارستنا التمريضية (<strong class="lec-keyword">Nursing practice</strong>) وجودة رعاية المريض.
+    </div>
+
+    <!-- ==================== خامساً: أهمية البحث في التمريض ==================== -->
+    <div class="lec-section-banner">خامساً | أهمية البحث في التمريض (Importance of research in nursing)</div>
+
+    <p class="lec-subpoint">ليه بندرس بحث علمي في التمريض وبنعمل أبحاث؟ المحاضرة لخصتهم في <strong>6 نقط</strong>، افهمهم كقصة مترابطة عشان متنساهمش:</p>
+
+    <p class="lec-bullet">• <strong>1. التطوير المستمر للمعرفة (<span class="lec-keyword">Continual development of a relevant body of knowledge</span>):</strong> الطب والتمريض بيتغيروا كل يوم، فالبحث العلمي هو الأداة اللي بتخلينا نطور معلوماتنا باستمرار ومواكبين الجديد.</p>
+    <p class="lec-bullet">• <strong>2. تحديد الدور المستقل لمهنة التمريض (<span class="lec-keyword">Help define the unique role of nursing as a profession</span>):</strong> زمان كان بيتقال إن الممرض مجرد مساعد للدكتور. البحث التمريضي هو اللي بيثبت إن التمريض علم مستقل ليه دوره الخاص والمميز (<strong class="lec-keyword">Unique role</strong>) كمهنة.</p>
+    <p class="lec-bullet">• <strong>3. تجنب المحاولة والخطأ المكلفة والخطيرة (<span class="lec-keyword">Avoided unsafe and costly trial-and-error interventions</span>):</strong> بدل ما نجرب في المريض ونعرضه للخطر أو نصرف فلوس وموارد على الفاضي، البحث بيدينا الطريقة الصح والأمان من الأول.</p>
+    <p class="lec-bullet">• <strong>4. تقييم كفاءة وفاعلية الممرضين (<span class="lec-keyword">Facilitates evaluation of the efficacy of nurses</span>):</strong> عن طريق الأبحاث بنقدر نقيس ونقيم مدى كفاءة الشغل التمريضي وهل الرعاية اللي بنقدمها جايبة نتيجة فعالة مع المريض ولا لأ.</p>
+    <p class="lec-bullet">• <strong>5. اتخاذ قرارات مبنية على وعي وعلم (<span class="lec-keyword">Allow nurses to make more informed decisions</span>):</strong> لما تاخد قرار في رعاية مريضك، بيكون قرارك مبني على دليل وعلم (<strong class="lec-keyword">Informed decision</strong>) مش مجرد تخمين.</p>
+    <p class="lec-bullet">• <strong>6. التنبؤ بالنتائج المحتملة (<span class="lec-keyword">Enables nurses predict the probable outcomes of certain nursing decisions</span>):</strong> بناءً على نتائج الأبحاث السابقة، بتقدر تتوقع (<strong class="lec-keyword">Predict</strong>) إيه اللي هيحصل للمريض لو عملت معاه التدخل التمريضي الفلاني.</p>
+
+    <!-- ==================== سادساً: تصنيف وأنواع البحث العلمي ==================== -->
+    <div class="lec-section-banner">سادساً | تصنيف وأنواع البحث العلمي (Research classification)</div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من النقطة دي في ملف المحاضرة:</strong> العنوان ده موجود في الـ Outline الرئيسي للمحاضرة، لكن السلايدات التفصيلية بتاعته مش مرفوعة في الملفات. بس عشان تبقى فاهم الصورة كاملة وتقدر تستنتج أي سؤال لو جالك:
+    </div>
+    <p class="lec-bullet">• <strong>حسب الغرض (By Purpose):</strong> بتتصنف لـ <strong>Basic research</strong> (بحث أساسي هدفه الفهم وبناء النظريات فقط) و <strong>Applied research</strong> (بحث تطبيقي هدفه حل مشكلة عملية في المستشفى).</p>
+    <p class="lec-bullet">• <strong>حسب نوع البيانات (By Data Type):</strong> بتتصنف لـ <strong>Quantitative</strong> (كمي بيعتمد على الأرقام والإحصاء) و <strong>Qualitative</strong> (نوعي بيعتمد على الوصف والمشاعر والتجارب الإنسانية).</p>
+
+    <!-- ==================== سابعاً: خصائص البحث العلمي ==================== -->
+    <div class="lec-section-banner">سابعاً | خصائص البحث العلمي (Characteristics of the scientific research)</div>
+
+    <p class="lec-subpoint">عشان نقول على أي بحث إنه "بحث علمي" بجد، لازم يتوفر فيه صفتين أساسيتين:</p>
+
+    <h4 class="lec-term-heading">1. الدليل التجريبي الواقعي (Empirical evidence)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It is <strong class="lec-keyword">not based on personal beliefs</strong>. It comes from <strong class="lec-keyword">objective reality</strong> and gathered directly or indirectly by <strong class="lec-keyword">human senses</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> يعني النتيجة اللي بنوصلها في البحث مش جاية من آرائي الشخصية أو قناعاتي (<strong class="lec-keyword">Not based on personal beliefs</strong>)، لأ؛ دي جاية من الواقع الموضوعي الملموس (<strong class="lec-keyword">Objective reality</strong>) اللي بنقيسه وبنجمعه بحواسنا (<strong class="lec-keyword">Human senses</strong>) سواء بشكل مباشر (زي ما تشوف لون الجلد بعينك) أو غير مباشر (زي ما تقيس الضغط بجهاز أو تحلل عينة دم في المعمل).</p>
+
+    <h4 class="lec-term-heading">2. التعميم (Generalization)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • The ability to <strong class="lec-keyword">go beyond the specifics</strong> of the situation to <strong class="lec-keyword">broad, general circumstances</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بص كدا على الفكرة دي:</strong> إحنا لما بنعمل بحث، مستحيل نطبقه على كل مرضى السكر في العالم، فبناخد عينة (مثلاً 200 مريض). الـ <strong>Generalization</strong> معناه إن النتيجة اللي طلعت من الـ 200 مريض دول نقدر نعممها ونتخطى بيها حدود العينة الضيقة دي (<strong class="lec-keyword">Go beyond the specifics</strong>) عشان تنطبق على الظروف العامة وكل المرضى المشابهين ليهم (<strong class="lec-keyword">Broad, general circumstances</strong>).</p>
+
+    <!-- ==================== ثامناً: أغراض وأهداف البحث العلمي في التمريض ==================== -->
+    <div class="lec-section-banner">ثامناً | أغراض وأهداف البحث العلمي في التمريض (Purposes of nursing research)</div>
+
+    <p class="lec-subpoint">أي بحث تمريضي بيتعمل بيكون ليه غرض من <strong>5 أغراض</strong> مترتبين كأنهم سلم بنطلعه خطوة خطوة (Description, Exploration, Explanation, Prediction, Control):</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>الغرض (Purpose)</th>
+          <th>المعنى والفهم بالعامية</th>
+          <th>مثال يثبت المعلومة</th>
+        </tr>
+        <tr>
+          <td><strong>1. Description<br>(الوصف)</strong></td>
+          <td>أول درجة في السلم: بنوصف الظاهرة زي ما هي ونتعرف على طبيعتها وخصائصها (<strong class="lec-keyword">Nature and attributes</strong>) من غير ما ندور على أسباب.</td>
+          <td><strong>مثال المحاضرة:</strong> دراسة بتوصف شكاوى السيدات أثناء الحمل الطبيعي (The complaints of women during normal pregnancy).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>2. Exploration<br>(الاستكشاف)</strong></td>
+          <td>بنستكشف ظاهرة جديدة أو غامضة معندناش عنها معلومات كفاية، وبنشوف إيه العوامل المرتبطة بيها.</td>
+          <td>استكشاف العوامل اللي بتخلي ممرضين الطوارئ يسيبوا الشغل.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Explanation<br>(التفسير)</strong></td>
+          <td>هنا بنسأل "ليه؟": بنحاول نفسر ليه الظاهرة دي بتحصل وإيه العلاقة السببية بين المتغيرات.</td>
+          <td>تفسير ليه قلة النوم بتزود نسبة الأخطاء الدوائية عند التمريض.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>4. Prediction<br>(التنبؤ)</strong></td>
+          <td>بناءً على فهمنا وتفسيرنا، بنقدر نتوقع إيه اللي هيحصل في المستقبل لو اتوفرت شروط معينة.</td>
+          <td>التنبؤ بإن المريض اللي مبيتحركش هيجيله قرح فراش خلال 48 ساعة.</td>
+        </tr>
+        <tr>
+          <td><strong>5. Control<br>(التحكم والسيطرة)</strong></td>
+          <td>أعلى درجة في السلم: بنتدخل بإجراء تمريضي معين عشان نتحكم في الموقف ونمنع المشكلة أو نحسن النتيجة.</td>
+          <td>تطبيق بروتوكول تقليب المريض كل ساعتين عشان نمنع حدوث قرح الفراش.</td>
+        </tr>
+      </table>
+    </div>
+
+    <h4 class="lec-term-heading">تفصيل الغرض الأول كما ورد نصاً في المحاضرة (Description)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong class="lec-keyword">Description</strong> involves identifying the <strong class="lec-keyword">nature and attributes</strong> of nursing phenomena.<br>
+      • <strong>Example:</strong> study describes the complaints of women during normal pregnancy.
+    </div>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {
+        if (window.parent && window.parent !== window && window.parent.document) {
+          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+          if (parentTheme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+          }
+        }
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {
+        syncParentTheme();
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+          });
+        } catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+          (e.ctrlKey && ["u", "s", "c"].includes(key))
+        ) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رحلة بداية الحياة: الإخصاب وتطور الجنين - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- عنوان المحاضرة الرئيسي -->
+    <div class="lec-section-banner">رحلة بداية الحياة: الإخصاب وتطور الجنين (Fertilization &amp; Fetal Development)</div>
+
+    <p class="lec-subpoint">عشان تقدر تحل أي سؤال في الجزء ده بالمنطق والاستنتاج من غير ما تتلخبط في الحفظ، لازم تتخيل الموضوع كأنه قصة متسلسلة خطوة بخطوة من أول لحظة التقاء البويضة بالحيوان المنوي لحد لحظة الولادة. كل خطوة بتحصل لسبب منطقي وبتسلم للي بعدها.</p>
+
+    <!-- 1. الإخصاب -->
+    <h4 class="lec-term-heading">1. الإخصاب — Fertilization / Conception</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Scientific Definition (Fertilization):</strong> Fertilization is the <strong class="lec-keyword">fusion (joining)</strong> of a <strong class="lec-keyword">sperm (male gamete)</strong> and an <strong class="lec-keyword">ovum / egg (female gamete)</strong> to form a <strong class="lec-keyword">zygote</strong>.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> كل شهر، واحد من المبيضين (<strong class="lec-keyword">Ovaries</strong>) بيطلع بويضة واحدة ناضجة في عملية التبويض (<strong class="lec-keyword">Ovulation</strong>) نتيجة ارتفاع مفاجئ في هرمون LH (<strong class="lec-keyword">LH surge</strong>). البويضة دي بتتقابل مع واحد من ملايين الحيوانات المنوية (<strong class="lec-keyword">Millions of sperm</strong> - أو حوالي 4 مليون في بعض المصادر) اللي بيتم قذفهم في المهبل (<strong class="lec-keyword">Vagina</strong>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">💡 خلي بالك من المكان والوقت (موضع أسئلة امتحانات مضمونة!):</strong><br>
+      • <strong>المكان الطبيعي للإخصاب (Normal Site):</strong> بيحصل في التلت الخارجي (الأبعد عن الرحم والأقرب للمبيض) من قناة فالوب، واسمه <strong class="lec-keyword">Lateral 1/3 of the Fallopian tube</strong> وتحديداً في أوسع جزء في القناة واسمه <strong class="lec-keyword">Ampulla</strong>.<br>
+      • <strong>الوقت المتاح للإخصاب (Time):</strong> لازم يتم خلال 24 ساعة من التبويض (<strong class="lec-keyword">Within 24 hours from ovulation</strong>). ليه؟ لأن البويضة الثانوية (<strong class="lec-keyword">Secondary oocyte</strong>) بتعيش 24 ساعة بس، وبتكون في الوقت ده يدوب وصلت للـ Ampulla. لو مفيش حيوان منوي قابلها في الـ 24 ساعة دول، بتموت وتنتهي فرصتها.
+    </div>
+
+    <!-- 2. رحلة الحيوان المنوي واختراق البويضة -->
+    <h4 class="lec-term-heading">2. رحلة الحيوان المنوي واختراق البويضة — Sperm Transport and Egg Penetration</h4>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بص كدا على الرحلة الصعبة دي:</strong> الحيوانات المنوية بتتعوم من المهبل (<strong class="lec-keyword">Vagina</strong>) وتعدي من عنق الرحم (<strong class="lec-keyword">Cervix</strong>) وتدخل الرحم (<strong class="lec-keyword">Uterus</strong>) لحد ما توصل لقناة فالوب (<strong class="lec-keyword">Fallopian tubes</strong>). طب ليه ربنا خلق ملايين الحيوانات المنوية رغم إن واحد بس اللي بيخصب البويضة؟ لأن رحلة السباحة دي شاقة جداً وبيموت فيها الأغلبية، ومبيوصلش لمكان الإخصاب في القناة غير حوالي 100 حيوان منوي فقط (<strong class="lec-keyword">Around 100 survive</strong>)!</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب هل أول ما الحيوان المنوي يوصل للبويضة بيخترقها على طول؟</strong> لأ! لازم الأول يمر بمرحلتين تجهيز اسمهم <strong class="lec-keyword">Sperm Conditioning</strong>:</p>
+    <p class="lec-bullet">• <strong>1. التكيّف أو التنشيط (Capacitation):</strong> دي خطوة بتحصل جوه الرحم وقنوات فالوب (<strong class="lec-keyword">Uterus and uterine tubes</strong>). فيها الغشاء اللي مغطي راس الحيوان المنوي بيتشال منه بروتينات معينة فبيبقى أكثر نشاطاً وحركة (<strong class="lec-keyword">More active</strong>). وخلي بالك: الخطوة التانية مستحيل تحصل من غير ما الـ Capacitation يحصل الأول.</p>
+    <p class="lec-bullet">• <strong>2. التفاعل الأكروسومي (Acrosome Reaction):</strong> البويضة متحصنة بحاجزين (<strong class="lec-keyword">2 barriers</strong>) حواليها: طبقة خلايا خارجية اسمها <strong class="lec-keyword">Corona radiata</strong>، وتحتها طبقة جيلاتينية سميكة اسمها <strong class="lec-keyword">Zona pellucida</strong>. هنا مقدمة راس الحيوان المنوي (<strong class="lec-keyword">Acrosome</strong>) بتلتحم مع البويضة وتفرز إنزيمات هاضمة (<strong class="lec-keyword">Digestive / Acrosomal enzymes</strong>) تفتح بيها سكة:</p>
+    <p class="lec-bullet" style="padding-right: 34px;">- إنزيم <strong class="lec-keyword">Hyaluronidase</strong>: بيدوّب ويهضم الطبقة الخارجية Corona radiata.</p>
+    <p class="lec-bullet" style="padding-right: 34px;">- مواد <strong class="lec-keyword">Trypsin-like substance &amp; Zona lysin</strong>: بتخترق الطبقة الجيلاتينية Zona pellucida.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">🔒 قفل الأمان الرباني (منع تعدد الحيوانات المنوية):</strong><br>
+      بمجرد ما أول حيوان منوي يلمس الغشاء البلازمي للبويضة (<strong class="lec-keyword">Plasma membrane of the egg</strong>)، بيحصل تفاعل كيميائي سريع بينتشر على غشاء البويضة كله فيقفلها تماماً ويمنع أي حيوان منوي تاني إنه يخترقها (<strong class="lec-keyword">Preventing other sperm from breaking through</strong>).
+    </div>
+
+    <!-- 3. تكوين الزيجوت -->
+    <h4 class="lec-term-heading">3. تكوين الزيجوت — Zygote Formation</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Scientific Definition (Zygote):</strong> A fertilized egg formed when the <strong class="lec-keyword">23 chromosomes</strong> of the sperm nucleus fuse with the <strong class="lec-keyword">23 chromosomes</strong> of the egg nucleus to create a single cell with <strong class="lec-keyword">46 chromosomes</strong>.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ إيه اللي بيحصل جوه البويضة بعد الاختراق؟</strong> أول ما راس الحيوان المنوي تدخل جوه البويضة، الحيوان المنوي بيفقد ديله (<strong class="lec-keyword">Sheds its tail</strong>) لأنه خلاص أدى مهمته في السباحة ومبقاش ليه لازمة. بعدها نواة الحيوان المنوي (اللي شايلة <strong class="lec-keyword">23 chromosomes</strong>) تندمج مع نواة البويضة (اللي شايلة <strong class="lec-keyword">23 chromosomes</strong>)، ويرجع العدد الكامل للكروموسومات (46 كروموسوم) في خلية واحدة جديدة اسمها <strong class="lec-keyword">Zygote</strong>. وبمجرد الإخصاب، البويضة بتكمل انقسامها وتطلع الجسم القطبي التاني (<strong class="lec-keyword">Second polar body</strong>).</p>
+
+    <!-- 4. تحديد نوع الجنين -->
+    <h4 class="lec-term-heading">4. تحديد نوع الجنين — Sex Determination</h4>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ مين المسؤول عن تحديد نوع الجنين (ولد ولا بنت)؟</strong> الأب (<strong class="lec-keyword">The male gametes / sperm determine the sex of the baby</strong>). طب ليه بالمنطق؟</p>
+    <p class="lec-bullet">• <strong>الأم (البويضة - Egg nucleus):</strong> معندهاش غير نوع واحد بس من الكروموسومات الجنسية وهو <strong class="lec-keyword">X</strong> (لأن تركيبها XX).</p>
+    <p class="lec-bullet">• <strong>الأب (الحيوان المنوي - Sperm nucleus):</strong> تركيب الراجل XY، فبيطلع نوعين من الحيوانات المنوية: نصهم شايل كروموسوم <strong class="lec-keyword">X</strong> والنص التاني شايل كروموسوم <strong class="lec-keyword">Y</strong>.</p>
+    <p class="lec-bullet">• <strong>النتيجة:</strong> لو الحيوان المنوي اللي سبق وخصب البويضة كان شايل X &larr; الناتج <strong class="lec-keyword">XX (Female Zygote / بنت)</strong>. ولو كان شايل Y &larr; الناتج <strong class="lec-keyword">XY (Male Zygote / ولد)</strong>.</p>
+
+    <!-- 5. التوائم -->
+    <h4 class="lec-term-heading">5. التوائم — Twins</h4>
+
+    <p class="lec-subpoint">بص كدا على الفرق الجوهري بين نوعين التوائم عشان تعرف تستنتج أي مقارنة بينهم:</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>وجه المقارنة</th>
+          <th>التوأم المتماثل (Identical Twins)</th>
+          <th>التوأم غير المتماثل (Nonidentical Twins)</th>
+        </tr>
+        <tr>
+          <td><strong>طريقة التكوين</strong></td>
+          <td>بويضة واحدة + حيوان منوي واحد (<strong class="lec-keyword">One egg and one sperm</strong>) كونوا زيجوت واحد، وبعدين الزيجوت انقسم نصين.</td>
+          <td>بويضتين مختلفتين + حيوانين منويين مختلفين (<strong class="lec-keyword">Two different eggs and two different sperm</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>المشيمة والأغشية</strong></td>
+          <td>غالباً بيتشاركوا في مشيمة واحدة (<strong class="lec-keyword">One Placenta</strong>) وغشاء خارجي واحد (<strong class="lec-keyword">Chorion</strong>)، وكل جنين ليه كيس أمنيوسي (<strong class="lec-keyword">Amnion</strong>) خاص بيه (حسب الرسمة في المحاضرة).</td>
+          <td>كل جنين مستقل تماماً بمشيمته وأغشيته الخاصة (مشيمتين منفصلتين وكل واحد ليه Amnion &amp; Chorion لوحده).</td>
+        </tr>
+        <tr>
+          <td><strong>الشبه والجنس</strong></td>
+          <td>نسخة طبق الأصل في الشكل والجينات، ولازم يكونوا نفس الجنس (يا ولدين يا بنتين).</td>
+          <td>إخوات عاديين جداً اتولدوا مع بعض؛ ممكن يبقوا نفس الجنس أو ولد وبنت.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 6. الانقسام وتكوين التوتة والكيسة الأريمية -->
+    <h4 class="lec-term-heading">6. الانقسام وتكوين التوتة والكيسة الأريمية — Cleavage, Morula, and Blastocyst Formation</h4>
+
+    <p class="lec-subpoint">الزيجوت مش بيفضل واقف مكانه في قناة فالوب؛ ده بيبدأ رحلة سفر للرحم وهو عمال ينقسم في السكة. تعالى نمشي معاه بالترتيب:</p>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Scientific Definition (Cleavage):</strong> The process of <strong class="lec-keyword">rapid mitotic cell divisions</strong> that the zygote undergoes immediately after fertilization <strong class="lec-keyword">without increasing in overall size</strong>.
+    </div>
+    <p class="lec-bullet">• <strong>1. مرحلة الانقسام (Cleavage):</strong> الزيجوت يبدأ ينقسم انقسام ميتوزي (<strong class="lec-keyword">Mitosis</strong>): خلية تبقى 2 (<strong class="lec-keyword">2-cell stage</strong>)، وبعدين 4 (<strong class="lec-keyword">4-cell stage</strong>)، وبعدين 8 (<strong class="lec-keyword">8-cell stage</strong>)...</p>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Scientific Definition (Morula):</strong> A <strong class="lec-keyword">solid ball of 16 cells</strong> (referred to as 32 cells in some test questions) formed by cleavage, which enters the uterus about <strong class="lec-keyword">3 days after fertilization</strong>.
+    </div>
+    <p class="lec-bullet">• <strong>2. مرحلة التوتة (Morula):</strong> لما الانقسام يوصل لـ 16 خلية (<strong class="lec-keyword">16 cells</strong>) بيبقى شكلها عامل زي حباية التوت، عشان كدا سموها Morula (الخلايا هنا بتكون <strong class="lec-keyword">Totipotent</strong> يعني كل خلية تقدر تكون إنسان كامل). الكلام ده بيحصل بعد 3 أيام من الإخصاب وبتكون وصلت تجويف الرحم. <em>(ملحوظة: في سؤال في أسئلة المحاضرة كتب 32 خلية كإشارة لنهاية مرحلة الانقسام وبداية الجنين، فخليك عارف الرقمين: الشرح الأساسي 16 cells = Morula).</em></p>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Scientific Definition (Blastocyst):</strong> A <strong class="lec-keyword">hollow, fluid-filled sphere</strong> of cells formed when the morula absorbs nutrients and fluid in the uterus, differentiating into an <strong class="lec-keyword">inner embryoblast</strong> and an <strong class="lec-keyword">outer trophoblast</strong>.
+    </div>
+    <p class="lec-bullet">• <strong>3. مرحلة الكيسة الأريمية (Blastocyst):</strong> والـ Morula عايمة بحرية جوه الرحم (<strong class="lec-keyword">Floats freely within the uterus</strong>)، بتبدأ تمتص سوائل ومغذيات (<strong class="lec-keyword">Nutrients and fluid</strong>) من إفرازات الرحم. السوائل دي تتجمع جواها فتعمل تجويف، وتتقسم الخلايا لمجموعتين منفصلتين:</p>
+    <p class="lec-bullet" style="padding-right: 34px;">- <strong>الكتلة الداخلية (Embryoblast / Inner Cell Mass):</strong> مجموعة خلايا متجمعة في جنب واحد من جوه، ودي خلايا <strong class="lec-keyword">Pluripotent</strong>، وهي دي اللي هتكون الجنين نفسه (<strong class="lec-keyword">Will become the fetus</strong>).</p>
+    <p class="lec-bullet" style="padding-right: 34px;">- <strong>الطبقة الخارجية (Trophoblast):</strong> القشرة الخارجية اللي محوطة الكورة من بره، ودي اللي هتكون جزء من المشيمة (<strong class="lec-keyword">Will develop into part of the placenta</strong>) وهتثبت الجنين في جدار الرحم.</p>
+
+    <!-- 7. الانغراس وتثبيت الحمل بالهرمونات -->
+    <h4 class="lec-term-heading">7. الانغراس وتثبيت الحمل بالهرمونات — Implantation and Hormonal Maintenance</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Scientific Definition (Implantation):</strong> The <strong class="lec-keyword">embedding (burrowing)</strong> of the blastocyst into the <strong class="lec-keyword">thickened endometrium</strong> of the uterus, marking the official beginning of pregnancy.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده بيحصل إزاي وبالأيام؟</strong> المكان الطبيعي للانغراس (<strong class="lec-keyword">Normal site of implantation</strong>) هو الجدار الخلفي للرحم في المنتصف، قريب من قمة الرحم (<strong class="lec-keyword">Posterior wall of uterus in the midline, near the fundus</strong>). وبيمشي بالجدول الزمني الدقيق ده (قاعدة الـ 3 أيام):</p>
+    <p class="lec-bullet">• <strong>اليوم الـ 5 بعد الإخصاب (5th day):</strong> الطبقة الجيلاتينية (<strong class="lec-keyword">Zona pellucida</strong>) بتختفي وتدوب بفعل الإنزيمات، فالكيسة (<strong class="lec-keyword">Blastocyst</strong>) تكبر بسرعة في الحجم.</p>
+    <p class="lec-bullet">• <strong>اليوم الـ 6 بعد الإخصاب (6th day):</strong> خلايا الـ Trophoblast اللي ناحية الجنين (<strong class="lec-keyword">Embryonic pole</strong>) بتلزق في بطانة الرحم السميكة (<strong class="lec-keyword">Endometrium</strong>) وتنقسم لطبقتين: طبقة داخلية اسمها <strong class="lec-keyword">Cytotrophoblast</strong>، وطبقة خارجية اسمها <strong class="lec-keyword">Syncytiotrophoblast</strong>. الطبقة الخارجية دي بتطلع زوائد شبه الصوابع (<strong class="lec-keyword">Finger-like extensions</strong>) بتفرز إنزيمات هاضمة (<strong class="lec-keyword">Proteolytic enzymes</strong>) تحفر بيها جوه بطانة الرحم وتدفن الـ Blastocyst جواها.</p>
+    <p class="lec-bullet">• <strong>اليوم الـ 9 إلى 10 (9th–10th day):</strong> الفتحة اللي اتعملت في بطانة الرحم مكان الدخول بتتقفل بجلطة من الفايبرين اسمها <strong class="lec-keyword">Fibrin plug</strong>.</p>
+    <p class="lec-bullet">• <strong>اليوم الـ 12 (12th day):</strong> بطانة الرحم بتلتئم وتتجدد بالكامل (<strong class="lec-keyword">Endometrium regenerates</strong>) وبيكون الانغراس اكتمل (<strong class="lec-keyword">Implantation is complete</strong>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">🧬 قصة الهرمونات: إزاي الجنين بيمنع نزول الدورة وبيثبّت نفسه؟ (hCG &amp; Progesterone)</strong><br>
+      في الحالة العادية من غير حمل، الجسم الأصفر (<strong class="lec-keyword">Corpus luteum</strong>) اللي في المبيض بيدمر بعد 14 يوم، فهرمون Progesterone يقع وتنزل الدورة الشهرية (<strong class="lec-keyword">Menstruation</strong>). طب الجنين يعمل إيه عشان ينقذ نفسه؟<br>
+      <strong>1.</strong> يروح <strong class="lec-keyword">Syncytiotrophoblast</strong> (الجزء الخارجي من الـ Trophoblast) يفرز هرمون الحمل <strong class="lec-keyword">hCG (Human Chorionic Gonadotropin)</strong> — وده الهرمون اللي بنكشف عنه في اختبار الحمل في الدم والبول (<strong class="lec-keyword">Early diagnosis of pregnancy</strong>).<br>
+      <strong>2.</strong> هرمون hCG شبه هرمون LH بالظبط؛ فيروح للمبيض ويمنع ضمور الجسم الأصفر (<strong class="lec-keyword">Maintains the corpus luteum</strong>) لحد الأسبوع الـ 12 من الحمل.<br>
+      <strong>3.</strong> الجسم الأصفر يفضل شغال ويفرز <strong class="lec-keyword">Progesterone</strong> (ومعاه Estrogen)، والـ Progesterone بدوره بيحافظ على بطانة الرحم في المرحلة الإفرازية (<strong class="lec-keyword">Secretory phase</strong>)، وبيمنع انقباضات عضلة الرحم (<strong class="lec-keyword">Inhibits uterine contractions</strong>)، وبيقفل عنق الرحم بسدادة مخاطية (<strong class="lec-keyword">Mucous plug</strong>)، وبيوقف التبويض والدورة الشهرية تماماً. وبعد الشهر التالت (أسبوع 12-14)، المشيمة (<strong class="lec-keyword">Placenta</strong>) بتكبر وتستلم هي مهمة إفراز البروجسترون والإستروجين لباقي الحمل.
+    </div>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Scientific Definition (Decidua):</strong> The transformed, <strong class="lec-keyword">highly vascular and secretory endometrium</strong> after implantation (literally means the structure that will separate/shed after delivery).
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ خلي بالك من أجزاء الـ Decidua التلاتة (مهمة جداً):</strong> بعد الانغراس، بطانة الرحم بيتغير اسمها لـ <strong class="lec-keyword">Decidua</strong> وبتتقسم لـ 3 مناطق:</p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Decidua basalis:</strong> الجزء اللي تحت الجنين مباشرة (بين قطب الجنين وعضلة الرحم Myometrium)، وده اللي بيكون الجزء الأمومي من المشيمة (<strong class="lec-keyword">Maternal part of the placenta</strong>).</p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Decidua capsularis:</strong> الجزء اللي بيغطي ويحوط باقي الكيسة الجنينية من ناحية تجويف الرحم.</p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Decidua parietalis:</strong> الجزء اللي مبطن باقي جدار تجويف الرحم. وفي الشهر التالت، الـ Decidua capsularis بتكبر وتلتحم مع الـ Decidua parietalis فبيتقفل تجويف الرحم. <em>(ملحوظة: عنق الرحم Cervix مش بيتحول لـ Decidua، لكنه بيتقفل بـ Mucous plug).</em></p>
+
+    <!-- 8. الطبقات الجرثومية الأساسية -->
+    <h4 class="lec-term-heading">8. الطبقات الجرثومية الأساسية — Primary Germ Layers</h4>
+
+    <p class="lec-subpoint">الكتلة الداخلية (<strong class="lec-keyword">Embryoblast</strong>) اللي قلنا إنها هتعمل الجنين، بتترتب في الأول على هيئة طبقتين (<strong class="lec-keyword">Epiblast &amp; Hypoblast</strong>)، وبعدين بتتشكل لـ 3 طبقات أساسية (<strong class="lec-keyword">3 Primary Germ Layers</strong>) بيطلع منهم كل أجهزة وأنسجة الجسم. احفظهم بالفهم من مكان كل طبقة:</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>الطبقة الجرثومية</th>
+          <th>معناها ومكانها</th>
+          <th>بتكون إيه في جسم الجنين؟</th>
+        </tr>
+        <tr>
+          <td><strong class="lec-keyword">Ectoderm</strong></td>
+          <td>الطبقة الخارجية (<strong class="lec-keyword">Outer layer</strong>)</td>
+          <td>بتكون حاجتين: الجهاز العصبي (<strong class="lec-keyword">Nervous tissue</strong>) والجلد/الطبقة الطلائية الخارجية اللي بتغطي الجسم من بره (<strong class="lec-keyword">Epithelium covering the outer body surface</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong class="lec-keyword">Mesoderm</strong></td>
+          <td>الطبقة الوسطى (<strong class="lec-keyword">Middle layer</strong>)</td>
+          <td>بتكون الحشو والدعامة اللي في النص: كل العضلات (<strong class="lec-keyword">All muscle tissue</strong>) والأنسجة الضامة (<strong class="lec-keyword">Connective tissue</strong>) زي العضم والغضاريف والدم والقلب.</td>
+        </tr>
+        <tr>
+          <td><strong class="lec-keyword">Endoderm</strong></td>
+          <td>الطبقة الداخلية (<strong class="lec-keyword">Inner layer</strong>)</td>
+          <td>بتكون البطانة الداخلية والغدد بتاعة الأحشاء والأجهزة الداخلية (<strong class="lec-keyword">Lining epithelium and glands of the visceral body systems</strong>) زي الجهاز الهضمي والتنفسي.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 9. مراحل تطور الجنين داخل الرحم -->
+    <h4 class="lec-term-heading">9. مراحل تطور الجنين داخل الرحم — Developing Stages</h4>
+
+    <p class="lec-subpoint">عمر الجنين جوه الرحم بيتقسم لـ 3 مراحل زمنية أساسية (ركز في حدود الأسابيع بتاعت كل مرحلة):</p>
+    <p class="lec-bullet">• <strong>1. مرحلة البويضة المخصبة (Ovum Stage / Pre-embryonic):</strong> بتبدأ من لحظة الإخصاب لحد الانغراس (<strong class="lec-keyword">From conception to implantation</strong>) — يعني أول أسبوعين (<strong class="lec-keyword">0 إلى 2 أسبوع</strong>).</p>
+    <p class="lec-bullet">• <strong>2. المرحلة الجنينية المبكرة (Embryonic Stage):</strong> بتبدأ من الأسبوع التالت (بعد الانغراس) لحد نهاية الأسبوع التامن (<strong class="lec-keyword">From 3rd week to 8th week</strong>). دي أخطر مرحلة لأن فيها بتتكون الأعضاء الأساسية (<strong class="lec-keyword">Organogenesis</strong>) وبيظهر الحبل السري (<strong class="lec-keyword">Umbilical cord</strong>) وكيس المح (<strong class="lec-keyword">Yolk sac</strong>) والغشاء الأمنيوسي (<strong class="lec-keyword">Amnion</strong>) والمشيمي (<strong class="lec-keyword">Chorion</strong>).</p>
+    <p class="lec-bullet">• <strong>3. المرحلة الجنينية المتأخرة (Fetal Stage):</strong> بتبدأ من الأسبوع التامن لحد الولادة (<strong class="lec-keyword">From 8th week to delivery</strong>). هنا الأعضاء اتكونت خلاص، واللي بيحصل هو نمو في الحجم والوزن ونضج في وظائف الأعضاء.</p>
+
+    <!-- 10. تطور نمو الجنين من الأسبوع 8 للأسبوع 32 -->
+    <h4 class="lec-term-heading">10. تطور نمو الجنين من الأسبوع 8 للأسبوع 32 — Fetal Growth Progression (8 to 32 Weeks)</h4>
+
+    <p class="lec-subpoint">بص كدا على رحلة التطور دي من واقع الصور والبيانات الموجودة في المحاضرة والكتاب، عشان لو جالك سؤال عن علامة مميزة في أسبوع معين:</p>
+    <p class="lec-bullet">• <strong>عند الأسبوع 8 (8 Weeks):</strong> الجنين بياخد الشكل البشري المبدئي، وبتنتهي مرحلة الـ Embryo وتبدأ مرحلة الـ Fetus. الراس بتكون كبيرة نسبياً مقارنة بالجسم والأطراف اتشكلت.</p>
+    <p class="lec-bullet">• <strong>من الأسبوع 9 إلى 15 (9 – 15 Weeks):</strong> في الأسبوع 9 و11 و15 (زي ما هو واضح في رسومات تطور الحجم في المحاضرة)، الجنين بيكبر بسرعة، ملامح الوش والأذن (<strong class="lec-keyword">Ear</strong>) وصوابع الإيدين والرجلين بتوضح جداً، والجنين بيبدأ يتني أطرافه.</p>
+    <p class="lec-bullet">• <strong>من الأسبوع 16 إلى 24 (16 – 24 Weeks):</strong> بيظهر على جسم الجنين شعر ناعم وخفيف جداً اسمه <strong class="lec-keyword">Lanugo (downy hair)</strong>، وكمان بتتكون مادة شمعية بيضاء شبه الجبنة اسمها <strong class="lec-keyword">Vernix caseosa</strong> بتغطي جلده وتحميه من السائل الأمنيوسي (<strong class="lec-keyword">Amniotic fluid</strong>). وكمان الجفون والحواجب بتتكون والأم بتبدأ تحس بحركة الجنين.</p>
+    <p class="lec-bullet">• <strong>من الأسبوع 28 إلى 32 (28 – 32 Weeks):</strong> الجنين بيدخل المرحلة المتأخرة من الحمل (<strong class="lec-keyword">Late pregnancy &ge; 28 weeks</strong>). الرئتين والجهاز العصبي بينضجوا بشكل كبير، والدهون بتبدأ تتراكم تحت الجلد، ولو اتولد في الفترة دي فرصته في الحياة خارج الرحم بتكون عالية جداً.</p>
+
+    <!-- 11. أثلاث الحمل الثلاثة -->
+    <h4 class="lec-term-heading">11. أثلاث الحمل الثلاثة — First, Second, and Third Trimesters</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Scientific Definition (Trimester):</strong> One of the three equal periods into which pregnancy is divided, each lasting approximately <strong class="lec-keyword">13 weeks (about 3 months)</strong>.
+    </div>
+
+    <p class="lec-subpoint">الحمل كله (حوالي 40 أسبوع) بيتقسم لـ 3 فترات زمنية أو مراحل حمل (<strong class="lec-keyword">Stages of pregnancy / Trimesters</strong>):</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>الفترة (Trimester)</th>
+          <th>المدة بالأسابيع</th>
+          <th>أهم الأحداث والتغيرات (من المصادر)</th>
+        </tr>
+        <tr>
+          <td><strong>الثلث الأول<br>(First Trimester)</strong></td>
+          <td>من الأسبوع 1 إلى 12<br>(Early pregnancy: &le; 12 weeks)</td>
+          <td>
+            • بيحصل فيه الإخصاب والانغراس وتكوين كل أعضاء الجنين.<br>
+            • الجسم الأصفر (<strong class="lec-keyword">Corpus luteum</strong>) هو اللي ماسك الحمل بإفراز البروجسترون تحت تأثير hCG لحد أسبوع 12.<br>
+            • هرمون hCG بيوصل لأعلى قمة ليه في الأسابيع 9–12 وبيسبب غثيان الصباح (<strong class="lec-keyword">Morning sickness</strong>).<br>
+            • بتظهر علامات الحمل المبكرة زي <strong class="lec-keyword">Chadwick's sign</strong> (ازرقاق عنق الرحم والمهبل) و<strong class="lec-keyword">Goodell's sign</strong> و<strong class="lec-keyword">Hegar's sign</strong>.
+          </td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>الثلث الثاني<br>(Second Trimester)</strong></td>
+          <td>من الأسبوع 13 إلى 27<br>(Mid pregnancy: &ge; 13 to &le; 27 weeks)</td>
+          <td>
+            • المشيمة (<strong class="lec-keyword">Placenta</strong>) بتكون اكتملت واستلمت إفراز الهرمونات بالكامل بدل المبيض.<br>
+            • بيقل مستوى hCG فبتختفي أعراض الوحم والغثيان وبتحس الأم براحة.<br>
+            • الجنين بيكبر ويظهر الـ <strong class="lec-keyword">Lanugo &amp; Vernix</strong> وبتحس الأم بحركته.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>الثلث الثالث<br>(Third Trimester)</strong></td>
+          <td>من الأسبوع 28 حتى الولادة<br>(Late pregnancy: &ge; 28 weeks)</td>
+          <td>
+            • أسرع فترة في زيادة وزن الجنين ونضج الرئتين والمخ.<br>
+            • هرمون <strong class="lec-keyword">Relaxin</strong> و<strong class="lec-keyword">Progesterone</strong> بيلينوا مفاصل وأربطة الحوض استعداداً للولادة، وهرمون <strong class="lec-keyword">Prolactin</strong> بيجهز الغدد اللبنية للرضاعة.
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 12. مدة الحمل ومصطلحات عدد مرات الحمل والولادة -->
+    <h4 class="lec-term-heading">12. مدة الحمل ومصطلحات عدد مرات الحمل والولادة — Pregnancy Duration and Gravida/Para Terminology</h4>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ خلي بالك جداً من الفرق بين طريقتين لحساب عمر الحمل، لأن الأرقام بتفرق أسبوعين بالظبط وبتيجي في الأسئلة كتير:</strong></p>
+    <p class="lec-bullet">• <strong>1. العمر الحملي أو الحيضي (Gestational Age / Menstrual Age):</strong> بيتحسب من أول يوم في آخر دورة شهرية (<strong class="lec-keyword">From the 1st day of the Last Menstrual Period - LMP</strong>) — وده اللي الدكاترة بيعتمدوه في المتابعة. وبما إن التبويض والإخصاب بيحصلوا بعد الدورة بأسبوعين، فالمتوسط هنا بيكون <strong class="lec-keyword">40 أسبوع (40 weeks)</strong> (أو حوالي 280-288 يوم / 10 شهور قمرية <strong class="lec-keyword">Lunar months</strong>). والحمل المكتمل (<strong class="lec-keyword">Term pregnancy</strong>) بيكون من 37 إلى أقل من 42 أسبوع (<strong class="lec-keyword">&ge; 37 weeks, &lt; 42 weeks</strong>).</p>
+    <p class="lec-bullet">• <strong>2. العمر الإخصابي أو التبويضي (Ovulatory Age / Fertilization Age):</strong> بيتحسب من يوم الإخصاب الفعلي (<strong class="lec-keyword">From the day of conception</strong>). وبنطرح منه الأسبوعين اللي قبل التبويض، فمتوسط مدة الحمل الفعلي للجنين بيكون <strong class="lec-keyword">38 أسبوع (38 weeks from fertilization)</strong>.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ 📋 مصطلحات التاريخ الإنجابي للأم (Gravida &amp; Para):</strong><br>عشان تفهم المصطلحين دول ومينسوش أبداً، اربط حرف <strong class="lec-keyword">G</strong> بكلمة <strong class="lec-keyword">Gestation</strong> (حمل)، وحرف <strong class="lec-keyword">P</strong> بكلمة <strong class="lec-keyword">Parturition</strong> (ولادة):</p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Gravida (G):</strong> معناها عدد مرات الحمل اللي الست حملتها في حياتها (بغض النظر الحمل كمل أو نزل، وبغض النظر جابت توأم أو طفل واحد — التوأم بيتحسب حمل واحد!).</p>
+    <p class="lec-bullet" style="padding-right: 34px;">- <strong>Gravida 0 (Nulligravida):</strong> ست عمرها ما حملت أبداً (<strong class="lec-keyword">Never been pregnant</strong>).</p>
+    <p class="lec-bullet" style="padding-right: 34px;">- <strong>Gravida 1 (Primigravida):</strong> ست حامل لأول مرة في حياتها (<strong class="lec-keyword">Pregnant for the first time</strong>).</p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Para (P):</strong> معناها عدد مرات الولادة اللي الست ولدتها لأجنة وصلت لعمر القابلية للحياة (سواء اتولدوا عايشين أو متوفيين، وبردو التوأم بيتحسبوا ولادة واحدة).</p>
+    <p class="lec-bullet" style="padding-right: 34px;">- <strong>Para 0 (Nullipara):</strong> ست عمرها ما ولدت قبل كدا.</p>
+    <p class="lec-bullet" style="padding-right: 34px;">- <strong>Para 1 (Primipara):</strong> ست ولدت مرة واحدة قبل كدا.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">💡 مثال تطبيقي للاستنتاج:</strong><br>
+      لو ست جت العيادة وهي حامل دلوقتي، وعندها طفل واحد في البيت، ومكنش فيه إجهاض قبل كدا &larr; تبقى <strong class="lec-keyword">Gravida 2, Para 1</strong> (حملت مرتين: مرة خلفت فيها ومرة حامل فيها دلوقتي، وولدت مرة واحدة).
+    </div>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

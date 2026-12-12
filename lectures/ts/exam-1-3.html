@@ -7,16 +7,77 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">  (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
   <script>
     (function () {
-      try {
-        if (localStorage.getItem("switch-theme") === "dark") {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
       } catch (e) {}
     })();
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
   <style>
     :root {
       --bg-main: #eef5f9;
@@ -106,10 +167,7 @@
     body {
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
       background-color: var(--bg-main);
-      background-image:
-        radial-gradient(circle at 12% 14%, rgba(15, 110, 140, 0.15), transparent 44%),
-        radial-gradient(circle at 88% 82%, rgba(13, 148, 136, 0.15), transparent 46%),
-        radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-image:radial-gradient(circle at 12% 14%, rgba(15, 110, 140, 0.15), transparent 44%),radial-gradient(circle at 88% 82%, rgba(13, 148, 136, 0.15), transparent 46%),radial-gradient(var(--dot-color) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 24px 24px;
       color: var(--text-main);
       line-height: 1.78;
@@ -1344,13 +1402,9 @@
     }
 
     @keyframes scrollTopPulseFloat {
-      0%, 100% {
-        transform: translateY(0) scale(1);
-        box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
+      0%, 100% {transform: translateY(0) scale(1);box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
       }
-      50% {
-        transform: translateY(-9px) scale(1.05);
-        box-shadow: 0 18px 32px rgba(13, 148, 136, 0.38);
+      50% {transform: translateY(-9px) scale(1.05);box-shadow: 0 18px 32px rgba(13, 148, 136, 0.38);
       }
     }
 
@@ -1380,10 +1434,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .scroll-top-btn.is-visible { animation: none !important; }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+      *, *::before, *::after {animation-duration: 0.01ms !important;animation-iteration-count: 1 !important;transition-duration: 0.01ms !important;
       }
     }
 
@@ -1412,74 +1463,13 @@
 
   <header>
     <div class="header-inner">
-      <a href="../../index.html" class="brand-link" aria-label="Switch - العودة للصفحة الرئيسية">
-        <span class="brand-cap" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-            <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
-          </svg>
-        </span>
-        <span class="brand-title">Switch</span>
+      <a href="../../index.html" class="brand-link" aria-label="Switch - العودة للصفحة الرئيسية"><span class="brand-cap" aria-hidden="true">  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>    <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>  </svg></span><span class="brand-title">Switch</span>
       </a>
 
-      <div class="header-actions">
-        <button
-          type="button"
-          id="theme-toggle-btn"
-          class="header-icon-btn"
-          aria-label="تبديل الوضع الداكن"
-          aria-pressed="false"
-          title="الوضع الداكن"
-          onclick="toggleDarkMode()"
-        >
-          <span id="theme-icon-wrap" aria-hidden="true"></span>
-        </button>
-
-        <div class="search-launcher" id="search-launcher">
-          <button
-            type="button"
-            id="search-logo-btn"
-            class="header-icon-btn"
-            aria-label="فتح البحث"
-            aria-expanded="false"
-            title="بحث"
-            onclick="toggleSearchPopover(event)"
-          >
-            <svg viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </button>
-
-          <div id="glass-search-popover" class="glass-search-popover" role="dialog" aria-label="نافذة البحث">
-            <div class="glass-input-row">
-              <span class="glass-input-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-              </span>
-              <input
-                type="text"
-                id="header-search-input"
-                class="glass-search-input"
-                placeholder="اكتب اسم lecture..."
-                aria-label="اكتب اسم lecture"
-                oninput="handleHeaderSearch(this.value)"
-              />
-              <button
-                type="button"
-                id="clear-search-btn"
-                class="clear-search-btn"
-                aria-label="مسح البحث"
-                title="مسح البحث"
-                onclick="clearHeaderSearch()"
-              >✕</button>
-            </div>
-
-            <div id="search-suggestions" class="search-suggestions"></div>
-          </div>
-        </div>
+      <div class="header-actions"><button  type="button"  id="theme-toggle-btn"  class="header-icon-btn"  aria-label="تبديل الوضع الداكن"  aria-pressed="false"  title="الوضع الداكن"  onclick="toggleDarkMode()">  <span id="theme-icon-wrap" aria-hidden="true"></span></button>
+<div class="search-launcher" id="search-launcher">  <button    type="button"    id="search-logo-btn"    class="header-icon-btn"    aria-label="فتح البحث"    aria-expanded="false"    title="بحث"    onclick="toggleSearchPopover(event)"  >    <svg viewBox="0 0 24 24">      <circle cx="11" cy="11" r="8"></circle>      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>    </svg>  </button>
+  <div id="glass-search-popover" class="glass-search-popover" role="dialog" aria-label="نافذة البحث">    <div class="glass-input-row">      <span class="glass-input-icon" aria-hidden="true">        <svg viewBox="0 0 24 24">          <circle cx="11" cy="11" r="8"></circle>          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>        </svg>      </span>      <input        type="text"        id="header-search-input"        class="glass-search-input"        placeholder="اكتب اسم lecture..."        aria-label="اكتب اسم lecture"        oninput="handleHeaderSearch(this.value)"      />      <button        type="button"        id="clear-search-btn"        class="clear-search-btn"        aria-label="مسح البحث"        title="مسح البحث"        onclick="clearHeaderSearch()"      >✕</button>    </div>
+    <div id="search-suggestions" class="search-suggestions"></div>  </div></div>
       </div>
     </div>
   </header>
@@ -1487,22 +1477,11 @@
   <main class="container">
     <div class="lecture-wrapper">
 
-      <div class="lec-section-banner">
-        <span>بنك أسئلة على محاضرة (Introduction to the Learning-Teaching Process)</span>
-        <span id="progress-badge" style="font-size: 0.9rem; font-weight: 700; opacity: 0.95;">0 / 0 محلول</span>
+      <div class="lec-section-banner"><span>بنك أسئلة على محاضرة (Introduction to the Learning-Teaching Process)</span><span id="progress-badge" style="font-size: 0.9rem; font-weight: 700; opacity: 0.95;">0 / 0 محلول</span>
       </div>
 
       <!-- مربع أرقام الأسئلة قبل بداية الأسئلة -->
-      <section class="navigator-box" aria-label="أرقام الأسئلة">
-        <div class="navigator-header">
-          <div class="navigator-title">أرقام الأسئلة (اضغط على أي رقم لفتح السؤال)</div>
-          <div class="navigator-legend">
-            <span class="legend-item"><span class="legend-swatch swatch-solved"></span> محلول</span>
-            <span class="legend-item"><span class="legend-swatch swatch-visited"></span> تم فتحه</span>
-            <span class="legend-item"><span class="legend-swatch swatch-unopened"></span> لم يُفتح بعد</span>
-          </div>
-        </div>
-        <div class="question-numbers-grid" id="question-numbers-grid"></div>
+      <section class="navigator-box" aria-label="أرقام الأسئلة"><div class="navigator-header">  <div class="navigator-title">أرقام الأسئلة (اضغط على أي رقم لفتح السؤال)</div>  <div class="navigator-legend">    <span class="legend-item"><span class="legend-swatch swatch-solved"></span> محلول</span>    <span class="legend-item"><span class="legend-swatch swatch-visited"></span> تم فتحه</span>    <span class="legend-item"><span class="legend-swatch swatch-unopened"></span> لم يُفتح بعد</span>  </div></div><div class="question-numbers-grid" id="question-numbers-grid"></div>
       </section>
 
       <!-- منطقة عرض السؤال الحالي / النتيجة / مراجعة الإجابات -->
@@ -1527,7 +1506,7 @@
   <footer>
     جميع الحقوق محفوظة &copy; 2026 - Switch •
     <span class="dev-credit">
-      <a id="dev-profile-link" href="https://wa.me/201006312072" class="dev-signature-link" target="_blank" rel="noopener noreferrer">youssef</a>
+      <a id="dev-profile-link" href="https://wa.me/201006312072" class="dev-signature-link"  rel="noopener noreferrer">youssef</a>
       Developed by
     </span>
   </footer>
@@ -1540,730 +1519,55 @@
     const LECTURE_NAME = "Introduction to the Learning-Teaching Process";
 
     const EXAM_QUESTIONS = [
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Which of the following best defines 'learning' in the context of nursing education?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "An external instructional activity directed solely by the teacher to transfer facts."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "An external instructional activity directed solely by the teacher to transfer facts."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "An internal process leading to a more or less permanent change in the learner's behavior in thinking, doing, and feeling.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "A short-term clinical drill focused exclusively on manual psychomotor repetition."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "A temporary memorization of medical terminology prior to a written examination."
-                  }
-            ],
-            "rationale": "يُعرَّف التعلّم (Learning) بأنه عملية داخلية تؤدي إلى تغيير شبه دائم في سلوك المتعلم من حيث التفكير والأداء والشعور."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Which of the following best defines 'learning' in the context of nursing education?",    "options": [          {                "letter": "A",                "text": "An external instructional activity directed solely by the teacher to transfer facts."          },          {                "letter": "A",                "text": "An external instructional activity directed solely by the teacher to transfer facts."          },          {                "letter": "B",                "text": "An internal process leading to a more or less permanent change in the learner's behavior in thinking, doing, and feeling.",                "isCorrect": true          },          {                "letter": "C",                "text": "A short-term clinical drill focused exclusively on manual psychomotor repetition."          },          {                "letter": "D",                "text": "A temporary memorization of medical terminology prior to a written examination."          }    ],    "rationale": "يُعرَّف التعلّم (Learning) بأنه عملية داخلية تؤدي إلى تغيير شبه دائم في سلوك المتعلم من حيث التفكير والأداء والشعور."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "What does the classic illustration showing a pitcher pouring liquid into an open head signify in the lecture?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Passive knowledge transmission is the fastest method for nursing students."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Passive knowledge transmission is the fastest method for nursing students."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Teachers must fill every knowledge gap before clinical practice begins."
-                  },
-                  {
-                        "letter": "C",
-                        "text": "True learning cannot be achieved through passive pouring of information into a learner's mind.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Visual aids are superior to interactive clinical discussions."
-                  }
-            ],
-            "rationale": "تُشير هذه الصورة الكلاسيكية إلى أن التعلّم الحقيقي لا يتحقق بمجرد صبّ المعلومات بشكل سلبي في ذهن المتعلم دون تفاعل أو مشاركة."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "What does the classic illustration showing a pitcher pouring liquid into an open head signify in the lecture?",    "options": [          {                "letter": "A",                "text": "Passive knowledge transmission is the fastest method for nursing students."          },          {                "letter": "A",                "text": "Passive knowledge transmission is the fastest method for nursing students."          },          {                "letter": "B",                "text": "Teachers must fill every knowledge gap before clinical practice begins."          },          {                "letter": "C",                "text": "True learning cannot be achieved through passive pouring of information into a learner's mind.",                "isCorrect": true          },          {                "letter": "D",                "text": "Visual aids are superior to interactive clinical discussions."          }    ],    "rationale": "تُشير هذه الصورة الكلاسيكية إلى أن التعلّم الحقيقي لا يتحقق بمجرد صبّ المعلومات بشكل سلبي في ذهن المتعلم دون تفاعل أو مشاركة."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "How is 'teaching' fundamentally defined in nursing education?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Interactions between teacher and learner under the teacher's responsibility to facilitate learning and bring about expected behavioral changes."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Interactions between teacher and learner under the teacher's responsibility to facilitate learning and bring about expected behavioral changes.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "B",
-                        "text": "The solitary preparation of lecture slides and standardized curricula."
-                  },
-                  {
-                        "letter": "C",
-                        "text": "An unguided observation of hospital routines by novice students."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "The strict enforcement of institutional rules without student participation."
-                  }
-            ],
-            "rationale": "التدريس (Teaching) هو التفاعلات المقصودة بين المعلم والمتعلم تحت مسؤولية المعلم لتسهيل التعلّم وإحداث التغييرات السلوكية المتوقعة."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "How is 'teaching' fundamentally defined in nursing education?",    "options": [          {                "letter": "A",                "text": "Interactions between teacher and learner under the teacher's responsibility to facilitate learning and bring about expected behavioral changes."          },          {                "letter": "A",                "text": "Interactions between teacher and learner under the teacher's responsibility to facilitate learning and bring about expected behavioral changes.",                "isCorrect": true          },          {                "letter": "B",                "text": "The solitary preparation of lecture slides and standardized curricula."          },          {                "letter": "C",                "text": "An unguided observation of hospital routines by novice students."          },          {                "letter": "D",                "text": "The strict enforcement of institutional rules without student participation."          }    ],    "rationale": "التدريس (Teaching) هو التفاعلات المقصودة بين المعلم والمتعلم تحت مسؤولية المعلم لتسهيل التعلّم وإحداث التغييرات السلوكية المتوقعة."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Which statement accurately distinguishes 'Education' from 'Training'?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Education focuses on short-term skill practice, whereas training consists of multi-year degree programs."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Education focuses on short-term skill practice, whereas training consists of multi-year degree programs."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Education involves long-term courses that develop generic knowledge, skills, and abilities, whereas training involves short-term activities emphasizing practicing specific skills.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Education applies only to patients, while training applies exclusively to nursing faculty."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Education is an informal process, whereas training requires university accreditation."
-                  }
-            ],
-            "rationale": "التعليم (Education) يتكون من مقررات طويلة المدى لبناء المعارف والقدرات العامة، أما التدريب (Training) فهو أنشطة قصيرة المدى تركز على ممارسة مهارات محددة."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Which statement accurately distinguishes 'Education' from 'Training'?",    "options": [          {                "letter": "A",                "text": "Education focuses on short-term skill practice, whereas training consists of multi-year degree programs."          },          {                "letter": "A",                "text": "Education focuses on short-term skill practice, whereas training consists of multi-year degree programs."          },          {                "letter": "B",                "text": "Education involves long-term courses that develop generic knowledge, skills, and abilities, whereas training involves short-term activities emphasizing practicing specific skills.",                "isCorrect": true          },          {                "letter": "C",                "text": "Education applies only to patients, while training applies exclusively to nursing faculty."          },          {                "letter": "D",                "text": "Education is an informal process, whereas training requires university accreditation."          }    ],    "rationale": "التعليم (Education) يتكون من مقررات طويلة المدى لبناء المعارف والقدرات العامة، أما التدريب (Training) فهو أنشطة قصيرة المدى تركز على ممارسة مهارات محددة."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "A community health nurse organizes a workshop to help local residents adopt heart-healthy diets and regular exercise voluntarily. Which term best describes this activity?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Clinical skills training"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Clinical skills training"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Health education",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Curriculum stratification"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Psychomotor evaluation"
-                  }
-            ],
-            "rationale": "التثقيف الصحي (Health education) يشمل الأنشطة التعليمية المصممة لتشجيع الأفراد والمجتمعات على تبني سلوكيات صحية طوعية تعزز صحتهم."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "A community health nurse organizes a workshop to help local residents adopt heart-healthy diets and regular exercise voluntarily. Which term best describes this activity?",    "options": [          {                "letter": "A",                "text": "Clinical skills training"          },          {                "letter": "A",                "text": "Clinical skills training"          },          {                "letter": "B",                "text": "Health education",                "isCorrect": true          },          {                "letter": "C",                "text": "Curriculum stratification"          },          {                "letter": "D",                "text": "Psychomotor evaluation"          }    ],    "rationale": "التثقيف الصحي (Health education) يشمل الأنشطة التعليمية المصممة لتشجيع الأفراد والمجتمعات على تبني سلوكيات صحية طوعية تعزز صحتهم."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "What is the primary goal of 'Patient Education' as outlined in the lecture?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "To replace the physician's diagnostic authority during hospitalization."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "To replace the physician's diagnostic authority during hospitalization."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "To ensure patients memorize anatomical textbook chapters."
-                  },
-                  {
-                        "letter": "C",
-                        "text": "To assist clients in achieving optimal health and independence in self-care through health-related knowledge, skills, attitudes, and values.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "To reduce nursing documentation requirements upon discharge."
-                  }
-            ],
-            "rationale": "الهدف الأساسي لتثقيف المريض هو مساعدته على الوصول إلى أفضل مستوى صحي والاستقلالية في الرعاية الذاتية عبر تزويده بالمعارف والمهارات والاتجاهات والقيم الصحية."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "What is the primary goal of 'Patient Education' as outlined in the lecture?",    "options": [          {                "letter": "A",                "text": "To replace the physician's diagnostic authority during hospitalization."          },          {                "letter": "A",                "text": "To replace the physician's diagnostic authority during hospitalization."          },          {                "letter": "B",                "text": "To ensure patients memorize anatomical textbook chapters."          },          {                "letter": "C",                "text": "To assist clients in achieving optimal health and independence in self-care through health-related knowledge, skills, attitudes, and values.",                "isCorrect": true          },          {                "letter": "D",                "text": "To reduce nursing documentation requirements upon discharge."          }    ],    "rationale": "الهدف الأساسي لتثقيف المريض هو مساعدته على الوصول إلى أفضل مستوى صحي والاستقلالية في الرعاية الذاتية عبر تزويده بالمعارف والمهارات والاتجاهات والقيم الصحية."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Which description best characterizes the 'Education Process'?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "A one-way delivery of information from an expert to a passive audience."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "A one-way delivery of information from an expert to a passive audience."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "A continuous, planned cycle involving teaching and learning as a participatory, shared approach between two interdependent players.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "A linear sequence that ends immediately once a lecture concludes."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "An independent self-study routine with no teacher involvement."
-                  }
-            ],
-            "rationale": "العملية التعليمية هي دورة مستمرة ومخططة تجمع بين التدريس والتعلّم كنهج تشاركي مشترك بين طرفين مترابطين (المعلم والمتعلم)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Which description best characterizes the 'Education Process'?",    "options": [          {                "letter": "A",                "text": "A one-way delivery of information from an expert to a passive audience."          },          {                "letter": "A",                "text": "A one-way delivery of information from an expert to a passive audience."          },          {                "letter": "B",                "text": "A continuous, planned cycle involving teaching and learning as a participatory, shared approach between two interdependent players.",                "isCorrect": true          },          {                "letter": "C",                "text": "A linear sequence that ends immediately once a lecture concludes."          },          {                "letter": "D",                "text": "An independent self-study routine with no teacher involvement."          }    ],    "rationale": "العملية التعليمية هي دورة مستمرة ومخططة تجمع بين التدريس والتعلّم كنهج تشاركي مشترك بين طرفين مترابطين (المعلم والمتعلم)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "According to the lecture, what is the primary role of the 'Nurse as Educator'?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Primarily to lecture and deliver as much content as possible in minimal time."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Primarily to lecture and deliver as much content as possible in minimal time."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "To wait passively until a patient asks a direct clinical question."
-                  },
-                  {
-                        "letter": "C",
-                        "text": "To promote learning, provide an environment conducive to learning, and create the 'teachable moment' rather than just waiting for it to happen.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "To evaluate students solely through summative written examinations."
-                  }
-            ],
-            "rationale": "الدور الأساسي للممرض كمُعلّم هو تحفيز التعلّم وتهيئة بيئة داعمة وخلق 'اللحظة التعليمية' (Teachable moment) بدلاً من مجرد انتظار حدوثها."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "According to the lecture, what is the primary role of the 'Nurse as Educator'?",    "options": [          {                "letter": "A",                "text": "Primarily to lecture and deliver as much content as possible in minimal time."          },          {                "letter": "A",                "text": "Primarily to lecture and deliver as much content as possible in minimal time."          },          {                "letter": "B",                "text": "To wait passively until a patient asks a direct clinical question."          },          {                "letter": "C",                "text": "To promote learning, provide an environment conducive to learning, and create the 'teachable moment' rather than just waiting for it to happen.",                "isCorrect": true          },          {                "letter": "D",                "text": "To evaluate students solely through summative written examinations."          }    ],    "rationale": "الدور الأساسي للممرض كمُعلّم هو تحفيز التعلّم وتهيئة بيئة داعمة وخلق 'اللحظة التعليمية' (Teachable moment) بدلاً من مجرد انتظار حدوثها."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "From which core philosophy should the role of the nurse as a teacher of patients, families, staff, and students stem?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "An authoritarian compliance philosophy"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "An authoritarian compliance philosophy"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "A partnership philosophy",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "A strictly biomedical philosophy"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "An individualized isolation philosophy"
-                  }
-            ],
-            "rationale": "ينبع دور الممرض كمُعلّم من فلسفة الشراكة (Partnership philosophy) التي تقوم على التعاون والمشاركة الفعّالة مع المتعلم."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "From which core philosophy should the role of the nurse as a teacher of patients, families, staff, and students stem?",    "options": [          {                "letter": "A",                "text": "An authoritarian compliance philosophy"          },          {                "letter": "A",                "text": "An authoritarian compliance philosophy"          },          {                "letter": "B",                "text": "A partnership philosophy",                "isCorrect": true          },          {                "letter": "C",                "text": "A strictly biomedical philosophy"          },          {                "letter": "D",                "text": "An individualized isolation philosophy"          }    ],    "rationale": "ينبع دور الممرض كمُعلّم من فلسفة الشراكة (Partnership philosophy) التي تقوم على التعاون والمشاركة الفعّالة مع المتعلم."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "In the bicycle metaphor illustrating the 'Teaching-Learning Process,' what does the crossbar labeled 'CO-MANAGING' represent?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "The administrative control exercised solely by the nursing dean."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "The administrative control exercised solely by the nursing dean."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "The shared responsibility and joint management between the teacher wheel and the student wheel.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "The external hospital regulations governing clinical rotations."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "The financial budget allocated to classroom equipment."
-                  }
-            ],
-            "rationale": "يمثل الإطار الرابط (CO-MANAGING) في نموذج الدراجة المسؤولية المشتركة والإدارة المتبادلة بين عجلة المعلم وعجلة الطالب."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "In the bicycle metaphor illustrating the 'Teaching-Learning Process,' what does the crossbar labeled 'CO-MANAGING' represent?",    "options": [          {                "letter": "A",                "text": "The administrative control exercised solely by the nursing dean."          },          {                "letter": "A",                "text": "The administrative control exercised solely by the nursing dean."          },          {                "letter": "B",                "text": "The shared responsibility and joint management between the teacher wheel and the student wheel.",                "isCorrect": true          },          {                "letter": "C",                "text": "The external hospital regulations governing clinical rotations."          },          {                "letter": "D",                "text": "The financial budget allocated to classroom equipment."          }    ],    "rationale": "يمثل الإطار الرابط (CO-MANAGING) في نموذج الدراجة المسؤولية المشتركة والإدارة المتبادلة بين عجلة المعلم وعجلة الطالب."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "In the teaching-learning bicycle model, what are the four recurring phases depicted on both the Student Wheel and the Teacher Wheel?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Listen, Memorize, Recite, Forget"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Listen, Memorize, Recite, Forget"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Define, Plan, Do, Review",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Assess, Diagnose, Medicate, Discharge"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Read, Write, Test, Grade"
-                  }
-            ],
-            "rationale": "تتكرر المراحل الأربع (Define, Plan, Do, Review) على كلٍّ من عجلة الطالب وعجلة المعلم لضمان التكامل في العملية التعليمية."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "In the teaching-learning bicycle model, what are the four recurring phases depicted on both the Student Wheel and the Teacher Wheel?",    "options": [          {                "letter": "A",                "text": "Listen, Memorize, Recite, Forget"          },          {                "letter": "A",                "text": "Listen, Memorize, Recite, Forget"          },          {                "letter": "B",                "text": "Define, Plan, Do, Review",                "isCorrect": true          },          {                "letter": "C",                "text": "Assess, Diagnose, Medicate, Discharge"          },          {                "letter": "D",                "text": "Read, Write, Test, Grade"          }    ],    "rationale": "تتكرر المراحل الأربع (Define, Plan, Do, Review) على كلٍّ من عجلة الطالب وعجلة المعلم لضمان التكامل في العملية التعليمية."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "How is teaching described in terms of instructional planning and learner outcomes?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "An unplanned reaction to classroom questions."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "An unplanned reaction to classroom questions."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "A deliberate intervention involving the planning and implementation of instructional activities and experiences to meet intended learner outcomes according to a teaching plan.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "An informal conversation unrelated to curriculum goals."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "A mechanical routine that ignores individual student differences."
-                  }
-            ],
-            "rationale": "التدريس هو تدخل مقصود يتضمن تخطيط وتنفيذ الأنشطة والخبرات التعليمية لتحقيق مخرجات التعلّم المستهدفة وفق خطة تدريسية محددة."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "How is teaching described in terms of instructional planning and learner outcomes?",    "options": [          {                "letter": "A",                "text": "An unplanned reaction to classroom questions."          },          {                "letter": "A",                "text": "An unplanned reaction to classroom questions."          },          {                "letter": "B",                "text": "A deliberate intervention involving the planning and implementation of instructional activities and experiences to meet intended learner outcomes according to a teaching plan.",                "isCorrect": true          },          {                "letter": "C",                "text": "An informal conversation unrelated to curriculum goals."          },          {                "letter": "D",                "text": "A mechanical routine that ignores individual student differences."          }    ],    "rationale": "التدريس هو تدخل مقصود يتضمن تخطيط وتنفيذ الأنشطة والخبرات التعليمية لتحقيق مخرجات التعلّم المستهدفة وفق خطة تدريسية محددة."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "According to the lecture, what kind of learning activities should nursing schools create to prepare students effectively?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Activities limited exclusively to idealized, textbook-perfect scenarios."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Activities limited exclusively to idealized, textbook-perfect scenarios."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Activities that mirror real work situations so students can practice solving real problems with classmates and teachers.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Activities focused strictly on theoretical philosophy without clinical context."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Solitary memorization drills without peer interaction."
-                  }
-            ],
-            "rationale": "ينبغي لكليات التمريض تصميم أنشطة تعليمية تحاكي مواقف العمل الحقيقية حتى يتدرب الطلاب على حل المشكلات الواقعية مع زملائهم ومعلميهم."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "According to the lecture, what kind of learning activities should nursing schools create to prepare students effectively?",    "options": [          {                "letter": "A",                "text": "Activities limited exclusively to idealized, textbook-perfect scenarios."          },          {                "letter": "A",                "text": "Activities limited exclusively to idealized, textbook-perfect scenarios."          },          {                "letter": "B",                "text": "Activities that mirror real work situations so students can practice solving real problems with classmates and teachers.",                "isCorrect": true          },          {                "letter": "C",                "text": "Activities focused strictly on theoretical philosophy without clinical context."          },          {                "letter": "D",                "text": "Solitary memorization drills without peer interaction."          }    ],    "rationale": "ينبغي لكليات التمريض تصميم أنشطة تعليمية تحاكي مواقف العمل الحقيقية حتى يتدرب الطلاب على حل المشكلات الواقعية مع زملائهم ومعلميهم."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Which of the following is NOT listed as a purpose of meaningful and effective teaching?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Developing proper lifelong learning habits and attitudes."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Developing proper lifelong learning habits and attitudes."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Helping students understand, analyze, synthesize, and evaluate."
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Ensuring students remain permanently dependent on the instructor for decisions.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Enabling students to acquire, retain, and utilize knowledge and achieve skills with confidence."
-                  }
-            ],
-            "rationale": "التدريس الفعّال يهدف إلى بناء استقلالية الطالب وثقته بنفسه ومهارات التعلّم مدى الحياة، وليس إبقاءه معتمداً بشكل دائم على المعلم."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Which of the following is NOT listed as a purpose of meaningful and effective teaching?",    "options": [          {                "letter": "A",                "text": "Developing proper lifelong learning habits and attitudes."          },          {                "letter": "A",                "text": "Developing proper lifelong learning habits and attitudes."          },          {                "letter": "B",                "text": "Helping students understand, analyze, synthesize, and evaluate."          },          {                "letter": "C",                "text": "Ensuring students remain permanently dependent on the instructor for decisions.",                "isCorrect": true          },          {                "letter": "D",                "text": "Enabling students to acquire, retain, and utilize knowledge and achieve skills with confidence."          }    ],    "rationale": "التدريس الفعّال يهدف إلى بناء استقلالية الطالب وثقته بنفسه ومهارات التعلّم مدى الحياة، وليس إبقاءه معتمداً بشكل دائم على المعلم."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Which sequence accurately reflects the 'Teaching Approach' actions presented in the lecture?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Test students, grade them, lecture them, dismiss them."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Test students, grade them, lecture them, dismiss them."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Talk to students, talk with students, have them talk together, show students how, supervise them, and provide opportunities for practice.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Assign readings, withhold feedback, and conduct a final exam."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Demonstrate once without supervision and expect immediate mastery."
-                  }
-            ],
-            "rationale": "يتدرج أسلوب التدريس الفعّال من الحوار والتواصل (التحدث مع الطلاب وتشجيع حوارهم معاً) إلى البيان العملي والإشراف وتوفير فرص الممارسة."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Which sequence accurately reflects the 'Teaching Approach' actions presented in the lecture?",    "options": [          {                "letter": "A",                "text": "Test students, grade them, lecture them, dismiss them."          },          {                "letter": "A",                "text": "Test students, grade them, lecture them, dismiss them."          },          {                "letter": "B",                "text": "Talk to students, talk with students, have them talk together, show students how, supervise them, and provide opportunities for practice.",                "isCorrect": true          },          {                "letter": "C",                "text": "Assign readings, withhold feedback, and conduct a final exam."          },          {                "letter": "D",                "text": "Demonstrate once without supervision and expect immediate mastery."          }    ],    "rationale": "يتدرج أسلوب التدريس الفعّال من الحوار والتواصل (التحدث مع الطلاب وتشجيع حوارهم معاً) إلى البيان العملي والإشراف وتوفير فرص الممارسة."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Why are selection and stratification of subject matter necessary in healthcare education?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Because nursing textbooks contain inaccurate clinical information."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Because nursing textbooks contain inaccurate clinical information."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Because learning everything in the field of healthcare is impossible even in a lifetime, and teaching time is limited.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Because students are incapable of learning advanced clinical concepts."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Because accreditation bodies prohibit teaching more than three topics per semester."
-                  }
-            ],
-            "rationale": "نظراً لاستحالة الإلمام بكل علوم الرعاية الصحية حتى مدى الحياة ومحدودية وقت التدريس، يصبح انتقاء وتصنيف المحتوى العلمي أمراً ضرورياً."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Why are selection and stratification of subject matter necessary in healthcare education?",    "options": [          {                "letter": "A",                "text": "Because nursing textbooks contain inaccurate clinical information."          },          {                "letter": "A",                "text": "Because nursing textbooks contain inaccurate clinical information."          },          {                "letter": "B",                "text": "Because learning everything in the field of healthcare is impossible even in a lifetime, and teaching time is limited.",                "isCorrect": true          },          {                "letter": "C",                "text": "Because students are incapable of learning advanced clinical concepts."          },          {                "letter": "D",                "text": "Because accreditation bodies prohibit teaching more than three topics per semester."          }    ],    "rationale": "نظراً لاستحالة الإلمام بكل علوم الرعاية الصحية حتى مدى الحياة ومحدودية وقت التدريس، يصبح انتقاء وتصنيف المحتوى العلمي أمراً ضرورياً."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "In the stratification of 'What to Teach,' how are the three tiers of subject matter categorized?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Basic (Optional), Intermediate (Standard), Advanced (Mandatory)"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Basic (Optional), Intermediate (Standard), Advanced (Mandatory)"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Must know (Vital), Should know (Essential), Could know (Desirable)",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Theoretical (Lecture), Practical (Lab), Clinical (Hospital)"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Short-term (Quiz), Mid-term (Exam), Long-term (Thesis)"
-                  }
-            ],
-            "rationale": "يُصنَّف المحتوى العلمي إلى ثلاث مستويات حسب الأولوية: ما يجب معرفته (Vital)، وما ينبغي معرفته (Essential)، وما يُستحسن معرفته (Desirable)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "In the stratification of 'What to Teach,' how are the three tiers of subject matter categorized?",    "options": [          {                "letter": "A",                "text": "Basic (Optional), Intermediate (Standard), Advanced (Mandatory)"          },          {                "letter": "A",                "text": "Basic (Optional), Intermediate (Standard), Advanced (Mandatory)"          },          {                "letter": "B",                "text": "Must know (Vital), Should know (Essential), Could know (Desirable)",                "isCorrect": true          },          {                "letter": "C",                "text": "Theoretical (Lecture), Practical (Lab), Clinical (Hospital)"          },          {                "letter": "D",                "text": "Short-term (Quiz), Mid-term (Exam), Long-term (Thesis)"          }    ],    "rationale": "يُصنَّف المحتوى العلمي إلى ثلاث مستويات حسب الأولوية: ما يجب معرفته (Vital)، وما ينبغي معرفته (Essential)، وما يُستحسن معرفته (Desirable)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Due to limited instructional time, how should a nurse educator handle the 'Could know: Desirable' category of content?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Spend 70% of lecture time testing students on desirable details."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Spend 70% of lecture time testing students on desirable details."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Omit vital topics in order to cover all desirable topics thoroughly."
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Briefly mention it or suggest it for self-study while focusing major teaching efforts on the vital and most of the essential content.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Assign it exclusively as clinical bedside procedures without preparation."
-                  }
-            ],
-            "rationale": "يُركَّز وقت التدريس على المحتوى الحيوي (Vital) ومعظم الأساسي (Essential)، بينما يُشار للمحتوى المرغوب فيه (Desirable) باختصار أو يُترك للدراسة الذاتية."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Due to limited instructional time, how should a nurse educator handle the 'Could know: Desirable' category of content?",    "options": [          {                "letter": "A",                "text": "Spend 70% of lecture time testing students on desirable details."          },          {                "letter": "A",                "text": "Spend 70% of lecture time testing students on desirable details."          },          {                "letter": "B",                "text": "Omit vital topics in order to cover all desirable topics thoroughly."          },          {                "letter": "C",                "text": "Briefly mention it or suggest it for self-study while focusing major teaching efforts on the vital and most of the essential content.",                "isCorrect": true          },          {                "letter": "D",                "text": "Assign it exclusively as clinical bedside procedures without preparation."          }    ],    "rationale": "يُركَّز وقت التدريس على المحتوى الحيوي (Vital) ومعظم الأساسي (Essential)، بينما يُشار للمحتوى المرغوب فيه (Desirable) باختصار أو يُترك للدراسة الذاتية."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Which pairing correctly matches the three domains of learning with their core focus as depicted in the lecture?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Cognitive = Attitude and self; Affective = Manual skills; Psychomotor = Mental skills"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Cognitive = Attitude and self; Affective = Manual skills; Psychomotor = Mental skills"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Cognitive = Thinking (mental skills and knowledge); Affective = Feeling (attitude and self); Psychomotor = Doing (manual, physical skills)",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Cognitive = Physical stamina; Affective = Facts and figures; Psychomotor = Values"
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Cognitive = Emotional disposition; Affective = Clinical procedures; Psychomotor = Theories"
-                  }
-            ],
-            "rationale": "تتكامل مجالات التعلّم الثلاثة: المعرفي (التفكير والمعرفة)، والوجداني (الشعور والاتجاهات)، والنفسحركي (الأداء والمهارات اليدوية)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Which pairing correctly matches the three domains of learning with their core focus as depicted in the lecture?",    "options": [          {                "letter": "A",                "text": "Cognitive = Attitude and self; Affective = Manual skills; Psychomotor = Mental skills"          },          {                "letter": "A",                "text": "Cognitive = Attitude and self; Affective = Manual skills; Psychomotor = Mental skills"          },          {                "letter": "B",                "text": "Cognitive = Thinking (mental skills and knowledge); Affective = Feeling (attitude and self); Psychomotor = Doing (manual, physical skills)",                "isCorrect": true          },          {                "letter": "C",                "text": "Cognitive = Physical stamina; Affective = Facts and figures; Psychomotor = Values"          },          {                "letter": "D",                "text": "Cognitive = Emotional disposition; Affective = Clinical procedures; Psychomotor = Theories"          }    ],    "rationale": "تتكامل مجالات التعلّم الثلاثة: المعرفي (التفكير والمعرفة)، والوجداني (الشعور والاتجاهات)، والنفسحركي (الأداء والمهارات اليدوية)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "In the 'Knowledge-Skills-Attitude' framework, what does 'Knowledge' specifically refer to?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "'Know how' the ability to perform practical operations and procedures."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "'Know how' the ability to perform practical operations and procedures."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "'Individual disposition' a set of values and interpersonal behaviors."
-                  },
-                  {
-                        "letter": "C",
-                        "text": "'Know what' recalling and understanding theories, facts, figures, information, and descriptions.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "'Muscle memory' - executing physical tasks without conscious thought."
-                  }
-            ],
-            "rationale": "تُشير المعرفة (Knowledge) إلى 'معرفة ماذا' (Know what) أي تذكّر وفهم النظريات والحقائق والمعلومات والأوصاف."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "In the 'Knowledge-Skills-Attitude' framework, what does 'Knowledge' specifically refer to?",    "options": [          {                "letter": "A",                "text": "'Know how' the ability to perform practical operations and procedures."          },          {                "letter": "A",                "text": "'Know how' the ability to perform practical operations and procedures."          },          {                "letter": "B",                "text": "'Individual disposition' a set of values and interpersonal behaviors."          },          {                "letter": "C",                "text": "'Know what' recalling and understanding theories, facts, figures, information, and descriptions.",                "isCorrect": true          },          {                "letter": "D",                "text": "'Muscle memory' - executing physical tasks without conscious thought."          }    ],    "rationale": "تُشير المعرفة (Knowledge) إلى 'معرفة ماذا' (Know what) أي تذكّر وفهم النظريات والحقائق والمعلومات والأوصاف."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "How can learning be identified or verified if it is fundamentally an internal process?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "By measuring the number of hours a student sits in a classroom."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "By measuring the number of hours a student sits in a classroom."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "By observing or measuring the resulting alteration in the learner's behavior (knowledge, skills, and attitudes).",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "By checking whether the teacher completed all PowerPoint slides."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "It can never be verified under any circumstances."
-                  }
-            ],
-            "rationale": "رغم أن التعلّم عملية داخلية، فإنه يُستدل عليه ويُقاس من خلال ملاحظة التغيير الناتج في سلوك المتعلم (معارفه ومهاراته واتجاهاته)."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "How can learning be identified or verified if it is fundamentally an internal process?",    "options": [          {                "letter": "A",                "text": "By measuring the number of hours a student sits in a classroom."          },          {                "letter": "A",                "text": "By measuring the number of hours a student sits in a classroom."          },          {                "letter": "B",                "text": "By observing or measuring the resulting alteration in the learner's behavior (knowledge, skills, and attitudes).",                "isCorrect": true          },          {                "letter": "C",                "text": "By checking whether the teacher completed all PowerPoint slides."          },          {                "letter": "D",                "text": "It can never be verified under any circumstances."          }    ],    "rationale": "رغم أن التعلّم عملية داخلية، فإنه يُستدل عليه ويُقاس من خلال ملاحظة التغيير الناتج في سلوك المتعلم (معارفه ومهاراته واتجاهاته)."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Which statement is TRUE regarding the characteristics of learning?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Learning is primarily controlled by the teacher rather than the learner."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Learning is primarily controlled by the teacher rather than the learner."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Learning is uniform and identical for every student in a cohort."
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Learning is primarily controlled by the learner, unique and individual, and affected by the total state of the learner.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Learning occurs instantaneously without practice or repetition."
-                  }
-            ],
-            "rationale": "من أبرز خصائص التعلّم أنه يخضع بشكل أساسي لتحكم المتعلم نفسه، وأنه عملية فردية فريدة تتأثر بالحالة الكلية للمتعلم."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Which statement is TRUE regarding the characteristics of learning?",    "options": [          {                "letter": "A",                "text": "Learning is primarily controlled by the teacher rather than the learner."          },          {                "letter": "A",                "text": "Learning is primarily controlled by the teacher rather than the learner."          },          {                "letter": "B",                "text": "Learning is uniform and identical for every student in a cohort."          },          {                "letter": "C",                "text": "Learning is primarily controlled by the learner, unique and individual, and affected by the total state of the learner.",                "isCorrect": true          },          {                "letter": "D",                "text": "Learning occurs instantaneously without practice or repetition."          }    ],    "rationale": "من أبرز خصائص التعلّم أنه يخضع بشكل أساسي لتحكم المتعلم نفسه، وأنه عملية فردية فريدة تتأثر بالحالة الكلية للمتعلم."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Why is learning described as an 'evolutionary process' and a 'consequence of experience'?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Because it relies solely on genetic inheritance rather than study."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Because it relies solely on genetic inheritance rather than study."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Because it develops gradually, adaptably, and selectively over time as a result of practice, repetitions, and experience.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Because once learned, knowledge never changes or adapts."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Because experience eliminates the need for cognitive reflection."
-                  }
-            ],
-            "rationale": "يوصف التعلّم بأنه عملية تطورية ونتيجة للخبرة لأنه ينمو تدريجياً وبشكل انتقائي وقابل للتكيف بمرور الوقت نتيجة الممارسة والتكرار والخبرة."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Why is learning described as an 'evolutionary process' and a 'consequence of experience'?",    "options": [          {                "letter": "A",                "text": "Because it relies solely on genetic inheritance rather than study."          },          {                "letter": "A",                "text": "Because it relies solely on genetic inheritance rather than study."          },          {                "letter": "B",                "text": "Because it develops gradually, adaptably, and selectively over time as a result of practice, repetitions, and experience.",                "isCorrect": true          },          {                "letter": "C",                "text": "Because once learned, knowledge never changes or adapts."          },          {                "letter": "D",                "text": "Because experience eliminates the need for cognitive reflection."          }    ],    "rationale": "يوصف التعلّم بأنه عملية تطورية ونتيجة للخبرة لأنه ينمو تدريجياً وبشكل انتقائي وقابل للتكيف بمرور الوقت نتيجة الممارسة والتكرار والخبرة."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "Which characteristic highlights the social and interpersonal dimension of learning in nursing education?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Learning is strictly competitive and solitary."
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Learning is strictly competitive and solitary."
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Learning is cooperative and collaborative.",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Learning is unaffected by environmental stimuli."
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Learning is purely unconscious and involuntary."
-                  }
-            ],
-            "rationale": "يُبرز كون التعلّم عملية تعاونية وتشاركية (Cooperative and collaborative) البُعد الاجتماعي والتفاعلي بين الطلاب والمعلمين في التعليم التمريضي."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "Which characteristic highlights the social and interpersonal dimension of learning in nursing education?",    "options": [          {                "letter": "A",                "text": "Learning is strictly competitive and solitary."          },          {                "letter": "A",                "text": "Learning is strictly competitive and solitary."          },          {                "letter": "B",                "text": "Learning is cooperative and collaborative.",                "isCorrect": true          },          {                "letter": "C",                "text": "Learning is unaffected by environmental stimuli."          },          {                "letter": "D",                "text": "Learning is purely unconscious and involuntary."          }    ],    "rationale": "يُبرز كون التعلّم عملية تعاونية وتشاركية (Cooperative and collaborative) البُعد الاجتماعي والتفاعلي بين الطلاب والمعلمين في التعليم التمريضي."
       },
-      {
-            "tag": "MCQ",
-            "dir": "ltr",
-            "question": "When a nursing student demonstrates empathy, respect, and ethical commitment toward a patient during clinical care, which learning domain is primarily being demonstrated?",
-            "options": [
-                  {
-                        "letter": "A",
-                        "text": "Psychomotor domain (Do)"
-                  },
-                  {
-                        "letter": "A",
-                        "text": "Psychomotor domain (Do)"
-                  },
-                  {
-                        "letter": "B",
-                        "text": "Cognitive domain (Think)"
-                  },
-                  {
-                        "letter": "C",
-                        "text": "Affective domain (Feel)",
-                        "isCorrect": true
-                  },
-                  {
-                        "letter": "D",
-                        "text": "Stratification domain (Could know)"
-                  }
-            ],
-            "rationale": "التعاطف والاحترام والالتزام الأخلاقي تجاه المريض تندرج ضمن المجال الوجداني (Affective domain) المرتبط بالقيم والمشاعر والاتجاهات."
+      {    "tag": "MCQ",    "dir": "ltr",    "question": "When a nursing student demonstrates empathy, respect, and ethical commitment toward a patient during clinical care, which learning domain is primarily being demonstrated?",    "options": [          {                "letter": "A",                "text": "Psychomotor domain (Do)"          },          {                "letter": "A",                "text": "Psychomotor domain (Do)"          },          {                "letter": "B",                "text": "Cognitive domain (Think)"          },          {                "letter": "C",                "text": "Affective domain (Feel)",                "isCorrect": true          },          {                "letter": "D",                "text": "Stratification domain (Could know)"          }    ],    "rationale": "التعاطف والاحترام والالتزام الأخلاقي تجاه المريض تندرج ضمن المجال الوجداني (Affective domain) المرتبط بالقيم والمشاعر والاتجاهات."
       }
 ];
 
@@ -2312,64 +1616,35 @@
     function syncThemeButton() {
       const dark = isDarkMode();
       if (themeIconWrap) themeIconWrap.innerHTML = dark ? SUN_SVG : MOON_SVG;
-      if (themeToggleBtn) {
-        themeToggleBtn.setAttribute("aria-pressed", String(dark));
-        themeToggleBtn.setAttribute("title", dark ? "الوضع النهاري" : "الوضع الداكن");
-        themeToggleBtn.setAttribute("aria-label", dark ? "تبديل إلى الوضع النهاري" : "تبديل إلى الوضع الداكن");
+      if (themeToggleBtn) {themeToggleBtn.setAttribute("aria-pressed", String(dark));themeToggleBtn.setAttribute("title", dark ? "الوضع الفاتح" : "الوضع الداكن");themeToggleBtn.setAttribute("aria-label", dark ? "تبديل إلى الوضع الفاتح" : "تبديل إلى الوضع الداكن");
       }
     }
 
     function toggleDarkMode() {
       const nextDark = !isDarkMode();
-      if (nextDark) {
-        document.documentElement.setAttribute("data-theme", "dark");
-      } else {
-        document.documentElement.removeAttribute("data-theme");
+      if (nextDark) {document.documentElement.setAttribute("data-theme", "dark");
+      } else {document.documentElement.removeAttribute("data-theme");
       }
-      try {
-        localStorage.setItem("switch-theme", nextDark ? "dark" : "light");
+      try {localStorage.setItem("switch-theme", nextDark ? "dark" : "light");
       } catch (e) {}
       syncThemeButton();
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
     function renderSuggestions() {
       if (!searchSuggestionsEl) return;
       const q = searchQuery.trim().toLowerCase();
-      if (!q) {
-        searchSuggestionsEl.classList.remove("is-visible");
-        searchSuggestionsEl.innerHTML = "";
-        return;
+      if (!q) {searchSuggestionsEl.classList.remove("is-visible");searchSuggestionsEl.innerHTML = "";return;
       }
       searchSuggestionsEl.classList.add("is-visible");
       const matches = SEARCHABLE_LECTURES.filter(item => item.title.toLowerCase().includes(q)).slice(0, 6);
-      if (matches.length === 0) {
-        searchSuggestionsEl.innerHTML = `<div class="suggestion-empty">لا توجد محاضرة بهذا الاسم: "<strong>${escapeHtml(searchQuery.trim())}</strong>"</div>`;
-        return;
+      if (matches.length === 0) {searchSuggestionsEl.innerHTML = `<div class="suggestion-empty">لا توجد محاضرة بهذا الاسم: "<strong>${escapeHtml(searchQuery.trim())}</strong>"</div>`;return;
       }
       let html = `<div class="suggestions-label">المحاضرات المطابقة (${matches.length})</div>`;
-      matches.forEach(item => {
-        const targetUrl = `../../index.html#lecture=${encodeURIComponent(item.subjectId + ":" + item.id)}`;
-        html += `
-          <button type="button" class="suggestion-item" onclick="window.location.href='${targetUrl}'">
-            <div class="suggestion-main">
-              <span class="suggestion-icon">${item.icon}</span>
-              <div class="suggestion-text-group">
-                <span class="suggestion-title">${escapeHtml(item.title)}</span>
-                <span class="suggestion-meta">${escapeHtml(item.subjectName)}</span>
-              </div>
-            </div>
-            <span class="suggestion-pill">محاضرة</span>
-          </button>
-        `;
+      matches.forEach(item => {const targetUrl = `../../index.html#lecture=${encodeURIComponent(item.subjectId + ":" + item.id)}`;html += `  <button type="button" class="suggestion-item" onclick="window.location.href='${targetUrl}'">    <div class="suggestion-main">      <span class="suggestion-icon">${item.icon}</span>      <div class="suggestion-text-group">        <span class="suggestion-title">${escapeHtml(item.title)}</span>        <span class="suggestion-meta">${escapeHtml(item.subjectName)}</span>      </div>    </div>    <span class="suggestion-pill">محاضرة</span>  </button>`;
       });
       searchSuggestionsEl.innerHTML = html;
     }
@@ -2379,9 +1654,7 @@
       glassSearchPopover?.classList.toggle("is-open", open);
       searchLogoBtn?.classList.toggle("is-active", open);
       searchLogoBtn?.setAttribute("aria-expanded", String(open));
-      if (open) {
-        renderSuggestions();
-        setTimeout(() => headerSearchInput?.focus(), 80);
+      if (open) {renderSuggestions();setTimeout(() => headerSearchInput?.focus(), 80);
       }
     }
 
@@ -2409,26 +1682,13 @@
     }
 
     function updateProgressBadge() {
-      if (progressBadge) {
-        progressBadge.textContent = `${getSolvedCount()} / ${EXAM_QUESTIONS.length} محلول`;
+      if (progressBadge) {progressBadge.textContent = `${getSolvedCount()} / ${EXAM_QUESTIONS.length} محلول`;
       }
     }
 
     function renderNavigator() {
       if (!questionNumbersGrid) return;
-      questionNumbersGrid.innerHTML = EXAM_QUESTIONS.map((_, idx) => {
-        const isSolved = selectedAnswers[idx] !== undefined;
-        const isVisited = visitedIndices.has(idx);
-        const stateClass = isSolved ? "state-solved" : (isVisited ? "state-visited" : "state-unopened");
-        const currentClass = (viewMode === "question" && idx === currentIndex) ? "is-current" : "";
-        return `
-          <button
-            type="button"
-            class="q-nav-btn ${stateClass} ${currentClass}"
-            onclick="openQuestion(${idx})"
-            aria-label="السؤال ${idx + 1}"
-          >${idx + 1}</button>
-        `;
+      questionNumbersGrid.innerHTML = EXAM_QUESTIONS.map((_, idx) => {const isSolved = selectedAnswers[idx] !== undefined;const isVisited = visitedIndices.has(idx);const stateClass = isSolved ? "state-solved" : (isVisited ? "state-visited" : "state-unopened");const currentClass = (viewMode === "question" && idx === currentIndex) ? "is-current" : "";return `  <button    type="button"    class="q-nav-btn ${stateClass} ${currentClass}"    onclick="openQuestion(${idx})"    aria-label="السؤال ${idx + 1}"  >${idx + 1}</button>`;
       }).join("");
     }
 
@@ -2448,14 +1708,12 @@
     }
 
     function goPrev() {
-      if (currentIndex > 0) {
-        openQuestion(currentIndex - 1);
+      if (currentIndex > 0) {openQuestion(currentIndex - 1);
       }
     }
 
     function goNext() {
-      if (currentIndex < EXAM_QUESTIONS.length - 1) {
-        openQuestion(currentIndex + 1);
+      if (currentIndex < EXAM_QUESTIONS.length - 1) {openQuestion(currentIndex + 1);
       }
     }
 
@@ -2485,30 +1743,9 @@
       let wrongCount = 0;
       let unansweredCount = 0;
 
-      const details = EXAM_QUESTIONS.map((q, idx) => {
-        const chosenIdx = selectedAnswers[idx];
-        const correctOptIndex = q.options.findIndex(o => o.isCorrect === true);
-        const chosenOpt = chosenIdx !== undefined ? q.options[chosenIdx] : null;
-        const correctOpt = correctOptIndex >= 0 ? q.options[correctOptIndex] : null;
-
-        let isCorrect = false;
-        if (chosenIdx === undefined) {
-          unansweredCount++;
-        } else if (chosenOpt && chosenOpt.isCorrect === true) {
-          correctCount++;
-          isCorrect = true;
-        } else {
-          wrongCount++;
-        }
-
-        return {
-          index: idx,
-          questionObj: q,
-          chosenOpt,
-          correctOpt,
-          isCorrect,
-          isAnswered: chosenIdx !== undefined
-        };
+      const details = EXAM_QUESTIONS.map((q, idx) => {const chosenIdx = selectedAnswers[idx];const correctOptIndex = q.options.findIndex(o => o.isCorrect === true);const chosenOpt = chosenIdx !== undefined ? q.options[chosenIdx] : null;const correctOpt = correctOptIndex >= 0 ? q.options[correctOptIndex] : null;
+let isCorrect = false;if (chosenIdx === undefined) {  unansweredCount++;} else if (chosenOpt && chosenOpt.isCorrect === true) {  correctCount++;  isCorrect = true;} else {  wrongCount++;}
+return {  index: idx,  questionObj: q,  chosenOpt,  correctOpt,  isCorrect,  isAnswered: chosenIdx !== undefined};
       });
 
       const total = EXAM_QUESTIONS.length;
@@ -2518,299 +1755,59 @@
 
     async function downloadAnswersPdf(btnEl) {
       const originalHtml = btnEl ? btnEl.innerHTML : "";
-      if (btnEl) {
-        btnEl.disabled = true;
-        btnEl.innerHTML = "⏳ جاري تجهيز الـ PDF...";
+      if (btnEl) {btnEl.disabled = true;btnEl.innerHTML = "⏳ جاري تجهيز الـ PDF...";
       }
 
       const { correctCount, wrongCount, unansweredCount, total, percent, details } = calculateResults();
-      const nowStr = new Date().toLocaleDateString("ar-EG", {
-        year: "numeric",
-        month: "long",
-        day: "numeric"
+      const nowStr = new Date().toLocaleDateString("ar-EG", {year: "numeric",month: "long",day: "numeric"
       });
 
-      const safeFileLectureName = String(LECTURE_NAME || "Lecture")
-        .trim()
-        .replace(/[\\/:*?"<>|]+/g, "-")
-        .replace(/\s+/g, "-");
+      const safeFileLectureName = String(LECTURE_NAME || "Lecture").trim().replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, "-");
 
-      const questionsHtml = details.map(item => {
-        const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;
-        const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";
-        const userAnswerText = isAnswered
-          ? `${chosenOpt.letter} - ${chosenOpt.text}`
-          : "لم يتم اختيار إجابة";
-        const rightAnswerText = correctOpt
-          ? `${correctOpt.letter} - ${correctOpt.text}`
-          : "غير محدد";
-
-        return `
-          <div class="pdf-q-block ${isCorrect ? "is-right" : "is-wrong"}">
-            <div class="pdf-q-top">
-              <span class="pdf-q-title">السؤال ${index + 1} (${escapeHtml(questionObj.tag || "سؤال")})</span>
-              <span class="pdf-q-status ${isCorrect ? "right" : "wrong"}">
-                ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}
-              </span>
-            </div>
-            <div class="pdf-q-stem" ${dirAttr}>${escapeHtml(questionObj.question)}</div>
-            <div class="pdf-ans-row ${isCorrect ? "right" : "wrong"}">
-              إجابتك: ${escapeHtml(userAnswerText)}
-            </div>
-            ${!isCorrect ? `
-              <div class="pdf-ans-row right">
-                التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}
-              </div>
-            ` : ""}
-            ${questionObj.rationale ? `
-              <div class="pdf-rationale-box">
-                <strong style="color:#b45309;">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}
-              </div>
-            ` : ""}
-          </div>
-        `;
+      const questionsHtml = details.map(item => {const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";const userAnswerText = isAnswered  ? `${chosenOpt.letter} - ${chosenOpt.text}`  : "لم يتم اختيار إجابة";const rightAnswerText = correctOpt  ? `${correctOpt.letter} - ${correctOpt.text}`  : "غير محدد";
+return `  <div class="pdf-q-block ${isCorrect ? "is-right" : "is-wrong"}">    <div class="pdf-q-top">      <span class="pdf-q-title">السؤال ${index + 1} (${escapeHtml(questionObj.tag || "سؤال")})</span>      <span class="pdf-q-status ${isCorrect ? "right" : "wrong"}">        ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}      </span>    </div>    <div class="pdf-q-stem" ${dirAttr}>${escapeHtml(questionObj.question)}</div>    <div class="pdf-ans-row ${isCorrect ? "right" : "wrong"}">      إجابتك: ${escapeHtml(userAnswerText)}    </div>    ${!isCorrect ? `      <div class="pdf-ans-row right">        التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}      </div>    ` : ""}    ${questionObj.rationale ? `      <div class="pdf-rationale-box">        <strong style="color:#b45309;">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}      </div>    ` : ""}  </div>`;
       }).join("");
 
       const sandbox = document.createElement("div");
       sandbox.className = "pdf-render-sandbox";
-      sandbox.innerHTML = `
-        <div class="switch-pdf-doc" id="switch-pdf-doc">
-          <div class="pdf-brand-header">
-            <div class="pdf-brand-left">
-              <div class="pdf-brand-badge">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                  <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
-                </svg>
-              </div>
-              <div>
-                <div class="pdf-brand-name">Switch</div>
-                <div class="pdf-brand-sub">${escapeHtml(EXAM_TITLE)} • Lecture: ${escapeHtml(LECTURE_NAME)}</div>
-              </div>
-            </div>
-            <div class="pdf-meta-box">
-              <div>Lecture: ${escapeHtml(LECTURE_NAME)}</div>
-              <div>${escapeHtml(nowStr)}</div>
-            </div>
-          </div>
-
-          <div class="pdf-summary-grid">
-            <div class="pdf-stat-card score">
-              <span class="pdf-stat-val">${correctCount} / ${total} (${percent}%)</span>
-              <span class="pdf-stat-lbl">النتيجة النهائية</span>
-            </div>
-            <div class="pdf-stat-card right">
-              <span class="pdf-stat-val">${correctCount}</span>
-              <span class="pdf-stat-lbl">إجابات صحيحة</span>
-            </div>
-            <div class="pdf-stat-card wrong">
-              <span class="pdf-stat-val">${wrongCount}</span>
-              <span class="pdf-stat-lbl">إجابات خاطئة</span>
-            </div>
-            <div class="pdf-stat-card unanswered">
-              <span class="pdf-stat-val">${unansweredCount}</span>
-              <span class="pdf-stat-lbl">غير مجاب</span>
-            </div>
-          </div>
-
-          ${questionsHtml}
-
-          <div class="pdf-doc-footer">
-            Lecture: ${escapeHtml(LECTURE_NAME)} • جميع الحقوق محفوظة &copy; 2026 - Switch • Developed by youssef
-          </div>
-        </div>
+      sandbox.innerHTML = `<div class="switch-pdf-doc" id="switch-pdf-doc">  <div class="pdf-brand-header">    <div class="pdf-brand-left">      <div class="pdf-brand-badge">        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>          <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>        </svg>      </div>      <div>        <div class="pdf-brand-name">Switch</div>        <div class="pdf-brand-sub">${escapeHtml(EXAM_TITLE)} • Lecture: ${escapeHtml(LECTURE_NAME)}</div>      </div>    </div>    <div class="pdf-meta-box">      <div>Lecture: ${escapeHtml(LECTURE_NAME)}</div>      <div>${escapeHtml(nowStr)}</div>    </div>  </div>
+  <div class="pdf-summary-grid">    <div class="pdf-stat-card score">      <span class="pdf-stat-val">${correctCount} / ${total} (${percent}%)</span>      <span class="pdf-stat-lbl">النتيجة النهائية</span>    </div>    <div class="pdf-stat-card right">      <span class="pdf-stat-val">${correctCount}</span>      <span class="pdf-stat-lbl">إجابات صحيحة</span>    </div>    <div class="pdf-stat-card wrong">      <span class="pdf-stat-val">${wrongCount}</span>      <span class="pdf-stat-lbl">إجابات خاطئة</span>    </div>    <div class="pdf-stat-card unanswered">      <span class="pdf-stat-val">${unansweredCount}</span>      <span class="pdf-stat-lbl">غير مجاب</span>    </div>  </div>
+  ${questionsHtml}
+  <div class="pdf-doc-footer">    Lecture: ${escapeHtml(LECTURE_NAME)} • جميع الحقوق محفوظة &copy; 2026 - Switch • Developed by youssef  </div></div>
       `;
 
       document.body.appendChild(sandbox);
 
-      try {
-        if (document.fonts && document.fonts.ready) {
-          await document.fonts.ready;
-        }
-        const element = sandbox.querySelector("#switch-pdf-doc");
-
-        if (typeof html2pdf !== "undefined") {
-          await html2pdf()
-            .set({
-              margin: [10, 10, 10, 10],
-              filename: `Switch-${safeFileLectureName}-Answers.pdf`,
-              image: { type: "jpeg", quality: 0.98 },
-              html2canvas: { scale: 2, useCORS: true, letterRendering: false },
-              jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-              pagebreak: { mode: ["avoid-all", "css", "legacy"] }
-            })
-            .from(element)
-            .save();
-        } else {
-          window.print();
-        }
-      } catch (err) {
-        console.error("PDF export error:", err);
-      } finally {
-        sandbox.remove();
-        if (btnEl) {
-          btnEl.disabled = false;
-          btnEl.innerHTML = originalHtml;
-        }
+      try {if (document.fonts && document.fonts.ready) {  await document.fonts.ready;}const element = sandbox.querySelector("#switch-pdf-doc");
+if (typeof html2pdf !== "undefined") {  await html2pdf()    .set({      margin: [10, 10, 10, 10],      filename: `Switch-${safeFileLectureName}-Answers.pdf`,      image: { type: "jpeg", quality: 0.98 },      html2canvas: { scale: 2, useCORS: true, letterRendering: false },      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },      pagebreak: { mode: ["avoid-all", "css", "legacy"] }    })    .from(element)    .save();} else {  window.print();}
+      } catch (err) {console.error("PDF export error:", err);
+      } finally {sandbox.remove();if (btnEl) {  btnEl.disabled = false;  btnEl.innerHTML = originalHtml;}
       }
     }
 
     function renderStage() {
       if (!examStage) return;
 
-      if (viewMode === "question") {
-        const q = EXAM_QUESTIONS[currentIndex];
-        const chosenIdx = selectedAnswers[currentIndex];
-        const dirAttr = q.dir === "ltr" ? 'dir="ltr"' : "";
-
-        const optionsHtml = q.options.map((opt, oIdx) => {
-          const isSelected = chosenIdx === oIdx;
-          return `
-            <div
-              class="quiz-option ${isSelected ? "selected" : ""}"
-              onclick="selectOption(${currentIndex}, ${oIdx})"
-            >
-              <span class="opt-letter">${escapeHtml(opt.letter)}</span>
-              <span>${escapeHtml(opt.text)}</span>
-            </div>
-          `;
-        }).join("");
-
-        examStage.innerHTML = `
-          <article class="quiz-card">
-            <div class="quiz-q-header">
-              <span class="quiz-q-num">السؤال ${currentIndex + 1} من ${EXAM_QUESTIONS.length}</span>
-              <span class="quiz-q-tag">${escapeHtml(q.tag || "سؤال")}</span>
-            </div>
-
-            <div class="quiz-q-text" ${dirAttr}>${escapeHtml(q.question)}</div>
-
-            <div class="quiz-options" ${dirAttr}>
-              ${optionsHtml}
-            </div>
-
-            <div class="q-controls-bar">
-              <div class="nav-step-group">
-                <button type="button" class="btn-nav" onclick="goPrev()" ${currentIndex === 0 ? "disabled" : ""}>
-                  → السابق
-                </button>
-                <button type="button" class="btn-nav" onclick="goNext()" ${currentIndex === EXAM_QUESTIONS.length - 1 ? "disabled" : ""}>
-                  التالي ←
-                </button>
-              </div>
-
-              <button type="button" class="btn-submit" onclick="submitExam()">
-                ✓ تسليم الاختبار
-              </button>
-            </div>
-          </article>
-        `;
-        return;
+      if (viewMode === "question") {const q = EXAM_QUESTIONS[currentIndex];const chosenIdx = selectedAnswers[currentIndex];const dirAttr = q.dir === "ltr" ? 'dir="ltr"' : "";
+const optionsHtml = q.options.map((opt, oIdx) => {  const isSelected = chosenIdx === oIdx;  return `    <div      class="quiz-option ${isSelected ? "selected" : ""}"      onclick="selectOption(${currentIndex}, ${oIdx})"    >      <span class="opt-letter">${escapeHtml(opt.letter)}</span>      <span>${escapeHtml(opt.text)}</span>    </div>  `;}).join("");
+examStage.innerHTML = `  <article class="quiz-card">    <div class="quiz-q-header">      <span class="quiz-q-num">السؤال ${currentIndex + 1} من ${EXAM_QUESTIONS.length}</span>      <span class="quiz-q-tag">${escapeHtml(q.tag || "سؤال")}</span>    </div>
+    <div class="quiz-q-text" ${dirAttr}>${escapeHtml(q.question)}</div>
+    <div class="quiz-options" ${dirAttr}>      ${optionsHtml}    </div>
+    <div class="q-controls-bar">      <div class="nav-step-group">        <button type="button" class="btn-nav" onclick="goPrev()" ${currentIndex === 0 ? "disabled" : ""}>          → السابق        </button>        <button type="button" class="btn-nav" onclick="goNext()" ${currentIndex === EXAM_QUESTIONS.length - 1 ? "disabled" : ""}>          التالي ←        </button>      </div>
+      <button type="button" class="btn-submit" onclick="submitExam()">        ✓ تسليم الاختبار      </button>    </div>  </article>`;return;
       }
 
-      if (viewMode === "result") {
-        const { correctCount, wrongCount, unansweredCount, total, percent } = calculateResults();
-        examStage.innerHTML = `
-          <section class="result-card" aria-label="نتيجة الاختبار">
-            <div class="result-badge">تم تسليم الاختبار</div>
-            <div class="result-score-main">نتيجتك: ${correctCount} من ${total}</div>
-            <div class="result-percent">النسبة المئوية: ${percent}%</div>
-
-            <div class="result-stats-row">
-              <div class="stat-box is-correct">
-                <span class="stat-num">${correctCount}</span>
-                <span class="stat-label">إجابات صحيحة</span>
-              </div>
-              <div class="stat-box is-wrong">
-                <span class="stat-num">${wrongCount}</span>
-                <span class="stat-label">إجابات خاطئة</span>
-              </div>
-              <div class="stat-box is-unanswered">
-                <span class="stat-num">${unansweredCount}</span>
-                <span class="stat-label">غير مجاب</span>
-              </div>
-            </div>
-
-            <div class="result-actions">
-              <button type="button" class="btn-secondary" onclick="openReview()">
-                📋 راجع إجاباتك
-              </button>
-              <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">
-                📄 حفظ إجاباتي (PDF)
-              </button>
-              <button type="button" class="btn-submit" onclick="resetExam()">
-                ↺ إعادة الاختبار
-              </button>
-            </div>
-          </section>
-        `;
-        return;
+      if (viewMode === "result") {const { correctCount, wrongCount, unansweredCount, total, percent } = calculateResults();examStage.innerHTML = `  <section class="result-card" aria-label="نتيجة الاختبار">    <div class="result-badge">تم تسليم الاختبار</div>    <div class="result-score-main">نتيجتك: ${correctCount} من ${total}</div>    <div class="result-percent">النسبة المئوية: ${percent}%</div>
+    <div class="result-stats-row">      <div class="stat-box is-correct">        <span class="stat-num">${correctCount}</span>        <span class="stat-label">إجابات صحيحة</span>      </div>      <div class="stat-box is-wrong">        <span class="stat-num">${wrongCount}</span>        <span class="stat-label">إجابات خاطئة</span>      </div>      <div class="stat-box is-unanswered">        <span class="stat-num">${unansweredCount}</span>        <span class="stat-label">غير مجاب</span>      </div>    </div>
+    <div class="result-actions">      <button type="button" class="btn-secondary" onclick="openReview()">        📋 راجع إجاباتك      </button>      <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">        📄 حفظ إجاباتي (PDF)      </button>      <button type="button" class="btn-submit" onclick="resetExam()">        ↺ إعادة الاختبار      </button>    </div>  </section>`;return;
       }
 
-      if (viewMode === "review") {
-        const { correctCount, total, percent, details } = calculateResults();
-        const cardsHtml = details.map(item => {
-          const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;
-          const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";
-          const userAnswerText = isAnswered
-            ? `${chosenOpt.letter} - ${chosenOpt.text}`
-            : "لم يتم اختيار إجابة";
-          const rightAnswerText = correctOpt
-            ? `${correctOpt.letter} - ${correctOpt.text}`
-            : "غير محدد";
-
-          return `
-            <article class="review-q-card ${isCorrect ? "is-right" : "is-wrong"}">
-              <div class="quiz-q-header">
-                <span class="quiz-q-num">السؤال ${index + 1}</span>
-                <span class="review-status-pill ${isCorrect ? "pill-right" : "pill-wrong"}">
-                  ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}
-                </span>
-              </div>
-
-              <div class="quiz-q-text" ${dirAttr}>${escapeHtml(questionObj.question)}</div>
-
-              <div class="review-answers-summary">
-                <div class="answer-line ${isCorrect ? "user-correct" : "user-wrong"}">
-                  إجابتك: ${escapeHtml(userAnswerText)}
-                </div>
-                ${!isCorrect ? `
-                  <div class="answer-line right-model">
-                    التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}
-                  </div>
-                ` : ""}
-              </div>
-
-              ${questionObj.rationale ? `
-                <div class="quiz-rationale">
-                  <strong style="color: var(--amber);">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}
-                </div>
-              ` : ""}
-            </article>
-          `;
-        }).join("");
-
-        examStage.innerHTML = `
-          <section class="review-container" aria-label="مراجعة الإجابات">
-            <div class="review-topbar">
-              <div>
-                <h2 class="navigator-title">مراجعة الإجابات الكاملة (${correctCount} / ${total} • ${percent}%)</h2>
-              </div>
-              <div class="result-actions">
-                <button type="button" class="btn-nav" onclick="submitExam()">
-                  ← العودة للنتيجة
-                </button>
-                <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">
-                  📄 حفظ إجاباتي (PDF)
-                </button>
-                <button type="button" class="btn-submit" onclick="resetExam()">
-                  ↺ إعادة الاختبار
-                </button>
-              </div>
-            </div>
-            ${cardsHtml}
-          </section>
-        `;
+      if (viewMode === "review") {const { correctCount, total, percent, details } = calculateResults();const cardsHtml = details.map(item => {  const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;  const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";  const userAnswerText = isAnswered    ? `${chosenOpt.letter} - ${chosenOpt.text}`    : "لم يتم اختيار إجابة";  const rightAnswerText = correctOpt    ? `${correctOpt.letter} - ${correctOpt.text}`    : "غير محدد";
+  return `    <article class="review-q-card ${isCorrect ? "is-right" : "is-wrong"}">      <div class="quiz-q-header">        <span class="quiz-q-num">السؤال ${index + 1}</span>        <span class="review-status-pill ${isCorrect ? "pill-right" : "pill-wrong"}">          ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}        </span>      </div>
+      <div class="quiz-q-text" ${dirAttr}>${escapeHtml(questionObj.question)}</div>
+      <div class="review-answers-summary">        <div class="answer-line ${isCorrect ? "user-correct" : "user-wrong"}">          إجابتك: ${escapeHtml(userAnswerText)}        </div>        ${!isCorrect ? `          <div class="answer-line right-model">            التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}          </div>        ` : ""}      </div>
+      ${questionObj.rationale ? `        <div class="quiz-rationale">          <strong style="color: var(--amber);">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}        </div>      ` : ""}    </article>  `;}).join("");
+examStage.innerHTML = `  <section class="review-container" aria-label="مراجعة الإجابات">    <div class="review-topbar">      <div>        <h2 class="navigator-title">مراجعة الإجابات الكاملة (${correctCount} / ${total} • ${percent}%)</h2>      </div>      <div class="result-actions">        <button type="button" class="btn-nav" onclick="submitExam()">          ← العودة للنتيجة        </button>        <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">          📄 حفظ إجاباتي (PDF)        </button>        <button type="button" class="btn-submit" onclick="resetExam()">          ↺ إعادة الاختبار        </button>      </div>    </div>    ${cardsHtml}  </section>`;
       }
     }
 
@@ -2826,22 +1823,18 @@
 
     function updateScrollTopVisibility() {
       if (!scrollTopBtn || isEmbeddedFrame) return;
-      if (window.scrollY > 180) {
-        scrollTopBtn.classList.add("is-visible");
-      } else {
-        scrollTopBtn.classList.remove("is-visible");
+      if (window.scrollY > 180) {scrollTopBtn.classList.add("is-visible");
+      } else {scrollTopBtn.classList.remove("is-visible");
       }
     }
 
     document.addEventListener("click", function (e) {
-      if (isSearchPopoverOpen && searchLauncher && !searchLauncher.contains(e.target)) {
-        setSearchPopoverOpen(false);
+      if (isSearchPopoverOpen && searchLauncher && !searchLauncher.contains(e.target)) {setSearchPopoverOpen(false);
       }
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && isSearchPopoverOpen) {
-        setSearchPopoverOpen(false);
+      if (e.key === "Escape" && isSearchPopoverOpen) {setSearchPopoverOpen(false);
       }
     });
 
@@ -2854,22 +1847,46 @@
     if (isEmbeddedFrame) {
       let lastSentHeight = 0;
       const wrapper = document.querySelector(".lecture-wrapper");
-      notifyHeight = function () {
-        const h = wrapper
-          ? Math.ceil(wrapper.getBoundingClientRect().height) + 28
-          : document.body.offsetHeight;
-        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
-          lastSentHeight = h;
-          window.parent.postMessage({ type: "lecture-height", height: h }, "*");
-        }
+      notifyHeight = function () {const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 28  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: "lecture-height", height: h }, "*");}
       };
       window.addEventListener("load", notifyHeight);
-      if (typeof ResizeObserver !== "undefined" && wrapper) {
-        new ResizeObserver(notifyHeight).observe(wrapper);
+      if (typeof ResizeObserver !== "undefined" && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
       }
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);
     }
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
 </body>
 </html>

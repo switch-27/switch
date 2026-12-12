@@ -9,13 +9,42 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script>
     (function () {
-      try {
-        if (localStorage.getItem("switch-theme") === "dark") {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
       } catch (e) {}
     })();
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
   <style>
     :root {
       --bg-main: #eef5f9;
@@ -216,15 +245,11 @@
     }
 
     @media (max-width: 600px) {
-      body.standalone .lecture-wrapper {
-        padding: 20px 16px;
+      body.standalone .lecture-wrapper {padding: 20px 16px;
       }
-      .lec-section-banner {
-        font-size: 1.02rem;
-        padding: 12px 14px;
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
       }
-      .lec-term-heading {
-        font-size: 1.02rem;
+      .lec-term-heading {font-size: 1.02rem;
       }
     }
   
@@ -289,22 +314,7 @@
 
     <p class="lec-table-caption">👀 بص كده على المقارنة العكسية دي عشان عمرك ما تتلخبط بينهم (النوعين عكس بعض بالمراية):</p>
     <div class="lec-table-wrap">
-      <table class="lec-table">
-        <tr>
-          <th>وجه المقارنة</th>
-          <th>Concept-based Blended Learning</th>
-          <th>Collaboration-oriented Blended Learning</th>
-        </tr>
-        <tr>
-          <td><strong>الجزء الأونلاين (Online Part)</strong></td>
-          <td><strong>Individual use (فردي)</strong><br>مخصص لفهم المفاهيم (Concept training) بالسرعة الذاتية (Self-paced e-learning)</td>
-          <td><strong>Collaborative learning (تعاوني/جماعي)</strong><br>تعاون مدعوم بالكمبيوتر مثل المجتمعات الافتراضية (Virtual communities)</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong>الجزء الحضوري (Face-to-Face Part)</strong></td>
-          <td><strong>Collaborative learning (تعاوني/جماعي)</strong><br>تطبيق عملي مع بعض: Scenario simulation, work groups, small seminars</td>
-          <td><strong>Individual-oriented (فردي)</strong><br>شرح وتوجيه مباشر: Conventional classroom instruction, PowerPoint presentation, mentoring</td>
-        </tr>
+      <table class="lec-table"><tr>  <th>وجه المقارنة</th>  <th>Concept-based Blended Learning</th>  <th>Collaboration-oriented Blended Learning</th></tr><tr>  <td><strong>الجزء الأونلاين (Online Part)</strong></td>  <td><strong>Individual use (فردي)</strong><br>مخصص لفهم المفاهيم (Concept training) بالسرعة الذاتية (Self-paced e-learning)</td>  <td><strong>Collaborative learning (تعاوني/جماعي)</strong><br>تعاون مدعوم بالكمبيوتر مثل المجتمعات الافتراضية (Virtual communities)</td></tr><tr class="lec-tr-alt">  <td><strong>الجزء الحضوري (Face-to-Face Part)</strong></td>  <td><strong>Collaborative learning (تعاوني/جماعي)</strong><br>تطبيق عملي مع بعض: Scenario simulation, work groups, small seminars</td>  <td><strong>Individual-oriented (فردي)</strong><br>شرح وتوجيه مباشر: Conventional classroom instruction, PowerPoint presentation, mentoring</td></tr>
       </table>
     </div>
 
@@ -363,42 +373,7 @@
 
     <p class="lec-table-caption">📊 جدول تلخيص النماذج الستة (Models Summary):</p>
     <div class="lec-table-wrap">
-      <table class="lec-table">
-        <tr>
-          <th>النموذج (Model)</th>
-          <th>المستوى (Level)</th>
-          <th>الفكرة الأساسية وكلمة السر في الامتحان</th>
-        </tr>
-        <tr>
-          <td><strong>1. Face-to-Face Driver</strong></td>
-          <td>Course-level</td>
-          <td>الحضور في القاعة إجباري (<span class="kw">Seat time is required</span>) + الأونلاين عامل مساعد (<span class="kw">Supplement</span>) للقراءة والكويزات في البيت.</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong>2. Online Driver</strong></td>
-          <td>Course-level</td>
-          <td>الكورس كله أونلاين تقريباً (<span class="kw">Primarily online</span>) + الحضور اختياري أو محدود للمعامل/الامتحانات.</td>
-        </tr>
-        <tr>
-          <td><strong>3. Flipped Classroom</strong></td>
-          <td>Course-level</td>
-          <td>قلب الآية (<span class="kw">Reverses</span>): الشرح فيديو في البيت + حل المسائل والمناقشة في القاعة.</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong>4. Rotation Model</strong></td>
-          <td>Course-level</td>
-          <td>تناوب بين طرق التعلم (<span class="kw">Rotate</span>): داخل الفصل (Station) أو في الحرم الجامعي بمعمل (Lab) أو جدول فردي (Individual).</td>
-        </tr>
-        <tr>
-          <td><strong>5. Self-Blend Model</strong></td>
-          <td><strong>Programme-level</strong></td>
-          <td>على مستوى البرنامج كله: الطالب يختار بنفسه (<span class="kw">Not directed by faculty</span>) مواد أونلاين بجانب مواده الحضورية.</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong>6. Blended MOOC</strong></td>
-          <td>Course-level</td>
-          <td>صورة من <span class="kw">Flipped classroom</span>: يذاكر كورس MOOC مفتوح (حتى من جامعة تانية) + يناقش في القاعة.</td>
-        </tr>
+      <table class="lec-table"><tr>  <th>النموذج (Model)</th>  <th>المستوى (Level)</th>  <th>الفكرة الأساسية وكلمة السر في الامتحان</th></tr><tr>  <td><strong>1. Face-to-Face Driver</strong></td>  <td>Course-level</td>  <td>الحضور في القاعة إجباري (<span class="kw">Seat time is required</span>) + الأونلاين عامل مساعد (<span class="kw">Supplement</span>) للقراءة والكويزات في البيت.</td></tr><tr class="lec-tr-alt">  <td><strong>2. Online Driver</strong></td>  <td>Course-level</td>  <td>الكورس كله أونلاين تقريباً (<span class="kw">Primarily online</span>) + الحضور اختياري أو محدود للمعامل/الامتحانات.</td></tr><tr>  <td><strong>3. Flipped Classroom</strong></td>  <td>Course-level</td>  <td>قلب الآية (<span class="kw">Reverses</span>): الشرح فيديو في البيت + حل المسائل والمناقشة في القاعة.</td></tr><tr class="lec-tr-alt">  <td><strong>4. Rotation Model</strong></td>  <td>Course-level</td>  <td>تناوب بين طرق التعلم (<span class="kw">Rotate</span>): داخل الفصل (Station) أو في الحرم الجامعي بمعمل (Lab) أو جدول فردي (Individual).</td></tr><tr>  <td><strong>5. Self-Blend Model</strong></td>  <td><strong>Programme-level</strong></td>  <td>على مستوى البرنامج كله: الطالب يختار بنفسه (<span class="kw">Not directed by faculty</span>) مواد أونلاين بجانب مواده الحضورية.</td></tr><tr class="lec-tr-alt">  <td><strong>6. Blended MOOC</strong></td>  <td>Course-level</td>  <td>صورة من <span class="kw">Flipped classroom</span>: يذاكر كورس MOOC مفتوح (حتى من جامعة تانية) + يناقش في القاعة.</td></tr>
       </table>
     </div>
 
@@ -552,35 +527,7 @@
 
     <p class="lec-table-caption">📊 ملخص عناصر نظام CABLS الستة:</p>
     <div class="lec-table-wrap">
-      <table class="lec-table">
-        <tr>
-          <th>العنصر (Element)</th>
-          <th>دوره وتحوّله في النظام (Key Adaptation &amp; Role)</th>
-        </tr>
-        <tr>
-          <td><strong>1. Learners</strong></td>
-          <td>يتحول من <span class="kw">Passive to active learner</span> ليصبح <span class="kw">Lifelong learner</span> مناسب لمجتمع <span class="kw">21st-century society</span>.</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong>2. Teachers</strong></td>
-          <td>يتطور بالتوازي مع الطالب <span class="kw">Co-evolve</span> ويحمل ألقاب جديدة: <span class="kw">Facilitators, mentors, advisors, moderator</span>.</td>
-        </tr>
-        <tr>
-          <td><strong>3. Content</strong></td>
-          <td>محتوى ديناميكي وتفاعلي متعدد الوسائط <span class="kw">Dynamic, interactive, multi-modal</span>.</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong>4. Technology</strong></td>
-          <td>الأجهزة والبرمجيات والمنصات <span class="kw">Hardware, software, LMS</span> التي تتوسط عملية التعلم وتدفع النظام للتكيف.</td>
-        </tr>
-        <tr>
-          <td><strong>5. Learner Support</strong></td>
-          <td>الدعم الفني والأكاديمي <span class="kw">Technical &amp; academic assistance</span> لمساعدة الطالب على النجاح في البيئة المُدمجة.</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong>6. Institution</strong></td>
-          <td>الإدارة والسياسات والبنية التحتية والتمويل <span class="kw">Policies, funding, infrastructure</span> الداعمة للنظام.</td>
-        </tr>
+      <table class="lec-table"><tr>  <th>العنصر (Element)</th>  <th>دوره وتحوّله في النظام (Key Adaptation &amp; Role)</th></tr><tr>  <td><strong>1. Learners</strong></td>  <td>يتحول من <span class="kw">Passive to active learner</span> ليصبح <span class="kw">Lifelong learner</span> مناسب لمجتمع <span class="kw">21st-century society</span>.</td></tr><tr class="lec-tr-alt">  <td><strong>2. Teachers</strong></td>  <td>يتطور بالتوازي مع الطالب <span class="kw">Co-evolve</span> ويحمل ألقاب جديدة: <span class="kw">Facilitators, mentors, advisors, moderator</span>.</td></tr><tr>  <td><strong>3. Content</strong></td>  <td>محتوى ديناميكي وتفاعلي متعدد الوسائط <span class="kw">Dynamic, interactive, multi-modal</span>.</td></tr><tr class="lec-tr-alt">  <td><strong>4. Technology</strong></td>  <td>الأجهزة والبرمجيات والمنصات <span class="kw">Hardware, software, LMS</span> التي تتوسط عملية التعلم وتدفع النظام للتكيف.</td></tr><tr>  <td><strong>5. Learner Support</strong></td>  <td>الدعم الفني والأكاديمي <span class="kw">Technical &amp; academic assistance</span> لمساعدة الطالب على النجاح في البيئة المُدمجة.</td></tr><tr class="lec-tr-alt">  <td><strong>6. Institution</strong></td>  <td>الإدارة والسياسات والبنية التحتية والتمويل <span class="kw">Policies, funding, infrastructure</span> الداعمة للنظام.</td></tr>
       </table>
     </div>
 
@@ -592,35 +539,7 @@
     <p class="lec-subpoint">إزاي تستنتج المميزات والعيوب من فهمك لكل اللي فات؟ ببساطة شديدة: أي حاجة بتجمع بين ميزة القاعة وميزة الأونلاين تعتبر ميزة (Advantage)، وأي تحدي ناتج عن الاعتماد على التكنولوجيا أو الحاجة لانضباط عالي يعتبر عيب/تحدي (Disadvantage):</p>
 
     <div class="lec-table-wrap">
-      <table class="lec-table">
-        <tr>
-          <th>✅ المميزات — Advantages of Blended Learning</th>
-          <th>⚠️ العيوب والتحديات — Disadvantages of Blended Learning</th>
-        </tr>
-        <tr>
-          <td><strong>1. المرونة والراحة (Flexibility &amp; Convenience):</strong><br>الطالب يقدر يذاكر المحتوى الأونلاين في أي وقت وأي مكان وبالسرعة اللي تناسبه (Self-paced learning).</td>
-          <td><strong>1. التكلفة التأسيسية العالية (High Initial Setup Cost):</strong><br>تجهيز معامل كمبيوتر وإنترنت قوي ومنصات وبرامج بيحتاج ميزانية ضخمة في البداية.</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong>2. زيادة التفاعل والمشاركة النشطة (Higher Engagement):</strong><br>الدمج بين الفيديوهات التفاعلية والمناقشات وجهاً لوجه بيقضي على الملل ويحوّل الطالب لمتعلم نشط.</td>
-          <td><strong>2. الفجوة الرقمية وعدم تكافؤ الفرص (Digital Divide / Unequal Access):</strong><br>مش كل الطلاب عندهم أجهزة كمبيوتر خاصة أو إنترنت مستقر في بيوتهم.</td>
-        </tr>
-        <tr>
-          <td><strong>3. استغلال أمثل لوقت المحاضرة (High-Value Class Time):</strong><br>توفير وقت الكلية للمناقشات والعمل الجماعي وحل المشكلات بدل تضييعه في التلقين.</td>
-          <td><strong>3. الأعطال الفنية والتقنية (Technical &amp; Connectivity Issues):</strong><br>انقطاع الإنترنت أو أعطال المنصات والأجهزة ممكن يعطّل سير الدراسة.</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong>4. تنمية المهارات التكنولوجية والحياتية (Tech &amp; Life Skills):</strong><br>إكساب الطالب خبرة عملية في استخدام التكنولوجيا ومهارات التواصل وإدارة الوقت والتعلم الذاتي.</td>
-          <td><strong>4. عبء إضافي على المعلم والحاجة لتدريب مكثف (Teacher Workload &amp; Training):</strong><br>المعلم بيحتاج تدريب مستمر ومجهود أكبر لتصميم محتوى رقمي وإدارة نمطين معاً.</td>
-        </tr>
-        <tr>
-          <td><strong>5. مراعاة الفروق الفردية (Personalized Learning):</strong><br>تنوع الوسائط بين المقروء والمرئي والتفاعلي بيناسب أنماط التعلم المختلفة للطلاب.</td>
-          <td><strong>5. خطر التسويف وضعف الانضباط الذاتي (Lack of Self-Discipline / Procrastination):</strong><br>الطالب غير المنظم ممكن يراكم المحاضرات الأونلاين ويتأخر عن زمايله.</td>
-        </tr>
-        <tr class="lec-tr-alt">
-          <td><strong>6. تقييم مستمر وتغذية راجعة فورية (Continuous Feedback):</strong><br>الاختبارات الإلكترونية بتدي نتيجة فورية + متابعة مستمرة من المعلم طول الترم.</td>
-          <td><strong>6. صعوبة ضبط نزاهة الامتحانات الأونلاين (Academic Integrity / Cheating):</strong><br>التقييمات اللي بتتعمل من البيت أونلاين بتحتاج آليات رقابة دقيقة لمنع الغش.</td>
-        </tr>
+      <table class="lec-table"><tr>  <th>✅ المميزات — Advantages of Blended Learning</th>  <th>⚠️ العيوب والتحديات — Disadvantages of Blended Learning</th></tr><tr>  <td><strong>1. المرونة والراحة (Flexibility &amp; Convenience):</strong><br>الطالب يقدر يذاكر المحتوى الأونلاين في أي وقت وأي مكان وبالسرعة اللي تناسبه (Self-paced learning).</td>  <td><strong>1. التكلفة التأسيسية العالية (High Initial Setup Cost):</strong><br>تجهيز معامل كمبيوتر وإنترنت قوي ومنصات وبرامج بيحتاج ميزانية ضخمة في البداية.</td></tr><tr class="lec-tr-alt">  <td><strong>2. زيادة التفاعل والمشاركة النشطة (Higher Engagement):</strong><br>الدمج بين الفيديوهات التفاعلية والمناقشات وجهاً لوجه بيقضي على الملل ويحوّل الطالب لمتعلم نشط.</td>  <td><strong>2. الفجوة الرقمية وعدم تكافؤ الفرص (Digital Divide / Unequal Access):</strong><br>مش كل الطلاب عندهم أجهزة كمبيوتر خاصة أو إنترنت مستقر في بيوتهم.</td></tr><tr>  <td><strong>3. استغلال أمثل لوقت المحاضرة (High-Value Class Time):</strong><br>توفير وقت الكلية للمناقشات والعمل الجماعي وحل المشكلات بدل تضييعه في التلقين.</td>  <td><strong>3. الأعطال الفنية والتقنية (Technical &amp; Connectivity Issues):</strong><br>انقطاع الإنترنت أو أعطال المنصات والأجهزة ممكن يعطّل سير الدراسة.</td></tr><tr class="lec-tr-alt">  <td><strong>4. تنمية المهارات التكنولوجية والحياتية (Tech &amp; Life Skills):</strong><br>إكساب الطالب خبرة عملية في استخدام التكنولوجيا ومهارات التواصل وإدارة الوقت والتعلم الذاتي.</td>  <td><strong>4. عبء إضافي على المعلم والحاجة لتدريب مكثف (Teacher Workload &amp; Training):</strong><br>المعلم بيحتاج تدريب مستمر ومجهود أكبر لتصميم محتوى رقمي وإدارة نمطين معاً.</td></tr><tr>  <td><strong>5. مراعاة الفروق الفردية (Personalized Learning):</strong><br>تنوع الوسائط بين المقروء والمرئي والتفاعلي بيناسب أنماط التعلم المختلفة للطلاب.</td>  <td><strong>5. خطر التسويف وضعف الانضباط الذاتي (Lack of Self-Discipline / Procrastination):</strong><br>الطالب غير المنظم ممكن يراكم المحاضرات الأونلاين ويتأخر عن زمايله.</td></tr><tr class="lec-tr-alt">  <td><strong>6. تقييم مستمر وتغذية راجعة فورية (Continuous Feedback):</strong><br>الاختبارات الإلكترونية بتدي نتيجة فورية + متابعة مستمرة من المعلم طول الترم.</td>  <td><strong>6. صعوبة ضبط نزاهة الامتحانات الأونلاين (Academic Integrity / Cheating):</strong><br>التقييمات اللي بتتعمل من البيت أونلاين بتحتاج آليات رقابة دقيقة لمنع الغش.</td></tr>
       </table>
     </div>
 
@@ -641,15 +560,7 @@
   </div>
   <script>
     function syncParentTheme() {
-      try {
-        if (window.parent && window.parent !== window && window.parent.document) {
-          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
-          if (parentTheme === "dark") {
-            document.documentElement.setAttribute("data-theme", "dark");
-          } else {
-            document.documentElement.removeAttribute("data-theme");
-          }
-        }
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
       } catch (e) {}
     }
 
@@ -660,31 +571,48 @@
     } else {
       let lastSentHeight = 0;
       const wrapper = document.querySelector('.lecture-wrapper');
-      function notifyHeight() {
-        syncParentTheme();
-        const h = wrapper
-          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
-          : document.body.offsetHeight;
-        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
-          lastSentHeight = h;
-          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
-        }
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
       }
       window.addEventListener('load', notifyHeight);
-      if (typeof ResizeObserver !== 'undefined' && wrapper) {
-        new ResizeObserver(notifyHeight).observe(wrapper);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
       }
-      if (window.parent && window.parent !== window && window.parent.document) {
-        try {
-          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
-            attributes: true,
-            attributeFilter: ['data-theme']
-          });
-        } catch (e) {}
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
       }
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);
     }
-  </script>
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
 </body>
 </html>
