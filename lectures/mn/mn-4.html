@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physiological Changes During Pregnancy - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- المقدمة والفكرة الأساسية -->
+    <div class="lec-section-banner">الفهم الكامل للتغيرات الفسيولوجية أثناء الحمل (Physiological Changes During Pregnancy)</div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">الفكرة الأساسية للمحاضرة كلها:</strong> الحمل مش مرض، ده عملية فسيولوجية طبيعية (<strong class="lec-keyword">Normal physiological process</strong>) بتحصل استجابةً لنمو الجنين. كل أجهزة جسم الأم بتتغير وتتكيف عشان <strong>4 أسباب رئيسية</strong>: التغيرات الهرمونية (<strong>Hormonal changes</strong>)، زيادة حجم الدم الكلي (<strong>Increase in total blood volume</strong>)، زيادة الوزن (<strong>Weight gain</strong>)، وكبر حجم الجنين (<strong>Increase in fetus size</strong>). وفهمك للتغيرات الطبيعية دي هو اللي هيخليك تفرق بين الطبيعي في الحمل وبين المرض (<strong class="lec-keyword">Pathological disease states</strong>).
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- القسم الأول -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">1. الحمل الطبيعي ومراحله (Normal Pregnancy &amp; Stages of Pregnancy)</div>
+
+    <h4 class="lec-term-heading">تعريف الحمل (Pregnancy)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Pregnancy:</strong> The course that the <strong class="lec-keyword">embryo and the fetus grow in the maternal body</strong> (or physiological process between conception/fertilization and birth, lasting about <strong class="lec-keyword">288 days</strong>).
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> الرحلة أو الفترة اللي بينمو فيها الجنين جوه جسم الأم من لحظة التلقيح (<strong>Conception / Fertilization</strong>) لحد الولادة (<strong>Birth</strong>)، وبتنتهي بولادة طفل سليم لأم سليمة.</p>
+
+    <h4 class="lec-term-heading">تقسيمة مراحل الحمل حسب الأسابيع (Stages of pregnancy)</h4>
+    <p class="lec-bullet">• <strong>Early pregnancy (<strong class="lec-keyword">&le; 12 weeks</strong>):</strong> الحمل المبكر: من البداية لحد نهاية الأسبوع الـ 12 (أول 3 شهور).</p>
+    <p class="lec-bullet">• <strong>Mid pregnancy (<strong class="lec-keyword">&ge; 13 weeks, &le; 27 weeks</strong>):</strong> منتصف الحمل: من الأسبوع الـ 13 لحد الـ 27.</p>
+    <p class="lec-bullet">• <strong>Late pregnancy (<strong class="lec-keyword">&ge; 28 weeks</strong>):</strong> أواخر الحمل: من أول الأسبوع الـ 28 وطالع.</p>
+    <p class="lec-bullet">• <strong>Term pregnancy (<strong class="lec-keyword">&ge; 37 weeks, &lt; 42 weeks</strong>):</strong> الحمل مكتمل النمو: من الأسبوع الـ 37 لحد قبل ما يتم 42 أسبوع (دي الفترة الطبيعية الآمنة للولادة).</p>
+
+    <h4 class="lec-term-heading">مراحل تطور الجنين نفسه (Developing stages)</h4>
+    <p class="lec-bullet">• <strong>1. Ovum stage:</strong> من التلقيح لحد الانغراس في الرحم (<strong>from conception to implantation</strong>).</p>
+    <p class="lec-bullet">• <strong>2. Embryonic stage:</strong> من الأسبوع التالت (وقت الانغراس) لحد الأسبوع التامن (<strong>from 3rd week [implantation] to 8th week</strong>).</p>
+    <p class="lec-bullet">• <strong>3. Fetal stage:</strong> من الأسبوع التامن لحد الولادة (<strong>from 8th week to delivery</strong>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من مصطلحات مهمة في التاريخ المرضي:</strong> الست اللي حامل لأول مرة اسمها <strong class="lec-keyword">Primigravida</strong> أو <strong class="lec-keyword">Gravida 1</strong>. اللي محملتش خالص اسمها <strong class="lec-keyword">Gravida 0</strong>. أما عدد مرات الولادة فبنعبر عنه بكلمة <strong class="lec-keyword">Para</strong> (زي <strong>Para 0</strong> يعني مولدتش قبل كده، <strong>Para 1</strong> ولدت مرة، وهكذا).
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- القسم الثاني -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">2. حساب عمر الحمل والوقت (Definitions of Time)</div>
+
+    <h4 class="lec-term-heading">1. Gestational age (menstrual age) — العمر الحملي (من آخر دورة)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Gestational age (menstrual age):</strong> Begins from the <strong class="lec-keyword">first day of the last menstrual period (LNMP)</strong>, which is actually about 2 weeks before conceive. Average length is <strong class="lec-keyword">40 weeks (280 days)</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> ده العمر الأكثر استخداماً لحساب الحمل، وبنعده من أول يوم في آخر دورة شهرية (واللي بيكون قبل التبويض والتلقيح الفعلي بحوالي أسبوعين)، ومتوسطه <strong>40 أسبوع</strong>.</p>
+
+    <h4 class="lec-term-heading">2. Ovulatory age (fertilization age) — العمر الإباضي (من يوم التلقيح)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Ovulatory age (fertilization age):</strong> Begins at the <strong class="lec-keyword">day of conceive (fertilization)</strong>. Average age length of pregnancy is <strong class="lec-keyword">38 weeks (266 days)</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> ده العمر الحقيقي للجنين، وبيبدأ من يوم التلقيح الفعلي للبويضة، ومتوسطه <strong>38 أسبوع</strong> (أقل أسبوعين من الـ <strong>Gestational age</strong>).</p>
+
+    <h4 class="lec-term-heading">3. Trimester — أتلات الحمل</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Trimester:</strong> Each trimester lasts <strong class="lec-keyword">about 13 weeks</strong>. There are three trimesters in a pregnancy.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> الحمل متقسم لـ 3 أتلات (<strong>First, Second, Third trimester</strong>)، كل تلت مدته حوالي <strong>13 أسبوع</strong>.</p>
+
+    <h4 class="lec-term-heading">4. Lunar months — الشهور القمرية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Lunar months:</strong> A pregnancy lasts an average of <strong class="lec-keyword">10 lunar months (28 days each)</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> الشهر القمري 28 يوم (4 أسابيع بالظبط)، فالحمل الـ 40 أسبوع يساوي <strong>10 شهور قمرية</strong> (اللي هما 9 شهور ميلادية وشوية).</p>
+
+    <!-- =================================================================== -->
+    <!-- القسم الثالث -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">3. تغيرات الغدد الصماء والهرمونات (Endocrine System Changes)</div>
+
+    <p class="lec-subpoint">الهرمونات هي المايسترو اللي بيحرك كل التغيرات اللي هتحصل في باقي أجهزة الجسم. ركز في كل غدة وهرمون بيعمل إيه وإيه التعب (<strong>Minor discomfort</strong>) اللي بيسببه:</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>الغدة / الهرمون</th>
+          <th>مكان الإفراز والهدف</th>
+          <th>التأثير الأساسي (Effect)</th>
+          <th>الأعراض المصاحبة (Discomfort)</th>
+        </tr>
+        <tr>
+          <td><strong>Pituitary Gland</strong><br>(Anterior &amp; Posterior)</td>
+          <td><strong>Anterior:</strong> بيكبر حجمها ونشاطها.<br><strong>Posterior:</strong> بتشتغل في آخر الحمل.</td>
+          <td><strong>Posterior</strong> بتفرز هرمون <strong class="lec-keyword">Oxytocin</strong> في نهاية الحمل عشان يحفز انقباضات الولادة (<strong>Stimulate labor</strong>).</td>
+          <td>صداع (<strong>Headaches</strong>) نتيجة كبر حجم الغدة النخامية الأمامية.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>FSH &amp; LH</strong></td>
+          <td>Anterior pituitary</td>
+          <td><strong>FSH:</strong> نضوج الحويصلة.<br><strong>LH:</strong> التبويض ونضوج الجسم الأصفر.<br><strong class="lec-keyword">خلي بالك:</strong> الاتنين متوقفين تماماً أثناء الحمل (<strong>Inactive during pregnancy</strong>).</td>
+          <td>مفيش تبويض طول فترة الحمل.</td>
+        </tr>
+        <tr>
+          <td><strong>Thyroid Gland</strong><br>(T3, T4, Calcitonin)</td>
+          <td>بيكبر حجمها ونشاطها.</td>
+          <td>• زيادة <strong class="lec-keyword">Total T3, T4</strong>: لنمو الجهاز العصبي المركزي للجنين (<strong>CNS</strong>) وتطوير قدرته على التمثيل الغذائي (<strong>Metabolism</strong>).<br>• زيادة <strong class="lec-keyword">Calcitonin (Thyrocalcitonin)</strong>: بيساعد في بناء عظم الجنين ويمنع سحب الكالسيوم من عظم الأم للدم.</td>
+          <td>• تضخم فسيولوجي في الغدة (<strong>Physiological goiter</strong>) بس نادر يحصل لو مفيش نقص يود.<br>• هبات سخونة (<strong>Hot flushes</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Parathyroid Gland</strong></td>
+          <td>بيكبر حجمها ونشاطها.</td>
+          <td>بتنظم الزيادة الكبيرة في التمثيل الغذائي للكالسيوم (<strong>Regulate increased calcium metabolism</strong>) عشان بناء عظم الجنين.</td>
+          <td>هبات سخونة (<strong>Hot flushes</strong>).</td>
+        </tr>
+        <tr>
+          <td><strong>Adrenal Glands</strong><br>(Cortisol &amp; Aldosterone)</td>
+          <td>الغدة الكظرية</td>
+          <td>• زيادة <strong class="lec-keyword">Total Cortisol</strong>: بيساعد الجنين يستخدم العناصر الغذائية المختلفة صح جوه جسمه.<br>• زيادة <strong class="lec-keyword">Aldosterone</strong>: بيزود امتصاص الصوديوم والميه.</td>
+          <td>زيادة احتباس السوائل في الجسم (<strong>Increased fluid retention</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Estrogen</strong></td>
+          <td>في الأول من <strong>Graafian follicle</strong> وبعدين من المشيمة (<strong>Placenta</strong>).</td>
+          <td>• نمو بطانة الرحم (<strong>Proliferation of endometrium</strong>) وتنظيم إنتاج البروجسترون طول الحمل.<br>• تطور أعضاء الجنين (الرئة، الكلى، الكبد، الغدة الكظرية).<br>• نضوج الأعضاء التناسلية والصفات الجنسية وتنظيم كثافة عظم الجنين.</td>
+          <td>• طفح أو بقع حمراء (<strong>Glow of pregnancy</strong>).<br>• تصبغات جلدية مع البروجسترون (<strong>Hyperpigmentation</strong>) في الحلمة، الهالة، الوجه (<strong>Chloasma</strong>) وخط البطن.<br>• انسداد الأنف المزمن واحتقان الجيوب الأنفية وصداع ورشح خلفي.</td>
+        </tr>
+        <tr>
+          <td><strong>Progesterone</strong></td>
+          <td>خلايا <strong>Granulosa cells</strong> قبل التبويض / <strong>Corpus luteum</strong> بعد التبويض / ثم المشيمة (<strong>Placenta</strong>).</td>
+          <td>• زيادة سمك بطانة الرحم وتثبيط <strong>FSH &amp; LH</strong>.<br>• منع انقباضات الرحم (<strong class="lec-keyword">Inhibit uterine contractions</strong>) لتثبيت الحمل.<br>• تحفيز نمو أنسجة الثدي والحفاظ على وظيفة المشيمة.<br>• تقوية السدادة المخاطية لعنق الرحم (<strong>Cervical mucus plug</strong>) لمنع العدوى.</td>
+          <td>• تليين الغضاريف وإرخاء المفاصل والأربطة (<strong>Loosening joints &amp; ligaments</strong>) &larr; وجع في الحوض وعظمة العانة في آخر الحمل.<br>• إمساك وغازات وانتفاخ (<strong>Constipation, gases, bloating</strong>) لأنه بيرخي العضلات الملساء.<br>• التهاب اللثة (<strong>Gingivitis</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>hCG</strong><br>(Human chorionic gonadotropin)</td>
+          <td>المشيمة (الـ <strong>Chorionic villi</strong>)</td>
+          <td>بيحافظ على الجسم الأصفر (<strong class="lec-keyword">Corpus luteum</strong>) في أول الحمل لحد ما المشيمة تكبر وتقوم بدوره، وده الهرمون اللي بنقيسه في البول والدم لاكتشاف الحمل مبكراً.</td>
+          <td>بيرتبط بظهور الغثيان والقيء في أول الحمل.</td>
+        </tr>
+        <tr>
+          <td><strong>Human chorionic thyrotropin</strong></td>
+          <td>Placenta</td>
+          <td>بيزود حجم ونشاط الغدة الدرقية والجار درقية (<strong>Thyroid &amp; Parathyroid</strong>).</td>
+          <td>نفس أعراض زيادة نشاط الدرقية.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Relaxin</strong></td>
+          <td>Corpus luteum, placenta, chorion, decidua</td>
+          <td>بيساعد على ارتخاء عنق الرحم وعضلات الحوض (<strong class="lec-keyword">Relaxes cervix &amp; pelvic muscles</strong>) تجهيزاً للولادة.</td>
+          <td>ليونة المفاصل وآلام الحوض.</td>
+        </tr>
+        <tr>
+          <td><strong>Prolactin</strong></td>
+          <td>Anterior pituitary / decidua</td>
+          <td>تكبير الغدد اللبنية وتجهيزها لإنتاج اللبن في آخر الحمل، تنظيم تمثيل الأم الغذائي، وتحفيز نمو خلايا الجهاز المناعي.</td>
+          <td>ثقل وكبر حجم الثدي.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Human growth hormone</strong></td>
+          <td>Pituitary gland</td>
+          <td>تنظيم النمو وإنتاج الهرمونات (<strong>Regulate growth &amp; hormonal production</strong>).</td>
+          <td>&mdash;</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- القسم الرابع -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">4. تغيرات الجهاز التناسلي (Genital Tract Changes)</div>
+
+    <h4 class="lec-term-heading">أولاً: الرحم (1. Uterus)</h4>
+    <p class="lec-bullet">• <strong>البطانة الداخلية (Endometrium):</strong> بتتخن وتتحول لحاجة اسمها <strong class="lec-keyword">Decidua</strong> (بتتكون تحت تأثير البروجسترون وبتشكل الجزء الأمومي من المشيمة).</p>
+    <p class="lec-bullet">• <strong>العضلات (Myometrium):</strong> بيحصل فيها <strong class="lec-keyword">Hypertrophy &amp; Hyperplasia</strong> (تضخم وزيادة في عدد وحجم الألياف العضلية) بسبب هرموني الإستروجين والبروجسترون.</p>
+    <p class="lec-bullet">• <strong>الأبعاد والوزن والشكل:</strong> الوزن بيزيد من <strong class="lec-keyword">50 gm</strong> يوصل لـ <strong class="lec-keyword">1000 gm (1 كجم)</strong> عند الولادة. الطول (<strong>Height</strong>) بيزيد من <strong class="lec-keyword">7.5 cm</strong> لـ <strong class="lec-keyword">35 cm</strong>. أما الشكل (<strong>Shape</strong>) فبيكون كروي (<strong>Globular</strong>) لحد الأسبوع الـ 16 وبعدين يبقى بيضاوي (<strong>Ovoid</strong>).</p>
+    <p class="lec-bullet">• <strong>الإمداد الدموي والليمفاوي والعصبي:</strong> بيزيد جداً، وكمية الدم الواصلة للرحم في آخر الحمل بتوصل لـ <strong class="lec-keyword">500 ml / min</strong>.</p>
+    <p class="lec-bullet">• <strong>القوام (Consistency):</strong> بيبقى طري (<strong>Become soft</strong>).</p>
+    <p class="lec-bullet">• <strong>التغير في الانقباضات (Change in contractility):</strong> في الحمل المبكر (4-8 أسابيع) بتحصل انقباضات غير مؤلمة بنحسها بالفحص المهبلي اليدوي المزدوج اسمها <strong class="lec-keyword">Palmer's sign</strong>. وفي الحمل المتأخر بتحصل انقباضات متقطعة غير مؤلمة بنحسها من على البطن (تفاريح) اسمها <strong class="lec-keyword">Braxton-Hicks contractions</strong>.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">بص كده على حركة الرحم ومكانه (Change in Uterus Position / Fundal Level):</strong> الرحم قبل الحمل وأول 12 أسبوع (أول 3 شهور) بيكون عضو حوضي (<strong>Pelvic organ</strong>). بعد الأسبوع الـ 12 بيطلع بره الحوض ويبقى عضو بطني (<strong>Abdominal organ</strong>) فوق عظمة العانة (<strong>Pubic bone</strong>) بشوية. عند الأسبوع 16 بيكون 5 سم فوق الـ <strong>Symphysis pubis</strong>. عند الأسبوع 20 بيكون 2.5 سم تحت السرة، وعند 20-24 أسبوع بيوصل لمستوى السرة (<strong>Umbilicus</strong>). عند 28 أسبوع بيكون في التلت السفلي بين السرة وعظمة القص. بيوصل لأعلى نقطة ليه تحت عظمة القص (<strong>Xiphoid process / Sternum</strong>) عند الأسبوع 36-38. وبين الأسبوع 38 و40 مستوى قاع الرحم بينزل لتحت شوية لأن راس الجنين بتنزل وتستقر في الحوض استعداداً للولادة، والحركة دي اسمها <strong class="lec-keyword">Lightening</strong>.
+    </div>
+
+    <h4 class="lec-term-heading">ثانياً: عنق الرحم (2. Cervix)</h4>
+    <p class="lec-bullet">• تضخم (<strong>Hypertrophy</strong>) وطراوة في عنق الرحم بتظهر عند الأسبوع الرابع بسبب زيادة الدم، ودي علامة مهمة اسمها <strong class="lec-keyword">Goodell's sign</strong>.</p>
+    <p class="lec-bullet">• تغير لون عنق الرحم والمهبل للون الأزرق البنفسجي (<strong>Bluish-purple discoloration</strong>) بين الأسبوع 6 و8 بسبب احتقان الأوعية الدموية، ودي اسمها <strong class="lec-keyword">Chadwick's sign</strong>.</p>
+    <p class="lec-bullet">• تكوين السدادة المخاطية السميكة (<strong class="lec-keyword">Cervical mucus plug</strong>) تحت تأثير البروجسترون عشان تقفل فتحة عنق الرحم (<strong>Cervical os</strong>) وتمنع دخول البكتيريا والعدوى للجنين.</p>
+
+    <h4 class="lec-term-heading">ثالثاً: المهبل والفرج (3. Vulva &amp; Vagina)</h4>
+    <p class="lec-bullet">• بيحصل فيهم تورم بسيط (<strong>Edematous</strong>) وزيادة في الأوعية الدموية، وممكن تظهر دوالي سطحية (<strong class="lec-keyword">Superficial varicosities</strong>).</p>
+    <p class="lec-bullet">• الشفرتين الصغيرتين (<strong>Labia minora</strong>) لونهم بيغمق وبيكبروا في الحجم (<strong>Pigmented &amp; hypertrophied</strong>).</p>
+    <p class="lec-bullet">• الإفرازات المهبلية بتزيد وبتبقى بيضاء وسميكة وحمضية أكتر (<strong class="lec-keyword">Acidic pH 3.5 - 6</strong>) عشان تقتل الميكروبات وتمنع العدوى.</p>
+
+    <h4 class="lec-term-heading">رابعاً: المبيضين (4. Ovaries)</h4>
+    <p class="lec-bullet">• بيكبروا في الحجم بسبب زيادة الدم لحد الأسبوع الـ 12-14 تقريباً (لحد ما المشيمة تستلم الشغل). واحد من المبيضين بيكون شايل الجسم الأصفر (<strong>Corpus luteum</strong>). وطبعاً التبويض بيقف تماماً (<strong class="lec-keyword">Ovulation ceases</strong>) طول الحمل بسبب ارتفاع الإستروجين والبروجسترون.</p>
+
+    <!-- =================================================================== -->
+    <!-- القسم الخامس -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">5. تغيرات الثدي (Breast Changes)</div>
+
+    <p class="lec-bullet">• <strong>عند الأسبوع السادس (<strong class="lec-keyword">6 weeks</strong>):</strong> أول الأعراض والعلامات بتبدأ بدري؛ زيادة في حجم الثدي (<strong>Increased size</strong>) وزيادة تدفق الدم ليه، فالأم بتحس بتقل ووخز أو ألم بسيط (<strong>Heaviness, tenderness, tingling sensation</strong>)، مع ظهور أوردة زرقاء واضحة تحت الجلد (<strong>Dilated visible veins</strong>).</p>
+    <p class="lec-bullet">• <strong>عند الأسبوع الثامن (<strong class="lec-keyword">8 weeks</strong>):</strong> الحلمة والهالة المحيطة بيها (<strong>Nipple &amp; Primary areola</strong>) بيكبروا ولونهم بيغمق (<strong>Pigmented</strong>).</p>
+    <p class="lec-bullet">• <strong>في التلت التاني من الحمل (Second trimester):</strong> بتظهر منطقة تصبغ خارجية أقل وضوحاً حوالين الهالة الأساسية اسمها <strong class="lec-keyword">Secondary areola</strong>.</p>
+    <p class="lec-bullet">• بتظهر حبوب صغيرة بارزة لونها وردي محمر على الهالة اسمها <strong class="lec-keyword">Montgomery's tubercles</strong> (دي غدد دهنية <strong>Sebaceous glands</strong> وظيفتها تفرز مادة ترطب الحلمة وتمنع الجراثيم والميكروبات).</p>
+    <p class="lec-bullet">• <strong>بين الأسبوع 12 و16 (<strong class="lec-keyword">12 - 16 weeks</strong>):</strong> بيبدأ يظهر سائل أصفر سميك أو شفاف (لبن السرسوب) اسمه <strong class="lec-keyword">Colostrum</strong> وممكن يخرج لو اتضغط على الثدي.</p>
+
+    <!-- =================================================================== -->
+    <!-- القسم السادس -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">6. تغيرات الجلد (Cutaneous (Skin) Changes)</div>
+
+    <p class="lec-bullet">• <strong>فرط التصبغ (<strong class="lec-keyword">Hyperpigmentation</strong>):</strong> ده أكتر تغير جلدي شائع في الحمل بسبب زيادة الإستروجين والبروجسترون وهرمون <strong>Melanocyte-stimulating hormone (MSH)</strong>. بيحصل في الحلمة والهالة، المنطقة التناسلية والعجان (<strong>Perineum</strong>)، تحت الإبط (<strong>Axilla</strong>)، والفخذين من الداخل.</p>
+    <p class="lec-bullet">• <strong>الخط الأسود في البطن (<strong class="lec-keyword">Linea nigra</strong>):</strong> خط غامق بيمتد في نص البطن من السرة لحد عظمة العانة.</p>
+    <p class="lec-bullet">• <strong>كلف الحمل أو قناع الحمل (<strong class="lec-keyword">Chloasma / Melasma - Mask of pregnancy</strong>):</strong> بقع بنية متماثلة على شكل فراشة بتظهر على الخدين والأنف والجبهة والشفة العليا في <strong>45% لـ 70%</strong> من الحوامل.</p>
+    <p class="lec-bullet">• <strong>علامات التمدد (<strong class="lec-keyword">Striae gravidarum / Stretch marks</strong>):</strong> خطوط متعرجة بتظهر على البطن والثدي والأرداف في نص الحوامل تقريباً نتيجة شد الجلد وكبر حجم الجنين والهرمونات. بيكون لونها وردي أثناء الحمل وبتتحول للون الأبيض الفضي بعد الولادة.</p>
+    <p class="lec-bullet">• <strong>احمرار وحكة الكفين (<strong class="lec-keyword">Palmar erythema &amp; Skin itching</strong>):</strong> احمرار وهرش في الجلد وبطن الإيد بسبب ارتفاع الإستروجين.</p>
+    <p class="lec-bullet">• <strong>تغيرات الأوعية الدموية والإفرازات في آخر تلت من الحمل:</strong> بيزيد تدفق الدم للجلد وحرارة الجسم، وبيزيد نشاط الغدد العرقية والدهنية (<strong>Sweat &amp; sebaceous glands activity</strong>).</p>
+
+    <!-- =================================================================== -->
+    <!-- القسم السابع -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">7. تغيرات القلب والأوعية الدموية (Cardiovascular System Changes)</div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">افهم المنطق هنا عشان متنساش رقم:</strong> الرحم كبر والجنين محتاج أكل وأكسجين، فطبيعي المصنع (القلب) يشتغل أسرع ويكبر، وكمية الدم تزيد عشان تكفي الأم والبيبي.
+    </div>
+
+    <p class="lec-bullet">• <strong>حجم القلب (Heart size):</strong> بيزيد بنسبة <strong class="lec-keyword">12%</strong> (وكمان الحجاب الحاجز بيرفعه لفوق وللشمال شوية).</p>
+    <p class="lec-bullet">• <strong>معدل ضربات القلب (Heart rate):</strong> بيزيد من 70 نبضة لـ <strong class="lec-keyword">85 نبضة في الدقيقة</strong> وقت الراحة، وبيحصل تسارع مع المجهود المتوسط (<strong>Tachycardia with moderate effort</strong>).</p>
+    <p class="lec-bullet">• <strong>حجم الدم (Blood volume):</strong> بيزيد بنسبة <strong class="lec-keyword">40% إلى 50%</strong> (حوالي 1500 مل زيادة: 1000 مل بلازما + 450 مل كرات دم حمراء). الزيادة دي بتبدأ من الأسبوع 8-12، وبتوصل ذروتها عند 32-34 أسبوع، وتقل حاجة بسيطة عند الأسبوع 40. وظيفتها ترطيب وتغذية الأم والجنين.</p>
+    <p class="lec-bullet">• <strong>النتاج القلبي (Cardiac output):</strong> بيزيد بنسبة <strong class="lec-keyword">30% إلى 50%</strong>.</p>
+    <p class="lec-bullet">• <strong>الأوردة (Veins):</strong> جدرانها بترتخي بسبب البروجسترون، فبتكون الأم عرضة لظهور الدوالي (<strong class="lec-keyword">Varicose veins</strong>) في الساقين والفرج.</p>
+    <p class="lec-bullet">• <strong>ضغط الدم (Blood pressure):</strong> الضغط الانقباضي (<strong>Systolic</strong>) بيفضل ثابت بدون تغيير (<strong class="lec-keyword">Unchanged</strong>) (بينما الانبساطي ممكن يقل شوية في نص الحمل بسبب ارتخاء الأوعية).</p>
+
+    <!-- =================================================================== -->
+    <!-- القسم الثامن -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">8. تغيرات الجهاز البولي (Urinary System Changes)</div>
+
+    <p class="lec-bullet">• <strong>تدفق الدم للكلى (Renal blood flow):</strong> بيزيد بنسبة <strong class="lec-keyword">50% إلى 80%</strong> نتيجة زيادة ضخ القلب للدم.</p>
+    <p class="lec-bullet">• <strong>الحالبين (Ureters):</strong> بيطولوا ويوسعوا ويتعرجوا فوق الحوض (<strong>Elongate, widen, and become more curved</strong>) وخصوصاً الحالب الأيمن، بسبب البروجسترون وضغط الرحم الكبير عليهم.</p>
+    <p class="lec-bullet">• <strong>المثانة (Bladder):</strong> قوة انقباض جدارها بتقل (<strong>Bladder tone decreases</strong>) وسعتها بتتضاعف (<strong class="lec-keyword">Capacity doubles</strong>) عند نهاية الحمل بفعل البروجسترون.</p>
+    <p class="lec-bullet">• <strong>كثرة التبول (Increased frequency of micturition):</strong> بتحصل في أول الحمل بسبب زيادة الدم للكلى وضغط الرحم وهو لسه في الحوض، وبتقل في نص الحمل لما الرحم يطلع البطن، وترجع تزيد تاني في آخر تلت من الحمل بسبب ضغط راس الجنين على المثانة.</p>
+    <p class="lec-bullet">• <strong>خطر التهابات مجرى البول (UTI &amp; Pyelonephritis):</strong> الحركة الدودية للحالب بتقل (<strong>Peristalsis decreases</strong>) فبيحصل ركود للبول (<strong class="lec-keyword">Urinary stasis</strong>)، وده بيخلي الحامل أكتر عرضة لالتهاب حوض الكلى والمثانة.</p>
+    <p class="lec-bullet">• <strong>تحليل البول (Urine findings):</strong> ممكن يظهر سكر بسيط في البول (<strong class="lec-keyword">Mild glycosuria</strong>) بشكل طبيعي لأن أنابيب الكلى مش بتلحق تعيد امتصاص كل السكر الزيادة (بس لازم نعمل فحوصات لاستبعاد سكر الحمل). أما الزلال/البروتين (<strong class="lec-keyword">Protein</strong>) فغير طبيعي تماماً وجوده في بول الحامل (لو ظهر يبقى علامة خطر لتسمم الحمل).</p>
+
+    <!-- =================================================================== -->
+    <!-- القسم التاسع -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">9. باقي أجهزة الجسم (التنفسي، الهضمي، التمثيل الغذائي، والهيكلي)</div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من الربط الذكي ده:</strong> الرحم لما بيكبر لفوق بيزق الحجاب الحاجز والمعدة والأمعاء، والبروجسترون بيرخي العضلات الملساء والأربطة. لو فهمت الجملتين دول هتعرف تستنتج كل تغيرات الـ 4 أجهزة الجايين بسهولة!
+    </div>
+
+    <h4 class="lec-term-heading">1. الجهاز التنفسي (Respiratory System Changes)</h4>
+    <p class="lec-bullet">• الرحم الكبير بيرفع الحجاب الحاجز (<strong>Diaphragm</strong>) لفوق، فبيخلي الحامل تتنفس بصدرها أكتر من بطنها (<strong>Thoracic breathing</strong>) وممكن تحس بضيق نفس بسيط (<strong class="lec-keyword">Dyspnea</strong>) مع المجهود، وبيزيد استهلاك الأكسجين (<strong>Oxygen consumption</strong>) عشان الجنين، وكمان بيحصل احتقان في أغشية الأنف والجيوب الأنفية بسبب الإستروجين.</p>
+
+    <h4 class="lec-term-heading">2. الجهاز الهضمي (Gastrointestinal System Changes)</h4>
+    <p class="lec-bullet">• <strong>تأثير البروجسترون:</strong> بيرخي العضلات الملساء، فبيقلل حركة المعدة والأمعاء (<strong>Decreased GI motility</strong>) وده بيسبب إمساك وانتفاخ، وكمان بيرخي الصمام اللي بين المريء والمعدة (<strong>Stomach sphincter</strong>) فبيحصل ارتجاع وحموضة (<strong class="lec-keyword">Heartburn</strong>).</p>
+    <p class="lec-bullet">• <strong>تأثير الإستروجين:</strong> بيزود تدفق الدم للثة فبتتورم وتنزف بسهولة (<strong class="lec-keyword">Gingivitis / Bleeding gums</strong>).</p>
+    <p class="lec-bullet">• <strong>التأثير الميكانيكي للرحم:</strong> الرحم الكبير بيزق المعدة لفوق وبيضغط على المستقيم لتحت فبيزود الحموضة والإمساك والبواسير.</p>
+
+    <h4 class="lec-term-heading">3. التمثيل الغذائي والوزن (Metabolic &amp; Weight Changes)</h4>
+    <p class="lec-bullet">• معدل الحرق الأساسي (<strong>Basal Metabolic Rate - BMR</strong>) بيزيد عشان يواكب نمو الجنين والمشيمة والرحم، وبتحصل زيادة طبيعية في وزن الأم (<strong class="lec-keyword">Weight gain</strong>) نتيجة وزن الجنين، المشيمة، السائل الأمنيوسي، كبر الرحم والثدي، وزيادة حجم الدم والسوائل.</p>
+
+    <h4 class="lec-term-heading">4. الجهاز العضلي الهيكلي (Skeletal System Changes)</h4>
+    <p class="lec-bullet">• هرموني البروجسترون والريلاكسين بيعملوا ليونة وارتخاء في غضاريف وأربطة الحوض (<strong>Softening &amp; relaxation of pelvic joints and ligaments</strong>) عشان الحوض يوسع وقت الولادة.</p>
+    <p class="lec-bullet">• مع كبر حجم البطن للأمام، مركز ثقل الجسم بيتغير، فالحامل بترجع ضهرها لورا عشان تحافظ على توازنها، وده بيعمل انحناء في أسفل الظهر (<strong class="lec-keyword">Lordosis</strong>) وبيسبب آلام أسفل الظهر (<strong class="lec-keyword">Backache</strong>).</p>
+
+    <!-- =================================================================== -->
+    <!-- القسم العاشر -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">10. تشخيص وعلامات الحمل (Diagnosis &amp; Signs of Pregnancy)</div>
+
+    <h4 class="lec-term-heading">أولاً: التلت الأول (0 - 12 أسبوع) (First Trimester)</h4>
+    <p class="lec-bullet">• <strong>الأعراض التي تشتكي منها الأم (Symptoms):</strong> انقطاع الدورة الشهرية (<strong class="lec-keyword">Amenorrhea</strong>) &mdash; خلي بالك ممكن يحصل حمل أثناء الرضاعة بدون دورة، أو ينزل نقط دم خفيفة في أول 3 شهور اسمها <strong class="lec-keyword">Hartman's symptom</strong>. كمان بيحصل غثيان الصباح (<strong class="lec-keyword">Morning sickness</strong>)، كثرة التبول (<strong class="lec-keyword">Frequency of micturition</strong>)، أعراض الثدي من الأسبوع السادس، وتغير الشهية والوحم (<strong class="lec-keyword">Appetite changes / Cravings</strong>).</p>
+    <p class="lec-bullet">• <strong>العلامات اللي بيكتشفها الدكتور (Signs):</strong> علامات الثدي، كلف الوجه (<strong class="lec-keyword">Chloasma</strong>)، وعلامات الرحم وعنق الرحم المهمة جداً: كبر حجم الرحم (بيبقى قد البرتقالة عند 8 أسابيع، وقد الجريب فروت عند 12 أسبوع)، <strong class="lec-keyword">Palmer's sign</strong> (انقباضات بالفحص المزدوج)، <strong class="lec-keyword">Hegar's sign</strong> (ليونة الجزء السفلي من الرحم/البرزخ <strong>Isthmus</strong> بتتحس بين الأسبوع 6 و10)، <strong class="lec-keyword">Goodell's sign</strong> (ليونة عنق الرحم عند 4 أسابيع)، و <strong class="lec-keyword">Chadwick's sign</strong> (ازرقاق عنق الرحم عند 6-8 أسابيع).</p>
+    <p class="lec-bullet">• <strong>اختبار سحب الهرمون (Hormone withdrawal bleeding):</strong> لو إدينا الست بروجسترون ووقفناه: لو مفيش حمل هينزل دم خلال أسبوع، ولو في حمل مش هينزل دم. واختبار الحمل (<strong>hCG</strong>) بيبقى سلبي بعد الولادة بأسبوع، وبعد الإجهاض بأسبوعين، وبعد تفريغ الحمل العنقودي (<strong>Vesicular mole</strong>) بـ 4 أسابيع.</p>
+
+    <h4 class="lec-term-heading">ثانياً: التلت الثاني (13 - 28 أسبوع) (Second Trimester)</h4>
+    <p class="lec-bullet">• <strong>الأعراض (Symptoms):</strong> استمرار انقطاع الدورة، اختفاء الغثيان وكثرة التبول تدريجياً، كبر البطن، وأهم حاجة إحساس الأم بأول حركة للجنين (<strong class="lec-keyword">Quickening</strong>): بتحسها البكرية (<strong>Primigravida</strong>) عند <strong class="lec-keyword">18-20 أسبوع</strong>، واللي ولدت قبل كده (<strong>Multipara</strong>) بتحسها بدري عند <strong class="lec-keyword">16-18 أسبوع</strong>.</p>
+    <p class="lec-bullet">• <strong>العلامات (Signs):</strong> وضوح تغيرات الثدي، وظهور انقباضات <strong class="lec-keyword">Braxton-Hicks contractions</strong> بالفحص البطني.</p>
+
+    <h4 class="lec-term-heading">ثالثاً: التلت الثالث والعلامات الأكيدة للحمل (Third Trimester &amp; Sure Evidence of Pregnancy)</h4>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك: دي العلامات الأكيدة 100% (Sure / Positive Signs):</strong> أي علامة بتثبت وجود الجنين نفسه بشكل قاطع:<br>
+      <strong>1)</strong> جس أجزاء الجنين باليد (<strong>Palpation of fetal parts</strong>).<br>
+      <strong>2)</strong> جس حركات الجنين (<strong>Palpation of fetal movements</strong>).<br>
+      <strong>3)</strong> سماع نبض قلب الجنين (<strong>Auscultation of FHS</strong>).<br>
+      <strong>4)</strong> سماع صوت تدفق الدم في الحبل السري (<strong>Auscultation of umbilical souffle</strong>).<br>
+      <strong>5)</strong> رؤية الجنين وحركته ونبضه بالسونار (<strong>Ultrasonography</strong>).<br>
+      <strong>6)</strong> رؤية الهيكل العظمي للجنين بالسونار (<strong>Visualization of fetal skeleton</strong>).
+    </div>
+
+    <h4 class="lec-term-heading">حساب موعد الولادة المتوقع (Calculation of Expected Date of Delivery - EDD)</h4>
+    <p class="lec-bullet">• <strong>قاعدة نيجل (Naegele's rule):</strong> بنجيب أول يوم في آخر دورة شهرية (<strong class="lec-keyword">LNMP</strong>) + 7 أيام + 9 شهور ميلادية (أو نطرح 3 شهور ونزود سنة). <strong class="lec-keyword">عيوبها (Fallacies):</strong> لو الحمل حصل أثناء الرضاعة، أو نزل دم في أول الحمل افتكرته الأم دورة، أو دورتها غير منتظمة، أو نسيت التاريخ.</p>
+    <p class="lec-bullet">• <strong>حساب التلقيح (Fertilization-delivery interval):</strong> مدته 266 يوم، وبيُستخدم بس في حالات أطفال الأنابيب (<strong class="lec-keyword">IVF</strong>) أو الاغتصاب (تاريخ التلقيح + 9 شهور - 7 أيام).</p>
+
+    <!-- =================================================================== -->
+    <!-- القسم الحادي عشر -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">11. المتاعب البسيطة الشائعة أثناء الحمل (Common Discomforts During Pregnancy)</div>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المشكلة (Discomfort)</th>
+          <th>وقت الظهور (Timing)</th>
+          <th>السبب الفسيولوجي (Cause &amp; Mechanism)</th>
+        </tr>
+        <tr>
+          <td><strong>Nausea / Vomiting</strong><br>(Morning sickness)<br>الغثيان والقيء الصباحي</td>
+          <td>التلت الأول (<strong>First trimester</strong>) وغالباً بيروح لوحده.</td>
+          <td>استجابة للتغيرات الهرمونية أو عوامل نفسية. لو زاد عن حده ممكن يعمل جفاف خطير ويحتاج حجز في المستشفى (<strong>Hospitalization</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Ptyalism</strong><br>زيادة إفراز اللعاب</td>
+          <td>أول الحمل (غالباً مع الغثيان).</td>
+          <td>زيادة حموضة الفم (<strong>Increased acidity in mouth</strong>) بتحفز الغدد اللعابية بزيادة، وده بيزود الإحساس بالغثيان.</td>
+        </tr>
+        <tr>
+          <td><strong>Food cravings</strong><br>الوحم واشتهاء أكلات معينة</td>
+          <td>في أي وقت أثناء الحمل (<strong>Any time</strong>).</td>
+          <td>استجابة للتغيرات الهرمونية (<strong>Hormonal changes</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Heartburn</strong><br>الحموضة وحرقان المعدة</td>
+          <td>النصف التاني من الحمل (<strong>Latter half of pregnancy</strong>).</td>
+          <td>سببان: 1) ضغط الرحم الكبير على المعدة. 2) ارتخاء صمام المعدة (<strong>Stomach sphincter</strong>) تحت تأثير هرمون <strong>Progesterone</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Constipation</strong><br>الإمساك</td>
+          <td>الشهور الأخيرة (<strong>Late months</strong>).</td>
+          <td>ارتفاع البروجسترون بيبطئ حركة الأمعاء، وبيزيد مع ضغط راس الجنين (<strong>Presenting part</strong>)، وأقراص الحديد (<strong>Iron supplements</strong>) ونوعية الأكل.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Hemorrhoids</strong><br>البواسير</td>
+          <td>التلت الأخير (<strong>Third trimester</strong>).</td>
+          <td>تمدد في أوردة فتحة الشرج (<strong>Dilatation of veins around anus</strong>) بسبب البروجسترون، وبيزيد مع الحزق (<strong>Straining</strong>) والإمساك وزيادة الوزن.</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
