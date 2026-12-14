@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Major Steps in the Research Process - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- المقدمة والخريطة العامة -->
+    <div class="lec-section-banner">مقدمة | فهم خطوات البحث العلمي من البداية للنهاية (5 Phases — 11 Steps)</div>
+
+    <p class="lec-subpoint">
+      أول حاجة لازم تبقى في دماغك: البحث العلمي مش خطوات عشوائية بتتعمل بالبركة، لأ، ده بيمشي في تسلسل منطقي منظم (<strong class="lec-keyword">Logical sequence of steps</strong>) متقسم لـ <strong class="lec-keyword">5 مراحل رئيسية (Five phases)</strong> جواهم <strong class="lec-keyword">11 خطوة (11 Steps)</strong>. لو فهمت كل مرحلة بتخدم على اللي بعدها إزاي، هتقدر تحل أي سؤال استنتاجي في الامتحان حتى لو جه بصيغة جديدة.
+    </p>
+
+    <p class="lec-table-caption">بص كدا على الخريطة الكاملة للبحث العلمي قبل ما ندخل في التفاصيل:</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المرحلة (Phase)</th>
+          <th>الفكرة الأساسية</th>
+          <th>الخطوات (Steps)</th>
+        </tr>
+        <tr>
+          <td><strong>Phase 1: The conceptual phase</strong></td>
+          <td>مرحلة التفكير وبناء الفكرة على الورق قبل أي تنفيذ</td>
+          <td><strong>Step 1 → Step 4</strong></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Phase 2: Construction of research general plan (design)</strong></td>
+          <td>مرحلة رسم الخطة التنفيذية والأدوات وتجهيز كل حاجة</td>
+          <td><strong>Step 5 → Step 7</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Phase 3: The empirical phase</strong></td>
+          <td>مرحلة النزول على أرض الواقع وجمع البيانات وتجهيزها</td>
+          <td><strong>Step 8 → Step 9</strong></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Phase 4: The analytic phase</strong></td>
+          <td>مرحلة تحليل الأرقام والبيانات عشان نطلع بنتيجة</td>
+          <td><strong>Step 10</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Phase 5: The dissemination phase</strong></td>
+          <td>مرحلة نشر النتائج وتوصيلها للناس وتطبيقها في الواقع</td>
+          <td><strong>Step 11</strong></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PHASE 1 -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">Phase 1: The conceptual phase (المرحلة المفاهيمية / الفكرية)</div>
+
+    <p class="lec-subpoint">
+      المرحلة دي كلها بتدور في دماغ الباحث وعلى الورق؛ لسه منزلناش المستشفى ولا جمعنا بيانات. بتضم الخطوات من <strong>Step 1 إلى Step 4</strong>.
+    </p>
+
+    <!-- Step 1 -->
+    <h4 class="lec-term-heading">Step 1: Formulating the research problem — صياغة مشكلة البحث</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Formulation of scientific problem</strong> is considered the <strong class="lec-keyword">most difficult and most important part</strong> of the entire research project, and is usually <strong class="lec-keyword">stated in form of a question</strong>.<br/>
+      • Initially, the problem is <strong class="lec-keyword">not well defined</strong> (<strong class="lec-keyword">no clear limit, bounds are not set well</strong>), so the researcher must <strong class="lec-keyword">narrow it</strong> through <strong class="lec-keyword">Refinement of research question/problem</strong>.
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / تِركة امتحان:</strong> صياغة المشكلة العلمية (Formulation of scientific problem) دايماً بتتصنف إنها أصعب وأهم جزء (<strong class="lec-keyword">most difficult and most important part</strong>) في مشروع البحث كله! ليه؟ لأنك لو بدأت بسؤال غلط أو عايم، البحث كله هيبوظ، وغالباً المشكلة العلمية بتتكتب في صورة سؤال (<strong class="lec-keyword">stated in form of a question</strong>).
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> في البداية خالص، المشكلة بتكون عايمة ومش متحدة كويس (not well defined) ومالهاش حدود واضحة (no clear limit, bounds are not set well). يعني مثلاً تقول: "أنا عايز أدرس مشاكل مرضى السكر"، ده موضوع واسع جداً! فعشان كدا لازم تضيق النطاق (narrow it) وتختار موضوع محدد ودقيق جوه الموضوع الكبير، والعملية دي اسمها <strong>Refinement of research question/problem</strong> (تضييق وتنقية سؤال البحث).</p>
+
+    <!-- Step 2 -->
+    <h4 class="lec-term-heading">Step 2: Reviewing the related literatures — مراجعة الدراسات السابقة</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Aims of literature review:</strong><br/>
+      &nbsp;&nbsp;1. Get an <strong class="lec-keyword">insight</strong> into the topic.<br/>
+      &nbsp;&nbsp;2. Get a <strong class="lec-keyword">view of work of others</strong>.<br/>
+      &nbsp;&nbsp;3. <strong class="lec-keyword">Compare different authors' views</strong> on an issue.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الهدف من مراجعة الدراسات السابقة (Aims of literature review):</strong> بعد ما حددت سؤالك، مينفعش تبدأ من الصفر وتخترع العجلة! لازم تقرأ اللي غيرك عمله قبلك عشان:</p>
+    <p class="lec-bullet">• <strong>1.</strong> تاخد نظرة عامة وفهم أعمق للموضوع (<strong class="lec-keyword">get an insight</strong>).</p>
+    <p class="lec-bullet">• <strong>2.</strong> تشوف شغل الباحثين التانيين وصل لإيه (<strong class="lec-keyword">get a view of work of others</strong>).</p>
+    <p class="lec-bullet">• <strong>3.</strong> تقارن بين وجهات نظر المؤلفين المختلفين في نفس القضية (<strong class="lec-keyword">compare different authors' views on an issue</strong>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك — 4 شروط مهمة جداً وانت بتعمل Literature review:</strong><br/>
+      • تركز على الأدبيات العلمية الموثوقة (<strong class="lec-keyword">concentrate on the scientific literature</strong>) مش مقالات منتديات أو كلام مرسل.<br/>
+      • تبدأ بأقوى وأهم المجلات العلمية المتخصصة في مجالك (<strong class="lec-keyword">most valuable research journals in the topical area</strong>).<br/>
+      • تعتمد على المجلات اللي بتستخدم نظام التحكيم الأعمى أو المحكّم (<strong class="lec-keyword">blind or juried review system</strong>) — يعني الأبحاث فيها اتراجعت من خبراء من غير ما يعرفوا اسم الباحث عشان ميبقاش فيه مجاملة.<br/>
+      • تعمل المراجعة دي بدري في أول عملية البحث (<strong class="lec-keyword">do the review early in the research process</strong>) مش بعد ما تخلص جمع بيانات!
+    </div>
+
+    <!-- Step 3 -->
+    <h4 class="lec-term-heading">Step 3: Development of the theoretical construction — تطوير البناء والهيكل النظري</h4>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> هنا الباحث بيقعد يخطط بعقله لكل تفصيلة هتخلي البحث ينجح. الهدف الرئيسي هنا هو التفكير في <strong>4 حاجات</strong>:</p>
+    <p class="lec-bullet">• <strong>المحتوى (Content of presumed research):</strong> البحث هيتكلم عن إيه بالظبط.</p>
+    <p class="lec-bullet">• <strong>التوقيت والجدول الزمني (Timing):</strong> تاريخ البداية (date of beginning)، مدة كل مرحلة لوحدها (duration of individual stages)، مدة البحث كله (duration of whole research)، وتاريخ الانتهاء المتوقع (date of supposed finish).</p>
+    <p class="lec-bullet">• <strong>الهيكل (Structure):</strong> تقسيم البحث لمراحل وخطوات (division to stages, phases).</p>
+    <p class="lec-bullet">• <strong>الظروف والإمكانيات اللازمة للنجاح (Conditions for successful run):</strong> الأشخاص (persons)، الفلوس والميزانية (money)، الأدوات والمواد (material)، والمكان (place).</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ النتيجة الأهم للخطوة دي:</strong> إن يطلع عندك إطار عمل واضح (<strong class="lec-keyword">clear framework</strong>) يوضح الطريقة اللي هتحل بيها مشكلة البحث.</p>
+
+    <!-- Step 4 -->
+    <h4 class="lec-term-heading">Step 4: Formulating hypotheses — صياغة الفرضيات</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Hypothesis:</strong> <strong class="lec-keyword">More specific predictions</strong> about the <strong class="lec-keyword">nature and direction of the relationship between two variables</strong>.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> الفرضية دي بتيجي من إبداع الباحث (<strong class="lec-keyword">result of researcher's creativity</strong>) بعد ما قرأ الدراسات السابقة. وهي عبارة عن إجابات مبدئية لأسئلة مركزة على جوهر مشكلة البحث.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> لما تنفذ البحث وتطلع النتائج الحقيقية، الإجابات دي يا إما تدعم وتثبت الفرضية (<strong class="lec-keyword">support / verify</strong>)، يا إما ترفضها وتنفيها (<strong class="lec-keyword">reject / falsify</strong>). وفي الحالتين ده علم؛ لأن نفي الفرضية معناه إنك اكتشفت الحقيقة.
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PHASE 2 -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">Phase 2: Construction of research general plan / design (بناء الخطة العامة للبحث)</div>
+
+    <p class="lec-subpoint">
+      بعد ما خلصنا التفكير والفرضيات في المرحلة الأولى، نيجي بقى نرسم "خطة اللعب" التنفيذية. المرحلة دي بتضم الخطوات من <strong>Step 5 إلى Step 7</strong>.
+    </p>
+
+    <!-- Step 5 -->
+    <h4 class="lec-term-heading">Step 5: Identification of variables — تحديد المتغيرات</h4>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ أي ظاهرة بندرسها فيها حاجة بتأثر وحاجة بتتأثر؛ لازم تفرق بين نوعين أساسيين:</strong></p>
+    <p class="lec-bullet">• <strong>المتغير المستقل — Independent variables (explanatory or predictor variables):</strong> ده السبب أو المؤثر أو العامل اللي بيتنبأ بالنتيجة ويفسرها.</p>
+    <p class="lec-bullet">• <strong>المتغير التابع — Dependent variables (responses, or outcome variables):</strong> ده النتيجة أو الاستجابة اللي بتتأثر بالمتغير المستقل وبنقيسها.</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ مثال المحاضرة:</strong> ("How light Affects Plant Growth" — كيف يؤثر الضوء على نمو النبات). هنا الضوء (Light) هو الـ <strong class="lec-keyword">Independent variable</strong> (المؤثر)، ونمو النبات (Plant Growth) هو الـ <strong class="lec-keyword">Dependent variable</strong> (النتيجة اللي بتعتمد على الضوء).</p>
+
+    <!-- Step 6 -->
+    <h4 class="lec-term-heading">Step 6: Clearly define terms and concepts — التعريف الواضح للمصطلحات والمفاهيم</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Terms and concepts:</strong> Words or phrases used in the <strong class="lec-keyword">purpose statement</strong> or description of the study that must be <strong class="lec-keyword">specifically defined</strong> according to how they are applied in the study.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه بالمثال؟</strong> كلمة "صحة الفرد" (individual's health) كلمة واسعة! ممكن تتعرف إنها صحة جسدية (physical)، أو عقلية (mental)، أو عاطفية (emotional)، أو روحية (spiritual). وحتى لو اخترت "الصحة الجسدية" (physical health)، لازم تحدد هتقيسها إزاي بالظبط في بحثك: هل بالوزن (weight)، ولا بنسبة دهون الجسم (percentage of body fat)، ولا بمستوى الكوليسترول (cholesterol level)؟ التحديد ده هو اللي بيخلي البحث قابل للقياس.</p>
+
+    <!-- Step 7 -->
+    <h4 class="lec-term-heading">Step 7: Develop the instrumentation plan — تطوير خطة أدوات البحث والإجراءات</h4>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الخطوة السابعة دي هي "مطبخ التخطيط" وفيها 7 نقط فرعية لازم تبقى عارف كل واحدة بتعمل إيه:</strong></p>
+
+    <p class="lec-bullet">• <strong>1) Selection of research objects &amp; sampling method (اختيار عينة البحث وطريقة سحبها):</strong> لما يكون الإنسان (<strong class="lec-keyword">Human being</strong>) هو محل الدراسة، أول حاجة لازم تحددها هي معايير الشمول والاستبعاد (<strong class="lec-keyword">inclusion and exclusion criteria</strong>) — زي نوع المرض (type of disease) والعمر (age)؛ يعني مين يدخل معانا الدراسة ومين نطلعه بره عشان ميأثرش على دقة النتيجة. وكمان لازم تحدد الطريقة اللي هتسحب بيها العينة (how sample will draw).</p>
+
+    <p class="lec-bullet">• <strong>2) Selection of research methods (اختيار منهج البحث):</strong> هنا بتختار نوع البحث بناءً على طبيعة سؤالك:<br/>
+      — <strong>البحث الكيفي (Qualitative research):</strong> بيستخدم منهج طبيعي (<strong class="lec-keyword">naturalistic approach</strong>) عشان يفهم الظواهر (<strong class="lec-keyword">understand phenomena</strong>) بعمق في بيئتها الطبيعية من غير تدخل أو أرقام معقدة.<br/>
+      — <strong>البحث الكمي (Quantitative research):</strong> بيستخدم طرق تجريبية ومقاييس كمية/رقمية (<strong class="lec-keyword">experimental methods and quantitative measures</strong>) عشان يختبر تعميمات الفرضيات (<strong class="lec-keyword">test hypothetical generalizations</strong>).
+    </p>
+
+    <p class="lec-bullet">• <strong>3) Selection of method of data collection and technology (اختيار طريقة جمع البيانات والتكنولوجيا):</strong> بتحدد هتجمع بياناتك إزاي: هل عن طريق استبيان (<strong class="lec-keyword">questionnaire</strong>)، ولا عن طريق الملاحظة المباشرة (<strong class="lec-keyword">observations</strong>)، ولا طرق تانية؟ وكمان لازم تحدد الأجهزة والتكنولوجيا اللي هتستخدمها في القياس (devices have to be used should be determined).</p>
+
+    <p class="lec-bullet">• <strong>4) Pilot study (الدراسة الاستكشافية / التجريبية المصغرة):</strong> هي نسخة مصغرة من الدراسة الرئيسية (<strong class="lec-keyword">small-scale version of the major study</strong>). بنعملها لأن ممكن تظهر مشاكل غير متوقعة (<strong class="lec-keyword">unforeseen problems</strong>) أثناء تنفيذ المشروع؛ فلما تجرب على عينة صغيرة الأول، تقدر تحسن المشروع (<strong class="lec-keyword">improving the project</strong>) وتعمل تعديلات (<strong class="lec-keyword">adjustments</strong>) على أدوات البحث (research instruments)، أو خطة البحث (research plan)، أو البروتوكول (protocol)، أو الجدول الزمني (time schedule)، أو أي جزء تاني قبل ما تصرف فلوسك ومجهودك على الدراسة الكبيرة.</p>
+
+    <p class="lec-bullet">• <strong>5) Select design for data analysis (اختيار خطة تحليل البيانات):</strong> في الخطوة دي الباحث لازم يستشير متخصص في الإحصاء (<strong class="lec-keyword">specialist on statistics</strong>) عشان يختار الطرق الإحصائية الصح (<strong class="lec-keyword">choose correct statistic methods</strong>) اللي تقيم النتائج اللي هتطلع من البحث بدقة.</p>
+
+    <p class="lec-bullet">• <strong>6) Determination of other condition necessary for success of research (تحديد الشروط الأخرى اللازمة للنجاح):</strong> زي توفير التمويل (funding)، والمواد المناسبة (appropriate material)، والأماكن المجهزة بالمعدات الصح للبحث (places for research with appropriate equipment)، وفريق عمل متحفز ومشجع للشغل (motivated personnel).</p>
+
+    <p class="lec-bullet">• <strong>7) Protocol of research (بروتوكول البحث):</strong> هو وصف دقيق وشامل لكل الخطوات (<strong class="lec-keyword">precise description of all steps</strong>) اللي هتتعمل أثناء البحث.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">تِركة امتحان — ليه بنكتب بروتوكول البحث (Protocol of research)؟</strong><br/>
+      • بيساعد في صياغة الأفكار بشكل رسمي (<strong class="lec-keyword">formalise the ideas</strong>) وتاخد آراء وملاحظات الخبراء من خلال مراجعة الأقران (<strong class="lec-keyword">gain feedback through peer review</strong>).<br/>
+      • ضروري جداً عشان تقدم على طلبات للجهات الممولة (<strong class="lec-keyword">applications to funding bodies</strong>).<br/>
+      • ضروري عشان تاخد موافقة لجان الأخلاقيات وحوكمة البحوث (<strong class="lec-keyword">ethics and research governance committees</strong>).
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PHASE 3 -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">Phase 3: The empirical phase (المرحلة الميدانية / التطبيقية)</div>
+
+    <p class="lec-subpoint">
+      هنا بنقفل الورق وننزل على أرض الواقع ننفذ! المرحلة دي بتضم <strong>Step 8 و Step 9</strong>.
+    </p>
+
+    <!-- Step 8 -->
+    <h4 class="lec-term-heading">Step 8: Collecting the data — جمع البيانات</h4>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / تِركة امتحان:</strong> مرحلة جمع البيانات هي أكثر مرحلة بتستهلك وقت (<strong class="lec-keyword">the most time consuming phase</strong>) في البحث كله! وكمية الوقت بتختلف من دراسة للتانية. وأهم حاجة لازم تضمنها وإنت بتجمع البيانات هي اكتمال البيانات ودقتها (<strong class="lec-keyword">completeness and accuracy of data</strong>)، يعني مفيش استمارة ناقصة أو رقم متسجل غلط.
+    </div>
+
+    <!-- Step 9 -->
+    <h4 class="lec-term-heading">Step 9: Preparing the data for analysis — تجهيز البيانات للتحليل</h4>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> البيانات اللي جمعتها في ورق أو كلام لسه "خام"، مينفعش تدخلها على برامج الإحصاء كدا. بتعمل حاجتين:</p>
+    <p class="lec-bullet">• <strong>ترميز البيانات — Code of data:</strong> بتدي أرقام بدل الكلمات (<strong class="lec-keyword">give numbers instead of words</strong>) لكل معلومة (مثلاً: ذكر = 1، أنثى = 2) عشان الكمبيوتر يفهمها.</p>
+    <p class="lec-bullet">• <strong>تحويل البيانات لمعالجتها بالكمبيوتر (Transform the data for computer elaboration):</strong> استخدام الكمبيوتر بيسهل عملية التحليل (<strong class="lec-keyword">facilitate the analytic task</strong>) وبيقلل الأخطاء (<strong class="lec-keyword">minimizing errors</strong>).</p>
+
+    <!-- =================================================================== -->
+    <!-- PHASE 4 -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">Phase 4: The analytic phase (المرحلة التحليلية)</div>
+
+    <p class="lec-subpoint">
+      المرحلة دي فيها خطوة واحدة بس وهي <strong>Step 10</strong>.
+    </p>
+
+    <!-- Step 10 -->
+    <h4 class="lec-term-heading">Step 10: Analysis the data — تحليل البيانات</h4>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ هنا بنشغل الإحصاء عشان نفهم الأرقام بتقول إيه، وده بيحصل في 3 حاجات:</strong></p>
+    <p class="lec-bullet">• <strong>1.</strong> تصنيف البيانات حسب الخصائص المميزة لها (<strong class="lec-keyword">classification of data according characteristic properties</strong>).</p>
+    <p class="lec-bullet">• <strong>2.</strong> البحث عن علاقات بين متغيرين أو أكثر من البيانات المسجلة (<strong class="lec-keyword">looking for relationships among two or more recorded data</strong>).</p>
+    <p class="lec-bullet">• <strong>3.</strong> مقارنة النتائج اللي طلعت بين المجموعات المختلفة (<strong class="lec-keyword">comparison of the results obtained for different groups</strong>).</p>
+
+    <!-- =================================================================== -->
+    <!-- PHASE 5 -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">Phase 5: The dissemination phase (مرحلة النشر والتطبيق)</div>
+
+    <p class="lec-subpoint">
+      آخر مرحلة في البحث وفيها خطوة واحدة بس وهي <strong>Step 11</strong>. لو عملت بحث ممتاز وحطيته في الدرج ومحدش شافه، كأنك معملتش حاجة!
+    </p>
+
+    <!-- Step 11 -->
+    <h4 class="lec-term-heading">Step 11: Communicating the findings — توصيل ونشر النتائج</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Dissemination:</strong> The process in which the <strong class="lec-keyword">results are presented or published</strong> through 4 main channels.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ صور نشر وتوصيل النتائج (4 صور):</strong></p>
+    <p class="lec-bullet">• <strong>1.</strong> تقرير بحثي نهائي من مشروع البحث (<strong class="lec-keyword">final research report from research project</strong>).</p>
+    <p class="lec-bullet">• <strong>2.</strong> محاضرات و/أو بوسترات علمية في المؤتمرات والملتقيات العلمية (<strong class="lec-keyword">lectures and/or posters at the congresses and conferences</strong>).</p>
+    <p class="lec-bullet">• <strong>3.</strong> أوراق بحثية منشورة في المجلات العلمية (<strong class="lec-keyword">papers in journals</strong>).</p>
+    <p class="lec-bullet">• <strong>4.</strong> تطبيق النتائج فعلياً في الممارسة السريرية مع المرضى (<strong class="lec-keyword">using the result in clinical practice</strong>) — وده الهدف الأسمى للتمريض.</p>
+
+    <!-- =================================================================== -->
+    <!-- أنشطة وواجبات الطلاب -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">خاتمة | Students’ activities and duties (أنشطة وواجبات الطلاب)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ في آخر المحاضرة، مطلوب منك كطالب حاجتين عمليتين عشان تطبق الكلام ده:</strong></p>
+    <p class="lec-bullet">• <strong>1.</strong> تقرأ ورقة بحثية (<strong class="lec-keyword">Read a research paper</strong>)، وتشاور وتحدد الخطوات اللي مشي عليها الباحث عشان ينفذ مراحل بحثه، وتكتب بيها تقرير (<strong class="lec-keyword">Write a report</strong>).</p>
+    <p class="lec-bullet">• <strong>2.</strong> تختار عدة أفكار بحثية تشد انتباهك (<strong class="lec-keyword">Selecting several interesting research ideas</strong>) كنقطة بداية عشان تبدأ بيها مشروع البحث الخاص بيك.</p>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
