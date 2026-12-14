@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physiology of Normal Labor - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+          (e.ctrlKey && ["u", "s", "c"].includes(key))
+        ) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-main-header {
+      text-align: center;
+      padding: 16px 14px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .lec-main-header h1 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .lec-main-header .en-subtitle {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      direction: ltr;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper { padding: 20px 16px; }
+      .lec-section-banner { font-size: 1.02rem; padding: 12px 14px; }
+      .lec-term-heading { font-size: 1.02rem; }
+      .lec-main-header h1 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- عنوان المحاضرة -->
+    <div class="lec-main-header">
+      <h1>Physiology of Normal Labor</h1>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- أولاً: التعريفات الأساسية وخصائص الولادة الطبيعية -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">أولاً | التعريفات الأساسية وخصائص الولادة الطبيعية (Definitions &amp; Characteristics of Normal Labor)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بص كدا على الفرق بين مصطلحين ناس كتير بتتلخبط بينهم في الأسئلة:</strong></p>
+
+    <h4 class="lec-term-heading">1. تعريف الولادة (Labor)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Labor is a <strong class="lec-keyword">series of events</strong> by which the fetus and placenta are expelled from the woman’s uterus.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> يعني دي مش مجرد لحظة خروج البيبي، لأ دي سلسلة أحداث متكاملة (انقباضات، اتساع عنق رحم، نزول الجنين، ثم خروج المشيمة) بتحصل ورا بعضها عشان الرحم يطرد الجنين والمشيمة بره.</p>
+
+    <h4 class="lec-term-heading">2. تعريف الوضع أو التوليد (Delivery)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Delivery refers to the <strong class="lec-keyword">actual delivery (expulsion)</strong> of the fetus.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> كلمة <strong class="lec-keyword">Delivery</strong> بتشير للحدث الفعلي نفسه لحظة خروج الجنين، عكس <strong class="lec-keyword">Labor</strong> اللي هي العملية كلها من أولها لآخرها.
+    </div>
+
+    <h4 class="lec-term-heading">تعريفات ومصطلحات لازم تبقى في دماغك (Essential Obstetric Definitions)</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Term pregnancy:</strong> A term pregnancy delivers between <strong class="lec-keyword">37 and 42 weeks</strong> from the last menstrual period (LMP).<br>
+      • <strong>Preterm labor:</strong> Is that occurring <strong class="lec-keyword">before 37 weeks</strong> of gestational age.<br>
+      • <strong>Postdate pregnancy:</strong> Occurs <strong class="lec-keyword">after 42 weeks</strong> gestation and requires careful monitoring.<br>
+      • <strong>Abortion:</strong> Termination of pregnancy <strong class="lec-keyword">before 20 weeks</strong> of gestation is defined as either spontaneous or elective abortion.<br>
+      • <strong>Viability:</strong> Able to survive outside the womb (<strong class="lec-keyword">24+ weeks</strong> gestation).<br>
+      • <strong>Primigravida:</strong> Pregnant for the <strong class="lec-keyword">first time</strong>.<br>
+      • <strong>Multigravida:</strong> Pregnant <strong class="lec-keyword">more than once</strong>.<br>
+      • <strong>Nulliparous:</strong> Never carried a pregnancy to <strong class="lec-keyword">viability</strong>.<br>
+      • <strong>Multiparous:</strong> Has had <strong class="lec-keyword">two or more deliveries</strong> that were carried to viability.
+    </div>
+
+    <p class="lec-bullet">• <strong>الحمل المكتمل (Term pregnancy):</strong> أي ولادة بين 37 و 42 أسبوع من آخر دورة شهرية تعتبر طبيعية ومكتملة النمو.</p>
+    <p class="lec-bullet">• <strong>الولادة المبكرة (Preterm labor):</strong> لو حصلت قبل الأسبوع 37 تبقى ولادة مبكرة.</p>
+    <p class="lec-bullet">• <strong>الحمل المتأخر (Postdate pregnancy):</strong> لو عدى 42 أسبوع لازم متابعة دقيقة جداً عشان المشيمة بتبدأ تعجز.</p>
+    <p class="lec-bullet">• <strong>الإجهاض (Abortion):</strong> إنهاء الحمل قبل الأسبوع العشرين سواء تلقائي أو اختياري.</p>
+    <p class="lec-bullet">• <strong>قابلية الجنين للحياة (Viability):</strong> يعني الجنين يقدر يعيش بره الرحم لو اتولد من أول 24 أسبوع فيما فوق.</p>
+    <p class="lec-bullet">• <strong>البكرية / حامل لأول مرة (Primigravida):</strong> دي أول تجربة حمل ليها، حتى لو لسه مولدتش.</p>
+    <p class="lec-bullet">• <strong>متعددة الحمل (Multigravida):</strong> حملت أكتر من مرة قبل كده.</p>
+    <p class="lec-bullet">• <strong>عديمة الولادة (Nulliparous):</strong> عمرها ما وصلت بحمل لسن الـ 24 أسبوع، يعني مخلفتش أطفال قابلين للحياة قبل كده.</p>
+    <p class="lec-bullet">• <strong>متعددة الولادات (Multiparous):</strong> ولدت مرتين أو أكتر لأجنة وصلوا لسن قابلية الحياة.</p>
+
+    <h4 class="lec-term-heading">خصائص الولادة الطبيعية — إمتى أقول إن الولادة دي Normal؟ (Characteristics of Normal Labor)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ عشان نختم على أي ولادة ونقول عليها Normal Labor لازم يتحقق فيها 7 شروط أساسية، لو شرط واحد اختل تتحول لولادة غير طبيعية (Abnormal):</strong></p>
+    <p class="lec-bullet">• <strong>1. Spontaneous expulsion (خروج تلقائي):</strong> تبدأ لوحدها من غير طلق صناعي ولا تدخل.</p>
+    <p class="lec-bullet">• <strong>2. Through the natural passage — vagina (عن طريق الممر الطبيعي المهبل):</strong> مش قيصرية.</p>
+    <p class="lec-bullet">• <strong>3. Of full term — 40 ± 2 weeks (في ميعادها المكتمل):</strong> يعني من 38 لـ 42 أسبوع (أو 37–42 أسبوع).</p>
+    <p class="lec-bullet">• <strong>4. Living fetus (جنين حي):</strong> مش متوفى داخل الرحم.</p>
+    <p class="lec-bullet">• <strong>5. Presenting by the vertex (المجيء بقمة الرأس):</strong> يعني راس البيبي هي اللي نازلة الأول وواخدة وضع الانحناء الصح.</p>
+    <p class="lec-bullet">• <strong>6. Within a reasonable time (في وقت معقول):</strong> لا هي سريعة جداً فتعمل تهتك، ولا طويلة جداً فتعمل إجهاد ومضاعفات.</p>
+    <p class="lec-bullet">• <strong>7. Without complication to the mother or to the fetus (بدون مضاعفات للأم أو الجنين):</strong> الاتنين يخرجوا سلام من غير نزيف أو اختناق.</p>
+
+    <!-- =================================================================== -->
+    <!-- ثانياً: أسباب ونظريات بدء الولادة -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">ثانياً | أسباب ونظريات بدء الولادة (Causes of Labor / Theories of Labor Onset)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بص كدا:</strong> السبب الحقيقي الدقيق لبداية الولادة لسه غير معروف بالظبط (<strong class="lec-keyword">Unknown</strong>)، لكن العلماء حطوا نظريات بتتجمع مع بعضها وتنقسم لمجموعتين: عوامل هرمونية (<strong class="lec-keyword">Hormonal factors</strong>) وعوامل ميكانيكية (<strong class="lec-keyword">Mechanical factors</strong>).</p>
+
+    <h4 class="lec-term-heading">أولاً: العوامل الهرمونية (a- Hormonal Factors)</h4>
+
+    <p class="lec-bullet">• <strong>1. نظرية البروستاجلاندين (Prostaglandins theory):</strong> مادة الـ <strong class="lec-keyword">Prostaglandins</strong> موجودة في بطانة الرحم الحامل (<strong class="lec-keyword">decidua</strong>) والأغشية الجنينية (<strong class="lec-keyword">fetal membranes</strong>) وبتزيد مع تقدم الحمل. وظيفتها حاجتين: بتحفز انقباضات الرحم (<strong class="lec-keyword">stimulate uterine contractions</strong>) وبتعمل تليين وتجهيز لعنق الرحم (<strong class="lec-keyword">ripening of the cervix</strong>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من التركة دي في الأسئلة:</strong> بما إن البروستاجلاندين متخزن جوه الأغشية الجنينية، فلو حصل انفجار في جيب المية (<strong class="lec-keyword">rupture of membranes</strong>) ده بيطلع بروستاجلاندين كتير فبيحفز بدء الولادة! والعكس صحيح: الأدوية المضادة للبروستاجلاندين (<strong class="lec-keyword">Antiprostaglandins</strong>) ممكن توقف آلام الولادة.
+    </div>
+
+    <p class="lec-bullet">• <strong>2. نظرية الإستروجين والبروجستيرون (Estrogen - Progesterone theory):</strong> طول فترة الحمل، هرمون البروجستيرون (<strong class="lec-keyword">Progesterone</strong>) هو الحارس اللي بيهدي الرحم ويقلل تكرار انقباضاته (<strong class="lec-keyword">decreases the frequency of uterine contraction</strong>) عشان الحمل يكمل. قبل الولادة مباشرة بيحصل انسحاب أو انخفاض مفاجئ في البروجستيرون (<strong class="lec-keyword">progesterone withdrawal</strong>)، فيقوم الإستروجين يسيطر ويزود انقباضات الرحم.</p>
+
+    <p class="lec-bullet">• <strong>3. نظرية الإستروجين والأوكسيتوسين (Estrogen - Oxytocin theory):</strong> مع تقدم الحمل، الإستروجين بيزود عدد مستقبلات الأوكسيتوسين (<strong class="lec-keyword">increases oxytocin receptors</strong>) في عضلة الرحم، فبتبقى حساسة جداً لأقل كمية أوكسيتوسين وتنقبض بقوة. الانقباضات بتزيد في الشدة لحد ما البيبي يخرج بره قناة الولادة، وساعتها الضغط على مستقبلات الضغط بيقف، فإفراز الأوكسيتوسين يقف وتنتهي الانقباضات. كمان الأوكسيتوسين بيساعد في تصنيع البروستاجلاندين في الـ <strong class="lec-keyword">decidua</strong>.</p>
+
+    <p class="lec-bullet">• <strong>4. نظرية كورتيزول الجنين (Fetal cortisol theory):</strong> البيبي نفسه هو اللي بيدي إشارة إنه جاهز ينزل! قبل الولادة، الغدة الكظرية للجنين (<strong class="lec-keyword">fetal adrenal gland</strong>) بتزود إفراز الكورتيزول (<strong class="lec-keyword">increases fetal cortisol</strong>)، واللي بيزود إفراز الإستروجين (<strong class="lec-keyword">increasing estrogen secretion</strong>) عند الأم.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">بص كدا على سؤال الامتحان ده:</strong> لو الجنين عنده عيب خلقي ومولود من غير مخ وغدة كظرية ضامرة (<strong class="lec-keyword">Anencephaly</strong>)، مفيش كورتيزول هيتفرز (<strong class="lec-keyword">cortisol deficiency</strong>)، وبالتالي الحمل بيتأخر ويعدي ميعاده (<strong class="lec-keyword">post-term pregnancy</strong>).
+    </div>
+
+    <h4 class="lec-term-heading">ثانياً: العوامل الميكانيكية (b- Mechanical Factors)</h4>
+
+    <p class="lec-bullet">• <strong>1. نظرية تمدد الرحم (Uterine distension theory):</strong> الرحم بيتصرف زي أي عضو مجوف في الجسم (<strong class="lec-keyword">hollow viscus / organ</strong>) زي المثانة أو المعدة؛ لما يتملي ويتمدد لحد معين، يبدأ ينقبض عشان يفضي محتوياته (<strong class="lec-keyword">contracts to empty itself when it is full</strong>).</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه وبيفسر إيه؟</strong> بيفسر ليه الست الحامل في توأم (<strong class="lec-keyword">multiple pregnancy</strong>) أو اللي عندها زيادة في السائل الأمنيوسي (<strong class="lec-keyword">polyhydramnios</strong>) بتولد ولادة مبكرة (<strong class="lec-keyword">preterm labor</strong>)، لأن الرحم اتمدد ووصل لأقصى سعة ليه بدري!</p>
+
+    <p class="lec-bullet">• <strong>2. شد الجزء السفلي من الرحم (Stretch of the lower uterine segment):</strong> قرب نهاية الحمل، الجزء اللي نازل من الجنين (<strong class="lec-keyword">presenting part</strong>) بينزل ويضغط ويشد على الجزء السفلي من الرحم وعنق الرحم، والضغط الميكانيكي ده بيبعت إشارات عصبية تحفز الانقباضات.</p>
+
+    <!-- =================================================================== -->
+    <!-- ثالثاً: تشخيص الولادة (العلامات المنذرة والطلق الحقيقي والكاذب) -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">ثالثاً | تشخيص الولادة — العلامات المنذرة والطلق الحقيقي والكاذب (Diagnosis of Labor)</div>
+
+    <h4 class="lec-term-heading">أولاً: العلامات المنذرة بقرب الولادة — مقدمات الولادة (A- Premonitory Signs &amp; Symptoms of Labor)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ دي علامات بتحصل في الأسابيع أو الأيام الأخيرة قبل الولادة الحقيقية، بتقول للأم استعدي خلاص قربنا:</strong></p>
+    <p class="lec-bullet">• <strong>1. نزول الجنين للحوض (Lightening):</strong> رأس الجنين بتنزل وتستقر في الحوض، فبيقل الضغط على الجزء العلوي من البطن (<strong class="lec-keyword">relief of the upper abdominal pressure</strong>) والحجاب الحاجز والمعدة؛ فالأم تحس إن ضيق التنفس ارتاح (<strong class="lec-keyword">relief of dyspnea</strong>) والحموضة وعسر الهضم خفوا (<strong class="lec-keyword">relief of dyspepsia</strong>).</p>
+    <p class="lec-bullet">• <strong>2. سقوط قاع الرحم للأمام (Shelfing):</strong> قاع الرحم (<strong class="lec-keyword">fundus of the uterus</strong>) بينزل لتحت شوية ويميل لقدام (<strong class="lec-keyword">descends slightly &amp; falls forward</strong>) نتيجة نزول الجنين في الحوض.</p>
+    <p class="lec-bullet">• <strong>3. آلام الطلق الكاذب (False labor pain):</strong> انقباضات غير منتظمة بتروح وتيجي.</p>
+    <p class="lec-bullet">• <strong>4. زيادة الإفرازات المهبلية (Increased vaginal discharge):</strong> نتيجة احتقان الحوض وتليين عنق الرحم.</p>
+    <p class="lec-bullet">• <strong>5. كثرة التبول (Frequent micturition):</strong> لأن رأس الجنين لما نزلت الحوض ضغطت على المثانة البولية وقللت سعتها.</p>
+
+    <h4 class="lec-term-heading">ثانياً: الفرق بين الطلق الحقيقي والطلق الكاذب — سؤال مضمون في الامتحان! (True vs. False Labor Pain)</h4>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>وجه المقارنة (Items)</th>
+          <th>الطلق الحقيقي (True Labor)</th>
+          <th>الطلق الكاذب (False Labor)</th>
+        </tr>
+        <tr>
+          <td><strong>مكان الألم (Site)</strong></td>
+          <td>أعلى البطن وأسفل الظهر (<strong class="lec-keyword">Upper abdomen, lower back</strong>)</td>
+          <td>أسفل البطن فقط (<strong class="lec-keyword">Lower abdomen</strong>)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>الانتظام (Rhythm)</strong></td>
+          <td>منتظم (<strong class="lec-keyword">Regular</strong>)</td>
+          <td>غير منتظم (<strong class="lec-keyword">Irregular</strong>)</td>
+        </tr>
+        <tr>
+          <td><strong>التكرار والمدة والشدة (Frequency, duration, strength)</strong></td>
+          <td>بتزيد تدريجياً مع الوقت (<strong class="lec-keyword">Increasing</strong>)</td>
+          <td>مبتزيدش وبتفضل ثابتة أو تقل (<strong class="lec-keyword">Not increase</strong>)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>تأثير المسكنات (Sedation)</strong></td>
+          <td>لا يزول بالمسكنات (<strong class="lec-keyword">Not relieved by sedative</strong>)</td>
+          <td>يزول بالمسكنات والراحة (<strong class="lec-keyword">Relieved by sedative</strong>)</td>
+        </tr>
+        <tr>
+          <td><strong>اتساع عنق الرحم (Cervical dilatation)</strong></td>
+          <td>بيزيد تدريجياً (<strong class="lec-keyword">Progressive</strong>) وده أهم فرق!</td>
+          <td>مفيش أي اتساع (<strong class="lec-keyword">Absent</strong>)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>بروز جيب المياه (Bulging of membrane)</strong></td>
+          <td>موجود أثناء الانقباضة (<strong class="lec-keyword">Present</strong>)</td>
+          <td>غير موجود (<strong class="lec-keyword">Not present</strong>)</td>
+        </tr>
+      </table>
+    </div>
+
+    <h4 class="lec-term-heading">ثالثاً: العلامات الأكيدة للولادة الحقيقية (B- Signs of True Labor)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ إمتى تحلف إن الست دي في حالة ولادة حقيقية؟ لما تلاقي الـ 4 علامات دول:</strong></p>
+    <p class="lec-bullet">• <strong>1. آلام الطلق الحقيقي (True labor pain):</strong> بالمواصفات اللي لسه قايلينها في الجدول.</p>
+    <p class="lec-bullet">• <strong>2. العلامة الدموية (Show):</strong> عبارة عن نزول السدادة المخاطية (<strong class="lec-keyword">expulsion of the mucus plug</strong>) اللي كانت قافلة عنق الرحم وبتكون معرقة بدم بسيط (<strong class="lec-keyword">streaked with blood</strong>) نتيجة تمزق شعيرات دموية دقيقة مع بداية اتساع عنق الرحم.</p>
+    <p class="lec-bullet">• <strong>3. اتساع عنق الرحم (Dilatation of the cervix):</strong> ودي العلامة القاطعة بالفحص المهبلي.</p>
+    <p class="lec-bullet">• <strong>4. تكوّن جيب المياه الأمامي (Formation of bag of fore-water):</strong> انفصال الأغشية الجنينية عن الجزء السفلي من الرحم وبروز جزء من السائل الأمنيوسي قدام رأس الجنين أثناء الطلقة.</p>
+
+    <!-- =================================================================== -->
+    <!-- رابعاً: مراحل الولادة الأربعة -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">رابعاً | مراحل الولادة الأربعة (Stages of Labor)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الولادة متقسمة لـ 4 مراحل متتالية، ركز في بداية ونهاية ومدة كل مرحلة عشان بتتكرر في الـ MCQs بالمللي:</strong></p>
+
+    <h4 class="lec-term-heading">1. المرحلة الأولى: مرحلة اتساع عنق الرحم (First Stage — Stage of Cervical Dilatation)</h4>
+    <p class="lec-bullet">• <strong>البداية والنهاية:</strong> تبدأ مع بداية الطلق الحقيقي (<strong class="lec-keyword">onset of true labor pain</strong>) وتنتهي بالاتساع الكامل لعنق الرحم (<strong class="lec-keyword">full dilatation = 10 cm in diameter</strong>).</p>
+    <p class="lec-bullet">• <strong>المدة:</strong> في البكرية (<strong class="lec-keyword">Primigravida / Nullipara</strong>) بتاخد حوالي <strong>10–14 ساعة</strong> (وفي مصدر تاني 12–16 ساعة)، وفي اللي ولدت قبل كده (<strong class="lec-keyword">Multipara</strong>) بتاخد حوالي <strong>6–8 ساعات</strong>.</p>
+    <p class="lec-bullet">• <strong>التغيرات الأساسية:</strong> بيحصل فيها تغيرين أساسيين: امّحاء عنق الرحم (<strong class="lec-keyword">Effacement = taking up of the cervical canal</strong>) واتساع الفتحة الخارجية (<strong class="lec-keyword">Dilatation of external os</strong>).</p>
+    <p class="lec-bullet">• <strong>الأطوار:</strong> بتنقسم لطورين: الطور الكامن (<strong class="lec-keyword">Latent phase</strong>) وده بطيء لحد 3 سم في 8 ساعات، والطور النشط (<strong class="lec-keyword">Active phase</strong>) وده سريع من 3 سم لـ 10 سم في 6 ساعات (ومعدل الاتساع الطبيعي فيه <strong>1.2 سم/ساعة</strong> في البكرية و <strong>1.5 سم/ساعة</strong> في المتعددة).</p>
+
+    <h4 class="lec-term-heading">2. المرحلة الثانية: مرحلة خروج الجنين (Second Stage — Stage of Expulsion of the Fetus)</h4>
+    <p class="lec-bullet">• <strong>البداية والنهاية:</strong> تبدأ من الاتساع الكامل لعنق الرحم (<strong class="lec-keyword">10 cm</strong>) وتنتهي بخروج الجنين بالكامل (<strong class="lec-keyword">delivery of the fetus</strong>).</p>
+    <p class="lec-bullet">• <strong>المدة:</strong> في البكرية (<strong class="lec-keyword">Primigravida</strong>) بتاخد حوالي <strong>ساعة (1–2 ساعة)</strong>، وفي المتعددة (<strong class="lec-keyword">Multipara</strong>) بتاخد حوالي <strong>نص ساعة (10–30 دقيقة)</strong>.</p>
+
+    <h4 class="lec-term-heading">3. المرحلة الثالثة: مرحلة خروج المشيمة والأغشية (Third Stage — Stage of Expulsion of Placenta &amp; Membranes)</h4>
+    <p class="lec-bullet">• <strong>البداية والنهاية:</strong> تبدأ بعد ولادة الجنين مباشرة وتنتهي بخروج المشيمة والأغشية الجنينية (<strong class="lec-keyword">expulsion of the placenta and membranes</strong>).</p>
+    <p class="lec-bullet">• <strong>المدة:</strong> بتاخد حوالي <strong>10–20 دقيقة</strong> في البكرية والمتعددة على حد سواء (متساوية في الاتنين!).</p>
+
+    <h4 class="lec-term-heading">4. المرحلة الرابعة: مرحلة الإفاقة المبكرة والملاحظة (Fourth Stage — Stage of Early Recovery)</h4>
+    <p class="lec-bullet">• <strong>البداية والنهاية:</strong> تبدأ فور خروج المشيمة وتستمر لمدة <strong>ساعة أو ساعتين</strong> بعد الولادة (<strong class="lec-keyword">first 1–2 hours following delivery</strong>).</p>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">أهميتها التمريضية:</strong> دي أخطر مرحلة لحدوث نزيف ما بعد الولادة (<strong class="lec-keyword">Postpartum Hemorrhage - PPH</strong>)، عشان كده بنعمل متابعة دقيقة للعلامات الحيوية وتدليك للرحم (<strong class="lec-keyword">Uterine massage</strong>) كل 15 دقيقة عشان نتأكد إنه منقبض وناشف (<strong class="lec-keyword">firm</strong>) ومفيش نزيف.
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- خامساً: العوامل المؤثرة على سير الولادة (الـ 5Ps) -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">خامساً | العوامل المؤثرة على سير الولادة — الـ 5Ps (Factors Affecting the Progress of Labor)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ نجاح الولادة الطبيعية بيعتمد على 5 عوامل أساسية بنسميهم اختصاراً The 5 Ps of Labor:</strong></p>
+    <p class="lec-bullet">• <strong>1. ممر الولادة (Passages):</strong> وده بيشمل الجزء العظمي وهو الحوض (<strong class="lec-keyword">Bony pelvis</strong>)، والجزء الرخو (<strong class="lec-keyword">Soft tissues</strong>) اللي هو عضلات قاع الحوض (<strong class="lec-keyword">pelvic floor</strong>)، الرحم وعنقه (<strong class="lec-keyword">uterus &amp; cervix</strong>)، المهبل (<strong class="lec-keyword">vagina</strong>)، والفرج (<strong class="lec-keyword">vulva</strong>).</p>
+    <p class="lec-bullet">• <strong>2. المسافرون عبر الممر (Passengers):</strong> ودي الحاجات اللي هتخرج من الرحم: الجنين (<strong class="lec-keyword">Fetus</strong>)، المشيمة (<strong class="lec-keyword">placenta</strong>)، الأغشية (<strong class="lec-keyword">membranes</strong>)، الحبل السري (<strong class="lec-keyword">umbilical cord</strong>)، الدم والسائل الأمنيوسي (<strong class="lec-keyword">blood &amp; amniotic fluid</strong>).</p>
+    <p class="lec-bullet">• <strong>3. القوى الدافعة (Powers):</strong> ودي نوعين: قوى أولية (<strong class="lec-keyword">Primary power</strong>) وهي انقباضات الرحم، وقوى ثانوية (<strong class="lec-keyword">Secondary power</strong>) وهي انقباض عضلات البطن والحجاب الحاجز في صورة الحزق (<strong class="lec-keyword">bearing down effort</strong>).</p>
+    <p class="lec-bullet">• <strong>4. وضع ومجيء الجنين (Fetal Position and Presentation):</strong> يعني الجنين نازل بإيه (راسه ولا مقعدته؟) ووشه باصص فين بالنسبة لحوض الأم.</p>
+    <p class="lec-bullet">• <strong>5. الحالة النفسية للأم وشخصيتها (Psychological state of the woman and her personality):</strong> الخوف والتوتر الشديد بيزودوا الأدرينالين اللي بيعاكس الأوكسيتوسين ويبطّأ الولادة، عكس الدعم النفسي والهدوء.</p>
+
+    <!-- =================================================================== -->
+    <!-- سادساً: تشريح الحوض، الشوكتان الإسكيتان، الاستقرار والتمحور -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">سادساً | تشريح الحوض، الشوكتان الإسكيتان، الاستقرار والتمحور (Pelvic Anatomy, Ischial Spines, Engagement, Synclitism &amp; Asynclitism)</div>
+
+    <h4 class="lec-term-heading">1. أنواع الحوض العظمي للمرأة (Four Types of Female Bony Pelvis)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ حسب تصنيف العالم Sanalkumar (2016) الحوض ليه 4 أشكال:</strong></p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>نوع الحوض (Pelvis Type)</th>
+          <th>الشكل والوصف التشريحي</th>
+          <th>التأثير على الولادة الطبيعية</th>
+        </tr>
+        <tr>
+          <td><strong>Gynecoid pelvis</strong><br>(الحوض الأنثوي المثالي)</td>
+          <td>مدور وواسع في كل الأقطار</td>
+          <td>الأنسب والأفضل للولادة الطبيعية</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Android pelvis</strong><br>(الحوض الذكوري)</td>
+          <td>واخد شكل القلب وبيكون ضيق من تحت</td>
+          <td>بيصعّب الولادة الطبيعية</td>
+        </tr>
+        <tr>
+          <td><strong>Anthropoid pelvis</strong><br>(الحوض الشبيه بالقردة)</td>
+          <td>بيضاوي بالطول (القطر الأمامي الخلفي أطول من العرضي)</td>
+          <td>ممكن تتم فيه ولادة طبيعية (غالباً في وضع خلفي)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Platypelloid pelvis</strong><br>(الحوض المفلطح)</td>
+          <td>مبطط بالعرض (القطر العرضي واسع جداً والأمامي الخلفي ضيق جداً)</td>
+          <td>نادر وبيصعّب دخول الرأس (Engagement)</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من أرقام مدخل الحوض (Pelvic Inlet) دي مهمة جداً:</strong><br>
+      • <strong>زاوية ميل مستوى المدخل مع الأفق (Plane):</strong> 55° with horizon.<br>
+      • <strong>القطر الأمامي الخلفي التشريحي (Anatomic AP):</strong> 11 cm.<br>
+      • <strong>القطر التوليدي الفعلي (Obstetric conjugate):</strong> 10.5 cm.<br>
+      • <strong>القطر العرضي (Transverse diameter):</strong> أوسع قطر ويساوي 13 cm.
+    </div>
+
+    <h4 class="lec-term-heading">2. أهمية مستوى الشوكتين الإسكيتين ومحطات الحوض (Importance of the Level of the Ischial Spines &amp; Pelvic Station)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ إيه هي قصة الـ Ischial Spines دي؟</strong> دول نتوءين عظميين بارزين جوه تجويف الحوض، وبيمثلوا أضيق مكان في الحوض الأوسط (<strong class="lec-keyword">Mid-pelvis</strong>)، وكمان هما نقطة العلام المرجعية (<strong class="lec-keyword">Reference point / Landmark</strong>) اللي بنقيس بيها مدى نزول رأس الجنين جوه الحوض، وده بنسميه <strong class="lec-keyword">Fetal Station</strong>:</p>
+    <p class="lec-bullet">• <strong>Station 0:</strong> لما تكون أوطى نقطة في رأس الجنين واصلة بالظبط عند مستوى الشوكتين الإسكيتين (وده معناه إن الرأس حصل لها <strong class="lec-keyword">Engagement</strong> واستقرت في الحوض).</p>
+    <p class="lec-bullet">• <strong>أرقام بالسالب (-1, -2, -3, -4, -5):</strong> لو الرأس لسه فوق مستوى الشوكتين (عالية)، بنديها رقم بالسالب بالسنتيمتر.</p>
+    <p class="lec-bullet">• <strong>أرقام بالموجب (+1, +2, +3, +4, +5):</strong> لو الرأس عدت الشوكتين ونزلت لتحت ناحية المخرج، بنديها رقم بالموجب بالسنتيمتر لحد ما تبان من فتحة المهبل.</p>
+
+    <h4 class="lec-term-heading">3. الاستقرار في الحوض والتمحور (Engagement, Synclitism &amp; Asynclitism)</h4>
+
+    <p class="lec-bullet">• <strong>الاستقرار (Engagement):</strong> هو دخول أكبر قطر عرضي لرأس الجنين (<strong class="lec-keyword">Biparietal diameter</strong>) داخل مدخل الحوض (<strong class="lec-keyword">Pelvic inlet</strong>). في البكرية (<strong class="lec-keyword">Primigravida</strong>) بيحصل قبل الولادة بأسبوعين (عند 36–38 أسبوع وبيعمل Lightening)، أما في المتعددة (<strong class="lec-keyword">Multigravida - MG</strong>) فبيحصل غالباً مع بداية الطلق (<strong class="lec-keyword">at the onset of labor</strong>).</p>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Synclitism:</strong> When the <strong class="lec-keyword">2 parietal bones</strong> are at the <strong class="lec-keyword">same level</strong> when entering the pelvic inlet.<br>
+      • <strong>Asynclitism:</strong> One parietal bone is at a <strong class="lec-keyword">lower level</strong> than the other due to <strong class="lec-keyword">lateral flexion</strong> of the head.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong></p>
+    <p class="lec-bullet">• <strong>التمحور المتوازي (Synclitism):</strong> يعني عظمتين الجداريتين لجمجمة البيبي نازلين في الحوض في مستوى واحد متوازي، والدرز السهمي (<strong class="lec-keyword">Sagittal suture</strong>) في النص بالظبط بين عظمة العانة والعجز.</p>
+    <p class="lec-bullet">• <strong>التمحور المائل / غير المتوازي (Asynclitism):</strong> لو الرأس كبيرة شوية أو الحوض ضيق، البيبي بيميل راسه على جنب (<strong class="lec-keyword">lateral flexion</strong>) عشان يدخل بعظمة واحدة الأول وبعدين التانية (زي ما بتدخل كنبة كبيرة من باب ضيق بالجنب!). لو العظمة الأمامية نزلت الأول بنسميه <strong class="lec-keyword">Anterior asynclitism</strong>، ولو الخلفية نزلت الأول بنسميه <strong class="lec-keyword">Posterior asynclitism</strong>.</p>
+
+    <!-- =================================================================== -->
+    <!-- سابعاً: فسيولوجيا قوى الولادة وتأثير انقباضات الرحم -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">سابعاً | فسيولوجيا قوى الولادة وتأثير انقباضات الرحم (Physiology of Labor Forces &amp; Effects of Uterine Contractions)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ مقدمة فسيولوجية:</strong> الرحم سبحان الله بيقوم بوظيفتين عكس بعض تماماً: طول 9 شهور بيستقبل الحمل ويغذيه وهو مرتخي، وبعدين وقت الولادة ينقبض عشان يطرد الجنين. عشان كده الرحم متقسم لجزئين مختلفين في التركيب والوظيفة: جسم الرحم العلوي (<strong class="lec-keyword">Corpus uteri</strong>) وده عضلي قوي بينقبض، وعنق الرحم (<strong class="lec-keyword">Cervix uteri</strong>) وده أليافه مرنة بتتمدد وتفتح.</p>
+
+    <h4 class="lec-term-heading">1. القوى الأولية: انقباضات الرحم (Primary Forces — Uterine Contractions)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ دي قوى لا إرادية (Involuntary) بالكامل، وليها 7 خصائص مميزة جداً:</strong></p>
+    <p class="lec-bullet">• <strong>1. Polarity and fundal dominance (القطبية وسيادة قاع الرحم):</strong> الانقباضة بتبدأ من فوق عند قاع الرحم (<strong class="lec-keyword">Fundus</strong>) وتنزل لتحت، وبتكون أقوى وأطول في الجزء العلوي بينما الجزء السفلي وعنق الرحم بيرتخوا ويفتحوا (تناغم عكسي).</p>
+    <p class="lec-bullet">• <strong>2. Painful (مؤلمة):</strong> بسبب نقص الأكسجين المؤقت في عضلة الرحم أثناء الانقباض، وضغط الجنين على أعصاب الحوض وعنق الرحم.</p>
+    <p class="lec-bullet">• <strong>3. Involuntary (لا إرادية):</strong> بتشتغل لوحدها بقيادة منظمات عصبية في الرحم والست متقدرش تتحكم فيها.</p>
+    <p class="lec-bullet">• <strong>4. Contraction is followed by retraction (الانقباض يتبعه انكماش دائم):</strong> ودي أهم خاصية! في أي عضلة عادية في الجسم، العضلة تنقبض فتقصر، ولما ترتخي ترجع لطولها الأصلي. لكن في الرحم، بعد ما الطلقة تخلص والعضلة ترتخي، بتفضل أقصر شوية من الأول ومبترجعش لطولها الكامل (<strong class="lec-keyword">Retraction</strong>)! وده اللي بيسحب عنق الرحم لفوق ويصغر تجويف الرحم تدريجياً ويزق الجنين لتحت.</p>
+    <p class="lec-bullet">• <strong>5. Intermittent (متقطعة):</strong> يعني طلقة وبعدها فترة راحة، وده رحمة من ربنا عشان الدم يرجع يدخل للمشيمة ويوصل أكسجين للجنين، وعشان الأم والرحم ميتعبوش.</p>
+    <p class="lec-bullet">• <strong>6. Increase in frequency, strength and duration (بتزيد في التكرار والقوة والمدة):</strong> كل ما الولادة تتقدم، الطلقات تقرب من بعضها وتبقى أقوى وأطول.</p>
+    <p class="lec-bullet">• <strong>7. Coordinated (متناسقة):</strong> بتنتشر في الرحم كله بنظام وتناغم واحد.</p>
+
+    <h4 class="lec-term-heading">مصطلحات قياس الطلقة ومراحلها (Contraction Parameters &amp; Phases)</h4>
+    <p class="lec-bullet">• <strong>التكرار (Frequency):</strong> عدد الانقباضات في كل 10 دقائق (<strong class="lec-keyword">The number of uterine contractions per 10 minutes</strong>).</p>
+    <p class="lec-bullet">• <strong>المدة (Duration):</strong> الفترة من بداية الطلقة الواحدة لحد نهايتها (<strong class="lec-keyword">from the start of one contraction to its end</strong>)، وبتكون حوالي <strong>45 – 60 seconds</strong>.</p>
+    <p class="lec-bullet">• <strong>الفاصل الزمني (Interval):</strong> الفترة من بداية طلقة لبداية الطلقة اللي بعدها (<strong class="lec-keyword">from the start of one contraction to the start of the next one</strong>). بتقل تدريجياً مع تقدم الولادة؛ بتكون <strong>10 – 15 minutes</strong> في البداية، وتوصل لـ <strong>4 – 5 minutes</strong> لما الولادة تحمى.</p>
+    <p class="lec-bullet">• <strong>الشدة (Intensity):</strong> قوة الانقباضة أو مقدار ارتفاع الضغط داخل الرحم (<strong class="lec-keyword">power or strength of contraction / rise in intrauterine pressure</strong>).</p>
+    <p class="lec-bullet">• <strong>مراحل الطلقة الواحدة (Phases of contraction):</strong> أي طلقة بتمر بـ 3 مراحل: مرحلة الصعود التدريجي (<strong class="lec-keyword">Increment: begins slowly</strong>)، مرحلة القمة أو الذروة (<strong class="lec-keyword">Acme: reaches a peak</strong>)، ومرحلة النزول والارتخاء (<strong class="lec-keyword">Decrement: diminishes</strong>).</p>
+
+    <h4 class="lec-term-heading">2. القوى الثانوية والحزق (Secondary Forces &amp; Bearing Down)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Bearing Down:</strong> It is a contraction of the <strong class="lec-keyword">diaphragm and abdominal muscles</strong> to increase the intra-abdominal pressure.
+    </div>
+    <p class="lec-bullet">• <strong>طريقة عملها:</strong> في الأول بتكون إرادية (<strong class="lec-keyword">voluntary</strong>) الأم بتحزق بمزاجها مع الطلقة، وبعدين لما رأس الجنين تنزل وتضغط على عضلات قاع الحوض (<strong class="lec-keyword">pelvic floor muscles</strong>)، بيحصل رد فعل عصبي يخليها لا إرادية (<strong class="lec-keyword">involuntary due to reflex stimulation</strong>) غصب عنها!</p>
+    <p class="lec-bullet">• <strong>أهمية الحزق (Importance of bearing down):</strong> بيساعد في طرد وخروج الجنين في المرحلة الثانية (<strong class="lec-keyword">helps expulsion of the fetus in the 2nd stage</strong>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> ممنوع الأم تحزق في المرحلة الأولى قبل ما عنق الرحم يفتح 10 سم عشان ميحصلش تورم وتهتك في عنق الرحم!
+    </div>
+
+    <h4 class="lec-term-heading">3. تأثيرات انقباضات الرحم (Effects of Uterine Contractions)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ انقباضات الرحم مع الـ Retraction بتعمل 3 وظائف أساسية حسب مرحلة الولادة:</strong></p>
+    <p class="lec-bullet">• <strong>1. في المرحلة الأولى (1st stage):</strong> بتعمل امّحاء واتساع لعنق الرحم (<strong class="lec-keyword">Effacement and dilatation of the cervix</strong>) عن طريق شد الجزء العلوي للجزء السفلي وضغط جيب المياه ورأس الجنين.</p>
+    <p class="lec-bullet">• <strong>2. في المرحلة الثانية (2nd stage):</strong> بتعمل نزول وطرد للجنين عبر قناة الولادة (<strong class="lec-keyword">Descent and expulsion of the fetus through the birth canal</strong>) بمساعدة القوى الثانوية (<strong class="lec-keyword">Bearing down</strong>).</p>
+    <p class="lec-bullet">• <strong>3. في المرحلة الثالثة والرابعة (3rd &amp; 4th stages):</strong> بعد ولادة الجنين، انقباض وانكماش عضلة الرحم بيعمل انفصال للمشيمة (<strong class="lec-keyword">Separation of the placenta</strong>) وكمان بيقفل الأوعية الدموية المفتوحة مكان المشيمة (يعمل كأربطة حية - <strong class="lec-keyword">Living ligatures</strong>) للتحكم في النزيف ومنع نزيف ما بعد الولادة (<strong class="lec-keyword">Control of postpartum hemorrhage</strong>).</p>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {
+        if (window.parent && window.parent !== window && window.parent.document) {
+          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+          if (parentTheme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+          }
+        }
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {
+        syncParentTheme();
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+          });
+        } catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+          (e.ctrlKey && ["u", "s", "c"].includes(key))
+        ) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
