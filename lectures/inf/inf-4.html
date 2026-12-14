@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Learning (التعلم الإلكتروني) - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- عنوان المحاضرة -->
+    <h2 class="lec-term-heading" style="font-size: 1.4rem; margin-top: 0; border-bottom-width: 2px;">
+      E-Learning (التعلم الإلكتروني)
+      <span style="display: block; font-size: 0.95rem; font-weight: 600; color: var(--text-muted); margin-top: 2px;">
+        فهم عميق لكل نقطة ومصطلح عشان تقدر تستنتج إجابة أي سؤال
+      </span>
+    </h2>
+
+    <!-- =================================================================== -->
+    <!-- أولاً: يعني إيه E-Learning؟ -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">أولاً | يعني إيه E-Learning؟</div>
+
+    <h4 class="lec-term-heading">التعريف (E-Learning)</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      “The term e-learning covers a <strong class="lec-keyword">wide set of applications and processes</strong> including <strong class="lec-keyword">computer-based learning</strong>, <strong class="lec-keyword">web-based learning</strong>, <strong class="lec-keyword">virtual classrooms</strong>, and <strong class="lec-keyword">digital collaboration</strong>.”
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> أول غلطة ممكن تقع فيها إنك تفتكر الـ E-Learning معناه إنك بتتفرج على فيديو على النت وخلاص! بص كده على الكلمات الحمرا في التعريف: دي مظلة كبيرة (<strong dir="ltr">wide set of applications and processes</strong>) بتشمل 4 حاجات مع بعض:</p>
+    <p class="lec-bullet">• <strong dir="ltr">Computer-based learning:</strong> التعلم عن طريق الكمبيوتر نفسه (حتى لو من غير نت، زي برنامج أو اسطوانة).</p>
+    <p class="lec-bullet">• <strong dir="ltr">Web-based learning:</strong> التعلم عن طريق صفحات ومواقع الإنترنت.</p>
+    <p class="lec-bullet">• <strong dir="ltr">Virtual classrooms:</strong> الفصول الافتراضية اللي بتجمع الدكتور والطلبة لايف أونلاين كأنكم في مدرج واحد.</p>
+    <p class="lec-bullet">• <strong dir="ltr">Digital collaboration:</strong> التعاون الرقمي؛ يعني الطلبة والدكاترة يشتغلوا ويتفاعلوا مع بعض باستخدام أدوات رقمية.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> لو جالك سؤال في الامتحان بيقولك هل الـ E-Learning بيقتصر على الإنترنت بس؟ الإجابة لأ طبعاً، لأنه بيشمل الـ <strong dir="ltr">computer-based learning</strong> اللي ممكن يشتغل أوفلاين عادي، وهنشوف ده بوضوح في الـ Modalities بعد شوية.
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ثانياً: مميزات التعلم الإلكتروني (Advantages of e-learning) -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">ثانياً | مميزات التعلم الإلكتروني (Advantages of e-learning)</div>
+
+    <p class="lec-subpoint">تخيل معايا إننا بنقارن بين التعليم التقليدي بالورق والكتب، وبين التعليم الإلكتروني. ليه المؤسسات والطلبة بيفضلوا الـ E-learning؟ المحاضرة حطت 6 مميزات أساسية لازم تفهم منطق كل واحدة فيهم:</p>
+
+    <h4 class="lec-term-heading">1. Quick production, alteration, and updating of course materials</h4>
+    <p class="lec-subpoint">الكتاب المطبوع لو فيه معلومة غلط أو اتحدثت، بتستنى سنة كاملة عشان تطبع طبعة جديدة. إنما هنا إنتاج المحتوى وتعديله وتحديثه بيحصل في ثواني وبسرعة جداً.</p>
+
+    <h4 class="lec-term-heading">2. Interaction with tutors, course writers, and students to enrich learning</h4>
+    <p class="lec-subpoint">خلي بالك من التلات أطراف اللي المحاضرة ذكرتهم هنا: التفاعل مش بس مع المدرس (<span dir="ltr">tutors</span>) وزمايلك الطلبة (<span dir="ltr">students</span>)، ده كمان مع مؤلفي ومعدي المنهج نفسه (<span dir="ltr">course writers</span>)! كل ده بيغني العملية التعليمية وبيخليها أعمق.</p>
+
+    <h4 class="lec-term-heading">3. Location and time-independent delivery of course materials</h4>
+    <p class="lec-subpoint">يعني لا المكان بيحكمك ولا الوقت بيقيدك؛ تقدر تفتح المادة العلمية من بيتك أو في المواصلات، الساعة 3 الفجر أو الضهر، المحتوى متاح دايماً.</p>
+
+    <h4 class="lec-term-heading">4. Ability to serve a large number of students at a potentially reduced cost</h4>
+    <p class="lec-subpoint">المدرج بيشيل 200 طالب بالكتير، لكن المنصة الإلكترونية تقدر تشيل آلاف الطلبة في نفس الوقت وبتكلفة أقل على المؤسسة مقارنة ببناء مدرجات وطباعة كتب.</p>
+
+    <h4 class="lec-term-heading">5. Interactive and dynamic learning experience</h4>
+    <p class="lec-subpoint">المذاكرة مبتبقاش جامدة ومملة، بتبقى تجربة تفاعلية وحية عن طريق 3 أدوات ذكرتهم المحاضرة: أدوات التقييم أونلاين (<span dir="ltr">online assessment tools</span>)، برامج المحاكاة (<span dir="ltr">simulations</span>)، والعناصر التعليمية المتحركة (<span dir="ltr">animated learning objects</span>).</p>
+
+    <h4 class="lec-term-heading">6. Platform-independent delivery</h4>
+    <p class="lec-subpoint">يعني إيه الكلام ده؟ يعني النظام مش مرتبط بنوع جهاز معين (مش لازم ماك أو ويندوز معين)، تقدر توصله من أي كمبيوتر عليه واجهة متصفح بسيطة (<span dir="ltr">accessible through any computer with an e-learning simple browser interface</span>).</p>
+
+    <!-- =================================================================== -->
+    <!-- ثالثاً: عيوب وتحديات التعلم الإلكتروني (Disadvantages of e-learning) -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">ثالثاً | عيوب وتحديات التعلم الإلكتروني (Disadvantages of e-learning)</div>
+
+    <p class="lec-subpoint">بص كده على الناحية التانية... زي ما له مميزات قوية، فيه 6 مشاكل حقيقية بتواجه تطبيقه، ولازم تركز في الفرق بين التكلفة في المميزات والتكلفة في العيوب:</p>
+
+    <h4 class="lec-term-heading">1. Poor bandwidth makes the access slower and frustrating for the user</h4>
+    <p class="lec-subpoint">ضعف سرعة الإنترنت (<span dir="ltr">Poor bandwidth</span>) بيخلي فتح المحاضرة أو تحميل الفيديو بطيء جداً، وده بيسبب إحباط وزهق للطالب (<span dir="ltr">slower and frustrating</span>).</p>
+
+    <h4 class="lec-term-heading">2. Cost of access to computers and Internet is high too for the developing countries</h4>
+    <p class="lec-subpoint">اسأل نفسك: مش إحنا لسه قايلين في المميزات إنه رخيص؟</p>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من الفرق!</strong> هو رخيص للمؤسسة لما بتعلم عدد ضخم، لكن على مستوى الفرد في الدول النامية (<span dir="ltr">developing countries</span>)، تكلفة شراء جهاز كمبيوتر واشتراك نت ثابت بتكون عالية ومكلفة جداً.
+    </div>
+
+    <h4 class="lec-term-heading">3. Students as well as teachers need to be trained to make use of this new technology</h4>
+    <p class="lec-subpoint">التكنولوجيا الجديدة مش بتشتغل لوحدها؛ الاتنين — الطلبة والدكاترة (<span dir="ltr">Students as well as teachers</span>) — محتاجين تدريب عشان يعرفوا يستخدموها صح.</p>
+
+    <h4 class="lec-term-heading">4. Lack of any acceptable standard of quality in web-based learning</h4>
+    <p class="lec-subpoint">مفيش معايير جودة متفق عليها ومراقبة على النت، وده فتح الباب لظهور وانتشار غير منضبط لحاجة اسمها <strong dir="ltr">teaching shops</strong> (يعني مواقع أو جهات بتبيع كورسات أي كلام عشان الربح من غير رقابة علمية — المحاضرة وصفتها بـ <span dir="ltr">uncontrolled growth of teaching shops on the web</span>).</p>
+
+    <h4 class="lec-term-heading">5. Application of copyright laws on the web is indeterminate</h4>
+    <p class="lec-subpoint">تطبيق قوانين حقوق الملكية الفكرية (<span dir="ltr">copyright laws</span>) على الإنترنت غير محدد وعايم حالياً (<span dir="ltr">indeterminate at this time</span>)، لأن أي مستخدم يقدر يحمّل أي نص أو صورة بيشوفها قدامه على الشاشة بسهولة.</p>
+
+    <h4 class="lec-term-heading">6. Authentication and security over the network are still problematic</h4>
+    <p class="lec-subpoint">التأكد من هوية الشخص (<span dir="ltr">Authentication</span>) وأمان الشبكة (<span dir="ltr">security</span>) لسه فيهم مشاكل، وده بيصعّب عمل امتحانات رسمية أونلاين عشان ندي بناءً عليها شهادات معتمدة (<span dir="ltr">online assessment for certification</span>) — لأنك ممكن تخلي حد تاني يمتحن مكانك!</p>
+
+    <!-- =================================================================== -->
+    <!-- رابعاً: أنماط وأشكال التعلم الإلكتروني (E-learning modalities) -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">رابعاً | أنماط وأشكال التعلم الإلكتروني (E-learning modalities)</div>
+
+    <p class="lec-subpoint">عشان متلغبطش في أي سؤال عن الـ Modalities، افهم الفكرة الأساسية للتقسيمة: المحاضرة قسمتهم على أساس حاجتين: هل الطالب بيتعلم لوحده (<span dir="ltr">Individualized</span>) ولا في مجموعة (<span dir="ltr">Group-based</span>)؟ وهل فيه اتصال بالشبكة (<span dir="ltr">Online / Offline</span>) وفي نفس الوقت (<span dir="ltr">Synchronously</span>) ولا بفاصل زمني (<span dir="ltr">Asynchronously</span>)؟</p>
+
+    <h4 class="lec-term-heading">1. Individualized self-paced e-learning online</h4>
+    <div class="lec-def-box" dir="ltr">
+      Refers to situations where an <strong class="lec-keyword">individual learner</strong> is accessing learning resources such as a database or course content <strong class="lec-keyword">online via an Intranet or the Internet</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> طالب واحد قاعد يذاكر لوحده وبسرعته الخاصة (<span dir="ltr">self-paced</span> — يعني يسرّع أو يبطّأ زي ما يحب)، بس شرط إنه فاتح نت أو شبكة داخلية (<span dir="ltr">Internet or Intranet</span>).</p>
+    <p class="lec-bullet">• <strong>المثال في المحاضرة:</strong> طالب بيذاكر لوحده أو بيعمل بحث على الإنترنت أو شبكة محلية (<span dir="ltr">studying alone or conducting some research on the Internet or a local network</span>).</p>
+
+    <h4 class="lec-term-heading">2. Individualized self-paced e-learning offline</h4>
+    <div class="lec-def-box" dir="ltr">
+      Refers to situations where an <strong class="lec-keyword">individual learner</strong> is using learning resources such as a database or a computer-assisted learning package <strong class="lec-keyword">offline</strong> (i.e., <strong class="lec-keyword">while not connected</strong> to an Intranet or the Internet).
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> نفس الطالب اللي بيذاكر لوحده وبسرعته الخاصة، بس المرة دي فاصل النت خالص (<span dir="ltr">not connected</span>)، وبيستخدم حزمة تعليمية جاهزة على الكمبيوتر (<span dir="ltr">computer-assisted learning package</span>).</p>
+    <p class="lec-bullet">• <strong>المثال في المحاضرة:</strong> طالب شغال لوحده من على الهارد ديسك أو اسطوانة (<span dir="ltr">working alone off a hard drive, a CD or DVD</span>).</p>
+
+    <h4 class="lec-term-heading">3. Group-based e-learning synchronously</h4>
+    <div class="lec-def-box" dir="ltr">
+      Refers to situations where <strong class="lec-keyword">groups of learners</strong> are working together in <strong class="lec-keyword">real-time</strong> via an Intranet or the Internet. It may include text-based conferencing, and one or two-way audio and videoconferencing.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> كلمة <span dir="ltr">synchronously</span> معناها «متزامن» — يعني مجموعة طلبة شغالين مع بعض في نفس اللحظة الحقيقية (<span dir="ltr">real-time</span>) عبر الشبكة، سواء بشات نصي (<span dir="ltr">text-based conferencing</span>) أو صوت وصورة في اتجاه واحد (الدكتور بيتكلم والطلبة بتسمع) أو اتجاهين (الكل بيتكلم ويتناقش).</p>
+    <p class="lec-bullet">• <strong>المثال في المحاضرة:</strong> طلبة مشتركين في شات مباشر (<span dir="ltr">real-time chat</span>) أو مؤتمر صوت وفيديو (<span dir="ltr">audio-video conference</span>).</p>
+
+    <h4 class="lec-term-heading">4. Group-based e-learning asynchronously</h4>
+    <div class="lec-def-box" dir="ltr">
+      Refers to situations where <strong class="lec-keyword">groups of learners</strong> are working over an Intranet or the Internet where exchanges among participants occur <strong class="lec-keyword">with a time delay</strong> (i.e., <strong class="lec-keyword">not in real-time</strong>).
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> حرف الـ (a) في أول كلمة <span dir="ltr">asynchronously</span> بينفي التزامن! يعني هما مجموعة فعلاً وبيتكلموا عبر الشبكة، بس مش لازم يكونوا فاتحين في نفس الثانية؛ فيه فاصل زمني (<span dir="ltr">time delay</span>) — واحد يبعت رسالة أو سؤال الصبح، والتاني يرد عليه بليل.</p>
+    <p class="lec-bullet">• <strong>المثال في المحاضرة:</strong> النقاشات عبر القوائم البريدية الإلكترونية (<span dir="ltr">electronic mailing lists</span>) والمحادثات النصية داخل أنظمة إدارة التعلم (<span dir="ltr">text-based conferencing within learning management systems</span>).</p>
+
+    <div class="lec-table-caption">بص كده على الجدول ده عشان تربط الفروق الأربعة في دماغك وتحل أي سؤال مواقف:</div>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>النمط (Modality)</th>
+          <th>العدد</th>
+          <th>الاتصال والتوقيت</th>
+          <th>الأمثلة في المحاضرة</th>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">Individualized self-paced online</strong></td>
+          <td>طالب واحد (فردي)</td>
+          <td>متصل (<span dir="ltr">Internet/Intranet</span>)</td>
+          <td>مذاكرة لوحده أو بحث في Database أونلاين</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong dir="ltr">Individualized self-paced offline</strong></td>
+          <td>طالب واحد (فردي)</td>
+          <td>غير متصل (<span dir="ltr">Offline</span>)</td>
+          <td>الشغل من Hard drive أو CD أو DVD</td>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">Group-based synchronously</strong></td>
+          <td>مجموعة (جماعي)</td>
+          <td>متصل في نفس اللحظة (<span dir="ltr">Real-time</span>)</td>
+          <td>Real-time chat أو Audio/Video conference (1 or 2-way)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong dir="ltr">Group-based asynchronously</strong></td>
+          <td>مجموعة (جماعي)</td>
+          <td>متصل بفاصل زمني (<span dir="ltr">Time delay</span>)</td>
+          <td>Electronic mailing lists أو منتديات جوه LMS</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- خامساً: الاستراتيجيات التعليمية (Instructional Strategies) -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">خامساً | الاستراتيجيات التعليمية (Instructional Strategies)</div>
+
+    <p class="lec-subpoint">هنا بقى بنتكلم عن الـ 9 طرق أو أساليب اللي بنستخدمها جوه الـ E-learning عشان نوصل المعلومة ونخلي الطالب يتفاعل ويفكر مش بس يحفظ. خلي بالك من كل استراتيجية بتركز على إيه بالظبط:</p>
+
+    <h4 class="lec-term-heading">1. Information presentation (عرض المعلومات)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ المفهوم الأساسي:</strong> صفحات الويب بتعرض للطالب معلومات نصية (<span dir="ltr">textual information</span>) ومعلومات مصورة أو رسومية (<span dir="ltr">graphical information</span>)، وكمان تقدر توفر له مواد تعليمية صوتية وفيديو (<span dir="ltr">audio-video-based learning materials</span>) على صفحة الويب. يعني دي مرحلة «توصيل وعرض المحتوى» بكل أشكاله.</p>
+
+    <h4 class="lec-term-heading">2. Decision-making (اتخاذ القرار)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> في التعليم الإلكتروني، الطالب مش مجبر يمشي في طريق واحد زي الكتاب. تكنولوجيا الكمبيوتر والويب بتسمح للطالب ياخد قراراته بنفسه في 3 حاجات ذكرتهم المحاضرة:</p>
+    <p class="lec-bullet">• اختيار الروابط (<span dir="ltr">follow links</span>) اللي يدخل عليها جوه الصفحات.</p>
+    <p class="lec-bullet">• تخصيص بيئة التعلم لاحتياجاته الفردية (<span dir="ltr">customized for individual needs</span>) بناءً على قراره إنه ياخد كورس أو موديول أو وحدة معينة (<span dir="ltr">course/module/unit</span>).</p>
+    <p class="lec-bullet">• اختيار شكل الواجهة اللي يرتاح لها (<span dir="ltr">kind of interface: graphical and/or text-based</span>) — يعني عايز واجهة فيها صور ورسومات ولا نصوص بس.</p>
+
+    <h4 class="lec-term-heading">3. Guidance and Collaboration (التوجيه والتعاون)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ المفهوم الأساسي:</strong> إزاي الطالب يتوجه ويتعاون مع غيره على الويب؟ المحاضرة حددت أداتين: الإيميل (<span dir="ltr">E-mail</span>) ومجموعات النقاش غير المتزامنة (<span dir="ltr">online asynchronous discussion groups</span>). خلي بالك من الفرق في الوظيفة: بالإيميل، الطالب يقدر يتواصل مع المدرس (<span dir="ltr">tutor</span>) أو طالب تاني عشان يوضح أي شكوك أو حاجة مش فاهمها (<span dir="ltr">clarify doubts</span>). أما مجموعات النقاش، فالطلبة بيتعاونوا فيها عشان يتناقشوا ويتناظروا في جوانب المنهج (<span dir="ltr">discuss and debate on various aspects of the curriculum</span>).</p>
+
+    <h4 class="lec-term-heading">4. Drill and Practice (التدريب والممارسة)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> زي ما في التعلم بمساعدة الكمبيوتر (<span dir="ltr">computer-assisted learning</span>)، الويب كمان بيوفر فرص للتكرار والتدريب المستمر. السر هنا إنك تستخدم أساليب التقييم التكويني (<span dir="ltr">formative assessment techniques</span>) جوه محتوى الكورس المعروض في صفحات ويب صغيرة (<span dir="ltr">small web pages</span>) — وده بيوصلنا لأفضل مستوى تعلم (<span dir="ltr">optimized learning</span>).</p>
+
+    <h4 class="lec-term-heading">5. Feedback (التغذية الراجعة)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ خلي بالك:</strong> الـ Feedback عنصر أساسي جداً (<span dir="ltr">very essential component</span>) في عملية التعلم الإلكتروني كلها. وبييجي للطالب في صورتين:</p>
+    <p class="lec-bullet">• <strong dir="ltr">Automated feedback:</strong> رد آلي فوري على واجباته وتفاعله مع أدوات التقييم التكويني (<span dir="ltr">formative assessment tools</span>) على صفحات الويب.</p>
+    <p class="lec-bullet">• <strong dir="ltr">E-mail based feedback:</strong> رد من المدرس (<span dir="ltr">tutors</span>) عن طريق الإيميل، وده بيضيف لمسة إنسانية (<span dir="ltr">human touch</span>) مهمة جداً عشان الطالب ميحسش إنه بيتعامل مع آلة صماء.</p>
+
+    <h4 class="lec-term-heading">6. Reflection (التأمل والتفكير)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ المفهوم الأساسي:</strong> باستخدام أدوات النقاش غير المتزامنة (<span dir="ltr">asynchronous discussion tools</span>) — ليه غير متزامنة؟ عشان الطالب ياخد وقته يفكر! — الطالب يقدر يعبر ويتأمل (<span dir="ltr">express and reflect</span>) في أفكار ومفاهيم زمايله الطلبة التانيين، وكمان في أحداث الحياة الواقعية (<span dir="ltr">real-life events</span>).</p>
+
+    <h4 class="lec-term-heading">7. Articulation and Creation (الصياغة والابتكار)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بص كده على العلاقة بين النقطة 6 و 7:</strong> لما الطالب بيتأمل (<span dir="ltr">reflecting</span>) في فكرة حد تاني، بيحاول في نفس الوقت يصيغ أفكاره هو شخصياً (<span dir="ltr">articulate his/her own thought</span>) عشان يكتبها (<span dir="ltr">put it in writing</span>). في العملية دي، الطالب بيشغّل عمق تفكير أكبر (<span dir="ltr">greater depth of thinking</span>) وبيبتكر معرفة جديدة (<span dir="ltr">create new knowledge</span>) جوه سياق اجتماعي وله معنى (<span dir="ltr">social and meaningful context</span>).</p>
+
+    <h4 class="lec-term-heading">8. Discovery (الاكتشاف)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> الويب بيدي للطالب فرصة يكتشف معرفة ومواد تعليمية جديدة بنفسه على النت، سواء عن طريق خاصية البحث الموجودة جوه موقع التعلم (<span dir="ltr">search facility on the learning site</span>) أو باستخدام أدوات بحث تانية (<span dir="ltr">other search tools</span>). خلي بالك من التركيز هنا على حاجتين: تشجيع التعلم المستقل (<span dir="ltr">promoting independent learning</span>) وتقييم جودة المعلومات اللي جمعها من البحث (<span dir="ltr">evaluating the quality of information</span>) — يعني مش أي معلومة يلاقيها على النت ياخدها كوبي وخلاص.</p>
+
+    <h4 class="lec-term-heading">9. Assessment (التقييم)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ المفهوم الأساسي:</strong> الويب بيقدم طرق ووسائل جديدة للتقييم، وفيها 3 أفكار مهمين جداً للامتحان:</p>
+    <p class="lec-bullet">• مع التركيز على التعلم الذاتي (<span dir="ltr">self-directed learning</span>) واستقلالية المتعلم (<span dir="ltr">learner autonomy</span>)، مسائل التقييم التقليدي بتبقى ثانوية لأن الطالب بيحاول يقيّم نفسه بنفسه (<span dir="ltr">evaluate him/herself</span>).</p>
+    <p class="lec-bullet">• الويب بيوفر فرص لعمل اختبارات السرعة والقوة (<span dir="ltr">speed and power test</span>) في الأسئلة الموضوعية (<span dir="ltr">objective-type questions</span>) زي الـ MCQ والصح والغلط.</p>
+    <p class="lec-bullet">• التصحيح الإلكتروني للأسئلة المقالية (<span dir="ltr">Electronic assessment of essay-type questions</span>) بقى متاح دلوقتي عشان يضيف موضوعية وعدالة (<span dir="ltr">objectivity</span>) لعملية التقييم.</p>
+
+    <div class="lec-table-caption">جدول ربط سريع للاستراتيجيات التسعة (عشان لو جالك سيناريو في الامتحان تعرف تختار الاستراتيجية الصح):</div>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>الاستراتيجية</th>
+          <th>الكلمة المفتاحية / العلامة في السؤال</th>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">Information presentation</strong></td>
+          <td>عرض نصوص (<span dir="ltr">textual</span>)، صور (<span dir="ltr">graphical</span>)، صوت وفيديو على صفحة الويب</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong dir="ltr">Decision-making</strong></td>
+          <td>الطالب يختار الروابط، يخصص الكورس/الموديول، يختار شكل الواجهة (<span dir="ltr">interface</span>)</td>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">Guidance and Collaboration</strong></td>
+          <td>E-mail لتوضيح الشكوك مع المدرس/الزملاء + Discussion groups للمناظرة</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong dir="ltr">Drill and Practice</strong></td>
+          <td>تكرار وتدريب + <span dir="ltr">formative assessment</span> في صفحات صغيرة = <span dir="ltr">optimized learning</span></td>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">Feedback</strong></td>
+          <td><span dir="ltr">Automated feedback</span> من الويب + <span dir="ltr">E-mail feedback</span> من المدرس (<span dir="ltr">human touch</span>)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong dir="ltr">Reflection</strong></td>
+          <td>التأمل في أفكار الآخرين والأحداث الواقعية عبر <span dir="ltr">asynchronous tools</span></td>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">Articulation and Creation</strong></td>
+          <td>صياغة الفكرة كتابةً + عمق تفكير + خلق معرفة جديدة (<span dir="ltr">create new knowledge</span>)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong dir="ltr">Discovery</strong></td>
+          <td>أدوات البحث (<span dir="ltr">search facility</span>) + التعلم المستقل + تقييم جودة المعلومات</td>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">Assessment</strong></td>
+          <td>تقييم ذاتي (<span dir="ltr">self-directed</span>) + <span dir="ltr">speed &amp; power test</span> + تصحيح إلكتروني للمقالي (<span dir="ltr">objectivity</span>)</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
