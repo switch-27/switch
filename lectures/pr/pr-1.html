@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قائمة خطوات المعامل (Checklist) - OB/GYN Practical Skills</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --done-bg: #f0fdf9;
+      --done-border: #99f6e4;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --done-bg: rgba(20, 184, 166, 0.09);
+      --done-border: rgba(20, 184, 166, 0.35);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    .labs-page-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* حاوية كل معمل على حدة */
+    .lab-container {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    body.standalone .lab-container {
+      background: var(--bg-card);
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ترويسة اسم المعمل */
+    .lab-header-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .lab-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lab-badge {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.3px;
+      flex-shrink: 0;
+    }
+
+    html[data-theme="dark"] .lab-badge {
+      background: linear-gradient(135deg, #094c63 0%, #1488a8 100%);
+    }
+
+    .lab-main-title {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    /* بطاقة هدف المعمل */
+    .lab-goal-box {
+      background: var(--primary-light);
+      border-right: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .lab-goal-box strong {
+      color: var(--primary-dark);
+    }
+
+    /* شريط التقدم الخاص بالمعمل */
+    .chk-overview-card {
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chk-overview-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .chk-overview-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .chk-overview-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chk-counter-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 110, 140, 0.2);
+    }
+
+    .chk-reset-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chk-reset-btn:hover {
+      color: var(--keyword-color);
+      border-color: var(--keyword-color);
+      background: rgba(192, 57, 43, 0.06);
+    }
+
+    .chk-progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .chk-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 999px;
+      transition: width 0.35s var(--ease-smooth);
+    }
+
+    /* مجموعة خطوات */
+    .chk-group {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chk-group-header {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chk-group-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .chk-group-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .chk-group-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .chk-group-bar {
+      height: 4px;
+      width: 100%;
+      background: var(--primary-light);
+    }
+
+    .chk-group-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.3s var(--ease-smooth);
+    }
+
+    .chk-steps-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* عنصر الخطوة الموحد */
+    .chk-step {
+      border: 1.3px solid var(--border);
+      background: var(--bg-surface-soft);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      transition: all 0.22s ease;
+    }
+
+    .chk-step:hover {
+      border-color: var(--primary);
+    }
+
+    .chk-step.is-done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+    }
+
+    .chk-step-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chk-checkbox {
+      position: relative;
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+      border: 2px solid var(--primary);
+      border-radius: 6px;
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chk-checkbox:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .chk-checkbox:checked::after {
+      content: "";
+      position: absolute;
+      right: 6px;
+      top: 2px;
+      width: 6px;
+      height: 11px;
+      border: solid #ffffff;
+      border-width: 0 2.4px 2.4px 0;
+      transform: rotate(42deg);
+    }
+
+    .chk-step-text {
+      flex: 1;
+      min-width: 0;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.75;
+    }
+
+    .chk-step-num {
+      color: var(--primary-dark);
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
+    .chk-step.is-done .chk-step-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .chk-step.is-done .chk-step-num {
+      color: var(--text-muted);
+    }
+
+    .chk-step-note {
+      margin-top: 8px;
+      margin-right: 34px;
+      background: var(--trick-bg);
+      border: 1px solid var(--trick-border);
+      border-right: 4px solid var(--trick-accent);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .chk-step-note strong {
+      color: var(--trick-accent);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lab-container {
+        padding: 18px 14px;
+      }
+      .lab-main-title {
+        font-size: 1.15rem;
+      }
+      .chk-group-title {
+        font-size: 1rem;
+      }
+      .chk-step-note {
+        margin-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="labs-page-wrapper" id="labs-wrapper">
+
+    <!-- ========================================================= -->
+    <!-- المعمل الأول: Fundal Grip                                 -->
+    <!-- ========================================================= -->
+    <article class="lab-container" data-lab-id="obgyn-fundal-grip-v1">
+      <header class="lab-header-banner">
+        <div class="lab-title-group">
+          <span class="lab-badge">المعمل 01</span>
+          <h1 class="lab-main-title">Fundal Grip (1st Leopold's Maneuver)</h1>
+        </div>
+      </header>
+
+      <div class="lab-goal-box">
+        <strong>الهدف (Goal):</strong> في المعمل ده هدفنا الأساسي نعرف إيه الجزء من الجنين اللي موجود في الـ fundus (هل هو الـ head ولا الـ breech)، وبناءً عليه نحدد الـ fetal lie هل هو longitudinal ولا transverse.
+      </div>
+
+      <div class="chk-overview-card">
+        <div class="chk-overview-top">
+          <div class="chk-overview-title">نسبة إنجاز المعمل</div>
+          <div class="chk-overview-actions">
+            <span class="chk-counter-badge" data-lab-counter>0 / 0 مكتمل (0%)</span>
+            <button type="button" class="chk-reset-btn" data-lab-reset>إعادة ضبط المعمل</button>
+          </div>
+        </div>
+        <div class="chk-progress-track">
+          <div class="chk-progress-fill" data-lab-bar></div>
+        </div>
+      </div>
+
+      <!-- المجموعة الأولى -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">1. Preparation &amp; Patient Positioning</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> أول ما أدخل على الأم: هعرّفها بنفسي وأشرحلها الـ procedure اللي هعمله ببساطة عشان أقلل القلق عندها، وطالما فهمتها، هاخد منها verbal consent عشان تبقى مطمنة ومتعاونة معايا.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">2.</span> بمجرد ما توافق: أول حاجة هحافظ على الـ privacy بتاعتها وأقفل الستارة أو الباب، وبعدين هغسل إيدي كويس قبل ما ألمسها عشان أمنع أي infection.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">3.</span> قبل ما أنيّمها للفحص: هطلب منها تدخل الحمام وتفضي الـ bladder بتاعتها، لأن لو الـ bladder مليانة هتزق الـ uterus لفوق وده هيخليني أقرأ مقاسات غلط ويضايقها أثناء الفحص.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">4.</span> بعد ما تفضي المثانة: هساعدها تنام في supine position وأحط مخدة واحدة تحت راسها وأخليها تتني ركبها شوية (knees slightly flexed)؛ والحركة دي بالذات مهمة عشان ترخي الـ abdominal muscles فأقدر أحس الجنين بوضوح.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">5.</span> وعشان أتفادى أي مضاعفات من النومة دي: هكشف بطنها من أول الـ symphysis pubis لحد الـ xiphoid، وبما إنها نايمة على ضهرها والرحم ممكن يضغط على الأوعية الدموية، هحط فوطة صغيرة ملفوفة (small rolled towel) تحت الـ right hip بتاعها عشان أمنع الـ supine hypotensive syndrome.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">6.</span> قبل ما أبدأ ألمس البطن: هقف على يمين الأم وأنا باصص لوشها (لو بستخدم إيدي اليمين) عشان ألاحظ أي تعبير ألم أو عدم راحة على وشها، وأتأكد إن إيدي دافية عشان بطنها متتشدش.</p>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثانية -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">2. Abdominal Inspection</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> قبل ما أحط إيدي على بطنها: هبدأ بالـ inspection بعيني الأول؛ هبص على الـ size بتاع البطن لو كبير زيادة عن اللزوم، فده يخليني أشك في multiple pregnancy أو polyhydramnios، وهبص على الـ shape عشان لو لقيت pendulous abdomen في primigravida ده ممكن يديني علامة إن فيه contracted pelvis.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">2.</span> بعد ما شفت الحجم والشكل: هدور على أي scars لعمليات قديمة زي caesarean section scar، وهلاحظ تغيرات الجلد والـ pigmentation زي الـ linea nigra والـ striae gravidarum، وكمان هشوف الـ hair distribution (لو feminine بيبقى خطه مستقيم من فوق، إنما لو masculine ومحدب ممكن يوجهني ناحية android pelvis)، وأتأكد مفيش edema أو hernia.</p>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثالثة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">3. Fundal Grip (1st Maneuver)</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> طالما لسه واقف على يمين الأم وباصص لوشها: هدفي إيدي كويس وهبدأ أحط إيديا الاتنين على الـ fundus بتاع الـ uterus، وأقرب صوابعي من بعض وأستخدم الـ pads of the fingers عشان أحس الجزء اللي فوق ده بدقة.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">2.</span> وأنا بعمل palpation للـ fundus: النتيجة اللي هحسها هي اللي هتحددلي وضع الجنين؛ لو حسيت حاجة hard، وsmooth، وglobular، وmobile، وballottable، يبقى ده أكيد الـ fetal head، وبالتالي الـ lie هنا longitudinal.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">3.</span> إنما لو لقيت العكس: يعني حسيت جسم soft، وirregular، وكبير، وحركته أقل (less mobile)، يبقى اللي موجود فوق ده هو الـ breech، وبرضه في الحالة دي الـ lie بيكون longitudinal.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">4.</span> طب لو محستش لا head ولا breech في الـ fundus: وقتها ببدأ أشك إن الجنين نايم بالعرض (transverse lie)، وعشان كده لازم نعمل further medical investigation عشان نتأكد.</p>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الرابعة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">4. Post-Procedure &amp; Documentation</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> طالما خلصت الفحص وحددت النتائج: هغطي بطن الأم تاني (drape the exposed abdomen) عشان أحافظ على خصوصيتها وراحتها.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">2.</span> بعد ما أغطيها: هسجل كل الـ findings اللي طلعت بيها وكمان رد فعل الأم أثناء الفحص (woman's reaction)، وبعدين هرجّع أي أدوات مكانها وأغسل إيدي في الآخر.</p>
+            </label>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- المعمل الثاني: Fetal Heart Rate                           -->
+    <!-- ========================================================= -->
+    <article class="lab-container" data-lab-id="obgyn-fhr-v1">
+      <header class="lab-header-banner">
+        <div class="lab-title-group">
+          <span class="lab-badge">المعمل 02</span>
+          <h1 class="lab-main-title">Fetal Heart Rate (FHR) Assessment</h1>
+        </div>
+      </header>
+
+      <div class="lab-goal-box">
+        <strong>الهدف (Goal):</strong> في المعمل ده بنقيّم الـ fundal level عشان نعرف عمر الحمل، وبعدين بنسمع ونعد الـ fetal heart rate عشان نطمن على حالة الجنين، ولو لقينا أي علامة خطر (non-reassuring FHR) نتدخل بسرعة.
+      </div>
+
+      <div class="chk-overview-card">
+        <div class="chk-overview-top">
+          <div class="chk-overview-title">نسبة إنجاز المعمل</div>
+          <div class="chk-overview-actions">
+            <span class="chk-counter-badge" data-lab-counter>0 / 0 مكتمل (0%)</span>
+            <button type="button" class="chk-reset-btn" data-lab-reset>إعادة ضبط المعمل</button>
+          </div>
+        </div>
+        <div class="chk-progress-track">
+          <div class="chk-progress-fill" data-lab-bar></div>
+        </div>
+      </div>
+
+      <!-- المجموعة الأولى -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">1. Preparation &amp; Patient Positioning</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> قبل ما أدخل على الأم: لو فيه تسجيل قديم للـ FHR هبص عليه الأول عشان يبقى عندي baseline أقارن بيه، وبعدين هجهز أدواتي (measuring tape، Pinard's fetoscope أو Sonicaid، alcohol wipes، وساعة بـ seconds، وclient record).</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">2.</span> أول ما أبدأ معاها: هعرّفها بنفسي وأشرحلها الإجراء، وآخد منها agreement، وأحافظ على الـ privacy بتاعتها، وأغسل إيدي بمية دافية عشان أمنع انتقال أي عدوى.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">3.</span> عشان الفحص يطلع مظبوط: هطلب منها تفضي الـ bladder، وأساعدها تنام في supine position وركبها متنية شوية (أو dorsal position ورجليها مفرودة وقت السمع عشان جدار البطن يتشد فالصوت يوضح)، وبعدين هكشف بطنها من الـ symphysis pubis للـ xiphoid، وأحط rolled towel تحت الـ right hip عشان أتجنب الـ supine hypotensive syndrome، وأقف على يمينها.</p>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثانية -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">2. Abdominal Inspection &amp; Fundal Level Assessment</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> قبل ما أقيس: هبص على البطن بعيني وأعمل inspection للـ size والـ shape والـ skin pigmentation، وبعدين وإيدي دافية هبدأ أحدد الـ fundal level عشان يديني فكرة عن مدة الحمل (gestational age).</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">2.</span> وأنا واقف على يمينها: هزق الـ uterus في النص (centrally) بكف إيدي اليمين عشان أثبته، وبالتوازي هحرك الـ ulnar border بتاع إيدي الشمال من عند الـ xiphoid cartilage لتحت لحد ما أخبط في مقاومة الـ fundus.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">3.</span> أول ما أحدد مكان الـ fundus: هقيس المسافة بين الـ fundus والـ xiphesternum بالـ tape measure (أو من الـ symphysis pubis للـ fundus بالسنتيمتر، مثلاً عند 24 weeks بتبقى حوالي 24 cm، وعند 36 weeks بيبقى عند الـ xiphesternum، وعند 40 weeks بينزل 3 إلى 4 صوابع تحته).</p>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثالثة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">3. Fetal Heart Rate Auscultation</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> قبل ما أحط السماعة على بطنها: لازم أكون حددت مكان الـ fetal back بالـ abdominal grips الأول، لأن أوضح صوت للـ FHR بيتسمع فوق الـ fetal shoulder (scapula) أو ضهر الجنين من فوق عشان الأنسجة بتبقى أقل.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">2.</span> لو هستخدم الـ Pinard's fetoscope: همسح الجزء اللي هيلمس البطن بـ alcohol wipes عشان التعقيم، وبعدين أحط الـ bell فوق الـ fetal back وأسند الطرف التاني على جبهتي عشان أزود الـ bone conduction وأسمع أوضح، وأحركها لحد ما ألاقي أعلى صوت.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">3.</span> بمجرد ما ألاقي أوضح صوت: هحط ودني على السماعة وأشيل صوابعي خالص عشان يبقى فيه direct contact بين ودني والسماعة والبطن وميطلعش أي صوت احتكاك يشوش عليا.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">4.</span> وقبل ما أعتمد الرقم اللي سامعه: بإيدي التانية هحس الـ radial pulse بتاع الأم في نفس الوقت؛ لأن لو الصوت اللي في السماعة ماشي مع نبض الأم يبقى ده صوت الأم مش الجنين، وساعتها لازم أنقل السماعة لمكان تاني.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">5.</span> أول ما أتأكد إنه نبض الجنين: هعد الـ baseline FHR لمدة 60 seconds كاملة (بين الـ contractions لو فيه طلق) وألاحظ الـ rate والـ rhythm؛ الطبيعي بيكون من 110 إلى 160 b/m ومنتظم (وبعض المراجع بتذكر 120–160 b/m)، وده من الـ reassuring signs.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">6.</span> أما لو هستخدم الـ Sonicaid: هحط طبقة خفيفة من الـ gel فوق مكان الـ fetal back، وأحط الـ Sonicaid وأشغله وأحركه بالراحة لحد ما أسمع صوت النبض واضح، وأعد لمدة 1 minute، وفي الآخر أمسح الـ gel.</p>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الرابعة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">4. Non-Reassuring FHR &amp; Emergency Action</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> لو وأنا بعد لقيت علامات غير مطمئنة (non-reassuring signs): زي tachycardia أكتر من 160 b/m، أو bradycardia أقل من 120 b/m (خاصة لو استمرت 10 دقائق أو أكتر)، أو irregular rhythm، أو نزول مفاجئ أو تدريجي في النبض — أو لقيت حالة حرجة زي FHR 100 b/m مع maternal respiratory distress.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">2.</span> وقتها الأولوية إني أتحرك بالترتيب ده فوراً: أولاً هقيّم الـ maternal vital signs (pulse, blood pressure, respiration)، وفي نفس الوقت هنادي على مساعدة فورية (call for immediate assistance) وأبلغ الفريق الطبي، وبعدين هدي الأم oxygen بالـ mask بمعدل 10 L/minute، وأركّب IV fluid حسب الأوردر، وأرجع أعيد تقييم الـ vital signs والـ FHR.</p>
+            </label>
+            <div class="chk-step-note">
+              <strong>تنبيه هام:</strong> الترتيب في الطوارئ حاسم: تقييم العلامات الحيوية للأم + طلب المساعدة فوراً ← أكسجين 10 L/min ← محاليل IV ← إعادة التقييم.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الخامسة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">5. Post-Procedure &amp; Documentation</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> طالما خلصت التقييم وطمّنت نفسي على النبض: هناقش النتائج مع الأم لو الوضع مناسب وأطمنها، وبعدين هغطي بطنها تاني (drape the exposed abdomen) عشان أحافظ على راحتها وخصوصيتها.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">2.</span> بعد ما أغطيها: هرجّع الأدوات مكانها (زي الـ Pinard's fetoscope أو الـ Sonicaid والـ tape measure)، وأغسل إيدي كويس.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">3.</span> وآخر خطوة عشان الشغل يتوثق: هسجل في الـ patient record الـ FHR rate والـ rhythm والـ date والـ time بالظبط، ومعاهم أي ملاحظات تانية.</p>
+            </label>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- المعمل الثالث: Umbilical Grip                             -->
+    <!-- ========================================================= -->
+    <article class="lab-container" data-lab-id="obgyn-umbilical-grip-v1">
+      <header class="lab-header-banner">
+        <div class="lab-title-group">
+          <span class="lab-badge">المعمل 03</span>
+          <h1 class="lab-main-title">Umbilical / Lateral Grip (2nd Leopold's Maneuver)</h1>
+        </div>
+      </header>
+
+      <div class="lab-goal-box">
+        <strong>الهدف (Goal):</strong> في المعمل ده بنحدد مكان الـ fetal back ومكان الـ fetal limbs على جانبي الرحم، وده بيثبتلنا الـ fetal lie (longitudinal ولا transverse) وبيساعدنا نعرف فين بالظبط نسمع الـ FHR.
+      </div>
+
+      <div class="chk-overview-card">
+        <div class="chk-overview-top">
+          <div class="chk-overview-title">نسبة إنجاز المعمل</div>
+          <div class="chk-overview-actions">
+            <span class="chk-counter-badge" data-lab-counter>0 / 0 مكتمل (0%)</span>
+            <button type="button" class="chk-reset-btn" data-lab-reset>إعادة ضبط المعمل</button>
+          </div>
+        </div>
+        <div class="chk-progress-track">
+          <div class="chk-progress-fill" data-lab-bar></div>
+        </div>
+      </div>
+
+      <!-- المجموعة الأولى -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">1. Preparation &amp; Patient Positioning</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> أول ما أدخل على الأم: هعرّفها بنفسي وأشرحلها الـ procedure اللي هعمله ببساطة عشان أقلل القلق عندها، وطالما فهمتها، هاخد منها verbal consent عشان تبقى مطمنة ومتعاونة معايا.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">2.</span> بمجرد ما توافق: أول حاجة هحافظ على الـ privacy بتاعتها وأقفل الستارة أو الباب، وبعدين هغسل إيدي كويس قبل ما ألمسها عشان أمنع أي infection.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">3.</span> قبل ما أنيّمها للفحص: هطلب منها تدخل الحمام وتفضي الـ bladder بتاعتها، لأن لو الـ bladder مليانة هتزق الـ uterus لفوق وده هيخليني أقرأ مقاسات غلط ويضايقها أثناء الفحص.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">4.</span> بعد ما تفضي المثانة: هساعدها تنام في supine position وأحط مخدة واحدة تحت راسها وأخليها تتني ركبها شوية (knees slightly flexed)؛ والحركة دي بالذات مهمة عشان ترخي الـ abdominal muscles فأقدر أحس الجنين بوضوح.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">5.</span> وعشان أتفادى أي مضاعفات من النومة دي: هكشف بطنها من أول الـ symphysis pubis لحد الـ xiphoid، وبما إنها نايمة على ضهرها والرحم ممكن يضغط على الأوعية الدموية، هحط فوطة صغيرة ملفوفة (small rolled towel) تحت الـ right hip بتاعها عشان أمنع الـ supine hypotensive syndrome.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">6.</span> قبل ما أبدأ ألمس البطن: هقف على يمين الأم وأنا باصص لوشها (لو بستخدم إيدي اليمين) عشان ألاحظ أي تعبير ألم أو عدم راحة على وشها، وأتأكد إن إيدي دافية عشان بطنها متتشدش.</p>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثانية -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">2. Abdominal Inspection</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> قبل ما أحط إيدي على بطنها: هبدأ بالـ inspection بعيني الأول؛ هبص على الـ size والـ shape بتاع البطن، وألاحظ أي skin pigmentation زي الـ linea nigra أو الـ striae gravidarum، وأي scars قديمة أو تغيرات في الـ hair distribution عشان آخد فكرة عامة قبل الـ palpation.</p>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثالثة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">3. Umbilical / Lateral Grip (2nd Maneuver)</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> بعد ما خلصت الـ inspection وأنا لسه باصص لراس الأم: هحط كف إيديا الاتنين (palms of hands) على جانبي البطن عند مستوى السرة (at the level of the umbilicus).</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">2.</span> عشان أعرف أحس كل جنب لوحده من غير ما الرحم يتهز مني: هثبّت الـ uterus بإيد واحدة على جنب (steady the uterus)، وبإيدي التانية هعمل palpation للجنب المقابل، وبعدين أعكس وأثبّت الجنب التاني وأفحص الجنب الأول بالتبادل (alternately).</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">3.</span> ومن الملمس اللي هيطلع تحت إيدي هقدر أفرّق: الجنب اللي هحس فيه سطح ناشف، ناعم، ومحدب (firm, smooth, convex surface) يبقى ده هو الـ fetal back؛ والجنب التاني اللي هحس فيه أجزاء صغيرة، غير منتظمة، وبتتحرك وتزحلق تحت إيدي (small, irregular, mobile, slippery knobs) يبقى دي هي الـ fetal limbs.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">4.</span> وبمجرد ما حددت مكان الضهر والأطراف على الجنبين: كده اتأكدت إن الـ fetal lie ماشي بالطول (longitudinal)، وكمان بقيت عارف مكان الـ fetal back بالظبط عشان لو هسمع الـ FHR بعد كده.</p>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الرابعة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">4. Post-Procedure &amp; Documentation</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> طالما خلصت الفحص وحددت النتائج: هغطي بطن الأم تاني (drape the exposed abdomen) عشان أحافظ على خصوصيتها وراحتها.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">2.</span> بعد ما أغطيها: هسجل كل الـ findings اللي طلعت بيها وكمان رد فعل الأم أثناء الفحص (woman's reaction)، وبعدين هرجّع أي أدوات مكانها وأغسل إيدي في الآخر.</p>
+            </label>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- المعمل الرابع: First Pelvic (Pawlick / Bawlik)            -->
+    <!-- ========================================================= -->
+    <article class="lab-container" data-lab-id="obgyn-first-pelvic-v1">
+      <header class="lab-header-banner">
+        <div class="lab-title-group">
+          <span class="lab-badge">المعمل 04</span>
+          <h1 class="lab-main-title">First Pelvic / Pawlick Grip (3rd Leopold's Maneuver)</h1>
+        </div>
+      </header>
+
+      <div class="lab-goal-box">
+        <strong>الهدف (Goal):</strong> في المعمل ده (اللي بيتعمل غالباً في الشهر التاسع أو عند 36 weeks) بنحدد إيه هو الـ presenting part اللي نازل في الحوض (head ولا breech)، وحجمه، وهل هو لسه بيتحرك (mobile) ولا ثبت ودخل الحوض (engaged).
+      </div>
+
+      <div class="chk-overview-card">
+        <div class="chk-overview-top">
+          <div class="chk-overview-title">نسبة إنجاز المعمل</div>
+          <div class="chk-overview-actions">
+            <span class="chk-counter-badge" data-lab-counter>0 / 0 مكتمل (0%)</span>
+            <button type="button" class="chk-reset-btn" data-lab-reset>إعادة ضبط المعمل</button>
+          </div>
+        </div>
+        <div class="chk-progress-track">
+          <div class="chk-progress-fill" data-lab-bar></div>
+        </div>
+      </div>
+
+      <!-- المجموعة الأولى -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">1. Preparation &amp; Patient Positioning</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> أول ما أدخل على الأم: هعرّفها بنفسي وأشرحلها الـ procedure اللي هعمله ببساطة عشان أقلل القلق عندها، وطالما فهمتها، هاخد منها verbal consent عشان تبقى مطمنة ومتعاونة معايا.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">2.</span> بمجرد ما توافق: أول حاجة هحافظ على الـ privacy بتاعتها وأقفل الستارة أو الباب، وبعدين هغسل إيدي كويس قبل ما ألمسها عشان أمنع أي infection.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">3.</span> قبل ما أنيّمها للفحص: هطلب منها تدخل الحمام وتفضي الـ bladder بتاعتها، لأن لو الـ bladder مليانة هتزق الـ uterus لفوق وده هيخليني أقرأ مقاسات غلط ويضايقها أثناء الفحص.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">4.</span> بعد ما تفضي المثانة: هساعدها تنام في supine position وأحط مخدة واحدة تحت راسها وأخليها تتني ركبها شوية (knees slightly flexed)؛ والحركة دي بالذات مهمة عشان ترخي الـ abdominal muscles فأقدر أحس الجنين بوضوح.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">5.</span> وعشان أتفادى أي مضاعفات من النومة دي: هكشف بطنها من أول الـ symphysis pubis لحد الـ xiphoid، وبما إنها نايمة على ضهرها والرحم ممكن يضغط على الأوعية الدموية، هحط فوطة صغيرة ملفوفة (small rolled towel) تحت الـ right hip بتاعها عشان أمنع الـ supine hypotensive syndrome.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">6.</span> قبل ما أبدأ ألمس البطن: هقف على يمين الأم وأنا باصص لوشها (لو بستخدم إيدي اليمين) عشان ألاحظ أي تعبير ألم أو عدم راحة على وشها، وأتأكد إن إيدي دافية عشان بطنها متتشدش.</p>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثانية -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">2. Abdominal Inspection</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> قبل ما أحط إيدي على بطنها: هبدأ بالـ inspection بعيني الأول؛ هبص على الـ size والـ shape بتاع البطن، وألاحظ أي skin pigmentation زي الـ linea nigra أو الـ striae gravidarum، وأي scars قديمة أو تغيرات في الـ hair distribution عشان آخد فكرة عامة قبل الـ palpation.</p>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثالثة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">3. First Pelvic / Pawlick Grip (3rd Maneuver)</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> وأنا لسه واقف على يمين الأم وباصص لوشها: هحط إيدي اليمين فوق الـ symphysis pubis بحيث يكون الإبهام (thumb) موازي للـ right inguinal ligament والصوابع الأربعة موازية للـ left inguinal ligament.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">2.</span> عشان أقدر أمسك الجزء اللي تحت كويس: هحط إيدي التانية على جنب الـ uterus عشان تسند وتحس الـ trunk بتاع الجنين، وهطلب من الأم تاخد نفس عميق وتطلعه (take a deep breath and let it out).</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">3.</span> أول ما تبدأ تطلع النفس (as she exhales): بطنها هترخي لحظتها، فهضم الإبهام والصوابع على بعض (approximate thumb and fingers) عشان أمسك وأحس الجزء بتاع الجنين اللي قاعد في الـ lower uterine segment.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">4.</span> من الإحساس ده هحدد الـ presenting part والـ descent في الحوض: لو حسيت جزء hard وsmooth يبقى ده الـ head — ولو لقيته mobile يبقى لسه not engaged، إنما لو immobile يبقى خلاص بقى engaged في الحوض؛ ولو حسيت جزء soft وirregular يبقى ده الـ breech.</p>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الرابعة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">4. Post-Procedure &amp; Documentation</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> طالما خلصت الفحص وحددت النتائج: هغطي بطن الأم تاني (drape the exposed abdomen) عشان أحافظ على خصوصيتها وراحتها.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">2.</span> بعد ما أغطيها: هسجل كل الـ findings اللي طلعت بيها وكمان رد فعل الأم أثناء الفحص (woman's reaction)، وبعدين هرجّع أي أدوات مكانها وأغسل إيدي في الآخر.</p>
+            </label>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- المعمل الخامس: Second Pelvic Grip                         -->
+    <!-- ========================================================= -->
+    <article class="lab-container" data-lab-id="obgyn-second-pelvic-v1">
+      <header class="lab-header-banner">
+        <div class="lab-title-group">
+          <span class="lab-badge">المعمل 05</span>
+          <h1 class="lab-main-title">Second Pelvic Grip (4th Leopold's Maneuver)</h1>
+        </div>
+      </header>
+
+      <div class="lab-goal-box">
+        <strong>الهدف (Goal):</strong> في المعمل ده بنأكد طبيعة الـ presenting part، وبنحدد درجته في الحوض هل هو floating ولا fixed ولا engaged، وكمان بنعرف وضع الرأس (attitude: flexed ولا extended) من مكان الـ cephalic prominence.
+      </div>
+
+      <div class="chk-overview-card">
+        <div class="chk-overview-top">
+          <div class="chk-overview-title">نسبة إنجاز المعمل</div>
+          <div class="chk-overview-actions">
+            <span class="chk-counter-badge" data-lab-counter>0 / 0 مكتمل (0%)</span>
+            <button type="button" class="chk-reset-btn" data-lab-reset>إعادة ضبط المعمل</button>
+          </div>
+        </div>
+        <div class="chk-progress-track">
+          <div class="chk-progress-fill" data-lab-bar></div>
+        </div>
+      </div>
+
+      <!-- المجموعة الأولى -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">1. Preparation &amp; Patient Positioning</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> أول ما أدخل على الأم: هعرّفها بنفسي وأشرحلها الـ procedure اللي هعمله ببساطة عشان أقلل القلق عندها، وطالما فهمتها، هاخد منها verbal consent عشان تبقى مطمنة ومتعاونة معايا.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">2.</span> بمجرد ما توافق: أول حاجة هحافظ على الـ privacy بتاعتها وأقفل الستارة أو الباب، وبعدين هغسل إيدي كويس قبل ما ألمسها عشان أمنع أي infection.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">3.</span> قبل ما أنيّمها للفحص: هطلب منها تدخل الحمام وتفضي الـ bladder بتاعتها، لأن لو الـ bladder مليانة هتزق الـ uterus لفوق وده هيخليني أقرأ مقاسات غلط ويضايقها أثناء الفحص.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">4.</span> بعد ما تفضي المثانة: هساعدها تنام في supine position وأحط مخدة واحدة تحت راسها وأخليها تتني ركبها شوية (knees slightly flexed)؛ والحركة دي بالذات مهمة عشان ترخي الـ abdominal muscles فأقدر أحس الجنين بوضوح.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">5.</span> وعشان أتفادى أي مضاعفات من النومة دي: هكشف بطنها من أول الـ symphysis pubis لحد الـ xiphoid، وبما إنها نايمة على ضهرها والرحم ممكن يضغط على الأوعية الدموية، هحط فوطة صغيرة ملفوفة (small rolled towel) تحت الـ right hip بتاعها عشان أمنع الـ supine hypotensive syndrome.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">6.</span> قبل ما أبدأ ألمس البطن: هقف على يمين الأم وأنا باصص لوشها (لو بستخدم إيدي اليمين) عشان ألاحظ أي تعبير ألم أو عدم راحة على وشها، وأتأكد إن إيدي دافية عشان بطنها متتشدش.</p>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثانية -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">2. Abdominal Inspection</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> قبل ما أحط إيدي على بطنها: هبدأ بالـ inspection بعيني الأول؛ هبص على الـ size والـ shape بتاع البطن، وألاحظ أي skin pigmentation زي الـ linea nigra أو الـ striae gravidarum، وأي scars قديمة أو تغيرات في الـ hair distribution عشان آخد فكرة عامة قبل الـ palpation.</p>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثالثة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">3. Second Pelvic Grip (4th Maneuver)</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> عشان أعرف أوصل لمدخل الحوض بزاوية مظبوطة: المرة دي هلف وشي ناحية رجلين الأم (face the woman's feet)، وأحط إيديا الاتنين على الجزء السفلي من الرحم (lower part of the uterus).</p>
+            </label>
+            <div class="chk-step-note">
+              <strong>ملاحظة هامة:</strong> هذه هي المناورة الوحيدة التي يقف فيها الفاحص ووجهه ناحية قدمي الأم وليس وجهها.
+            </div>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">2.</span> بعد ما حطيت إيديا: هبدأ أنزل بأطراف صوابعي بالراحة على جانبي البطن لتحت ناحية الـ pelvic brim، وأقرب صوابع الإيدين من بعض في نفس الوقت.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">3.</span> الحركة دي هتخليني أحدد حاجتين أساسيتين في الـ lower uterine segment: أولاً طبيعة الجزء اللي تحت، وثانياً درجة نزوله في الحوض هل هو لسه floating، ولا fixed، ولا بقى engaged.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">4.</span> وكمان وأنا نازل بصوابعي ناحية الـ pelvic brim: هدور على البروز العظمي اللي هيقابل صوابعي الأول، وده بنسميه الـ cephalic prominence، ومكانه بالنسبة للـ fetal back هو اللي هيقولي وضع الراس (attitude).</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">5.</span> لو لقيت الـ cephalic prominence في الناحية العكسية من الـ fetal back: يبقى اللي قابلني ده هو الـ brow بتاع الجنين، وده معناه إن الراس متنية كويس (flexed).</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">6.</span> أما لو لقيت الـ cephalic prominence في نفس ناحية الـ fetal back: يبقى ده الـ occiput، وده معناه إن الراس مفرودة لورا (extended).</p>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الرابعة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">4. Post-Procedure &amp; Documentation</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">1.</span> طالما خلصت الفحص وحددت النتائج: هغطي بطن الأم تاني (drape the exposed abdomen) عشان أحافظ على خصوصيتها وراحتها.</p>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <p class="chk-step-text"><span class="chk-step-num">2.</span> بعد ما أغطيها: هسجل كل الـ findings اللي طلعت بيها وكمان رد فعل الأم أثناء الفحص (woman's reaction)، وبعدين هرجّع أي أدوات مكانها وأغسل إيدي في الآخر.</p>
+            </label>
+          </div>
+        </div>
+      </section>
+    </article>
+
+  </div>
+
+  <script>
+    (function () {
+      const pageWrapper = document.getElementById("labs-wrapper");
+      const labs = Array.from(document.querySelectorAll(".lab-container"));
+
+      function syncParentTheme() {
+        try {
+          if (window.parent && window.parent !== window && window.parent.document) {
+            const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+            if (parentTheme === "dark") {
+              document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+              document.documentElement.removeAttribute("data-theme");
+            }
+          }
+        } catch (e) {}
+      }
+
+      let lastSentHeight = 0;
+      function notifyHeight() {
+        syncParentTheme();
+        if (window.self === window.top) return;
+        const h = pageWrapper
+          ? Math.ceil(pageWrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: "lecture-height", height: h }, "*");
+        }
+      }
+
+      // تهيئة كل معمل بشكل مستقل تماماً
+      labs.forEach((lab, labIdx) => {
+        const labId = lab.dataset.labId || `lab-${labIdx + 1}`;
+        const storageKey = "switch-checklist-" + labId;
+        const checkboxes = Array.from(lab.querySelectorAll(".chk-checkbox"));
+        const groups = Array.from(lab.querySelectorAll("[data-group]"));
+        const labCounter = lab.querySelector("[data-lab-counter]");
+        const labBar = lab.querySelector("[data-lab-bar]");
+        const resetBtn = lab.querySelector("[data-lab-reset]");
+
+        checkboxes.forEach((box, idx) => {
+          if (!box.dataset.stepIndex) box.dataset.stepIndex = String(idx);
+        });
+
+        function loadState() {
+          try {
+            const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            checkboxes.forEach((box) => {
+              const checked = Boolean(saved[box.dataset.stepIndex]);
+              box.checked = checked;
+              box.closest(".chk-step")?.classList.toggle("is-done", checked);
+            });
+          } catch (e) {}
+        }
+
+        function saveState() {
+          try {
+            const state = {};
+            checkboxes.forEach((box) => {
+              state[box.dataset.stepIndex] = box.checked;
+            });
+            localStorage.setItem(storageKey, JSON.stringify(state));
+          } catch (e) {}
+        }
+
+        function updateProgress() {
+          const total = checkboxes.length;
+          const done = checkboxes.filter((b) => b.checked).length;
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+          if (labCounter) labCounter.textContent = `${done} / ${total} مكتمل (${pct}%)`;
+          if (labBar) labBar.style.width = `${pct}%`;
+
+          groups.forEach((group) => {
+            const gBoxes = Array.from(group.querySelectorAll(".chk-checkbox"));
+            const gTotal = gBoxes.length;
+            const gDone = gBoxes.filter((b) => b.checked).length;
+            const gPct = gTotal > 0 ? Math.round((gDone / gTotal) * 100) : 0;
+
+            const pill = group.querySelector("[data-group-counter]");
+            const bar = group.querySelector("[data-group-bar]");
+            if (pill) pill.textContent = `${gDone} / ${gTotal} (${gPct}%)`;
+            if (bar) bar.style.width = `${gPct}%`;
+          });
+
+          notifyHeight();
+        }
+
+        checkboxes.forEach((box) => {
+          box.addEventListener("change", () => {
+            box.closest(".chk-step")?.classList.toggle("is-done", box.checked);
+            saveState();
+            updateProgress();
+          });
+        });
+
+        resetBtn?.addEventListener("click", () => {
+          checkboxes.forEach((box) => {
+            box.checked = false;
+            box.closest(".chk-step")?.classList.remove("is-done");
+          });
+          saveState();
+          updateProgress();
+        });
+
+        loadState();
+        updateProgress();
+      });
+
+      syncParentTheme();
+      if (window.self === window.top) {
+        document.body.classList.add("standalone");
+      }
+
+      window.addEventListener("load", notifyHeight);
+      if (typeof ResizeObserver !== "undefined" && pageWrapper) {
+        new ResizeObserver(notifyHeight).observe(pageWrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ["data-theme"]
+          });
+        } catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    })();
+  </script>
+</body>
+</html>
