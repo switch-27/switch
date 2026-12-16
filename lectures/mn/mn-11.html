@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تنظيم الأسرة ووسائل منع الحمل - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- القسم الأول -->
+    <div class="lec-section-banner">أولاً | المفاهيم الأساسية والأهداف (Definitions, Mechanisms &amp; Objectives)</div>
+
+    <!-- 1. تعريف تنظيم الأسرة -->
+    <h4 class="lec-term-heading">1. تعريف تنظيم الأسرة (Definition of Family Planning)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • A program aimed at <strong class="lec-keyword">regulating the number and spacing of children</strong> in a family through the practice of <strong class="lec-keyword">contraception</strong> or other methods of <strong class="lec-keyword">birth control</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> تنظيم الأسرة مش معناه "منع الخلفة نهائي"، لأ، الفكرة كلها في كلمتين مفتاحيتين: <strong>العدد (number)</strong> يعني الأسرة تقرر عايزة كام طفل، و<strong>المباعدة (spacing)</strong> يعني تسيب مسافة زمنية كافية بين كل حمل والتاني عشان صحة الأم والطفل.</p>
+
+    <!-- 2. إزاي الوسائل بتمنع الحمل -->
+    <h4 class="lec-term-heading">2. إزاي الوسائل بتمنع الحمل؟ (Mechanisms: Contraception vs. Contragestion)</h4>
+    <p class="lec-subpoint">عشان يحصل حمل طبيعي لازم خطوتين ورا بعض: الأول الحيوان المنوي يخصب البويضة (<strong>Fertilization</strong>)، وبعدين البويضة المخصبة تروح تتزرع في جدار الرحم (<strong>Implantation</strong>). عشان كدا عندنا طريقين رئيسيين نوقف بيهم الحمل:</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>الميكانيزم</th>
+          <th>التعريف والكلمة المفتاحية</th>
+          <th>بيشتغل فين؟ (للاستنتاج)</th>
+        </tr>
+        <tr>
+          <td><strong>Contraception</strong></td>
+          <td>منع إخصاب البويضة (<strong class="lec-keyword">Prevent fertilization of the ovum</strong>) بالحيوان المنوي (sperm cell).</td>
+          <td>بيوقف اللقاء من أصله قبل ما يتكون جنين (زي الواقي الذكري، أو حبوب منع التبويض).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Contragestion</strong></td>
+          <td>منع انغراس البويضة المخصبة (<strong class="lec-keyword">Prevent implantation of blastocyst</strong>) في بطانة الرحم.</td>
+          <td>لو الإخصاب حصل بالفعل، بيمنع الـ blastocyst إنها تثبت في الرحم (زي اللولب IUD أو حبوب الطوارئ).</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / تِركة امتحان:</strong> في الامتحان لو جابلك تعريف وقالك <strong>"Prevent implantation of blastocyst"</strong> يبقى قصده <strong>Contragestion</strong> (افتكر كلمة gestation يعني حمل/تكوين، فأنا بمنع استمراره في الرحم). أما لو قال <strong>"Prevent fertilization"</strong> يبقى <strong>Contraception</strong>.
+    </div>
+
+    <!-- 3. أهداف تنظيم الأسرة -->
+    <h4 class="lec-term-heading">3. أهداف تنظيم الأسرة (Objectives of Family Planning)</h4>
+    <p class="lec-bullet">• <strong>1. تجنب الحمل غير المرغوب فيه والإجهاض غير القانوني:</strong> (Avoid unwanted pregnancy and illegal abortion).</p>
+    <p class="lec-bullet">• <strong>2. تنظيم الفترات الزمنية بين كل حمل والتاني:</strong> (Regulate intervals between pregnancies).</p>
+    <p class="lec-bullet">• <strong>3. تحديد عدد الأطفال في الأسرة:</strong> (Determine the number of children in the family).</p>
+    <p class="lec-bullet">• <strong>4. التحكم في توقيت الولادة بالنسبة لعمر الأبوين:</strong> (Control the time at which birth occurs in relation to the age of parents) — يعني الأم متخلفش في سن صغير جداً ولا كبير جداً فيه خطورة.</p>
+
+    <!-- 4. العوامل اللي بتحدد اختيار واستخدام الوسيلة -->
+    <h4 class="lec-term-heading">4. العوامل اللي بتحدد اختيار واستخدام الوسيلة (Factors Affecting Use)</h4>
+    <p class="lec-subpoint">عشان الست توافق تستخدم وسيلة معينة وتستمر عليها، لازم تتوفر فيها 5 شروط:</p>
+    <p class="lec-bullet">• <strong>1. آمنة طبياً (Medically safe):</strong> مبتعملش خطر على حياتها.</p>
+    <p class="lec-bullet">• <strong>2. فعالة (Effective):</strong> بتمنع الحمل بنسبة عالية.</p>
+    <p class="lec-bullet">• <strong>3. بدون أعراض جانبية (With no side effects):</strong> أو أعراضها محتملة.</p>
+    <p class="lec-bullet">• <strong>4. قابلة للانعكاس (Reversible):</strong> يعني لو وقفتها تقدر تحمل تاني.</p>
+    <p class="lec-bullet">• <strong>5. متوفرة (Available):</strong> موجودة في الوحدات الصحية وسهل توصلها.</p>
+
+    <!-- 5. تقسيمة وسائل تنظيم الأسرة ومقارنة الفعالية -->
+    <h4 class="lec-term-heading">5. تقسيمة وسائل تنظيم الأسرة ومقارنة الفعالية (Types &amp; Effectiveness)</h4>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>التقسيمة الرئيسية</th>
+          <th>الوسائل اللي تندرج تحتها</th>
+        </tr>
+        <tr>
+          <td><strong>A. Hormonal Contraception</strong><br>(وسائل هرمونية)</td>
+          <td>
+            • Combined oral contraceptives (COCs)<br>
+            • Progestogen-only pill (POP / Minipills)<br>
+            • Long-acting injections (Depo-Provera)<br>
+            • Implants (Norplant) - Skin patches (Ortho Evra) - Vaginal ring<br>
+            • Emergency contraception (Post-coital pill)
+          </td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>B. Non-hormonal Contraception</strong><br>(وسائل غير هرمونية)</td>
+          <td>
+            • Natural family planning (NFP)<br>
+            • Barrier methods (Condoms, Diaphragm &amp; Cap, Sponge, Spermicides)<br>
+            • Intra-uterine devices (IUDs)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>C. Surgical Methods / Sterilization</strong><br>(وسائل جراحية دائمة)</td>
+          <td>
+            • Female sterilization: Tubal ligation<br>
+            • Male sterilization: Vasectomy
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">بص كدا على ترتيب الفعالية (Effectiveness) عشان أسئلة المقارنة!</strong><br>
+      • <strong>أعلى فعالية (أقل من حالة حمل واحدة لكل 100 ست في السنة — &lt; 1 pregnancy / 100 women / year):</strong> Implants, IUD, Female Sterilization (Tubal ligation), Vasectomy.<br>
+      • <strong>فعالية عالية جداً / متوسطة:</strong> Injectables (&gt;95% ومش بترجع الخصوبة فوراً), LAM (الرضاعة), Pills (COCs &gt;99%, POP 99%, Emergency &gt;95%).<br>
+      • <strong>فعالية أقل (حوالي 30 حمل لكل 100 ست في السنة):</strong> Condoms (98% للرجالة، والستات unknown), Diaphragm/Cap (92-94%), Fertility Awareness/Rhythm (98% لو منتظمة وأقل بكتير لو غير منتظمة), Withdrawal (العزل), Spermicides.
+    </div>
+
+    <!-- القسم الثاني -->
+    <div class="lec-section-banner">ثانياً | الوسائل غير الهرمونية (Natural, Barriers &amp; IUDs)</div>
+
+    <!-- 6. الوسائل الطبيعية -->
+    <h4 class="lec-term-heading">6. الوسائل الطبيعية (Natural Family Planning - NFP)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Mode of action:</strong> Relies on <strong class="lec-keyword">detection of ovulation</strong> and <strong class="lec-keyword">avoiding intercourse</strong> during the fertile period.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">1- طريقة درجة حرارة الجسم الأساسية (Basal Body Temperature - BBT)</strong></p>
+    <p class="lec-bullet">• <strong>إيه اللي بيحصل؟</strong> بعد التبويض بـ 24 إلى 72 ساعة، درجة حرارة الجسم بتزيد بمقدار <strong>0.2°C إلى 0.5°C</strong> بسبب إفراز هرمون الـ Progesterone.</p>
+    <p class="lec-bullet">• <strong>القاعدة:</strong> لما الست تسجل 3 ارتفاعات متتالية في الحرارة (3 consecutive temperature rises)، يبقى التبويض خلص والبويضة ماتت، وساعتها العلاقة آمنة — يعني العلاقة تكون آمنة فقط <strong>بعد التبويض بـ 3 أيام</strong>.</p>
+    <p class="lec-bullet">• <strong>العيب (Disadvantage):</strong> أي عدوى أو سخونية (Any infection) ممكن تغير حرارة الجسم وتلخبط القراءة.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">2- طريقة مخاط عنق الرحم (Cervical Mucus / Billings Method)</strong></p>
+    <p class="lec-bullet">• <strong>مرحلة الخصوبة (Fertile phase):</strong> وقت التبويض، عنق الرحم بيفرز مخاط شفاف، مطاطي، وزلق (clear, stretchy, slippery mucus) نتيجة ارتفاع هرمون الـ Estrogen.</p>
+    <p class="lec-bullet">• <strong>مرحلة ما بعد التبويض (Post-ovulatory phase):</strong> المخاط بيتحول لـ أتخن ومعكر (thicker, cloudier) بسبب إنتاج هرمون الـ Progesterone.</p>
+    <p class="lec-bullet">• <strong>فترة الخصوبة الممنوعة:</strong> بتبدأ من آخر يوم في المخاط الزلق + الـ 3 أيام اللي بعده.</p>
+    <p class="lec-bullet">• <strong>العيب (Disadvantage):</strong> أي عدوى في الجهاز التناسلي (genital tract infection) بتغير طبيعة المخاط.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">3- الطريقة العرضية الحرارية (Sympto-thermal Method)</strong></p>
+    <p class="lec-bullet">• دي بتدمج الطريقتين مع بعض عشان تبقى أدق: الست تقيس الحرارة الصبح (morning)، وتفحص المخاط بالليل (evening)، وساعات تتابع علامات تانية للتبويض زي وجع منتصف الدورة (mid-cycle pain).</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">4- طريقة التقويم / فترة الأمان (Calendar or Rhythm Method)</strong></p>
+    <p class="lec-bullet">• <strong>إزاي بنحسبها؟</strong> بنراقب آخر 6 دورات شهرية: نطرح 18 من أقصر دورة (<strong>shortest cycle - 18</strong>) عشان نعرف بداية فترة الخطر، ونطرح 11 من أطول دورة (<strong>longest cycle - 11</strong>) عشان نعرف نهايتها.</p>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">بص كدا على المثال ده (مثال المحاضرة بالنص):</strong><br>
+      لو أقصر دورة في آخر 6 شهور كانت <strong>25 يوم</strong>، وأطول دورة كانت <strong>31 يوم</strong>:<br>
+      • <strong>بداية الخطر:</strong> 25 - 18 = <strong>اليوم الـ 7</strong><br>
+      • <strong>نهاية الخطر:</strong> 31 - 11 = <strong>اليوم الـ 20</strong><br>
+      إذن فترة الخصوبة من اليوم الـ 7 لليوم الـ 20 من الدورة، ولازم تجنب العلاقة فيها.
+    </div>
+    <p class="lec-bullet">• <strong>العيوب (Disadvantages):</strong> لا تصلح لو الدورة غير منتظمة (irregular cycles)، ولا تناسب الأمية (illiterate women)، ولازم يتعمل حساب جديد كل شهر بناءً على آخر 6 دورات.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">5- العزل (Coitus Interruptus / Withdrawal)</strong></p>
+    <p class="lec-bullet">• <strong>الفكرة:</strong> سحب العضو الذكري من المهبل قبل القذف (withdrawing the penis before ejaculation).</p>
+    <p class="lec-bullet">• <strong>العيب (Disadvantage):</strong> لا تُعتبر وسيلة منع حمل موثوقة (not considered a method of contraception because it is so unreliable) لأن حيوانات منوية ممكن تتسرب قبل القذف وتعمل حمل.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">6- الرضاعة الطبيعية (Lactation / LAM)</strong></p>
+    <p class="lec-bullet">• عشان الرضاعة تشتغل كوسيلة منع حمل، لازم الـ 4 شروط دول مجتمعين: (1) تُستخدم في <strong>أول 6 شهور فقط</strong> بعد الولادة، (2) الأم ترضع الطفل نهاراً وليلاً (day and night)، (3) تعتمد فقط على الرضاعة الطبيعية ومتدخلش أي أكل خارجي للطفل، (4) تشجع الطفل إنه يفضّي الثدي بالكامل (empty the breast) في كل رضعة.</p>
+    <p class="lec-bullet">• <strong>العيب:</strong> معدل فشلها عالي (Failure rate is high) لو شرط واحد اختل.</p>
+
+    <!-- 7. وسائل الحاجز -->
+    <h4 class="lec-term-heading">7. وسائل الحاجز (Barrier Methods)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong class="lec-keyword">Physical barriers</strong> that block sperm from reaching the ovum, thereby preventing <strong class="lec-keyword">fertilization</strong>.
+    </div>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>الوسيلة</th>
+          <th>الوصف والميكانيزم</th>
+          <th>ملاحظات مهمة وعيوب</th>
+        </tr>
+        <tr>
+          <td><strong>Condoms</strong><br>(الواقي)</td>
+          <td>• <strong>Male condom:</strong> غلاف رقيق من الـ latex بيتلبس قبل العلاقة (فعالية 98%).<br>• <strong>Female condom:</strong> جيب ناعم من الـ polyurethane جوه المهبل؛ ليه حلقة داخلية (تطلع لأعلى المهبل) وحلقة خارجية (تفضل باينة بره).</td>
+          <td>• <strong>الميزة الفريدة:</strong> بتحمي الطرفين من العدوى الجنسية (STIs) بجانب منع الحمل.<br>• <strong>العيوب:</strong> بتقاطع العلاقة (interrupt coitus) وتقلل الإحساس (decrease sensation).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Diaphragm &amp; Cervical Cap</strong><br>(الحجاب والغطاء)</td>
+          <td>مصنوعين من الـ latex أو silicone، بيتحطوا في أعلى المهبل لتغطية عنق الرحم (فعالية 92-94%). لازم يُستخدم معاهم كريم قاتل للحيوانات المنوية (<strong>Spermicidal cream MUST be used</strong>).</td>
+          <td>مقاسهم بيتغير لو وزن الست زاد أو قل بمقدار <strong>10 باوند (10 pounds)</strong> أو بعد الحمل والولادة أو جراحة الحوض.</td>
+        </tr>
+        <tr>
+          <td><strong>Vaginal Sponge</strong><br>(الإسفنجة المهبلية)</td>
+          <td>إسفنجة صغيرة فيها 1 جم spermicide، بتتبل بـ <strong>مياه الحنفية (tap water)</strong> وتتحط في عمق المهبل، وتحمي حتى <strong>24 ساعة</strong>.<br>تشتغل بـ 3 طرق: تفرز spermicide، تعمل حاجز مادي، وتمتص السائل المنوي.</td>
+          <td>نفس مخاطر الحاجز (التهابات، حساسية، وفعالية أقل من الوسائل التانية).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Spermicides</strong><br>(قاتلات الحيوانات المنوية)</td>
+          <td>كريمات، جيل، إسفنج، أو لبوس مهبلي (pessaries) فيه مادة كيميائية تقتل الحيوانات المنوية.</td>
+          <td>بتُستخدم كعامل مساعد مع الـ Diaphragm أو Cap لزيادة الفعالية.</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من الـ 5 مخاطر والعيوب المشتركة للـ Diaphragm و Cap و Sponge:</strong><br>
+      1. تزود خطر التهاب المسالك البولية (UTI).<br>
+      2. ممكن تسبب حكة، احمرار، تورم، أو ألم جوه المهبل.<br>
+      3. المقاس بيتغير لو الوزن اتغير <strong>10 pounds</strong> فأكثر، أو مع الحمل والولادة وجراحة الحوض.<br>
+      4. لازم تتغسل وتتنشف كويس وتتحفظ بعد كل استخدام.<br>
+      5. أقل فعالية من الوسائل الأخرى.
+    </div>
+
+    <!-- 8. اللولب الرحمي -->
+    <h4 class="lec-term-heading">8. اللولب الرحمي (Intrauterine Devices - IUDs &amp; IUS)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>IUD:</strong> A small, plastic flexible frame often with <strong class="lec-keyword">copper wire/sleeves</strong> inserted into the uterus via the cervix.<br>
+      • <strong>IUS:</strong> A T-shaped frame with a cylinder containing <strong class="lec-keyword">Levonorgestrel</strong> (prevents implantation &amp; thickens cervical mucus).
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ إزاي اللولب العادي بيشتغل؟ (6 Mechanisms of Action)</strong></p>
+    <p class="lec-bullet">• <strong>1. التهاب موضعي معقم:</strong> (local sterile inflammatory reaction) في الرحم يطرد أي حاجة غريبة.</p>
+    <p class="lec-bullet">• <strong>2. تنشيط حركة قناة فالوب:</strong> (stimulate tubal motility) فالبويضة تنزل بسرعة قبل ما تجهز للانغراس.</p>
+    <p class="lec-bullet">• <strong>3. تأين بطانة الرحم بالنحاس أو البروجستيرون:</strong> (Ionization of endometrium) فتبقى غير صالحة للانغراس.</p>
+    <p class="lec-bullet">• <strong>4. تحفيز انقباضات الرحم:</strong> (uterine contractions) فتطرد الـ blastocyst.</p>
+    <p class="lec-bullet">• <strong>5. زيادة حموضة عنق الرحم:</strong> (increase cervical acidity) فيقتل الحيوانات المنوية.</p>
+    <p class="lec-bullet">• <strong>6. تقليل قدرة الحيوان المنوي:</strong> على إخصاب البويضة.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ وقت التركيب، المميزات، الموانع، والأعراض الجانبية</strong></p>
+    <p class="lec-bullet">• <strong>وقت التركيب (Time of insertion):</strong> في <strong>آخر يوم في الدورة الشهرية (last day of menstruation)</strong> لسببين: نتأكد مفيش حمل + عنق الرحم (internal os) بيكون مفتوح فسهل التركيب. وبعد الإجهاض أو الدورة اللي بعدها.</p>
+    <p class="lec-bullet">• <strong>المميزات (Advantages):</strong> رخيص، قابل للانعكاس، ومبيأثرش على الرضاعة؛ طويل المفعول (من 5 لـ 10 سنين)؛ فعال جداً (98-99% ومعدل الحمل 1-2/HWY)؛ مبيقاطعش العلاقة؛ وممكن يتركب فوراً بعد الولادة أو الإجهاض.</p>
+    <p class="lec-bullet">• <strong>الموانع (Contraindications - 6):</strong> 1. التهاب الحوض (PID)، 2. نزيف رحمي غير طبيعي، 3. سقوط رحمي (genital prolapse)، 4. تمزق عنق الرحم (lacerated cervix)، 5. أورام ليفية أو زوائد تحت البطانة (sub-mucosal fibroid/polyp)، 6. رحم ذو قرنين (bicornuate uterus).</p>
+    <p class="lec-bullet">• <strong>الأعراض الجانبية (The 5 P's):</strong> 1. <strong>Bleeding</strong> (نزيف/دورة غزيرة)، 2. <strong>Pregnancy</strong> (حمل خارج الرحم ectopic)، 3. <strong>PID</strong> (في أول 3 أسابيع بعد التركيب)، 4. <strong>Perforation</strong> (ثقب بالرحم أو طرد للولب)، 5. <strong>Pain</strong> (ألم في الدورة).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من التثقيف الصحي للست المركبة لولب (Health Teaching):</strong><br>
+      1. نعلمها إزاي تحس خيوط اللولب (loop’s threads).<br>
+      2. تفحص الخيوط <strong>بعد كل دورة شهرية (after every menstruation)</strong> وتتابع عند الطبيب كل 6–12 شهر.<br>
+      3. نعلمها علامات طرد اللولب أو العدوى أو الحمل.
+    </div>
+
+    <!-- القسم الثالث -->
+    <div class="lec-section-banner">ثالثاً | الوسائل الهرمونية والجراحية (Hormonal &amp; Surgical Methods)</div>
+
+    <!-- 9. حبوب منع الحمل -->
+    <h4 class="lec-term-heading">9. الوسائل الهرمونية: حبوب منع الحمل (Oral Contraceptive Pills - OCPs)</h4>
+    <p class="lec-subpoint">تتكون من هرموني الاستروجين والبروجستيرون (estrogen &amp; progesterone) بجرعات مختلفة. بتشتغل إزاي (Mode of action)؟ (1) بتمنع التبويض بتثبيط محور (<strong>hypothalamic-pituitary-ovarian axis</strong>)، و(2) بتغير مخاط عنق الرحم وتخليه معادي للحيوانات المنوية.</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>النوع</th>
+          <th>التركيب وطريقة الاستخدام</th>
+          <th>الميكانيزم والفعالية</th>
+        </tr>
+        <tr>
+          <td><strong>1. Combined Method (COCs)</strong><br>(الحبوب المركبة)</td>
+          <td>فيها Estrogen + Progestogene.<br>حبة يومياً من اليوم الـ 5 للدورة لمدة <strong>21 يوم</strong>، وبعدين توقف <strong>7 أيام</strong> بينزل فيهم دم (withdrawal bleeding).</td>
+          <td>تمنع التبويض (Inhibition of ovulation).<br>فعالية <strong>&gt; 99%</strong> (معدل الفشل 0.1/HWY).<br>تفقد فعاليتها لو اتأخرت <strong>&gt; 12 ساعة</strong> أو مع الترجيع/الإسهال.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>2. Progestogene-only (Minipills / POP)</strong><br>(حبوب الرضاعة)</td>
+          <td>فيها Progesterone فقط.<br>حبة واحدة يومياً باستمرار لحد الدورة الجاية (من غير أيام راحة).</td>
+          <td>لا تمنع التبويض (doesn’t inhibit ovulation) ولا تؤثر على الرضاعة (doesn’t affect lactation).<br>فعالية 99%؛ حساسة جداً للوقت (تفقد فعاليتها لو اتأخرت <strong>&gt; 3 ساعات</strong>).</td>
+        </tr>
+        <tr>
+          <td><strong>3. Post-coital Pill</strong><br>(حبوب الطوارئ)</td>
+          <td>جرعة عالية من الـ Estrogen (High dose of estrogen).</td>
+          <td>تُستخدم كوسيلة طارئة في حالات الاغتصاب (emergency measure in rape). فعالية &gt; 95%؛ مينفعش تُستخدم كوسيلة منتظمة.</td>
+        </tr>
+      </table>
+    </div>
+
+    <p class="lec-bullet">• <strong>الفوائد الإضافية (Beneficial effects):</strong> أكثر وسيلة موثوقة (0.1/HWY)، مبتتعارضش مع العلاقة أو الخصوبة، وبتحسن غزارة الطمث (menorrhagia) والتوتر قبل الدورة وألم الدورة (dysmenorrhea).</p>
+    <p class="lec-bullet">• <strong>الأعراض الجانبية (Side effects):</strong> غثيان بنسبة 50% (Nausea 50%)، ترجيع، تنقيط دم، ألم بالثدي (breast tenderness)، وصداع.</p>
+    <p class="lec-bullet">• <strong>الموانع المطلقة (Absolute Contraindications):</strong> 1. تاريخ جلطات (thrombosis)، 2. أمراض الكبد (liver disease)، 3. قصور الشريان التاجي (ischemic heart disease)، 4. اشتباه سرطان الثدي (suspected breast cancer).</p>
+    <p class="lec-bullet">• <strong>الموانع النسبية (Relative Contraindications):</strong> 1. الضغط والسكر (HTN, D.M)، 2. أورام الرحم الليفية (uterine fibroids)، 3. السن فوق 35 سنة، 4. السمنة (obesity).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">طب ده معناه إيه لو نسيت حباية؟ (قاعدة نسيان الـ COCs)</strong><br>
+      • <strong>لو نسيت حباية واحدة (1 pill missed):</strong> تاخد حبايتين تاني يوم (واحدة الصبح وواحدة بالليل).<br>
+      • <strong>لو نسيت حبايتين (2 pills missed):</strong> تاخدهم على مدار اليومين الجايين (حباية زيادة في كل يوم).
+    </div>
+
+    <!-- 10. كبسولات تحت الجلد -->
+    <h4 class="lec-term-heading">10. كبسولات تحت الجلد (Norplant Implants)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • A set of <strong class="lec-keyword">six small plastic capsules</strong> implanted beneath the skin of a woman’s upper arm, releasing low steady doses of <strong class="lec-keyword">Progestin only</strong> (no estrogen) for at least <strong class="lec-keyword">5 years</strong> (&gt;99% effective).
+    </div>
+    <p class="lec-bullet">• <strong>المميزات (Advantages):</strong> فعالة جداً لـ 5 سنين، طويلة المفعول وقابلة للانعكاس، تزيد الاستمتاع الزوجي، الخصوبة بترجع فوراً تقريباً بعد إزالتها، ومبتضرش جودة أو كمية لبن الأم (breast milk).</p>
+    <p class="lec-bullet">• <strong>العيوب (Disadvantages):</strong> الست متقدرش تبدأها أو توقفها بنفسها (لازم طبيب)، ألم/عدم راحة ليوم بعد التركيب، إزالتها ساعات بتكون مؤلمة وأصعب من تركيبها، ممكن تسبب عدوى مكان التركيب أو خروج الكبسولات أو صداع شديد أو نزيف مهبلي غزير أو ألم شديد أسفل البطن.</p>
+
+    <!-- 11. لاصقة منع الحمل -->
+    <h4 class="lec-term-heading">11. لاصقة منع الحمل (The Ortho Evra Patch)</h4>
+    <p class="lec-bullet">• <strong>الفكرة:</strong> لاصقة جلدية صغيرة فيها نفس هرمونات حبوب منع الحمل، فعاليتها 99% لو استُخدمت صح.</p>
+    <p class="lec-bullet">• <strong>أماكن اللزق (Where to wear):</strong> الأرداف (buttocks)، البطن (abdomen)، الجزء العلوي من الجذع <strong>ما عدا الثديين (except for the breasts)</strong>، أو الجزء الخارجي من أعلى الذراع.</p>
+    <p class="lec-bullet">• <strong>أماكن ممنوعة:</strong> متتحطش على جلد أحمر أو متهيج أو مجروح، أو جلد عليه مكياج أو كريمات أو بودرة.</p>
+    <p class="lec-bullet">• <strong>نظام الاستخدام:</strong> بتتلبس لمدة أسبوع واحد وتتبدل في نفس اليوم من الأسبوع لمدة 3 أسابيع متتالية، والأسبوع الرابع بيكون أسبوع راحة بدون لاصقة (patch-free week) وده اللي بتنزل فيه الدورة.</p>
+
+    <!-- 12. الحقن طويلة المفعول -->
+    <h4 class="lec-term-heading">12. الحقن طويلة المفعول (Long-Acting Injections - Depo-Provera)</h4>
+    <p class="lec-bullet">• <strong>التركيب والمدة:</strong> حقنة Progestin-only (تركيز 150 mg/mL) بتتحقن في عضلة كبيرة زي الأرداف أو أعلى الذراع، وبتحمي من الحمل لمدة <strong>3 شهور</strong> (فعالية &gt; 95%).</p>
+    <p class="lec-bullet">• <strong>الميزة:</strong> مناسبة جداً للأمهات المرضعات (Suitable for lactating mothers).</p>
+    <p class="lec-bullet">• <strong>العيوب (Disadvantages):</strong> مبترجعش الخصوبة فوراً بعد توقفها (not immediately reversible)، وقد تسرّع تطور سرطان الثدي (breast cancer) وتقلل كثافة العظام (decrease bone density).</p>
+
+    <!-- 13. الوسائل الجراحية -->
+    <h4 class="lec-term-heading">13. الوسائل الجراحية / التعقيم الدائم (Surgical Methods / Sterilization)</h4>
+    <p class="lec-subpoint">دي عمليات جراحية للرجالة والستات عشان تمنع الإخصاب بشكل دائم (permanently prevent fertilization):</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>النوع</th>
+          <th>التعريف والإجراء الجراحي</th>
+        </tr>
+        <tr>
+          <td><strong>1. Female Sterilization</strong><br>(Tubal Ligation - ربط الأنابيب)</td>
+          <td>قطع أو سد قناتي فالوب (interrupting fallopian tubes) بالربط (ligation)، أو السد الميكانيكي (mechanical occlusion)، أو الكي الكهربائي (electro-coagulation) عن طريق فتح البطن (laparotomy / minilaparotomy) أو المنظار (laparoscopy).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>2. Male Sterilization</strong><br>(Vasectomy - قطع القناة الدافقة)</td>
+          <td>ربط وقطع الوعاء الناقل للحيوانات المنوية (Ligation of the vas deferens).</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك قبل الامتحان!</strong><br>
+      لو سألك عن وسيلة مناسبة للرضاعة ومبتقللش اللبن: اختار أي حاجة فيها <strong>Progestin فقط أو غير هرمونية</strong> (زي Minipills/POP، Norplant، Depo-Provera، IUD). أما الـ Combined OCPs ففيها Estrogen وده بيقلل اللبن!
+    </div>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

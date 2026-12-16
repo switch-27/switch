@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قائمة خطوات المعامل (Checklist) - Deep Tendon Reflex (DTR) Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --done-bg: #f0fdf9;
+      --done-border: #99f6e4;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --done-bg: rgba(20, 184, 166, 0.09);
+      --done-border: rgba(20, 184, 166, 0.35);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    .labs-page-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* حاوية كل معمل على حدة */
+    .lab-container {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    body.standalone .lab-container {
+      background: var(--bg-card);
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ترويسة اسم المعمل */
+    .lab-header-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .lab-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lab-badge {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.3px;
+    }
+
+    html[data-theme="dark"] .lab-badge {
+      background: linear-gradient(135deg, #094c63 0%, #1488a8 100%);
+    }
+
+    .lab-main-title {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    /* شريط التقدم الخاص بالمعمل */
+    .chk-overview-card {
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chk-overview-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .chk-overview-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .chk-overview-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chk-counter-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 110, 140, 0.2);
+    }
+
+    .chk-reset-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chk-reset-btn:hover {
+      color: var(--keyword-color);
+      border-color: var(--keyword-color);
+      background: rgba(192, 57, 43, 0.06);
+    }
+
+    .chk-progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .chk-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 999px;
+      transition: width 0.35s var(--ease-smooth);
+    }
+
+    /* مجموعة خطوات */
+    .chk-group {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chk-group-header {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chk-group-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .chk-group-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .chk-group-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .chk-group-bar {
+      height: 4px;
+      width: 100%;
+      background: var(--primary-light);
+    }
+
+    .chk-group-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.3s var(--ease-smooth);
+    }
+
+    .chk-steps-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* عنصر الخطوة المدمج */
+    .chk-step {
+      border: 1.3px solid var(--border);
+      background: var(--bg-surface-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      transition: all 0.22s ease;
+    }
+
+    .chk-step:hover {
+      border-color: var(--primary);
+    }
+
+    .chk-step.is-done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+    }
+
+    .chk-step-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chk-checkbox {
+      position: relative;
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+      border: 2px solid var(--primary);
+      border-radius: 6px;
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chk-checkbox:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .chk-checkbox:checked::after {
+      content: "";
+      position: absolute;
+      right: 6px;
+      top: 2px;
+      width: 6px;
+      height: 11px;
+      border: solid #ffffff;
+      border-width: 0 2.4px 2.4px 0;
+      transform: rotate(42deg);
+    }
+
+    .chk-step-text {
+      flex: 1;
+      min-width: 0;
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .chk-step-text strong {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .chk-step.is-done .chk-step-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .chk-step.is-done .chk-step-text strong {
+      color: var(--text-muted);
+    }
+
+    .chk-step-note {
+      margin-top: 8px;
+      margin-right: 34px;
+      background: var(--trick-bg);
+      border: 1px solid var(--trick-border);
+      border-right: 4px solid var(--trick-accent);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .chk-step-note strong {
+      color: var(--trick-accent);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lab-container {
+        padding: 18px 14px;
+      }
+      .lab-main-title {
+        font-size: 1.15rem;
+      }
+      .chk-group-title {
+        font-size: 1rem;
+      }
+      .chk-step-note {
+        margin-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="labs-page-wrapper" id="labs-wrapper">
+
+    <!-- ========================================================= -->
+    <!-- معمل فحص المنعكسات الوترية العميقة (DTR Assessment)       -->
+    <!-- ========================================================= -->
+    <article class="lab-container" data-lab-id="pr-4-dtr-v2">
+      
+      <!-- عنوان المعمل -->
+      <header class="lab-header-banner">
+        <div class="lab-title-group">
+          <span class="lab-badge">المعمل 04</span>
+          <h1 class="lab-main-title">Deep Tendon Reflex (DTR) Assessment</h1>
+        </div>
+      </header>
+
+      <!-- شريط التقدم الخاص بالمعمل -->
+      <div class="chk-overview-card">
+        <div class="chk-overview-top">
+          <div class="chk-overview-title">نسبة إنجاز المعمل</div>
+          <div class="chk-overview-actions">
+            <span class="chk-counter-badge" data-lab-counter>0 / 0 مكتمل (0%)</span>
+            <button type="button" class="chk-reset-btn" data-lab-reset>إعادة ضبط المعمل</button>
+          </div>
+        </div>
+        <div class="chk-progress-track">
+          <div class="chk-progress-fill" data-lab-bar></div>
+        </div>
+      </div>
+
+      <!-- المجموعة الأولى -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">المجموعة الأولى: Preparation, Greeting & Patient Positioning</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بجهز الأدوات بتاعتي ومش محتاج هنا غير الـ <strong>Examination hammer (Reflex hammer)</strong> بس، وبعمل <strong>Hand washing</strong> الأول وبحافظ على خصوصية الأم <strong>(Keep privacy)</strong>.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بدخل على الأم أسلم عليها <strong>(Greet the mother)</strong> وأعرفها بنفسي <strong>(Introduce myself)</strong>، وأشرح لها الـ <strong>Procedure</strong> وأطمنها <strong>(Reassure her)</strong> عشان متبقاش متوترة وعضلاتها تشد، لأننا محتاجين <strong>Relaxation of muscles</strong> عشان نطلع الـ DTRs response صح.
+              </div>
+            </label>
+            <div class="chk-step-note">
+              <strong>ملحوظة مهمة:</strong> خطوة طمأنة الأم مهمة جدًا خصوصًا لو بتاخد <strong>Magnesium sulfate (MgSO4)</strong>، لأن اختفاء الـ DTRs بيكون أول علامة بتقول إن في <strong>Impending toxicity</strong>.
+            </div>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بحط الأم في الـ <strong>Position</strong> الصح على حسب الـ Reflex اللي هفحصه: لو هقيس الـ <strong>Patellar reflex</strong> بخليها تقعد على طرف السرير أو الترابيزة ورجليها مدلدلة بحرية <strong>(Knee hanging freely / dangling)</strong> مش لامسة الأرض أو تنام على ضهرها <strong>(Supine)</strong> وركبتها متنية سنة بسيطة <strong>(Slightly flexed)</strong>، أما لو هفحص الـ <strong>Biceps</strong> أو <strong>Triceps reflex</strong> بخليها تتني دراعها وأسنده كويس عشان يبقى مسترخي تمامًا.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثانية -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">المجموعة الثانية: Eliciting Upper & Lower Extremity Reflexes</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                ببدأ أفحص كل <strong>Reflex</strong> في الناحيتين اليمين والشمال بالتناظر <strong>(Symmetrically)</strong> وأقارن بينهم، لأن المفروض الـ Reflex response لنفس الـ <strong>Tendon</strong> يكون متساوي في الناحيتين.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بفحص الـ <strong>Biceps reflex</strong> إني أتني كوع الأم وأسند دراعها عشان تفضل Relaxed، وأدور على الـ <strong>Biceps tendon</strong> في الـ <strong>Antecubital space</strong> وأحط صباعي الـ <strong>Thumb</strong> فوق الوتر بالعرض، وبعدين أخبط خبطة خفيفة وثابتة بالـ <strong>Reflex hammer</strong> على صباعي الـ Thumb مش على الجلد مباشرة، ففي الطبيعي بيحصل <strong>Flexion</strong> في الدراع.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بفحص الـ <strong>Triceps reflex</strong> إني أسند دراعها وهو متني ومسترخي تمامًا، وأحدد مكان قاعدة عضلة الـ <strong>Triceps</strong> أو الوتر بتاعها من ورا فوق الكوع بشوية، وأخبط خبطة خفيفة بالطرف العريض <strong>(Broad end)</strong> للـ Hammer، ففي الطبيعي بيحصل <strong>Extension</strong> في الدراع مع كل ضربة.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بفحص الـ <strong>Patellar reflex (Knee jerk)</strong> والأم قاعدة ورجليها <strong>Hanging freely</strong>، وبحدد مكان الـ <strong>Ligamentous patellae tendon</strong> تحت صابونة الركبة <strong>(Inferior to the patella)</strong> بالظبط، وأخبط عليه مباشرة بالـ Reflex hammer، ففي الطبيعي بيحصل <strong>Extension</strong> في الرجل.
+              </div>
+            </label>
+            <div class="chk-step-note">
+              <strong>تشتيت الانتباه:</strong> لو حسيت إن الأم هي اللي بتحرك إيديها أو رجليها بإرادتها مش <strong>Spontaneous / involuntary response</strong>، بشتت انتباهها وأنا بفحص الـ Lower extremities إني أطلب منها تشبك صوابع إيديها في بعض وتشد دراعاتها لبرة <strong>(Interlock her fingers and pull her arms outward)</strong>، فعضلات رجليها بتسترخي ويطلع الـ Reflex الحقيقي.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثالثة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">المجموعة الثالثة: Grading & Clinical Interpretation (0 to 4+)</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>Grade 0 (Absent reflex):</strong> مفيش استجابة خالص (Abnormal)، ولو الأم بتاخد <strong>MgSO4</strong> فدي علامة مبكرة على <strong>MgSO4 toxicity</strong>.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>Grade 1 (1+ - Hypoactive response):</strong> استجابة ضعيفة أو بسيطة جدًا أقل من الطبيعي.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>Grade 2 (2+ - Normal response):</strong> الاستجابة الطبيعية المتوقعة لما بخبط على الـ <strong>Tendon</strong>.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>Grade 3 (3+ - Hyperactive response):</strong> استجابة زايدة وقوية جدًا عن الطبيعي <strong>(Hyperactivity)</strong>.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>Grade 4 (4+ - Clonic response / Clonus):</strong> رعشة متكررة ولا إرادية في العضلات <strong>(Hyperreflexia)</strong>، ودي حالة Abnormal تستدعي فحص الـ <strong>Clonus</strong>.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الرابعة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">المجموعة الرابعة: Assessing for Clonus (Ankle Dorsiflexion Test)</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بشرح للأم خطوة فحص الـ <strong>Clonus</strong>، وبخلي ركبتها متنية نص تنية <strong>(Semi-flexed)</strong> وأسند رجلها بإيد واحدة تحت ركبتها.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بستخدم إيدي التانية وأتني مشط رجلها لفوق بسرعة <strong>(Sharply dorsiflex the foot)</strong> وأفضل ضاغط ضغطة خفيفة شوية، وبعدين أسيب الضغط وأراقب حركة القدم.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بحدد النتيجة على حسب حركة القدم: لو محصلش أي اهتزازات إيقاعية <strong>(No rhythmic oscillations / jerking)</strong> وأنا تانيها ولا وهي نازلة للـ <strong>Plantar flexed position</strong> يبقى طبيعي <strong>(Negative clonus)</strong>، أما لو القدم راحت وجت باهتزازات لا إرادية وأنا ماسكها أو أول ما أسيبها تنزل يبقى <strong>Abnormal / Positive clonus</strong> وساعتها بعدّ كام ضربة حصلت <strong>(Count the beats of clonus)</strong>.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الخامسة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">المجموعة الخامسة: Post-Procedure, Documentation & Action</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                برجع الأم في <strong>Comfortable position</strong>، وبلم الأدوات بتاعتي <strong>(Remove equipment)</strong>، وبعمل <strong>Hand washing</strong>.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بطمن الأم <strong>(Reassure the mother)</strong> وبناقش معاها اللي لقيته <strong>(Discuss findings)</strong>، وبعدين بسجل كل النتائج <strong>(Record / Documentation)</strong> وبقارنها بالنتائج اللي اتسجلت قبل كده <strong>(Previously recorded findings)</strong> عشان نتابع الحالة.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>Clinical Action for MgSO4 Toxicity:</strong> لو لقينا أي Abnormality وخصوصًا لو الـ DTRs اختفت <strong>(Absent / Grade 0)</strong> والأم بتاخد <strong>Magnesium sulfate (MgSO4)</strong>، لازم نوقف الـ MgSO4 فورًا ونطلب تحليل لمستوى الـ MgSO4 في المعمل ونبلغ الدكتور.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+  </div>
+
+  <script>
+    (function () {
+      const pageWrapper = document.getElementById("labs-wrapper");
+      const labs = Array.from(document.querySelectorAll(".lab-container"));
+
+      function syncParentTheme() {
+        try {
+          if (window.parent && window.parent !== window && window.parent.document) {
+            const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+            if (parentTheme === "dark") {
+              document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+              document.documentElement.removeAttribute("data-theme");
+            }
+          }
+        } catch (e) {}
+      }
+
+      let lastSentHeight = 0;
+      function notifyHeight() {
+        syncParentTheme();
+        if (window.self === window.top) return;
+        const h = pageWrapper
+          ? Math.ceil(pageWrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: "lecture-height", height: h }, "*");
+        }
+      }
+
+      // تهيئة كل معمل بشكل مستقل تماماً
+      labs.forEach((lab, labIdx) => {
+        const labId = lab.dataset.labId || `lab-${labIdx + 1}`;
+        const storageKey = "switch-checklist-" + labId;
+        const checkboxes = Array.from(lab.querySelectorAll(".chk-checkbox"));
+        const groups = Array.from(lab.querySelectorAll("[data-group]"));
+        const labCounter = lab.querySelector("[data-lab-counter]");
+        const labBar = lab.querySelector("[data-lab-bar]");
+        const resetBtn = lab.querySelector("[data-lab-reset]");
+
+        checkboxes.forEach((box, idx) => {
+          if (!box.dataset.stepIndex) box.dataset.stepIndex = String(idx);
+        });
+
+        function loadState() {
+          try {
+            const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            checkboxes.forEach((box) => {
+              const checked = Boolean(saved[box.dataset.stepIndex]);
+              box.checked = checked;
+              box.closest(".chk-step")?.classList.toggle("is-done", checked);
+            });
+          } catch (e) {}
+        }
+
+        function saveState() {
+          try {
+            const state = {};
+            checkboxes.forEach((box) => {
+              state[box.dataset.stepIndex] = box.checked;
+            });
+            localStorage.setItem(storageKey, JSON.stringify(state));
+          } catch (e) {}
+        }
+
+        function updateProgress() {
+          const total = checkboxes.length;
+          const done = checkboxes.filter((b) => b.checked).length;
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+          if (labCounter) labCounter.textContent = `${done} / ${total} مكتمل (${pct}%)`;
+          if (labBar) labBar.style.width = `${pct}%`;
+
+          groups.forEach((group) => {
+            const gBoxes = Array.from(group.querySelectorAll(".chk-checkbox"));
+            const gTotal = gBoxes.length;
+            const gDone = gBoxes.filter((b) => b.checked).length;
+            const gPct = gTotal > 0 ? Math.round((gDone / gTotal) * 100) : 0;
+
+            const pill = group.querySelector("[data-group-counter]");
+            const bar = group.querySelector("[data-group-bar]");
+            if (pill) pill.textContent = `${gDone} / ${gTotal} (${gPct}%)`;
+            if (bar) bar.style.width = `${gPct}%`;
+          });
+
+          notifyHeight();
+        }
+
+        checkboxes.forEach((box) => {
+          box.addEventListener("change", () => {
+            box.closest(".chk-step")?.classList.toggle("is-done", box.checked);
+            saveState();
+            updateProgress();
+          });
+        });
+
+        resetBtn?.addEventListener("click", () => {
+          checkboxes.forEach((box) => {
+            box.checked = false;
+            box.closest(".chk-step")?.classList.remove("is-done");
+          });
+          saveState();
+          updateProgress();
+        });
+
+        loadState();
+        updateProgress();
+      });
+
+      syncParentTheme();
+      if (window.self === window.top) {
+        document.body.classList.add("standalone");
+      }
+
+      window.addEventListener("load", notifyHeight);
+      if (typeof ResizeObserver !== "undefined" && pageWrapper) {
+        new ResizeObserver(notifyHeight).observe(pageWrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ["data-theme"]
+          });
+        } catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    })();
+  </script>
+</body>
+</html>

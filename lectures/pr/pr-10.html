@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تشيك ليست المعامل - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --done-bg: #f0fdf9;
+      --done-border: #99f6e4;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --done-bg: rgba(20, 184, 166, 0.09);
+      --done-border: rgba(20, 184, 166, 0.35);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    .labs-page-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* حاوية كل معمل على حدة */
+    .lab-container {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    body.standalone .lab-container {
+      background: var(--bg-card);
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ترويسة اسم المعمل */
+    .lab-header-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .lab-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lab-badge {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.3px;
+    }
+
+    html[data-theme="dark"] .lab-badge {
+      background: linear-gradient(135deg, #094c63 0%, #1488a8 100%);
+    }
+
+    .lab-main-title {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    /* شريط التقدم الخاص بالمعمل */
+    .chk-overview-card {
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chk-overview-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .chk-overview-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .chk-overview-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chk-counter-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 110, 140, 0.2);
+    }
+
+    .chk-reset-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chk-reset-btn:hover {
+      color: var(--keyword-color);
+      border-color: var(--keyword-color);
+      background: rgba(192, 57, 43, 0.06);
+    }
+
+    .chk-progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .chk-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 999px;
+      transition: width 0.35s var(--ease-smooth);
+    }
+
+    /* مجموعة خطوات */
+    .chk-group {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chk-group-header {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chk-group-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .chk-group-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .chk-group-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .chk-group-bar {
+      height: 4px;
+      width: 100%;
+      background: var(--primary-light);
+    }
+
+    .chk-group-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.3s var(--ease-smooth);
+    }
+
+    .chk-steps-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* عنصر الخطوة المدمج */
+    .chk-step {
+      border: 1.3px solid var(--border);
+      background: var(--bg-surface-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      transition: all 0.22s ease;
+    }
+
+    .chk-step:hover {
+      border-color: var(--primary);
+    }
+
+    .chk-step.is-done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+    }
+
+    .chk-step-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chk-checkbox {
+      position: relative;
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+      border: 2px solid var(--primary);
+      border-radius: 6px;
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chk-checkbox:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .chk-checkbox:checked::after {
+      content: "";
+      position: absolute;
+      right: 6px;
+      top: 2px;
+      width: 6px;
+      height: 11px;
+      border: solid #ffffff;
+      border-width: 0 2.4px 2.4px 0;
+      transform: rotate(42deg);
+    }
+
+    .chk-step-text {
+      flex: 1;
+      min-width: 0;
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .chk-step-text strong {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .chk-step.is-done .chk-step-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .chk-step.is-done .chk-step-text strong {
+      color: var(--text-muted);
+    }
+
+    .chk-step-note {
+      margin-top: 8px;
+      margin-right: 34px;
+      background: var(--trick-bg);
+      border: 1px solid var(--trick-border);
+      border-right: 4px solid var(--trick-accent);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .chk-step-note strong {
+      color: var(--trick-accent);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lab-container {
+        padding: 18px 14px;
+      }
+      .lab-main-title {
+        font-size: 1.15rem;
+      }
+      .chk-group-title {
+        font-size: 1rem;
+      }
+      .chk-step-note {
+        margin-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="labs-page-wrapper" id="labs-wrapper">
+
+    <!-- ========================================================= -->
+    <!-- معمل Breast Examination                                   -->
+    <!-- ========================================================= -->
+    <article class="lab-container" data-lab-id="breast-examination-v1">
+      
+      <!-- عنوان المعمل -->
+      <header class="lab-header-banner">
+        <div class="lab-title-group">
+          <span class="lab-badge">معمل 10</span>
+          <h1 class="lab-main-title">Breast Examination</h1>
+        </div>
+      </header>
+
+      <!-- شريط التقدم الخاص بالمعمل -->
+      <div class="chk-overview-card">
+        <div class="chk-overview-top">
+          <div class="chk-overview-title">إنجاز المعمل</div>
+          <div class="chk-overview-actions">
+            <span class="chk-counter-badge" data-lab-counter>0 / 0 خلص (0%)</span>
+            <button type="button" class="chk-reset-btn" data-lab-reset>تصفير المعمل</button>
+          </div>
+        </div>
+        <div class="chk-progress-track">
+          <div class="chk-progress-fill" data-lab-bar></div>
+        </div>
+      </div>
+
+      <!-- المجموعة الأولى: Preparation & Patient Positioning -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Preparation &amp; Patient Positioning</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                أول حاجة ببدأ بيها قبل ما أمد إيدي على الست إني أعمل Detailed history معها، فبسألها عن سنها والـ Menstrual history، وهل في Family history of breast cancer أو Breast surgery قبل كده أو أي تغييرات لاحظتها في صدرها، وده عشان أحدد لو عندها أي Risk factors for breast cancer.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما أخدت منها الـ History وعرفت حالتها، لازم أجهز إيدي قبل الكشف، فبغسلها كويس بمية دافية وصابون (Wash hands with warm water and soap) عشان الـ Breast بيكون حساس جدًا للبرد، وبتأكد إن معايا الـ Equipment بتاعتي اللي هي Good light source وMirror وDisposable gloves.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبعد ما غسلت إيدي وجهزت أدواتي، بشرح للست الـ Procedure اللي هعمله بالظبط عشان أقلل قلقها وأكسب تعاونها معايا، وطبعًا بحافظ على الـ Privacy بتاعتها طول وقت الفحص.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وعشان أقدر أفحص كويس بعد ما اطمنت ووافقت، بطلب منها تقلع هدومها من فوق لحد الوسط (Disrobe to the waist)، وبعمل الـ Inspection والـ Palpation في 4 أوضاع مختلفة: الأول وهي قاعدة مفرودة وإيديها جنبها (Sitting upright with arms at the side)، وبعدين وهي رافعة إيديها فوق راسها (Arms abducted over the head)، وبعدين وإيديها على وسطها (Arms at her waist)، وفي الآخر بتميل لقدام وهي قاعدة (Leaning forward) عشان الـ Breasts تنزل بحرية (Hang freely) وأشوف لو في أي حاجة مستخبية.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثانية: Breast Inspection -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Breast Inspection</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                طالما الست قعدت في الأوضاع دي والـ Exposure مظبوط مع إضاءة كويسة، ببدأ الأول بالـ Inspection قبل ما ألمس؛ فببص على الـ Size والـ Symmetry بين الناحيتين، وبشوف مكان الـ Nipple بالنسبة للـ Intercostal space (الطبيعي إنها بتكون عند الـ Fourth intercostal space، والـ Breasts في الستات الصغيرين بتمتد من الـ Second للـ Sixth ribs، وعادي جدًا يكون واحد أكبر من التاني، بس أي تغيير مفاجئ في الحجم أو الشكل ممكن يدل على Mass أو Inflammation).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبعد ما بصيت على الحجم والتماثل، بركز عيني على الـ Contour والـ Shape بتاع الـ Breast عشان ألقط أي Masses أو Flattening أو Retraction of tissue؛ ولو شكيت إن في Retraction، بطلب من الست ترفع إيديها فوق راسها أو تضغط بإيديها على وسطها (Press hands against her hips) عشان الحركة دي بتخلي الـ Pectoral muscle تنقبض فتوضح لو في أي شد أو سحب لجوه.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                ومن شكل الـ Contour بنقل عيني على الجلد الخارجي (Overlying skin) عشان أفحص الـ Color والـ Venous pattern (الطبيعي إنه نفس لون الجسم المحيط، والـ Venous pattern بيبان أكتر في الرفيعين والحوامل)، ولو الـ Breasts حجمهم كبير برفعهم بالراحة لفوق عشان أفحص الجلد اللي تحتهم (Underlying skin surface) لإن المنطقة دي مشهورة بالـ Redness أو الـ Edema.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وفي آخر خطوة من الـ Inspection، ببص على الـ Areola والـ Nipples من ناحية الـ Color والـ Size والـ Shape، وبلاحظ الاتجاه اللي بتبص فيه الـ Nipple (الطبيعي إنها تكون Symmetrical؛ ولو في Lesion تحتيها ممكن يخليها Inverted)، وكمان بشوف لو في أي Rashes أو Ulceration أو Nipple discharge ولو في إفرازات بسجل لونها.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثالثة: Lymph Node Palpation -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Lymph Node Palpation</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                طالما خلصت الـ Inspection وشوفت كل حاجة بعيني، ببدأ مرحلة الـ Palpation والست لسه قاعدة، وأول محطة بفحصها هي الـ Supra-clavicular lymph nodes؛ فبقف على يمين الست عشان أفحص الناحية اليمين، وبقف على شمالها عشان أفحص الناحية الشمال، وبستخدم الـ Pads of fingertips بتاعة إيدي الـ Dominant وأتحرك في حركة دائرية خفيفة (Rotary motion) على طول مسار الـ Lymph node chains (مع العلم إن الطبيعي إنها مش بتتحس، ولو اتحست فده بيكون بسبب Infection أو Inflammation أو Cancerous cell growth).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                ولو حسيت فعلًا إن في Lymph node كبرت وبقت Palpable، مبعديهاش كده؛ لازم أحدد الـ Consistency والـ Mobility بتاعتها وهل فيها Tenderness ولا لأ، عشان لو كانت Hard وFixed وNon-tender فده يقلقنا ناحية الـ Cancerous nodes، إنما لو Enlarged وTender وMovable فده غالبًا Inflammation.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبعد ما خلصت الـ Supra-clavicular nodes، بنقل على طول على الـ Axillary lymph nodes والست قاعدة وإيديها مسترخية جنبها؛ فبسند دراعها بإيدي الـ Non-dominant وأعمله Gentle abduction عشان أوصل للـ Nodes المستخبية بعمق جنب عضلات الصدر (Chest muscle walls) وأعلى الدراع، وبفحصها بنفس الحركة الدائرية.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الرابعة: Supine Breast & Nipple Palpation -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Supine Breast &amp; Nipple Palpation</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                طالما خلصت فحص الـ Lymph nodes والست قاعدة، بخليها تنام على ظهرها (Supine position) وتحط إيدها تحت راسها، وممكن أحط مخدة صغيرة أو فوطة تحت كتفها اليمين؛ والوضع ده مهم جدًا عشان بيخلي الـ Breast tissue يتفرد (Flatten) على الـ Chest wall فأعرف أحس أي حاجة بوضوح.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بعد ما فردت نفسها في الوضع ده، بقف على يمين الست وأستخدم أول تلات صوابع في إيدي اليمين (First three fingers) عشان أعمل Gentle palpation بحركة دائرية (Rotatory motion) وأضغط بالراحة ضد الـ Chest wall.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وعشان مفوتش أي حتة في الـ Breast، بقسمه تخيليًا لأربع أرباع (Four imaginary quadrants)؛ ببدأ بربع وأفحصه كويس وبعدين أنقل على التلات أرباع التانيين، أو ممكن أتحرك من الـ Nipple لبره زي العجلة (Like a wheel)، وأي ملاحظة بلاقيها بوصفها بالنسبة للأرباع الأربعة دول.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وأنا بفحص كل ربع، بقيم الـ Consistency بتاعة الـ Breast tissue (الطبيعي في الصغيرين بيكون Firm and elastic، وفي الكبار بيبقى Soft and stringy)، ولو الست اشتكت من Mass أو أنا حسيت واحدة، لازم أفحصها بالتفصيل وأحدد 6 حاجات: مكانها في أنهي Quadrant، وحجمها بالسنتيمتر (Size in cm)، والـ Consistency (Soft أو Firm أو Hard)، وهل في Tenderness، والـ Mobility بتاعتها، والـ Shape (Round أو Discoid)، وبعدين بقارنها بالناحية التانية (مع مراعاة إن الـ Cancerous lesion بيكون Hard وFixed وNon-tender وIrregular، بينما الـ Benign lesion بيكون Soft وTender وMovable).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبعد ما أفحص أنسجة الـ Breast كلها، بختم الـ Palpation بفحص الـ Areola والـ Nipple؛ فبضغط بالراحة بصباعي على الـ Areola، وبعدين بضغط بالراحة بين الـ Thumb والـ Index finger على الـ Nipple عشان أشوف لو في أي Discharge.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما خلصت كل الخطوات دي في الناحية الأولانية، بعيد نفس الـ Procedure بالظبط على الـ Opposite breast عشان أعمل مقارنة موضوعية وأطمن على الناحيتين.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الخامسة: Self-Palpation Teaching & Documentation -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Self-Palpation Teaching &amp; Documentation</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                أثناء وأنا بفحص الـ Breast وبلاحظ الـ Consistency، باخد أطراف صوابع الست (Woman's fingertips) وأحركها بالراحة على نسيج صدرها عشان تتعلم تحس إزاي شكل الـ Normal breast tissue وتقدر تفرق لو ظهر أي Abnormal mass بعد كده، وبحذرها لو لقت Mass أثناء الفحص الذاتي متفركهاش أو تلمسها كتير عشان متساعدش في انتشار الخلايا (Spread the mass cells).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبعد ما بخلص الـ Palpation خالص، بطلب من الست تعيد قدامي اللي اتعلمته وتعمل Return demonstration للـ Self-palpation عشان أتأكد إنها فهمت الطريقة صح وأشوف لو محتاجة أي توجيه زيادة، وكمان بديها فرصة تسأل أي سؤال أو تعبر عن أي قلق عندها.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وفي الآخر خالص بعد ما اطمنا وخلصنا كل التعليمات، بطلب من الست تلبس هدومها (Wear her clothes)، وبرجع الـ Equipment مكانها، وبسجل نتائج الـ Inspection والـ Palpation كلها في الملف وأكتب الـ Signature بتاعي.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+  </div>
+
+  <script>
+    (function () {
+      const pageWrapper = document.getElementById("labs-wrapper");
+      const labs = Array.from(document.querySelectorAll(".lab-container"));
+
+      function syncParentTheme() {
+        try {
+          if (window.parent && window.parent !== window && window.parent.document) {
+            const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+            if (parentTheme === "dark") {
+              document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+              document.documentElement.removeAttribute("data-theme");
+            }
+          }
+        } catch (e) {}
+      }
+
+      let lastSentHeight = 0;
+      function notifyHeight() {
+        syncParentTheme();
+        if (window.self === window.top) return;
+        const h = pageWrapper
+          ? Math.ceil(pageWrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: "lecture-height", height: h }, "*");
+        }
+      }
+
+      // تهيئة كل معمل بشكل مستقل تماماً
+      labs.forEach((lab, labIdx) => {
+        const labId = lab.dataset.labId || `lab-${labIdx + 1}`;
+        const storageKey = "switch-checklist-" + labId;
+        const checkboxes = Array.from(lab.querySelectorAll(".chk-checkbox"));
+        const groups = Array.from(lab.querySelectorAll("[data-group]"));
+        const labCounter = lab.querySelector("[data-lab-counter]");
+        const labBar = lab.querySelector("[data-lab-bar]");
+        const resetBtn = lab.querySelector("[data-lab-reset]");
+
+        checkboxes.forEach((box, idx) => {
+          if (!box.dataset.stepIndex) box.dataset.stepIndex = String(idx);
+        });
+
+        function loadState() {
+          try {
+            const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            checkboxes.forEach((box) => {
+              const checked = Boolean(saved[box.dataset.stepIndex]);
+              box.checked = checked;
+              box.closest(".chk-step")?.classList.toggle("is-done", checked);
+            });
+          } catch (e) {}
+        }
+
+        function saveState() {
+          try {
+            const state = {};
+            checkboxes.forEach((box) => {
+              state[box.dataset.stepIndex] = box.checked;
+            });
+            localStorage.setItem(storageKey, JSON.stringify(state));
+          } catch (e) {}
+        }
+
+        function updateProgress() {
+          const total = checkboxes.length;
+          const done = checkboxes.filter((b) => b.checked).length;
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+          if (labCounter) labCounter.textContent = `${done} / ${total} خلص (${pct}%)`;
+          if (labBar) labBar.style.width = `${pct}%`;
+
+          groups.forEach((group) => {
+            const gBoxes = Array.from(group.querySelectorAll(".chk-checkbox"));
+            const gTotal = gBoxes.length;
+            const gDone = gBoxes.filter((b) => b.checked).length;
+            const gPct = gTotal > 0 ? Math.round((gDone / gTotal) * 100) : 0;
+
+            const pill = group.querySelector("[data-group-counter]");
+            const bar = group.querySelector("[data-group-bar]");
+            if (pill) pill.textContent = `${gDone} / ${gTotal} (${gPct}%)`;
+            if (bar) bar.style.width = `${gPct}%`;
+          });
+
+          notifyHeight();
+        }
+
+        checkboxes.forEach((box) => {
+          box.addEventListener("change", () => {
+            box.closest(".chk-step")?.classList.toggle("is-done", box.checked);
+            saveState();
+            updateProgress();
+          });
+        });
+
+        resetBtn?.addEventListener("click", () => {
+          checkboxes.forEach((box) => {
+            box.checked = false;
+            box.closest(".chk-step")?.classList.remove("is-done");
+          });
+          saveState();
+          updateProgress();
+        });
+
+        loadState();
+        updateProgress();
+      });
+
+      syncParentTheme();
+      if (window.self === window.top) {
+        document.body.classList.add("standalone");
+      }
+
+      window.addEventListener("load", notifyHeight);
+      if (typeof ResizeObserver !== "undefined" && pageWrapper) {
+        new ResizeObserver(notifyHeight).observe(pageWrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ["data-theme"]
+          });
+        } catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    })();
+  </script>
+</body>
+</html>

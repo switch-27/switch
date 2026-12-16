@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المرحلة الثالثة والرابعة من الولادة - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+          (e.ctrlKey && ["u", "s", "c"].includes(key))
+        ) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-intro {
+      background: var(--bg-surface-soft);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper { padding: 20px 16px; }
+      .lec-section-banner { font-size: 1.02rem; padding: 12px 14px; }
+      .lec-term-heading { font-size: 1.02rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <div class="lec-intro">
+      بعد ما البيبي نزل بالسلامة في المرحلة الثانية، الولادة لسه مخلصتش! فاضل أهم مرحلة بتحمي الأم من أخطر مضاعفة ممكن تحصل وهي النزيف: خروج المشيمة (Placenta) ومراقبة الأم في الساعات الأولى بعد الولادة.
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- القسم الأول: المرحلة الثالثة من الولادة -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">أولاً | المرحلة الثالثة من الولادة (Third Stage of Labor)</div>
+
+    <!-- 1. التعريف -->
+    <h4 class="lec-term-heading">1. تعريف المرحلة الثالثة من الولادة (Third Stage of Labor - Definition)</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      • It involves <strong class="lec-keyword">separation and expulsion of the placenta</strong>. It begins with the <strong class="lec-keyword">delivery of the infant</strong>, and ends with the <strong class="lec-keyword">delivery of the placenta</strong>.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> المرحلة الثالثة دي هي مرحلة "تسليم المشيمة". يعني بتبدأ في اللحظة اللي البيبي كله بيخرج فيها بره جسم الأم (delivery of the infant)، وبتخلص في اللحظة اللي المشيمة والأغشية بتنفصل فيها وتخرج بره الرحم تماماً (separation and expulsion of the placenta).</p>
+
+    <!-- 2. فسيولوجيا المرحلة الثالثة -->
+    <h4 class="lec-term-heading">2. فسيولوجيا المرحلة الثالثة (Physiology of 3rd Stage)</h4>
+
+    <p class="lec-subpoint">عشان المشيمة تخرج، بتعدي على 3 خطوات بالترتيب: <strong>1. Separation (الانفصال)</strong>، ثم <strong>2. Descent (النزول)</strong>، ثم <strong>3. Delivery (الخروج)</strong>.</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ إزاي بيحصل الانفصال؟ (Mechanism of Separation):</strong></p>
+    <p class="lec-bullet">• بعد ما البيبي بينزل (expulsion of the fetus)، الرحم بيكمل انقباض وتقليص لأليافه العضلية (continued contraction and retraction).</p>
+    <p class="lec-bullet">• ده بيخلي مكان التصاق المشيمة على جدار الرحم (placental site) يصغر في الحجم (diminish in size)، في حين إن حجم المشيمة نفسه مبيصغرش وبيفضل ثابت (remains unchanged).</p>
+    <p class="lec-bullet">• النتيجة الطبيعية إن أنسجة المشيمة متلاقيش مساحة تكفيها فبتتكرمش وتنفصل عن جدار الرحم (separation from the uterine wall).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">بص كدا على الفكرة دي عشان عمرك ما تنساها:</strong> تخيل إنك لازق ورقة كرتون ناشفة (المشيمة) على بالونة منفوخة (الرحم). لما الهوا يخرج من البالونة وتكش فجأة، الورقة الكرتون مش هتكش معاها؛ فهتلاقي الورقة اتفصلت ووقعت لوحدها من على البالونة! ده بالظبط اللي بيعمله الـ contraction and retraction في جدار الرحم، وبمجرد ما تنفصل بتنزل (Descent) للجزء السفلي من الرحم والمهبل عشان تخرج (Delivery).
+    </div>
+
+    <!-- 3. علامات انفصال المشيمة -->
+    <h4 class="lec-term-heading">3. علامات انفصال المشيمة (Signs of Placental Separation)</h4>
+
+    <p class="lec-subpoint">إمتى تعرف إن المشيمة خلاص سابت جدار الرحم ونزلت تحت؟ أول ما تشوف الـ 6 علامات دول:</p>
+    <p class="lec-bullet">• <strong>1. تغير شكل وملمس الرحم:</strong> الرحم بيبقى أصغر، مكور زي الكورة، أنشف، وبيتحرك بسهولة (Uterus becomes smaller, globular, harder and more mobile).</p>
+    <p class="lec-bullet">• <strong>2. ارتفاع قاع الرحم:</strong> مستوى قاع الرحم بيعلى لفوق (Fundal level rises) — لأن المشيمة لما نزلت في الجزء السفلي زقت الرحم المنقبض لفوق.</p>
+    <p class="lec-bullet">• <strong>3. انتفاخ فوق عظمة العانة:</strong> بتلاحظ بروز أو انتفاخ فوق العانة (Suprapubic bulge is noticed) بسبب وجود المشيمة في الجزء السفلي من الرحم (lower uterine segment).</p>
+    <p class="lec-bullet">• <strong>4. دفعة دم من المهبل:</strong> بينزل فجأة شوية دم من المهبل (Gush of blood from the vagina) وده الدم اللي كان محوش ورا المشيمة ساعة الانفصال.</p>
+    <p class="lec-bullet">• <strong>5. طول الحبل السري:</strong> الحبل السري بيطول وينزل لبره ومبيرجعش يدخل تاني (Elongation of the cord without receding).</p>
+    <p class="lec-bullet">• <strong>6. توقف النبض في الحبل السري:</strong> النبض في الحبل السري بيختفي تماماً (Loss of pulsation of the cord).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / سؤال امتحانات مشهور:</strong> ليه قاع الرحم بيعلى لفوق (Fundal level rises) مع إن الرحم نفسه صغر وكش؟ عشان المشيمة المنفصلة اتجمعت في الجزء السفلي من الرحم (lower uterine segment) وعملت suprapubic bulge، فزقت جسم الرحم المنقبض لفوق ناحية البطن!
+    </div>
+
+    <!-- 4. طرق انفصال المشيمة -->
+    <h4 class="lec-term-heading">4. طرق انفصال المشيمة (Methods of Placental Separation)</h4>
+
+    <p class="lec-subpoint">المشيمة بتنفصل عن جدار الرحم بطريقتين معروفتين:</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>وجه المقارنة</th>
+          <th>طريقة شولتز (Schultz Mechanism)</th>
+          <th>طريقة دنكان (Duncan / Matthew Duncan Mechanism)</th>
+        </tr>
+        <tr>
+          <td><strong>مكان بداية الانفصال</strong></td>
+          <td>الانفصال بيبدأ من المركز / المنتصف (starts in the center).</td>
+          <td>الانفصال بيبدأ من الأطراف / الحافة (starts in the periphery / margin).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>اللي بيحصل جوه الرحم</strong></td>
+          <td>الجيوب الدموية (uterine sinuses) بتتفتح ويتجمع دم ورا المشيمة (retroplacental collection of blood) فيزقها من النص لبره.</td>
+          <td>مع استمرار انقباضات الرحم، أجزاء أكتر من الحافة بتنفصل بالتدريج (occurs more frequently).</td>
+        </tr>
+        <tr>
+          <td><strong>السطح اللي بتخرج بيه</strong></td>
+          <td>بتخرج بالسطح الجنيني اللامع (delivered by fetal surface).</td>
+          <td>بتخرج بالسطح الأمومي الأحمر الخشن (delivered by maternal surface).</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">بص كدا على طريقة تحفظها بيها في ثانية:</strong> كلمة <strong>Schultz</strong> بتفكرك بـ <strong>Shiny</strong> (لامع) = بتبدأ من النص (Center) وتخرج بالسطح الجنيني اللامع (Fetal surface). أما <strong>Duncan</strong> بتبدأ من الطرف (Margin / Periphery) وبتخرج بالسطح الأمومي (Maternal surface).
+    </div>
+
+    <!-- 5. طرق إخراج المشيمة -->
+    <h4 class="lec-term-heading">5. طرق إخراج المشيمة (Methods of Expulsion)</h4>
+
+    <p class="lec-subpoint">في 3 طرق نقدر نخرج بيهم المشيمة بعد الولادة، حسب الحالة هل ماشية لوحدها ولا محتاجة مساعدة سريعة ولا محبوسة:</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">أولاً: الإخراج التلقائي (A. Spontaneous Expulsion)</strong> — هنا بنستنى الطبيعة تشتغل وبنتبع 7 خطوات بالترتيب:</p>
+    <p class="lec-bullet">• <strong>1.</strong> بنستنى لحد ما تظهر علامات انفصال المشيمة (wait until signs of placental separation appear).</p>
+    <p class="lec-bullet">• <strong>2.</strong> بنعمل تدليك للرحم لحد ما ينقبض (Uterine massage until uterus contracts).</p>
+    <p class="lec-bullet">• <strong>3.</strong> بنطلب من الأم تحزق لتحت (Patient asked to bear down).</p>
+    <p class="lec-bullet">• <strong>4.</strong> الطبيب أو القابلة بيزق الرحم لتحت (Attendant pushes the uterus downwards) ومعاه...</p>
+    <p class="lec-bullet">• <strong>5.</strong> شد خفيف ولطيف على الحبل السري (Gentle traction on the cord).</p>
+    <p class="lec-bullet">• <strong>6.</strong> فحص المشيمة بعد خروجها (Inspection of placenta).</p>
+    <p class="lec-bullet">• <strong>7.</strong> إعطاء حقنة Ergometrine عشان الرحم يفضل منقبض ومينزفش.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">ثانياً: الإدارة النشطة للمرحلة الثالثة (B. Active Management)</strong> — هنا مبنستناش؛ إحنا بنتدخل بدري عشان نقلل وقت المرحلة الثالثة ونمنع النزيف، وبتتكون من خطوتين أساسيتين:</p>
+    <p class="lec-bullet">• <strong>1. منشط لانقباض الرحم (Uterine stimulant):</strong> بندي حقنة Ergometrine (0.25 – 0.5 mg IV) في لحظة تتويج الرأس (with crowning of head) أو مع خروج الكتف الأمامي للبيبي (with delivery of anterior shoulder).</p>
+    <p class="lec-bullet">• <strong>2. طريقة براندت-أندروز للشد المحكوم للحبل السري (Brandt-Andrews method "Controlled cord traction"):</strong> الإيد الشمال بتتحط فوق عظمة العانة (supra-pubic) ولما الرحم ينقبض، الإيد الشمال بتزق الرحم لفوق (pushed upwards) عشان تمنع انقلاب الرحم، وفي نفس الوقت الإيد التانية بتعمل شد لطيف على الحبل السري (gentle traction on the cord).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من الفرق ده / تِركة امتحان:</strong> في الـ <strong>Spontaneous</strong> بنزق الرحم لتحت (downwards) بعد ما المشيمة تنفصل، إنما في الـ <strong>Brandt-Andrews (Active management)</strong> الإيد اللي فوق العانة بتزق الرحم لفوق (upwards) عكس اتجاه شد الحبل السري عشان الرحم ميتشدش ويقلب لبره (uterine inversion)!
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">ثالثاً: الاستخراج اليدوي للمشيمة (C. Manual Extraction)</strong> — ده تدخل جراحي يدوي (الدكتور بيدخل إيده جوه الرحم تحت تعقيم وتخدير)، ودواعي استخدامه (Indications) حالتين:</p>
+    <p class="lec-bullet">• <strong>1.</strong> لو المشيمة مخرجتش بعد مرور 30 دقيقة من ولادة البيبي (If placenta not delivered after 30 min).</p>
+    <p class="lec-bullet">• <strong>2.</strong> لو حصل انفصال للمشيمة بس مخرجتش واتحبست جوه (If separation occurred without delivery of the placenta).</p>
+
+    <!-- 6. الرعاية بعد خروج المشيمة -->
+    <h4 class="lec-term-heading">6. الرعاية بعد خروج المشيمة (Care After Placenta Delivery)</h4>
+
+    <p class="lec-bullet">• <strong>لف المشيمة (Rolling):</strong> بنلف المشيمة بإيدينا الاتنين (rolled by both hands) عشان نخلي الأغشية تلتف زي الحبل (make the membranes like a rope)؛ طب ليه؟ عشان تتسحب كلها حتة واحدة وما يتقطعش منها جزء ويفضل محبوس جوه الرحم (to avoid missing part of the membranes).</p>
+    <p class="lec-bullet">• <strong>فحص المشيمة (Inspection):</strong> بنفحص المشيمة كويس أوي عشان نتأكد إن مفيش أي فصوص أو أجزاء ناقصة جوه الرحم (to avoid missing parts).</p>
+    <p class="lec-bullet">• <strong>خياطة تمزقات العجان (Repair of perineal tears):</strong> لو لقينا قطع أو تمزق في العجان أكتر من 1 سم أو لو فيه نزيف (if more than 1 cm or if there is bleeding) لازم يتخيط فوراً.</p>
+    <p class="lec-bullet">• <strong>التطهير والتعقيم:</strong> بنغسل منطقة الفرج بمطهر (washed with an antiseptic) وبنغطيها بغيار معقم (covered by a sterile dressing).</p>
+
+    <!-- 7. الرعاية التمريضية في المرحلة الثالثة -->
+    <h4 class="lec-term-heading">7. الرعاية التمريضية في المرحلة الثالثة (Nursing Management of 3rd Stage)</h4>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">أ. التقييم (Assessment):</strong></p>
+    <p class="lec-bullet">• في المرحلة دي التقييم المستمر بيركز على مراقبة علامات انفصال المشيمة، متابعة انقباض الرحم ومستوى قاع الرحم، تقدير كمية الدم المفقود، وفحص العجان والفرج لأي جروح أو تجمعات دموية.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">ب. التشخيص التمريضي (Nursing Diagnosis):</strong></p>
+    <p class="lec-bullet">• <strong>1. إرهاق وتعب (Fatigue):</strong> نتيجة عدم القدرة على الراحة ومجهود الحزق والدفع أثناء الولادة (inability to rest and pushing effort during labor).</p>
+    <p class="lec-bullet">• <strong>2. عدم راحة وألم (Alteration of comfort, pain):</strong> نتيجة شق العجان (episiotomy)، وتمدد العجان، وإجهاد العضلات أثناء الولادة.</p>
+    <p class="lec-bullet">• <strong>3. نقص معلومات (Knowledge deficit):</strong> حول التغيرات الفسيولوجية للولادة الطبيعية، رعاية المولود (newborn care)، ورعاية الأم لنفسها (self-care).</p>
+    <p class="lec-bullet">• <strong>4. نقص سوائل الجسم (Alteration of fluid to less than body requirements):</strong> نتيجة فقدان الدم والسوائل.</p>
+    <p class="lec-bullet">• <strong>5. خطر مرتفع للإصابة بعدوى (High risk of infection):</strong> بسبب وجود جرح شق العجان (episiotomy) أثناء الولادة.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">ج. التخطيط والتنفيذ (Planning and Implementation):</strong></p>
+    <p class="lec-bullet">• <strong>ربط وقطع الحبل السري:</strong> بعد ولادة الجنين بنحط جفتين على الحبل السري ونقص ما بينهم (Apply two forceps on umbilical cord, and cut in between).</p>
+    <p class="lec-bullet">• <strong>فحص الأنسجة والجروح:</strong> بنفحص المهبل والعجان والشفرتين بدقة (inspect vagina, perineum, and labia) عشان ندور على أي تمزقات (lacerations and tears)، وكمان نفحص الفرج (vulva) عشان نشوف لو فيه نزيف، تورم (edema)، أو تجمع دموي (hematoma).</p>
+    <p class="lec-bullet">• <strong>متابعة انقباض الرحم وقاع الرحم:</strong> نتأكد إن الرحم منقبض كويس (well contracted) — لأن رخاوة أو كبر حجم الرحم (flabbiness or enlargement) معناهم نزيف داخلي — وبنجس ارتفاع قاع الرحم (Palpate the height of the fundus).</p>
+    <p class="lec-bullet">• <strong>ممنوع التدليك العنيف للرحم:</strong> لازم نتجنب التدليك العنيف للرحم (Avoid vigorous uterine massage)؛ طب ليه؟ لأنه ممكن يعمل انقباضات غير منتظمة (irregular contractions) ويحبس أجزاء من المشيمة أو الأغشية جوه (retained placental parts or membranes).</p>
+    <p class="lec-bullet">• <strong>متابعة الانفصال والمثانة:</strong> نراقب علامات انفصال المشيمة، ولو المشيمة منفصلتش خلال 20 دقيقة بنفضي المثانة بقسطرة بولية (Evacuate the bladder by a catheter if not separated within 20 min) لأن المثانة المليانة بتعوق الرحم.</p>
+    <p class="lec-bullet">• <strong>فحص المشيمة وتقدير الدم:</strong> نفحص المشيمة والأغشية من حيث الشكل العام، الاكتمال، عدد الأوعية الدموية في الحبل السري، والوزن (general appearance, completeness, cord vessels and weight). ونحسب متوسط الدم المفقود، والطبيعي بيكون من 200 إلى 600 مل (average blood loss 200 – 600 ml).</p>
+    <p class="lec-bullet">• <strong>النظافة النهائية:</strong> تنظيف وتجفيف الفرج والفخذين ثم وضع فوطة معقمة (sterile pad).</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">د. التقييم (Evaluation):</strong></p>
+    <p class="lec-bullet">• الحالة الفسيولوجية للأم تفضل طبيعية (Physiological status remains normal).</p>
+    <p class="lec-bullet">• الحالة النفسية للأم مستقرة ومصانة (Psychological status has been maintained).</p>
+    <p class="lec-bullet">• المشيمة خرجت بدون أي صعوبة (The placenta is expelled without difficulty).</p>
+
+    <!-- =================================================================== -->
+    <!-- القسم الثاني: المرحلة الرابعة من الولادة -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">ثانياً | المرحلة الرابعة من الولادة (Fourth Stage of Labor)</div>
+
+    <!-- 8. التعريف -->
+    <h4 class="lec-term-heading">8. تعريف المرحلة الرابعة من الولادة (Fourth Stage of Labor - Definition)</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      • It is the <strong class="lec-keyword">1st two hours after delivery</strong>. In which <strong class="lec-keyword">postpartum hemorrhage</strong> is liable.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> دي أهم ساعتين بعد ما المشيمة تخرج (أول ساعتين بعد الولادة)! رغم إن الولادة خلصت، بس دي أخطر فترة لأن الأم بتكون معرضة فيها جداً لحدوث نزيف ما بعد الولادة (Postpartum Hemorrhage - PPH). عشان كده الممرضة وعينها متفارقش الأم والبيبي في الساعتين دول.</p>
+
+    <!-- 9. الرعاية التمريضية في المرحلة الرابعة -->
+    <h4 class="lec-term-heading">9. الرعاية التمريضية في المرحلة الرابعة (Nursing Management of 4th Stage)</h4>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">أ. التقييم (Assessment) — في الساعتين دول التقييم بيشمل 5 حاجات أساسية:</strong></p>
+    <p class="lec-bullet">• <strong>1.</strong> قياس العلامات الحيوية للأم (Check maternal vital signs).</p>
+    <p class="lec-bullet">• <strong>2.</strong> فحص انقباض الرحم (Check uterine contraction).</p>
+    <p class="lec-bullet">• <strong>3.</strong> ملاحظة دم النفاس (Observe lochia).</p>
+    <p class="lec-bullet">• <strong>4.</strong> تقييم حالة المثانة البولية (Assess the condition of urinary bladder).</p>
+    <p class="lec-bullet">• <strong>5.</strong> تقييم حالة العجان (Assess the condition of the perineum).</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">ب. التشخيص التمريضي (Nursing Diagnosis):</strong></p>
+    <p class="lec-bullet">• التشخيص التمريضي في المرحلة دي بيركز على احتمالية حدوث نزيف ونقص في السوائل (Fluid volume deficit / Risk for hemorrhage)، الألم وعدم الراحة من جرح العجان، الإرهاق الشديد، والحاجة للتثقيف الصحي حول الرضاعة ورعاية المولود.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">ج. التخطيط والتنفيذ (Planning and Implementation):</strong></p>
+    <p class="lec-bullet">• <strong>فحص الرحم ودم النفاس:</strong> نتأكد إن الرحم منقبض كويس (well contracted) عشان نمنع النزيف، ونراقب كمية الـ Lochia.</p>
+    <p class="lec-bullet">• <strong>فحص العجان:</strong> نفحص العجان لأي تورم أو تجمع دموي (edema and hematoma).</p>
+    <p class="lec-bullet">• <strong>تشجيع الأم على التبول (Encourage to pass urine):</strong> ليه النقطة دي حياة أو موت؟ لأن المثانة الممتلئة بتمنع انقباض الرحم السليم وبتسبب ارتخاء الرحم (uterine atony) ونزيف حاد بعد الولادة (severe P.P.H.).</p>
+    <p class="lec-bullet">• <strong>الراحة والنظافة والتغذية:</strong> نطهر العجان، نحط فوطة نظيفة، ونغير هدومها. نديها مشروب أو وجبة خفيفة لو جعانة (drink or light meal)، ونشجعها على الراحة والنوم (rest and sleep).</p>
+    <p class="lec-bullet">• <strong>بدء الرضاعة الطبيعية فوراً:</strong> نحط البيبي على صدر الأم في أسرع وقت ممكن (Put the infant to the breast as soon as possible)؛ لأن البيبي بيكون صاحي ومنتبه جداً ومنعكس المص عنده قوي جداً في الوقت ده (very alert and sucking reflex is very strong)، وكمان المص بيفرز Oxytocin فيخلي الرحم ينقبض!</p>
+    <p class="lec-bullet">• <strong>مراقبة المولود:</strong> نلاحظ مشبك الحبل السري (cord clamp)، لون الجلد (skin color)، التنفس (respiration)، والحرارة (temperature).</p>
+    <p class="lec-bullet">• <strong>التوثيق والنقل:</strong> نكتشف ونعالج أي مضاعفات بدري، نكمل السجلات الطبية للأم والبيبي (Complete the records)، وبعد ما نطمن تماماً ننقل الأم لقسم ما بعد الولادة (Transfer to postnatal ward).</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">د. التقييم (Evaluation):</strong></p>
+    <p class="lec-bullet">• الحالة الفسيولوجية للأم في المعدل الطبيعي (Physiological status is within normal).</p>
+    <p class="lec-bullet">• الأم قدرت تبدأ الرضاعة الطبيعية بنجاح (Able to initiate breastfeeding).</p>
+    <p class="lec-bullet">• الترابط العاطفي بين الأم والطفل اتعزز وبقى أقوى (Woman-infant bonding has been enhanced).</p>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {
+        if (window.parent && window.parent !== window && window.parent.document) {
+          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+          if (parentTheme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+          }
+        }
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {
+        syncParentTheme();
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+          });
+        } catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+          (e.ctrlKey && ["u", "s", "c"].includes(key))
+        ) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

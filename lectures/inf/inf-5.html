@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المواطنة الرقمية (Digital Citizenship) - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- القسم الأول -->
+    <div class="lec-section-banner">أولاً | المفاهيم الأساسية (Core Concepts)</div>
+
+    <!-- 1. المواطنة الرقمية -->
+    <h4 class="lec-term-heading">1. المواطنة الرقمية (Digital Citizenship)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> تخيل إن الإنترنت والعالم الرقمي ده بلد كبيرة عايشين فيها كلنا. زي ما في بلدك الحقيقية فيه قوانين وأخلاق واحترام للناس، العالم الرقمي كمان محتاج قواعد تنظم تعاملنا فيه. الـ <strong>Digital citizenship</strong> مش مجرد إنك تعرف تفتح موبايل أو لابتوب، لأ دي الطريقة الصح والمسؤولة اللي بتتعامل بيها أونلاين عشان تحافظ على نفسك وعلى غيرك.</p>
+
+    <div class="lec-def-box" dir="ltr">
+      <strong>التعريفات الأربعة في المحاضرة — ركز على الكلمات المفتاحية الملونة:</strong><br/>
+      1) It is a process by which people committed to some <strong class="lec-keyword">social justices when online</strong>.<br/>
+      2) It is the <strong class="lec-keyword">set of standards for committed behavior</strong> towards the use of technology and its applications by digital citizens.<br/>
+      3) It is the engagement with digital technologies and data in a <strong class="lec-keyword">competent, active, responsible and positive</strong> way.<br/>
+      4) It is the <strong class="lec-keyword">good, ethically, safe, responsible and respectful online usage</strong> of technology.
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> لو جالك أي تعريف في الامتحان فيه كلمات زي <span dir="ltr"><strong>social justices when online</strong></span> أو <span dir="ltr"><strong>set of standards for committed behavior</strong></span> أو <span dir="ltr"><strong>competent, active, responsible and positive engagement</strong></span> أو <span dir="ltr"><strong>ethically, safe, responsible and respectful online usage</strong></span>، على طول وانت مغمض تختار <strong>Digital citizenship</strong> لأنها كلها بتتكلم عن معايير السلوك الأخلاقي والآمن والمسؤول أثناء استخدام التكنولوجيا.
+    </div>
+
+    <!-- 2. المواطن الرقمي -->
+    <h4 class="lec-term-heading">2. المواطن الرقمي (Digital Citizen)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بص كدا على الفرق:</strong> الـ <strong>Digital citizenship</strong> هي العملية أو المعايير نفسها (النظام)، إنما الـ <strong>Digital citizen</strong> هو الشخص نفسه اللي عايش جوه العالم الرقمي وبيستخدم التكنولوجيا بانتظام وبذكاء ومسؤولية.</p>
+
+    <div class="lec-def-box" dir="ltr">
+      <strong>تعريفات الـ Digital citizen:</strong><br/>
+      1) <strong class="lec-keyword">Any individual</strong> who use digital technology <strong class="lec-keyword">frequently, regularly and effectively</strong>.<br/>
+      2) <strong class="lec-keyword">Everyone</strong> who is fluent in using technology and digital media <strong class="lec-keyword">responsibly</strong>.
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> في الامتحان، أول ما تلاقي التعريف بادئ بـ <span dir="ltr"><strong>Any individual</strong></span> أو <span dir="ltr"><strong>Everyone</strong></span> ومعاها <span dir="ltr"><strong>frequently, regularly and effectively</strong></span> أو <span dir="ltr"><strong>fluent ... responsibly</strong></span>، يبقى بيسألك عن الشخص نفسه، يعني الإجابة <strong>Digital citizen</strong>.
+    </div>
+
+    <!-- القسم الثاني -->
+    <div class="lec-section-banner">ثانياً | أبعاد / مبادئ المواطنة الرقمية (Dimensions of Digital Citizenship)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> المواطنة الرقمية ليها <strong>3 أبعاد أو مبادئ رئيسية (Three principles / dimensions)</strong>، وكل بُعد منهم بيضم تحته 3 عناصر من العناصر التسعة للمواطنة الرقمية (<strong>9 Elements of Digital Citizenship</strong>). الفكرة كلها إنك عشان تبقى مواطن رقمي صح، لازم تعمل 3 حاجات: <strong>تحترم، تتعلم وتتواصل، وتحمي</strong>.</p>
+
+    <h4 class="lec-term-heading">1. احترم نفسك / احترم الآخرين (Respect Yourself / Respect Others)</h4>
+    <p class="lec-subpoint">البُعد ده بيركز على إزاي تحترم نفسك والناس في المساحة الرقمية، وده بيتحقق لما: تسيب الكل يشارك (Access)، تتعامل بأدب وذوق (Etiquette)، وتلتزم بالقانون (Law). يبقى بيضم 3 عناصر:</p>
+    <p class="lec-bullet">• <strong>Digital Access</strong> (الوصول الرقمي)</p>
+    <p class="lec-bullet">• <strong>Digital Etiquette</strong> (الذوق والأدب الرقمي)</p>
+    <p class="lec-bullet">• <strong>Digital Law</strong> (القانون الرقمي)</p>
+
+    <h4 class="lec-term-heading">2. علّم نفسك / تواصل مع الآخرين (Educate Yourself / Connect with Others)</h4>
+    <p class="lec-subpoint">البُعد ده معناه إنك تطور مهاراتك وتفهم إزاي تتعامل وتتعلم وتتواصل وتبيع وتشتري صح أونلاين. وبيضم 3 عناصر:</p>
+    <p class="lec-bullet">• <strong>Digital Literacy</strong> (محو الأمية الرقمية / التعلم الرقمي)</p>
+    <p class="lec-bullet">• <strong>Digital Communication</strong> (التواصل الرقمي)</p>
+    <p class="lec-bullet">• <strong>Digital Commerce</strong> (التجارة الرقمية)</p>
+
+    <h4 class="lec-term-heading">3. احمي نفسك / احمي الآخرين (Protect Yourself / Protect Others)</h4>
+    <p class="lec-subpoint">البُعد التالت هو بُعد الأمان والحماية: إزاي تعرف حقوقك وواجباتك، تأمن بياناتك، وتحافظ على صحتك الجسدية والنفسية من أخطار التكنولوجيا. وبيضم 3 عناصر:</p>
+    <p class="lec-bullet">• <strong>Digital Rights &amp; Responsibilities</strong> (الحقوق والمسؤوليات الرقمية)</p>
+    <p class="lec-bullet">• <strong>Digital Security</strong> (أو Digital safety &amp; security — الأمن والسلامة الرقمية)</p>
+    <p class="lec-bullet">• <strong>Digital Health &amp; Wellness</strong> (الصحة والعافية الرقمية)</p>
+
+    <div class="lec-table-caption">جدول تلخيص الأبعاد الثلاثة وعناصرها التسعة:</div>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>البُعد (Dimension)</th>
+          <th>الفكرة الأساسية</th>
+          <th>العناصر التابعة له (Elements)</th>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">Respect Yourself / Respect Others</strong></td>
+          <td>الاحترام المتبادل وإتاحة الفرصة والأدب والالتزام بالقواعد</td>
+          <td dir="ltr">Access, Etiquette, Law</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong dir="ltr">Educate Yourself / Connect with Others</strong></td>
+          <td>التعلم وتبادل المعلومات والتجارة بوعي</td>
+          <td dir="ltr">Literacy, Communication, Commerce</td>
+        </tr>
+        <tr>
+          <td><strong dir="ltr">Protect Yourself / Protect Others</strong></td>
+          <td>الحماية والحقوق والأمان والصحة النفسية والجسدية</td>
+          <td dir="ltr">Rights &amp; Responsibilities, Security, Health &amp; Wellness</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> أكتر سؤال بيتكرر في الامتحانات على الجزئية دي إنه يديك عنصر زي <strong>Digital Etiquette</strong> أو <strong>Digital Commerce</strong> ويسألك هو تبع أنهي بُعد (Dimension). اربطها بعقلك: <strong>احترام</strong> = دخول وأدب وقانون | <strong>تعليم وتواصل</strong> = تعلم وتواصل وتجارة | <strong>حماية</strong> = حقوق وأمان وصحة.
+    </div>
+
+    <!-- القسم الثالث -->
+    <div class="lec-section-banner">ثالثاً | العناصر التسعة للمواطنة الرقمية (9 Elements of Digital Citizenship)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بص كدا على التفاصيل:</strong> كل عنصر من العناصر التسعة له في المحاضرة حاجتين أساسيتين: التعريف (<strong>Definition</strong>) والسؤال الكاشف (<strong>Guiding Question</strong>) اللي بنختبر بيه نفسنا هل العنصر ده متحقق ولا لأ. تعال نفهم كل واحد عشان نقدر نستنتجه في أي سؤال مهما اتغيرت صيغته:</p>
+
+    <!-- 1. الوصول الرقمي -->
+    <h4 class="lec-term-heading">1. الوصول الرقمي (Digital Access)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Definition:</strong> <strong class="lec-keyword">Full electronic participation</strong> in society.<br/>
+      • <strong>Guiding Question:</strong> Can <strong class="lec-keyword">all users participate</strong> in a digital society at acceptable levels if they choose?
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> يعني من حق كل الناس في المجتمع إنها توصل للإنترنت والتكنولوجيا وتشارك في العالم الرقمي بشكل كامل وعادل، من غير ما نحرم حد بسبب ظروفه المادية أو الإعاقة أو المكان. لو في سؤال اتكلم عن إتاحة التكنولوجيا للجميع أو تكافؤ الفرص في المشاركة الإلكترونية، الإجابة فوراً <strong>Digital Access</strong>.</p>
+
+    <!-- 2. التجارة الرقمية -->
+    <h4 class="lec-term-heading">2. التجارة الرقمية (Digital Commerce)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Definition:</strong> Electronic <strong class="lec-keyword">buying and selling of goods</strong>.<br/>
+      • <strong>Guiding Question:</strong> Do users have the knowledge and protection to <strong class="lec-keyword">buy and sell</strong> in a digital world?
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> يعني البيع والشراء أونلاين (زي التسوق الإلكتروني والدفع بالفيزا). بس خلي بالك: مش مجرد إنك تشتري، لازم يكون عندك وعي وحماية ضد النصب الإلكتروني وتعرف تشتري وتبيع بأمان. أي سؤال فيه <span dir="ltr"><strong>buying, selling, goods, money, online shopping</strong></span> يبقى <strong>Digital Commerce</strong>.</p>
+
+    <!-- 3. التواصل الرقمي -->
+    <h4 class="lec-term-heading">3. التواصل الرقمي (Digital Communication)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Definition:</strong> Electronic <strong class="lec-keyword">exchange of information</strong>.<br/>
+      • <strong>Guiding Question:</strong> Do users understand the various digital communication methods and <strong class="lec-keyword">when each is appropriate</strong>?
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> يعني تبادل المعلومات والرسائل إلكترونياً (إيميلات، شات، سوشيال ميديا، مكالمات فيديو). النقطة الذكية هنا هي: إمتى تستخدم كل وسيلة؟ يعني ما ينفعش تبعت رسالة رسمية لدكتورك في الجامعة بنفس أسلوب الشات مع صاحبك! لو لقيت <span dir="ltr"><strong>exchange of information</strong></span> أو اختيار وسيلة التواصل المناسبة، يبقى <strong>Digital Communication</strong>.</p>
+
+    <!-- 4. محو الأمية الرقمية -->
+    <h4 class="lec-term-heading">4. محو الأمية الرقمية (Digital Literacy)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Definition:</strong> Process of <strong class="lec-keyword">teaching and learning about technology</strong> and the use of technology.<br/>
+      • <strong>Guiding Question:</strong> Have users taken the time to <strong class="lec-keyword">learn about digital technologies</strong> and do they share that knowledge with others?
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> الـ <strong>Literacy</strong> يعني القراءة والكتابة، ولما تبقى <strong>Digital</strong> يبقى معناها إنك تتعلم إزاي تستخدم التكنولوجيا وتفهمها صح وكمان تعلّمها لغيرك وتشارك المعرفة دي. أول ما تشوف كلمتي <span dir="ltr"><strong>teaching and learning</strong></span> عن التكنولوجيا، اربطها فوراً بـ <strong>Digital Literacy</strong>.</p>
+
+    <!-- 5. الإتيكيت / الذوق الرقمي -->
+    <h4 class="lec-term-heading">5. الإتيكيت / الذوق الرقمي (Digital Etiquette)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Definition:</strong> Electronic <strong class="lec-keyword">standards of conduct or procedure</strong>.<br/>
+      • <strong>Guiding Question:</strong> Do users <strong class="lec-keyword">consider others</strong> when using digital technologies?
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> يعني الذوق والأدب في التعامل أونلاين — مراعاة مشاعر الآخرين واحترامهم (زي إنك ما تتنمرش، ما تكتبش بحروف كبيرة كأنك بتزعق، ما تفتحش المايك وتعمل دوشة في محاضرة أونلاين). بص كدا على الفرق بينها وبين القانون: الـ <strong>Etiquette</strong> هو ذوق وأخلاق وسلوك (<span dir="ltr">conduct</span>) غير مكتوب في قانون، لكنه احترام للناس. لو لقيت <span dir="ltr"><strong>conduct / procedure / consider others</strong></span> اختار <strong>Digital Etiquette</strong>.</p>
+
+    <!-- 6. القانون الرقمي -->
+    <h4 class="lec-term-heading">6. القانون الرقمي (Digital Law)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Definition:</strong> Electronic <strong class="lec-keyword">responsibility for actions and deeds</strong>.<br/>
+      • <strong>Guiding Question:</strong> Are users aware of <strong class="lec-keyword">laws (rules, policies)</strong> that govern the use of digital technologies?
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> هنا بقى بنتكلم عن القانون الرسمي والالتزام به في العالم الرقمي. يعني إنت مسؤول قانونياً عن أفعالك أونلاين؛ سرقة ملفات غيرك، قرصنة البرامج، اختراق الحسابات، أو التشهير بالناس دي جرائم بيعاقب عليها القانون. خلي بالك تفرق بينها وبين الـ Etiquette: الـ Etiquette = ذوق وأدب، إنما الـ <strong>Digital Law</strong> = قوانين وسياسات ومسؤولية قانونية عن الأفعال (<span dir="ltr">actions and deeds</span>).</p>
+
+    <!-- 7. الحقوق والمسؤوليات الرقمية -->
+    <h4 class="lec-term-heading">7. الحقوق والمسؤوليات الرقمية (Digital Rights and Responsibilities)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Definition:</strong> Those <strong class="lec-keyword">requirements and freedoms</strong> extended to everyone in a digital world.<br/>
+      • <strong>Guiding Question:</strong> Are users ready to <strong class="lec-keyword">protect the rights of others</strong> and to <strong class="lec-keyword">defend their own digital rights</strong>?
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> زي ما ليك حريات وحقوق في العالم الرقمي (زي حرية التعبير والخصوصية)، عليك في المقابل واجبات ومسؤوليات إنك تحمي حقوق الآخرين وما تعتديش عليها، وفي نفس الوقت تدافع عن حقوقك. الكلمتين المفتاحيتين هنا هما <span dir="ltr"><strong>requirements and freedoms</strong></span> (الواجبات والحريات).</p>
+
+    <!-- 8. الصحة والعافية الرقمية -->
+    <h4 class="lec-term-heading">8. الصحة والعافية الرقمية (Digital Health and Wellness)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Definition:</strong> <strong class="lec-keyword">Physical and psychological well-being</strong> in a digital technology world.<br/>
+      • <strong>Guiding Question:</strong> Do users consider the <strong class="lec-keyword">risks (both physical and psychological)</strong> when using digital technologies?
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> يعني تحافظ على صحتك الجسدية والنفسية وإنت بتستخدم الأجهزة الرقمية. الجسدية زي وجع الرقبة والظهر وإجهاد العين من الشاشات؛ والنفسية زي الإدمان الرقمي والتوتر والضغط النفسي من السوشيال ميديا. أول ما تلاقي <span dir="ltr"><strong>physical and psychological</strong></span> في أي سؤال، الإجابة من غير تفكير <strong>Digital Health and Wellness</strong>.</p>
+
+    <!-- 9. الأمن الرقمي -->
+    <h4 class="lec-term-heading">9. الأمن الرقمي (Digital Security)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Definition:</strong> Electronic <strong class="lec-keyword">precautions to guarantee safety</strong>.<br/>
+      • <strong>Guiding Question:</strong> Do users take the time to <strong class="lec-keyword">protect their information</strong> while taking precautions to protect others’ data as well?
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> يعني تاخد احتياطاتك الإلكترونية عشان تحمي بياناتك وبيانات غيرك من السرقة والاختراق والفيروسات (زي استخدام كلمات سر قوية، برامج حماية Antivirus، عدم فتح روابط مشبوهة، وعمل نسخ احتياطية). خلي بالك: لو السؤال بيتكلم عن حماية جسمك ونفسيتك يبقى Health &amp; Wellness، إنما لو بيتكلم عن حماية معلوماتك وبياناتك باحتياطات تقنية (<span dir="ltr">precautions to guarantee safety</span>) يبقى <strong>Digital Security</strong>.</p>
+
+    <!-- القسم الرابع -->
+    <div class="lec-section-banner">رابعاً | خلاصة الاستنتاج السريع للامتحان</div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك — مفاتيح التفرقة بين العناصر المتشابهة في الأسئلة:</strong><br/>
+      • <strong>Digital Etiquette vs. Digital Law:</strong> الـ Etiquette = ذوق وأدب ومراعاة مشاعر الناس (<span dir="ltr">standards of conduct</span>). الـ Law = قوانين وسياسات وعقوبات (<span dir="ltr">responsibility for actions and deeds</span>).<br/>
+      • <strong>Digital Security vs. Digital Health &amp; Wellness:</strong> الـ Security = حماية البيانات والمعلومات من الاختراق (<span dir="ltr">precautions to guarantee safety</span>). الـ Health &amp; Wellness = حماية جسمك ونفسيتك من أضرار الشاشات والإنترنت (<span dir="ltr">physical &amp; psychological well-being</span>).<br/>
+      • <strong>Digital Citizenship vs. Digital Citizen:</strong> الـ Citizenship = المعايير والعملية نفسها (<span dir="ltr">process / set of standards</span>). الـ Citizen = الشخص نفسه اللي بيستخدم التكنولوجيا (<span dir="ltr">any individual / everyone</span>).
+    </div>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

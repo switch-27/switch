@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قائمة خطوات المعامل (Checklist) - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --done-bg: #f0fdf9;
+      --done-border: #99f6e4;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --done-bg: rgba(20, 184, 166, 0.09);
+      --done-border: rgba(20, 184, 166, 0.35);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    .labs-page-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* حاوية كل معمل على حدة */
+    .lab-container {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    body.standalone .lab-container {
+      background: var(--bg-card);
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ترويسة اسم المعمل */
+    .lab-header-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .lab-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lab-badge {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.3px;
+    }
+
+    html[data-theme="dark"] .lab-badge {
+      background: linear-gradient(135deg, #094c63 0%, #1488a8 100%);
+    }
+
+    .lab-main-title {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    /* شريط التقدم الخاص بالمعمل */
+    .chk-overview-card {
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chk-overview-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .chk-overview-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .chk-overview-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chk-counter-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 110, 140, 0.2);
+    }
+
+    .chk-reset-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chk-reset-btn:hover {
+      color: var(--keyword-color);
+      border-color: var(--keyword-color);
+      background: rgba(192, 57, 43, 0.06);
+    }
+
+    .chk-progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .chk-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 999px;
+      transition: width 0.35s var(--ease-smooth);
+    }
+
+    /* مجموعة خطوات */
+    .chk-group {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chk-group-header {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chk-group-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .chk-group-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .chk-group-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .chk-group-bar {
+      height: 4px;
+      width: 100%;
+      background: var(--primary-light);
+    }
+
+    .chk-group-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.3s var(--ease-smooth);
+    }
+
+    .chk-steps-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* عنصر الخطوة المدمج */
+    .chk-step {
+      border: 1.3px solid var(--border);
+      background: var(--bg-surface-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      transition: all 0.22s ease;
+    }
+
+    .chk-step:hover {
+      border-color: var(--primary);
+    }
+
+    .chk-step.is-done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+    }
+
+    .chk-step-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chk-checkbox {
+      position: relative;
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+      border: 2px solid var(--primary);
+      border-radius: 6px;
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chk-checkbox:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .chk-checkbox:checked::after {
+      content: "";
+      position: absolute;
+      right: 6px;
+      top: 2px;
+      width: 6px;
+      height: 11px;
+      border: solid #ffffff;
+      border-width: 0 2.4px 2.4px 0;
+      transform: rotate(42deg);
+    }
+
+    .chk-step-text {
+      flex: 1;
+      min-width: 0;
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .chk-step-text strong {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .chk-step.is-done .chk-step-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .chk-step.is-done .chk-step-text strong {
+      color: var(--text-muted);
+    }
+
+    .chk-step-note {
+      margin-top: 8px;
+      margin-right: 34px;
+      background: var(--trick-bg);
+      border: 1px solid var(--trick-border);
+      border-right: 4px solid var(--trick-accent);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .chk-step-note strong {
+      color: var(--trick-accent);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lab-container {
+        padding: 18px 14px;
+      }
+      .lab-main-title {
+        font-size: 1.15rem;
+      }
+      .chk-group-title {
+        font-size: 1rem;
+      }
+      .chk-step-note {
+        margin-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="labs-page-wrapper" id="labs-wrapper">
+
+    <!-- ========================================================= -->
+    <!-- المعمل: Perineal Care                                     -->
+    <!-- ========================================================= -->
+    <article class="lab-container" data-lab-id="obgyn-perineal-care-v1">
+      
+      <!-- عنوان المعمل -->
+      <header class="lab-header-banner">
+        <div class="lab-title-group">
+          <span class="lab-badge">المعمل 03</span>
+          <h1 class="lab-main-title">Perineal Care</h1>
+        </div>
+      </header>
+
+      <!-- شريط التقدم الخاص بهذا المعمل فقط -->
+      <div class="chk-overview-card">
+        <div class="chk-overview-top">
+          <div class="chk-overview-title">نسبة إنجاز المعمل</div>
+          <div class="chk-overview-actions">
+            <span class="chk-counter-badge" data-lab-counter>0 / 0 مكتمل (0%)</span>
+            <button type="button" class="chk-reset-btn" data-lab-reset>إعادة ضبط المعمل</button>
+          </div>
+        </div>
+        <div class="chk-progress-track">
+          <div class="chk-progress-fill" data-lab-bar></div>
+        </div>
+      </div>
+
+      <!-- المجموعة الأولى -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">المجموعة الأولى: Preparation, Privacy &amp; Positioning</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                أول حاجة ببدأ بيها يا دكتور إني بعمل Prepare equipment وبجهز كل الأدوات اللي هحتاجها، وبعدين بحافظ على خصوصية الحالة (Keep the privacy) وبقفل الستارة، وطالما الست مستعدة واطمنت بديها فرصة تفضي المثانة الأول (Empty her bladder) عشان تكون مرتاحة طول الـ Procedure.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بعد ما فضت المثانة، بساعدها تنام في الـ Dorsal recumbent position، وبطلب منها تتني ركبها وتفتح رجليها عن بعض (Flex her knees and spread her legs apart) عشان أعرف أوصل للمنطقة بسهولة.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما ظبطت وضعيتها، وقبل ما ألمسها بأي شكل، لازم أعمل Hand washing وألبس الـ Gloves عشان أحافظ على الـ Infection control.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبما إني هغسل المنطقة بميه ومحلول، فبالتالي لازم أحط تحتها Mackintosh under the buttocks وأحط الـ Bedpan عشان السوائل تنزل فيه ومتبلش السرير، وبعدين بعملها Drape بالـ Bath blanket على شكل Diamond shape وأتني الطرف اللي تحت على بطنها (Fold the lower corner onto her abdomen) بحيث أكشف الـ Perineal area بس.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وقبل ما أبدأ الغسيل، بملى الـ Wash basin بـ Warm water وAntiseptic solution وبحط فيه الـ Dressing عشان يبقى جاهز جنبي.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثانية -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">المجموعة الثانية: Initial Genital Assessment</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                طالما المنطقة بقت مكشوفة قدامي وقبل ما أحط إيدي أو أغسل، ببص الأول وأعمل Inspection وAssess the genital area؛ فبشوف الـ Color لو في أي Redness، وبشوف لو في Bad odor يدل على Infection، أو أي Lesions، أو Masses، أو Swelling، أو Irritation، أو Tenderness، أو Discharge / Secretions، أو أي Abnormality، لأن أي حاجة هلاحظها دلوقتي هحتاج أسجلها في الـ Documentation بعد كده.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثالثة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">المجموعة الثالثة: Flushing &amp; Cleansing Sequence</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بعد ما خلصت الـ Inspection واطمنت على وضع الـ Mackintosh والـ Bedpan، ببدأ أعمل Pouring / Flush للـ Perineal area بالـ Warm water أو الـ Antiseptic solution لحد ما المنطقة تبقى Clean من أي إفرازات ظاهرية.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما عملت Flushing، ببدأ التنظيف الفعلي بالـ Wash cloth والـ Soap / Antiseptic solution بترتيب ثابت ومحدد، بحيث دايمًا ببدأ من البعيد للقريب (From far to near)، ومن فوق لتحت في اتجاه واحد (One direction, top to bottom)، ومن جوه لبره في الفخذين (From inside to outside).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>1. Mons veneris (Mons pubis):</strong> بنضفها من البعيد للقريب (From far area to near area) في One direction.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>2. Far thigh:</strong> ببدأ بالناحية البعيدة عني وأنضفها من جوه لبره (From inside to outside).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>3. Near thigh:</strong> بنقل على الناحية القريبة مني وأنضفها بنفس الطريقة من جوه لبره (Inner to outer).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>4. Far labia (Labia majora):</strong> بنضف الـ Far labia من مستوى الـ Clitoris لتحت لحد مستوى الـ Anus في One direction.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>5. Near labia:</strong> بنضف الـ Near labia بنفس الطريقة من فوق لتحت في One direction.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>6. Introitus (Labia minora):</strong> بعمل Separation للـ Labia وأنضف المنطقة اللي بينهم بمسحة واحدة من فوق لتحت (Single downward motion from top to bottom).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبعد ما خلصت التنظيف المبدئي ده، بنقل للتطهير؛ فبجيب الـ Forceps والـ Cotton balls المبلولة بالـ Betadine وبغسل الـ Perineum بنفس الـ Sequence الست خطوات بالظبط (Mons veneris &rarr; Far thigh &rarr; Near thigh &rarr; Far labia &rarr; Near labia &rarr; Introitus) وبحافظ إن كل Cotton ball تمشي في One direction عشان أمنع رجوع البكتيريا.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وفي آخر مرحلة الغسيل خالص، عشان منطقة الشرج أكثر تلوثًا، بجيب Cotton ball جديدة وأنضف منطقة الـ Anus في Circular motion.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الرابعة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">المجموعة الرابعة: Rinsing, Drying &amp; Post-Procedure Care</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                طالما غسلت بالصابون والـ Betadine، مينفعش أسيب أثر للمحلول على الجلد، فبالتالي بعمل Rinse بميه بس (Warm water) بنفس الـ Sequence الست خطوات بالترتيب.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبما إن الرطوبة بتزود نمو البكتيريا، فلازم بعد الـ Rinse أعمل Dry للمنطقة بنفس الترتيب بفوطة جديدة، ويكون التنشيف بطريقة الـ Pat dry (طبطبة من غير ما أروح وآجي) عشان محصلش Irritation أو أنقل عدوى.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بعد ما نشفت المنطقة قدام، خلاص مبقتش محتاج الـ Bedpan؛ فبشيله (Remove the bedpan)، وبقلب الست على جنبها في السرير (Turn woman on bed) وأنشف الـ Buttocks بـ Cotton sponges.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما المنطقة كلها بقت نظيفة وناشفة، بحط لها Clean dry perineal pad من فوق لتحت (From up to down)، وبحافظ إني ملمسش السطح الداخلي اللي هيبقى ملامس لجلد الست (Without touching the surface close to the woman).
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الخامسة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">المجموعة الخامسة: Documentation &amp; Health Teaching</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بعد ما لبست الـ Pad وغطيتها واطمنت عليها، بقلع الـ Gloves وأعمل Hand washing، وبعدين بعمل Record and chart لكل حاجة عملتها وشفتها، وده بيشمل 4 حاجات أساسيين: الـ Time، والـ Type of solution اللي استخدمته، والـ Observation on vulva &amp; perineum مع أي Abnormalities وResponse of woman، وكمان مواصفات الـ Lochia من حيث الـ Color, odor, amount, and consistency.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وفي النهاية خالص، عشان الست تقدر تحافظ على نظافة المنطقة دي في البيت وميحصلهاش Infection، بديلها Health teaching عن الـ Self perineal care وبكده أكون خلصت الـ Procedure.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+  </div>
+
+  <script>
+    (function () {
+      const pageWrapper = document.getElementById("labs-wrapper");
+      const labs = Array.from(document.querySelectorAll(".lab-container"));
+
+      function syncParentTheme() {
+        try {
+          if (window.parent && window.parent !== window && window.parent.document) {
+            const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+            if (parentTheme === "dark") {
+              document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+              document.documentElement.removeAttribute("data-theme");
+            }
+          }
+        } catch (e) {}
+      }
+
+      let lastSentHeight = 0;
+      function notifyHeight() {
+        syncParentTheme();
+        if (window.self === window.top) return;
+        const h = pageWrapper
+          ? Math.ceil(pageWrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: "lecture-height", height: h }, "*");
+        }
+      }
+
+      // تهيئة كل معمل بشكل مستقل تماماً
+      labs.forEach((lab, labIdx) => {
+        const labId = lab.dataset.labId || `lab-${labIdx + 1}`;
+        const storageKey = "switch-checklist-" + labId;
+        const checkboxes = Array.from(lab.querySelectorAll(".chk-checkbox"));
+        const groups = Array.from(lab.querySelectorAll("[data-group]"));
+        const labCounter = lab.querySelector("[data-lab-counter]");
+        const labBar = lab.querySelector("[data-lab-bar]");
+        const resetBtn = lab.querySelector("[data-lab-reset]");
+
+        checkboxes.forEach((box, idx) => {
+          if (!box.dataset.stepIndex) box.dataset.stepIndex = String(idx);
+        });
+
+        function loadState() {
+          try {
+            const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            checkboxes.forEach((box) => {
+              const checked = Boolean(saved[box.dataset.stepIndex]);
+              box.checked = checked;
+              box.closest(".chk-step")?.classList.toggle("is-done", checked);
+            });
+          } catch (e) {}
+        }
+
+        function saveState() {
+          try {
+            const state = {};
+            checkboxes.forEach((box) => {
+              state[box.dataset.stepIndex] = box.checked;
+            });
+            localStorage.setItem(storageKey, JSON.stringify(state));
+          } catch (e) {}
+        }
+
+        function updateProgress() {
+          const total = checkboxes.length;
+          const done = checkboxes.filter((b) => b.checked).length;
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+          if (labCounter) labCounter.textContent = `${done} / ${total} مكتمل (${pct}%)`;
+          if (labBar) labBar.style.width = `${pct}%`;
+
+          groups.forEach((group) => {
+            const gBoxes = Array.from(group.querySelectorAll(".chk-checkbox"));
+            const gTotal = gBoxes.length;
+            const gDone = gBoxes.filter((b) => b.checked).length;
+            const gPct = gTotal > 0 ? Math.round((gDone / gTotal) * 100) : 0;
+
+            const pill = group.querySelector("[data-group-counter]");
+            const bar = group.querySelector("[data-group-bar]");
+            if (pill) pill.textContent = `${gDone} / ${gTotal} (${gPct}%)`;
+            if (bar) bar.style.width = `${gPct}%`;
+          });
+
+          notifyHeight();
+        }
+
+        checkboxes.forEach((box) => {
+          box.addEventListener("change", () => {
+            box.closest(".chk-step")?.classList.toggle("is-done", box.checked);
+            saveState();
+            updateProgress();
+          });
+        });
+
+        resetBtn?.addEventListener("click", () => {
+          checkboxes.forEach((box) => {
+            box.checked = false;
+            box.closest(".chk-step")?.classList.remove("is-done");
+          });
+          saveState();
+          updateProgress();
+        });
+
+        loadState();
+        updateProgress();
+      });
+
+      syncParentTheme();
+      if (window.self === window.top) {
+        document.body.classList.add("standalone");
+      }
+
+      window.addEventListener("load", notifyHeight);
+      if (typeof ResizeObserver !== "undefined" && pageWrapper) {
+        new ResizeObserver(notifyHeight).observe(pageWrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ["data-theme"]
+          });
+        } catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    })();
+  </script>
+</body>
+</html>

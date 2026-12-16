@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تشيك ليست المعامل - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --done-bg: #f0fdf9;
+      --done-border: #99f6e4;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --done-bg: rgba(20, 184, 166, 0.09);
+      --done-border: rgba(20, 184, 166, 0.35);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    .labs-page-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* حاوية كل معمل على حدة */
+    .lab-container {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    body.standalone .lab-container {
+      background: var(--bg-card);
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ترويسة اسم المعمل */
+    .lab-header-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .lab-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lab-badge {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.3px;
+    }
+
+    html[data-theme="dark"] .lab-badge {
+      background: linear-gradient(135deg, #094c63 0%, #1488a8 100%);
+    }
+
+    .lab-main-title {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    /* شريط التقدم الخاص بالمعمل */
+    .chk-overview-card {
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chk-overview-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .chk-overview-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .chk-overview-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chk-counter-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 110, 140, 0.2);
+    }
+
+    .chk-reset-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chk-reset-btn:hover {
+      color: var(--keyword-color);
+      border-color: var(--keyword-color);
+      background: rgba(192, 57, 43, 0.06);
+    }
+
+    .chk-progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .chk-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 999px;
+      transition: width 0.35s var(--ease-smooth);
+    }
+
+    /* مجموعة خطوات */
+    .chk-group {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chk-group-header {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chk-group-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .chk-group-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .chk-group-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .chk-group-bar {
+      height: 4px;
+      width: 100%;
+      background: var(--primary-light);
+    }
+
+    .chk-group-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.3s var(--ease-smooth);
+    }
+
+    .chk-steps-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* عنصر الخطوة المدمج */
+    .chk-step {
+      border: 1.3px solid var(--border);
+      background: var(--bg-surface-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      transition: all 0.22s ease;
+    }
+
+    .chk-step:hover {
+      border-color: var(--primary);
+    }
+
+    .chk-step.is-done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+    }
+
+    .chk-step-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chk-checkbox {
+      position: relative;
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+      border: 2px solid var(--primary);
+      border-radius: 6px;
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chk-checkbox:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .chk-checkbox:checked::after {
+      content: "";
+      position: absolute;
+      right: 6px;
+      top: 2px;
+      width: 6px;
+      height: 11px;
+      border: solid #ffffff;
+      border-width: 0 2.4px 2.4px 0;
+      transform: rotate(42deg);
+    }
+
+    .chk-step-text {
+      flex: 1;
+      min-width: 0;
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .chk-step-text strong {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .chk-step.is-done .chk-step-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .chk-step.is-done .chk-step-text strong {
+      color: var(--text-muted);
+    }
+
+    .chk-step-note {
+      margin-top: 8px;
+      margin-right: 34px;
+      background: var(--trick-bg);
+      border: 1px solid var(--trick-border);
+      border-right: 4px solid var(--trick-accent);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .chk-step-note strong {
+      color: var(--trick-accent);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lab-container {
+        padding: 18px 14px;
+      }
+      .lab-main-title {
+        font-size: 1.15rem;
+      }
+      .chk-group-title {
+        font-size: 1rem;
+      }
+      .chk-step-note {
+        margin-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="labs-page-wrapper" id="labs-wrapper">
+
+    <!-- ========================================================= -->
+    <!-- المعمل: Immediate Care of the Newborn                     -->
+    <!-- ========================================================= -->
+    <article class="lab-container" data-lab-id="lab-12-v1">
+      
+      <!-- عنوان المعمل -->
+      <header class="lab-header-banner">
+        <div class="lab-title-group">
+          <span class="lab-badge">معمل 12</span>
+          <h1 class="lab-main-title">Immediate Care of the Newborn</h1>
+        </div>
+      </header>
+
+      <!-- شريط التقدم الخاص بالمعمل -->
+      <div class="chk-overview-card">
+        <div class="chk-overview-top">
+          <div class="chk-overview-title">إنجاز المعمل</div>
+          <div class="chk-overview-actions">
+            <span class="chk-counter-badge" data-lab-counter>0 / 0 خلص (0%)</span>
+            <button type="button" class="chk-reset-btn" data-lab-reset>تصفير المعمل</button>
+          </div>
+        </div>
+        <div class="chk-progress-track">
+          <div class="chk-progress-fill" data-lab-bar></div>
+        </div>
+      </div>
+
+      <!-- المجموعة الأولى -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">1. Reception, Airway Clearance & Thermal Protection</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                أول ما راس البيبي تنزل (As the head is delivered) قبل ما ياخد أول نفس، بمسح أي Mucus أو Fluid من بقه ومناخيره بـ Dry gauze عشان لما ييجي ياخد First breath ميشفطش السوائل دي لجوه ويحصل له Aspiration.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما البيبي اتولد بالكامل، بستقبله فورًا في Clean warm blanket أو Sterile towel وبنقله على طول تحت الـ Radiant warmer (Heater)، عشان أحافظ على درجة حرارته وأمنع حدوث Heat loss وHypothermia.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبعد ما حطيته تحت الـ Radiant warmer، ببدأ على طول بالـ Suction باستخدام Thin rubber suction catheter متوصلة بجهاز الـ Mechanical suction (أو الـ Bulb syringe / Baby nasal aspirator)، وبخلي البيبي في Modified Trendelenburg position عشان السوائل تتصفى بسهولة؛ وطبعًا بشفط من الـ Mouth (Oropharynx) الأول وبعدين الـ Nose عشان ميتحفزش إنه يشهق ويشفط إفرازات.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما اتطمنت إن الـ Airway بقى سالك من الإفرازات، لازم أوفر له Warmth كامل، فبنشفه كويس جدًا من أي Amniotic fluid — ببدأ بالـ Head والـ Face وبعدين باقي الجسم — وبعدين بشيل الفوطة المبلولة وأبدلها بفوطة ناشفة وأتأكد إن مفيش أي Air drafts في الأوضة عشان مقللش درجة حرارة جسمه.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثانية -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">2. Apgar Scoring & Umbilical Cord Care</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                دلوقتي البيبي دفي ونشف وبيتنفس، فبقيم حالته فورًا عند الدقيقة الأولى (1 minute) باستخدام الـ Apgar score (Heart rate, Respiratory effort, Muscle tone, Reflexes, Color) عشان أعرف اتحمل الولادة إزاي، وبعيده تاني عند الدقيقة الخامسة (5 minutes) عشان أتأكد إنه متأقلم كويس بره الرحم، وبناءً على النتيجة بحدد لو البيبي Normal ولا محتاج Oxygen أو Resuscitation.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وفي الفترة اللي بعد تقييم الدقيقة الأولى، بعمل Cord care: فبعمل Clamping أو Ligation للـ Umbilical cord (بحط أول Ligature أو Clamp على بعد 3–5 cm والتاني على بعد 2 cm) وبعدين بقطعه بالـ Scissor، وببص على مكان القطع أتأكد إن فيه Two arteries وOne big vein (2 arteries, 1 vein) عشان لو في أي Congenital malformations ألقطها من الأول.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما قطعت الـ Umbilical cord واتطمنت على عدد الأوعية الدموية، بنضف الـ Cord والـ Base بتاعته بـ Cotton ball أو Cotton-tipped applicator مبلول بـ 70% alcohol عشان أمنع أي عدوى.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثالثة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">3. Identification, Eye Care & Vitamin K Administration</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بعد ما خلصت العناية بالـ Umbilical cord وقبل ما البيبي يتحرك من مكانه، لازم أعمل Identification عشان ميتلخبطش مع أي طفل تاني؛ فبركب له ID band في إيده مكتوب عليه Mother's name وHospital number وNewborn sex وTime and date of birth، وكمان باخد Newborn's footprints حسب سياسة المستشفى.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبعد ما اتأكدت من هويته، بعمل Eye care، فبنضف العينين من جوه لبره (From inner to outer) وبحط Antibacterial agent زي قطرة الـ Erythromycin (أو الـ Tobrin) عشان أحمي عينه من أي Infection.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما خلصت الـ Eye care ولسه في أول ساعة بعد الولادة (First hour)، بدي البيبي جرعة واحدة (Single dose) من Vitamin K (0.5 to 1 mg) حقن Intramuscular (IM) في الـ Middle third من الـ Anterior thigh على الجنب (Vastus lateralis muscle)، عشان أحسن الـ Coagulation وأمنع حدوث Neonatal hemorrhagic disease.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الرابعة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">4. Head-to-Toe Physical Assessment & Measurements</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                دلوقتي بعد ما استقرت حالة البيبي وأخد الوقاية اللازمة، بمسكه أفحصه من أول راسه لحد صوابع رجليه (Head to toes)، وببدأ آخد مقاساته بالـ Measuring tape وهي: Head circumference وChest circumference وLength وبقيس الـ Breast nodules، وكمان بوزنه على الـ Baby scale عشان أعرف هو Appropriate for gestational age (AGA) ولا لأ.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبما إني ببدأ من فوق لتحت، بفحص الـ Head الأول أشوف حجمها وشكلها وأتأكد إن مفيش أي Birth trauma أو Congenital anomalies زي Caput succedaneum أو Cephalhematoma أو Forceps marks، وكمان بحس الـ Anterior fontanel والـ Posterior fontanel والـ Sutures عشان أتأكد إن مفيش Bulging أو Sunkenness.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبعدين بنزل على الـ Face والـ Neck، فبفحص الـ Nose أتأكد إن الفتحتين متساويين وسالكين (Septum patency وSymmetry) ومفيش Flaring of nostrils، وببص في الـ Mouth عشان أستبعد Cleft lip أو Cleft palate، وبفحص الـ Neck أشوف طولها وحركتها لو في Webbing أو أي Nodules.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                ومن الـ Neck بنزل على الـ Chest، فبشوف لو في أي Nodules (Axillary أو Chest nodules)، وبحط الـ Stethoscope أسمع الـ Breath sounds وأحسب الـ Respiratory rate، وأسمع الـ Heart sounds (Rhythm وRate) عند الـ Apex عشان أحسب الـ Apical pulse وأتأكد من الـ Air exchange ومكان القلب الطبيعي.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبعد ما اطمنت على الصدر، بنزل على الـ Abdomen وبقيم الـ Skin عمومًا من حيث الـ Color والـ Vernix caseosa والـ Lanugo hair والـ Wrinkling أو Scaling أو Birthmarks أو Rash أو أي Jaundice زيادة، وبعمل Palpation خفيف للـ Abdomen عشان أستبعد وجود أي Mass أو Congenital hernia (Paraumbilical أو Inguinal hernia) أو تضخم في الـ Liver أو Spleen أو Kidney.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما خلصت فحص البطن، بنزل أفحص الـ Genitalia على حسب جنس البيبي: لو Female ببص على الـ Labia والـ Urethral opening وأشوف لو في Discharge؛ ولو Male بتأكد من مكان الـ Urethral opening عشان أستبعد Hypospadias وبفحص الـ Scrotum والـ Testes ولو في Hernia، وكمان بدخل Thin catheter أو Thermometer في الـ Anus عشان أتأكد من الـ Anal patency وأقيس Body temperature.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وفي نهاية الفحص الجسدي، ببص على الـ Extremities وحركة الـ Shoulders والـ Hands والـ Feet عشان أتأكد إن البيبي بيحركهم طبيعي ومفيش أي تشوهات أو Extra fingers.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الخامسة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">5. Dressing, Transfer & Post-Procedure Documentation</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                طالما خلصت الفحص الكامل واتطمنت إن كل حاجة تمام، بلبس البيبي Suitable dress (Diaper وهدومه) عشان أحافظ على دفاه، وبعدها بشيله من تحت الـ Radiant warmer وأوديه لأمه عشان تبدأ Breastfeeding أو يروح القسم اللي مامته فيه.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبعد ما سلمت البيبي، برفع وأنضف كل الـ Equipment اللي استخدمتها وبغسل إيدي كويس (Wash hands).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وآخر حاجة خالص بعمل Documentation كامل في الكارت والملف بتاع البيبي: بسجل الـ Apgar score عند الدقيقة الأولى والخامسة، ولو احتاج Oxygen أو Resuscitation أو Referral، وبسجل كل نتائج فحص الـ Head-to-toe (زي الـ Fontanels والـ Nodules والـ Jaundice) وجرعة الـ Vitamin K اللي أخدها وبمضي (Signature)، وبسلم الأهل الورقة الخاصة بيهم.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+  </div>
+
+  <script>
+    (function () {
+      const pageWrapper = document.getElementById("labs-wrapper");
+      const labs = Array.from(document.querySelectorAll(".lab-container"));
+
+      function syncParentTheme() {
+        try {
+          if (window.parent && window.parent !== window && window.parent.document) {
+            const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+            if (parentTheme === "dark") {
+              document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+              document.documentElement.removeAttribute("data-theme");
+            }
+          }
+        } catch (e) {}
+      }
+
+      let lastSentHeight = 0;
+      function notifyHeight() {
+        syncParentTheme();
+        if (window.self === window.top) return;
+        const h = pageWrapper
+          ? Math.ceil(pageWrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: "lecture-height", height: h }, "*");
+        }
+      }
+
+      // تهيئة كل معمل بشكل مستقل تماماً
+      labs.forEach((lab, labIdx) => {
+        const labId = lab.dataset.labId || `lab-${labIdx + 1}`;
+        const storageKey = "switch-checklist-" + labId;
+        const checkboxes = Array.from(lab.querySelectorAll(".chk-checkbox"));
+        const groups = Array.from(lab.querySelectorAll("[data-group]"));
+        const labCounter = lab.querySelector("[data-lab-counter]");
+        const labBar = lab.querySelector("[data-lab-bar]");
+        const resetBtn = lab.querySelector("[data-lab-reset]");
+
+        checkboxes.forEach((box, idx) => {
+          if (!box.dataset.stepIndex) box.dataset.stepIndex = String(idx);
+        });
+
+        function loadState() {
+          try {
+            const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            checkboxes.forEach((box) => {
+              const checked = Boolean(saved[box.dataset.stepIndex]);
+              box.checked = checked;
+              box.closest(".chk-step")?.classList.toggle("is-done", checked);
+            });
+          } catch (e) {}
+        }
+
+        function saveState() {
+          try {
+            const state = {};
+            checkboxes.forEach((box) => {
+              state[box.dataset.stepIndex] = box.checked;
+            });
+            localStorage.setItem(storageKey, JSON.stringify(state));
+          } catch (e) {}
+        }
+
+        function updateProgress() {
+          const total = checkboxes.length;
+          const done = checkboxes.filter((b) => b.checked).length;
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+          if (labCounter) labCounter.textContent = `${done} / ${total} خلص (${pct}%)`;
+          if (labBar) labBar.style.width = `${pct}%`;
+
+          groups.forEach((group) => {
+            const gBoxes = Array.from(group.querySelectorAll(".chk-checkbox"));
+            const gTotal = gBoxes.length;
+            const gDone = gBoxes.filter((b) => b.checked).length;
+            const gPct = gTotal > 0 ? Math.round((gDone / gTotal) * 100) : 0;
+
+            const pill = group.querySelector("[data-group-counter]");
+            const bar = group.querySelector("[data-group-bar]");
+            if (pill) pill.textContent = `${gDone} / ${gTotal} (${gPct}%)`;
+            if (bar) bar.style.width = `${gPct}%`;
+          });
+
+          notifyHeight();
+        }
+
+        checkboxes.forEach((box) => {
+          box.addEventListener("change", () => {
+            box.closest(".chk-step")?.classList.toggle("is-done", box.checked);
+            saveState();
+            updateProgress();
+          });
+        });
+
+        resetBtn?.addEventListener("click", () => {
+          checkboxes.forEach((box) => {
+            box.checked = false;
+            box.closest(".chk-step")?.classList.remove("is-done");
+          });
+          saveState();
+          updateProgress();
+        });
+
+        loadState();
+        updateProgress();
+      });
+
+      syncParentTheme();
+      if (window.self === window.top) {
+        document.body.classList.add("standalone");
+      }
+
+      window.addEventListener("load", notifyHeight);
+      if (typeof ResizeObserver !== "undefined" && pageWrapper) {
+        new ResizeObserver(notifyHeight).observe(pageWrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ["data-theme"]
+          });
+        } catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    })();
+  </script>
+</body>
+</html>

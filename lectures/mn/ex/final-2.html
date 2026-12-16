@@ -1,0 +1,3838 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>امتحان فاينال 2024/2025 حكومي - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">  (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-hero: linear-gradient(145deg, #ffffff 0%, #f5fafc 100%);
+      --bg-subtle-btn: #f1f5f9;
+      --bg-hover-card: #f3fafe;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --amber: #b45309;
+      --amber-light: #fef3c7;
+      --visited-bg: #fff7ed;
+      --visited-border: #f59e0b;
+      --visited-text: #b45309;
+      --solved-bg: #ecfdf5;
+      --solved-border: #10b981;
+      --solved-text: #065f46;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #ef4444;
+      --wrong-text: #991b1b;
+      --unopened-bg: #f1f5f9;
+      --unopened-border: #cbd5e1;
+      --unopened-text: #64748b;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --dot-color: rgba(15, 110, 140, 0.14);
+      --orb-one: rgba(15, 110, 140, 0.42);
+      --orb-two: rgba(13, 148, 136, 0.38);
+      --orb-three: rgba(9, 76, 99, 0.26);
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 30px rgba(9, 76, 99, 0.1);
+      --shadow-lg: 0 16px 36px rgba(15, 110, 140, 0.16);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-hero: linear-gradient(145deg, #10202c 0%, #0b161f 100%);
+      --bg-subtle-btn: #162836;
+      --bg-hover-card: #132533;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --amber: #fbbf24;
+      --amber-light: rgba(251, 191, 36, 0.14);
+      --visited-bg: rgba(245, 158, 11, 0.16);
+      --visited-border: #fbbf24;
+      --visited-text: #fde68a;
+      --solved-bg: rgba(16, 185, 129, 0.18);
+      --solved-border: #34d399;
+      --solved-text: #a7f3d0;
+      --wrong-bg: rgba(239, 68, 68, 0.18);
+      --wrong-border: #f87171;
+      --wrong-text: #fecaca;
+      --unopened-bg: #152532;
+      --unopened-border: #2c4356;
+      --unopened-text: #93a8b8;
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --dot-color: rgba(103, 197, 222, 0.12);
+      --orb-one: rgba(20, 136, 168, 0.36);
+      --orb-two: rgba(20, 184, 166, 0.32);
+      --orb-three: rgba(103, 197, 222, 0.2);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.48);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      background-color: var(--bg-main);
+      background-image:radial-gradient(circle at 12% 14%, rgba(15, 110, 140, 0.15), transparent 44%),radial-gradient(circle at 88% 82%, rgba(13, 148, 136, 0.15), transparent 46%),radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: var(--text-main);
+      line-height: 1.78;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: clip;
+      position: relative;
+      transition: background-color 0.55s var(--ease-smooth), color 0.55s var(--ease-smooth);
+    }
+
+    body.in-iframe {
+      background: transparent;
+      background-image: none;
+      min-height: auto;
+      overflow: visible;
+    }
+    body.in-iframe .ambient-bg,
+    body.in-iframe > header,
+    body.in-iframe > footer,
+    body.in-iframe > .scroll-top-btn {
+      display: none;
+    }
+    body.in-iframe .container {
+      margin: 0;
+      padding: 4px 2px 16px;
+      max-width: 100%;
+    }
+
+    /* هالات الخلفية المتحركة */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(34px);
+      opacity: 0.92;
+      will-change: transform, opacity;
+      transition: background 0.6s var(--ease-smooth);
+    }
+
+    .ambient-orb--one {
+      width: 440px;
+      height: 440px;
+      top: 10%;
+      right: -90px;
+      background: radial-gradient(circle, var(--orb-one) 0%, rgba(15, 110, 140, 0.12) 48%, transparent 74%);
+      animation: orbFloatA 14s var(--ease-soft) infinite alternate;
+    }
+
+    .ambient-orb--two {
+      width: 470px;
+      height: 470px;
+      bottom: 4%;
+      left: -100px;
+      background: radial-gradient(circle, var(--orb-two) 0%, rgba(13, 148, 136, 0.12) 50%, transparent 74%);
+      animation: orbFloatB 16s var(--ease-soft) infinite alternate;
+    }
+
+    .ambient-orb--three {
+      width: 340px;
+      height: 340px;
+      top: 46%;
+      left: 36%;
+      background: radial-gradient(circle, var(--orb-three) 0%, rgba(13, 148, 136, 0.08) 50%, transparent 74%);
+      animation: orbFloatC 13s var(--ease-soft) infinite alternate;
+    }
+
+    /* الهيدر العلوي الثابت */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #073b4f 0%, #094c63 52%, #0f6e8c 88%, #0d9488 115%);
+      color: #ffffff;
+      padding: 18px 20px;
+      box-shadow: 0 8px 24px rgba(9, 76, 99, 0.22);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: visible;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.09), transparent 45%);
+      pointer-events: none;
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      animation: fadeSlideDown 1s var(--ease-smooth) both;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+      padding: 4px 8px;
+      border-radius: 16px;
+      transition: transform 0.6s var(--ease-smooth), opacity 0.45s ease;
+    }
+
+    .brand-link:hover { transform: translateY(-2px); }
+    .brand-link:active { transform: scale(0.98); }
+
+    .brand-cap {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.65s var(--ease-smooth), background-color 0.5s var(--ease-soft), box-shadow 0.55s var(--ease-smooth);
+    }
+
+    .brand-link:hover .brand-cap {
+      transform: rotate(-6deg) scale(1.06);
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .brand-title {
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #ffffff 0%, #e0f7fa 48%, #99f6e4 52%, #ffffff 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleShimmer 9s var(--ease-soft) infinite alternate;
+      transition: letter-spacing 0.55s var(--ease-smooth);
+    }
+
+    .brand-link:hover .brand-title { letter-spacing: 0.4px; }
+
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      transition: transform 0.55s var(--ease-smooth), background-color 0.45s var(--ease-smooth), border-color 0.45s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth);
+    }
+
+    .header-icon-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+    }
+
+    .header-icon-btn.is-active {
+      background: rgba(255, 255, 255, 0.26);
+      border-color: rgba(153, 246, 228, 0.7);
+      transform: scale(0.97);
+    }
+
+    .header-icon-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.55s var(--ease-smooth);
+    }
+
+    .search-launcher {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .glass-search-popover {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 0;
+      width: 370px;
+      max-width: calc(100vw - 28px);
+      background: rgba(9, 58, 76, 0.88);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 20px 44px rgba(4, 29, 39, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.97);
+      transform-origin: top left;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.45s var(--ease-smooth), transform 0.55s var(--ease-smooth), visibility 0.45s;
+      z-index: 60;
+    }
+
+    .glass-search-popover.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .glass-input-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .glass-input-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255, 255, 255, 0.85);
+      display: inline-flex;
+      pointer-events: none;
+    }
+
+    .glass-input-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .glass-search-input {
+      width: 100%;
+      padding: 10px 38px 10px 34px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .glass-search-input::placeholder { color: rgba(255, 255, 255, 0.72); }
+
+    .glass-search-input:focus {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(153, 246, 228, 0.75);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.25);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      left: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.74rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .clear-search-btn.is-visible { display: inline-flex; }
+
+    .search-suggestions {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      max-height: 290px;
+      overflow-y: auto;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .search-suggestions.is-visible { display: flex; }
+
+    .suggestions-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: rgba(153, 246, 228, 0.92);
+      padding: 0 6px 2px;
+    }
+
+    .suggestion-item {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 9px 12px;
+      text-align: right;
+      font-family: inherit;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+    }
+
+    .suggestion-item:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateX(-3px);
+    }
+
+    .suggestion-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .suggestion-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .suggestion-text-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .suggestion-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .suggestion-meta {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .suggestion-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(13, 148, 136, 0.35);
+      border: 1px solid rgba(153, 246, 228, 0.35);
+      color: #ccfbf1;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .suggestion-empty {
+      text-align: center;
+      padding: 16px 10px;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 32px auto 0;
+      padding: 0 18px 68px;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      animation: viewFade 0.85s var(--ease-smooth) both;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 70%, #0d9488 120%);
+      color: #ffffff;
+      padding: 15px 20px;
+      border-radius: var(--radius-lg);
+      font-size: 1.15rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* مربع أرقام الأسئلة */
+    .navigator-box {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      transition: background-color 0.5s var(--ease-smooth), border-color 0.5s var(--ease-smooth);
+    }
+
+    .navigator-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navigator-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .navigator-legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 5px;
+      border: 1.5px solid transparent;
+      display: inline-block;
+    }
+
+    .swatch-solved { background: var(--solved-bg); border-color: var(--solved-border); }
+    .swatch-visited { background: var(--visited-bg); border-color: var(--visited-border); }
+    .swatch-unopened { background: var(--unopened-bg); border-color: var(--unopened-border); }
+
+    .question-numbers-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .q-nav-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--unopened-bg);
+      border: 1.5px solid var(--unopened-border);
+      color: var(--unopened-text);
+      transition: transform 0.35s var(--ease-smooth), background-color 0.35s var(--ease-smooth), border-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+    }
+
+    .q-nav-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-nav-btn.state-unopened {
+      background: var(--unopened-bg);
+      border-color: var(--unopened-border);
+      color: var(--unopened-text);
+    }
+
+    .q-nav-btn.state-visited {
+      background: var(--visited-bg);
+      border-color: var(--visited-border);
+      color: var(--visited-text);
+    }
+
+    .q-nav-btn.state-solved {
+      background: var(--solved-bg);
+      border-color: var(--solved-border);
+      color: var(--solved-text);
+    }
+
+    .q-nav-btn.is-current {
+      box-shadow: 0 0 0 3px rgba(15, 110, 140, 0.28);
+      transform: scale(1.06);
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    /* كارت السؤال الواحد */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-md);
+      animation: viewFade 0.55s var(--ease-smooth) both;
+      transition: background-color 0.5s var(--ease-smooth), border-color 0.5s var(--ease-smooth);
+    }
+
+    .quiz-q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .quiz-q-num {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .quiz-q-tag {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 110, 140, 0.22);
+    }
+
+    .quiz-q-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .quiz-q-text[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-options[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+
+    .quiz-option {
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      transition: transform 0.35s var(--ease-smooth), background-color 0.35s var(--ease-smooth), border-color 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+      user-select: none;
+    }
+
+    .quiz-option:hover {
+      background: var(--bg-hover-card);
+      border-color: var(--primary);
+      transform: translateX(-3px);
+    }
+
+    .quiz-option.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .opt-letter {
+      background: var(--bg-card);
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+      transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
+    }
+
+    .quiz-option.selected .opt-letter {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .q-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-step-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-nav,
+    .btn-submit,
+    .btn-secondary,
+    .btn-pdf {
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.38s var(--ease-smooth), background-color 0.38s var(--ease-smooth), border-color 0.38s var(--ease-smooth), box-shadow 0.38s var(--ease-smooth), opacity 0.3s ease;
+    }
+
+    .btn-nav {
+      background: var(--bg-subtle-btn);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(13, 148, 136, 0.34);
+    }
+
+    .btn-secondary {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: rgba(15, 110, 140, 0.28);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-pdf {
+      background: linear-gradient(135deg, #094c63, #0f6e8c);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.24);
+    }
+
+    .btn-pdf:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(15, 110, 140, 0.34);
+    }
+
+    .btn-pdf:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    /* شاشة النتيجة بعد التسليم */
+    .result-card {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      animation: viewFade 0.65s var(--ease-smooth) both;
+    }
+
+    .result-badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent-hover);
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .result-score-main {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .result-percent {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .result-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface-soft);
+    }
+
+    .stat-box.is-correct {
+      background: var(--solved-bg);
+      border-color: var(--solved-border);
+      color: var(--solved-text);
+    }
+
+    .stat-box.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .stat-box.is-unanswered {
+      background: var(--visited-bg);
+      border-color: var(--visited-border);
+      color: var(--visited-text);
+    }
+
+    .stat-num {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* صفحة مراجعة الإجابات الكاملة */
+    .review-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: viewFade 0.65s var(--ease-smooth) both;
+    }
+
+    .review-topbar {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .review-q-card {
+      background: var(--bg-card);
+      border: 1.6px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-q-card.is-right { border-right: 5px solid var(--solved-border); }
+    .review-q-card.is-wrong { border-right: 5px solid var(--wrong-border); }
+
+    .review-status-pill {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .pill-right { background: var(--solved-bg); color: var(--solved-text); }
+    .pill-wrong { background: var(--wrong-bg); color: var(--wrong-text); }
+
+    .review-answers-summary {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.94rem;
+    }
+
+    .answer-line {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-soft);
+      font-weight: 700;
+    }
+
+    .answer-line.user-correct {
+      background: var(--solved-bg);
+      border-color: var(--solved-border);
+      color: var(--solved-text);
+    }
+
+    .answer-line.user-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .answer-line.right-model {
+      background: var(--solved-bg);
+      border-color: var(--solved-border);
+      color: var(--solved-text);
+    }
+
+    .quiz-rationale {
+      background: var(--amber-light);
+      border: 1.5px solid #f59e0b;
+      border-right: 5px solid var(--amber);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 12px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    /* قالب PDF المخفي بنفس هوية Switch */
+    .pdf-render-sandbox {
+      position: fixed;
+      left: -12000px;
+      top: 0;
+      width: 760px;
+      z-index: -10;
+      pointer-events: none;
+    }
+
+    .switch-pdf-doc {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      direction: rtl;
+      background: #ffffff;
+      color: #182230;
+      padding: 24px 26px;
+      line-height: 1.7;
+    }
+
+    .pdf-brand-header {
+      background: linear-gradient(135deg, #073b4f 0%, #094c63 55%, #0f6e8c 90%, #0d9488 120%);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pdf-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pdf-brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pdf-brand-name {
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .pdf-brand-sub {
+      font-size: 0.85rem;
+      color: #ccfbf1;
+      font-weight: 700;
+    }
+
+    .pdf-meta-box {
+      text-align: left;
+      font-size: 0.82rem;
+      color: #e0f7fa;
+      font-weight: 700;
+    }
+
+    .pdf-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pdf-stat-card {
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      border: 1.5px solid #dce6f0;
+      background: #f8fbfd;
+    }
+
+    .pdf-stat-card.score {
+      background: #e6f4f8;
+      border-color: #0f6e8c;
+      color: #094c63;
+    }
+
+    .pdf-stat-card.right {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .pdf-stat-card.wrong {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .pdf-stat-card.unanswered {
+      background: #fff7ed;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+
+    .pdf-stat-val {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .pdf-stat-lbl {
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pdf-q-block {
+      border: 1.5px solid #dce6f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .pdf-q-block.is-right { border-right: 5px solid #10b981; }
+    .pdf-q-block.is-wrong { border-right: 5px solid #ef4444; }
+
+    .pdf-q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .pdf-q-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #094c63;
+    }
+
+    .pdf-q-status {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .pdf-q-status.right { background: #ecfdf5; color: #065f46; }
+    .pdf-q-status.wrong { background: #fef2f2; color: #991b1b; }
+
+    .pdf-q-stem {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #182230;
+      margin-bottom: 10px;
+    }
+
+    .pdf-q-stem[dir="ltr"] {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      text-align: left;
+    }
+
+    .pdf-ans-row {
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .pdf-ans-row.right {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .pdf-ans-row.wrong {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .pdf-rationale-box {
+      background: #fef9e7;
+      border: 1px solid #fcd34d;
+      border-right: 4px solid #b45309;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #182230;
+      margin-top: 6px;
+    }
+
+    .pdf-doc-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1.5px solid #dce6f0;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    /* زر الرجوع للأعلى */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      background: linear-gradient(135deg, #094c63, #0f6e8c 65%, #0d9488);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
+      z-index: 50;
+      opacity: 0;
+      transform: translateY(14px) scale(0.92);
+      pointer-events: none;
+      will-change: transform, box-shadow;
+      transition: opacity 0.45s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+    }
+
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      animation: scrollTopPulseFloat 2.4s var(--ease-soft) infinite;
+    }
+
+    .scroll-top-btn.is-visible:hover {
+      animation-play-state: paused;
+      transform: translateY(-6px) scale(1.07);
+      box-shadow: 0 16px 32px rgba(13, 148, 136, 0.42);
+    }
+
+    .scroll-top-btn:active { transform: scale(0.95); }
+
+    .scroll-top-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* الفوتر */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      position: relative;
+      z-index: 2;
+      transition: background-color 0.55s var(--ease-smooth), border-color 0.55s var(--ease-smooth);
+    }
+
+    .dev-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 4px;
+    }
+
+    .dev-signature-link {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.08rem;
+      font-weight: 400;
+      letter-spacing: 0.6px;
+      text-decoration: none;
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding: 0 4px;
+      display: inline-block;
+      border-bottom: 1.5px dashed rgba(13, 148, 136, 0.45);
+      transition: transform 0.45s var(--ease-smooth), border-color 0.45s var(--ease-smooth), opacity 0.45s var(--ease-smooth);
+    }
+
+    .dev-signature-link:hover {
+      transform: translateY(-2px) scale(1.06);
+      border-bottom-color: var(--accent);
+      opacity: 0.92;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollTopPulseFloat {
+      0%, 100% {transform: translateY(0) scale(1);box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
+      }
+      50% {transform: translateY(-9px) scale(1.05);box-shadow: 0 18px 32px rgba(13, 148, 136, 0.38);
+      }
+    }
+
+    @keyframes titleShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @keyframes orbFloatA {
+      0% { transform: translate(0, 0) scale(0.96); opacity: 0.78; }
+      50% { transform: translate(-45px, 38px) scale(1.14); opacity: 1; }
+      100% { transform: translate(22px, 68px) scale(1.04); opacity: 0.85; }
+    }
+
+    @keyframes orbFloatB {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.82; }
+      50% { transform: translate(52px, -44px) scale(1.15); opacity: 1; }
+      100% { transform: translate(-24px, -64px) scale(1.02); opacity: 0.84; }
+    }
+
+    @keyframes orbFloatC {
+      0% { transform: translate(0, 0) scale(0.92); opacity: 0.72; }
+      50% { transform: translate(-42px, -36px) scale(1.16); opacity: 0.98; }
+      100% { transform: translate(38px, 32px) scale(1.05); opacity: 0.8; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scroll-top-btn.is-visible { animation: none !important; }
+      *, *::before, *::after {animation-duration: 0.01ms !important;animation-iteration-count: 1 !important;transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 14px 14px; }
+      .brand-title { font-size: 1.55rem; }
+      .brand-cap { width: 36px; height: 36px; }
+      .header-actions { gap: 8px; }
+      .header-icon-btn { width: 40px; height: 40px; border-radius: 12px; }
+      .glass-search-popover { width: 320px; }
+      .container { margin-top: 22px; }
+      .result-stats-row { grid-template-columns: 1fr; }
+      .q-controls-bar { flex-direction: column; align-items: stretch; }
+      .nav-step-group { justify-content: space-between; }
+      .scroll-top-btn { bottom: 18px; left: 18px; width: 44px; height: 44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb ambient-orb--one"></span>
+    <span class="ambient-orb ambient-orb--two"></span>
+    <span class="ambient-orb ambient-orb--three"></span>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="Switch - العودة للصفحة الرئيسية"><span class="brand-cap" aria-hidden="true">  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>    <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>  </svg></span><span class="brand-title">Switch</span>
+      </a>
+
+      <div class="header-actions"><button  type="button"  id="theme-toggle-btn"  class="header-icon-btn"  aria-label="تبديل الوضع الداكن"  aria-pressed="false"  title="الوضع الداكن"  onclick="toggleDarkMode()">  <span id="theme-icon-wrap" aria-hidden="true"></span></button>
+<div class="search-launcher" id="search-launcher">  <button    type="button"    id="search-logo-btn"    class="header-icon-btn"    aria-label="فتح البحث"    aria-expanded="false"    title="بحث"    onclick="toggleSearchPopover(event)"  >    <svg viewBox="0 0 24 24">      <circle cx="11" cy="11" r="8"></circle>      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>    </svg>  </button>
+  <div id="glass-search-popover" class="glass-search-popover" role="dialog" aria-label="نافذة البحث">    <div class="glass-input-row">      <span class="glass-input-icon" aria-hidden="true">        <svg viewBox="0 0 24 24">          <circle cx="11" cy="11" r="8"></circle>          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>        </svg>      </span>      <input        type="text"        id="header-search-input"        class="glass-search-input"        placeholder="اكتب اسم lecture..."        aria-label="اكتب اسم lecture"        oninput="handleHeaderSearch(this.value)"      />      <button        type="button"        id="clear-search-btn"        class="clear-search-btn"        aria-label="مسح البحث"        title="مسح البحث"        onclick="clearHeaderSearch()"      >✕</button>    </div>
+    <div id="search-suggestions" class="search-suggestions"></div>  </div></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="lecture-wrapper">
+
+      <div class="lec-section-banner"><span>امتحان فاينال 2024/2025 حكومي</span><span id="progress-badge" style="font-size: 0.9rem; font-weight: 700; opacity: 0.95;">0 / 0 محلول</span>
+      </div>
+
+      <!-- مربع أرقام الأسئلة قبل بداية الأسئلة -->
+      <section class="navigator-box" aria-label="أرقام الأسئلة"><div class="navigator-header">  <div class="navigator-title">أرقام الأسئلة (اضغط على أي رقم لفتح السؤال)</div>  <div class="navigator-legend">    <span class="legend-item"><span class="legend-swatch swatch-solved"></span> محلول</span>    <span class="legend-item"><span class="legend-swatch swatch-visited"></span> تم فتحه</span>    <span class="legend-item"><span class="legend-swatch swatch-unopened"></span> لم يُفتح بعد</span>  </div></div><div class="question-numbers-grid" id="question-numbers-grid"></div>
+      </section>
+
+      <!-- منطقة عرض السؤال الحالي / النتيجة / مراجعة الإجابات -->
+      <div id="exam-stage"></div>
+
+    </div>
+  </main>
+
+  <button
+    type="button"
+    id="scroll-top-btn"
+    class="scroll-top-btn"
+    aria-label="العودة إلى الأعلى"
+    title="العودة إلى الأعلى"
+    onclick="scrollToTop()"
+  >
+    <svg viewBox="0 0 24 24">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; 2026 - Switch •
+    <span class="dev-credit">
+      <a id="dev-profile-link" href="https://wa.me/201006312072" class="dev-signature-link"  rel="noopener noreferrer">youssef</a>
+      Developed by
+    </span>
+  </footer>
+
+  <script>
+    // ===================================================================
+    // أضف أو عدّل أسئلة الامتحان هنا بسهولة
+    // ===================================================================
+    const LECTURE_NAME = "Maternal Nursing Question Bank";
+    const EXAM_TITLE = "اختبار lecture التفاعلي";
+
+    const EXAM_QUESTIONS = [
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "What cycle day does the proliferative stage occur?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cycle day 7-14",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Cycle day 14-28"
+      },
+      {
+        "letter": "C",
+        "text": "Cycle day 1-6"
+      },
+      {
+        "letter": "D",
+        "text": "Cycle day 1-14"
+      }
+    ],
+    "rationale": "المرحلة التكاثرية (Proliferative stage) لبطانة الرحم بتحصل بعد انتهاء الحيض من اليوم 7 لحد اليوم 14 (وقت التبويض) تحت تأثير هرمون الإستروجين لبناء البطانة."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Which statement is TRUE about the ovulation phase?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "The newly released egg will live for 72 hours and disintegrate if not fertilized."
+      },
+      {
+        "letter": "B",
+        "text": "The woman will have a low basal body temperature before ovulation",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "The ovum is directly released into the fallopian tube."
+      },
+      {
+        "letter": "D",
+        "text": "Fertilization most commonly occurs at the fimbria"
+      }
+    ],
+    "rationale": "درجة حرارة الجسم الأساسية (Basal Body Temperature) بتكون منخفضة قبل التبويض، وبترتفع حوالي 0.4 إلى 0.8 درجة فهرنهايت بعد التبويض مباشرة بسبب هرمون البروجسترون (البويضة بتعيش 12-24 ساعة فقط، وبتنطلق للتجويف البريتوني الأول، والإخصاب بيحصل في الـ Ampulla)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "In what stage does the corpus luteum form?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Luteal Phase",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Follicular Phase"
+      },
+      {
+        "letter": "C",
+        "text": "Proliferative Phase"
+      },
+      {
+        "letter": "D",
+        "text": "Secretory phase"
+      }
+    ],
+    "rationale": "الجسم الأصفر (Corpus Luteum) بيتكون في المبيض خلال المرحلة الأصفرية (Luteal Phase) من بقايا حويصلة جراف بعد خروج البويضة، عشان يفرز البروجسترون."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "... is released from the anterior pituitary gland and stimulates the follicles in the ovary to mature.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Progesterone"
+      },
+      {
+        "letter": "B",
+        "text": "Follicle-stimulating hormone",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Estrogen"
+      },
+      {
+        "letter": "D",
+        "text": "Human chorionic gonadotropin"
+      }
+    ],
+    "rationale": "الهرمون المنبه للحويصلة (FSH) بيُفرز من الفص الأمامي للغدة النخامية (Anterior pituitary) ويحفز نمو ونضوج الحويصلات في المبيض."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "... is a period ranged between the ages of 8-10 years.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Puberty",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Adolescence"
+      },
+      {
+        "letter": "C",
+        "text": "Newborn"
+      },
+      {
+        "letter": "D",
+        "text": "Infant"
+      }
+    ],
+    "rationale": "بداية علامات البلوغ (Puberty) عند البنات بتبدأ غالباً في الفترة العمرية من 8 إلى 10 سنوات."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Pregnant women are more likely to experience heartburn due to:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Increased gastric motility"
+      },
+      {
+        "letter": "B",
+        "text": "Decreased production of digestive enzymes"
+      },
+      {
+        "letter": "C",
+        "text": "Relaxation of the lower esophageal sphincter",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Elevated blood pressure"
+      }
+    ],
+    "rationale": "هرمون البروجسترون بيعمل ارتخاء في العضلة العاصرة السفلية للمريء (Lower esophageal sphincter) وبيبطّأ حركة المعدة، فبيرجع الحمض للمريء ويسبب الحموضة (Heartburn)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "A woman who states that she \"thinks\" she is in labor enters the labor suite. Which of the following assessments will provide the nurse with the most valuable information regarding the client's labor status?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Leopold's maneuvers"
+      },
+      {
+        "letter": "B",
+        "text": "Fundal contractility"
+      },
+      {
+        "letter": "C",
+        "text": "Fetal heart assessment"
+      },
+      {
+        "letter": "D",
+        "text": "Vaginal examination",
+        "isCorrect": true
+      }
+    ],
+    "rationale": "الفحص المهبلي (Vaginal examination) هو اللي بيأكد بدء الولادة الحقيقية بدقة لأنه بيقيس اتساع عنق الرحم (Dilatation) وانمحاءه (Effacement) ومستوى نزول رأس الجنين (Station)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "The nurse is assessing the fetal station during a vaginal examination. Which of the following structures should the nurse palpate?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Sacral promontory"
+      },
+      {
+        "letter": "B",
+        "text": "Symphysis pubis"
+      },
+      {
+        "letter": "C",
+        "text": "Ischial spines",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Cervix"
+      }
+    ],
+    "rationale": "الـ Ischial spines هما النقطة المرجعية (Zero station = 0) اللي بنقيس بيها مستوى نزول الجزء المجيء للجنين (Fetal station) بالسنتيمتر فوقها (-) أو تحتها (+)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "A gravid client, G3P2002, was examined 5 minutes ago. Her cervix was 8 cm dilated and 90% effaced. She now states that she needs to move her bowels. Which of the following actions should the nurse perform?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Offer the client the bedpan"
+      },
+      {
+        "letter": "B",
+        "text": "Evaluate the progress of labor",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Notify the physician"
+      },
+      {
+        "letter": "D",
+        "text": "Encourage the patient to push"
+      }
+    ],
+    "rationale": "الإحساس بالرغبة في التبرز (Urge to defecate) مع اتساع 8 سم معناه إن رأس الجنين نزلت وضغطت على المستقيم وإن الأم قربت تدخل في المرحلة الثانية (اتساع كامل 10 سم)، فلازم نقيّم تقدم الولادة فوراً بالفحص المهبلي قبل السماح بالدفع."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Relaxation time of the uterine contraction is:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "The time from the beginning of the contraction to the end of it."
+      },
+      {
+        "letter": "B",
+        "text": "The strength of each contraction"
+      },
+      {
+        "letter": "C",
+        "text": "Number of contractions per 10 minutes."
+      },
+      {
+        "letter": "D",
+        "text": "The time between the end of one contraction to the beginning of the next one.",
+        "isCorrect": true
+      }
+    ],
+    "rationale": "فترة الارتخاء (Relaxation / Interval) هي الوقت الفاصل بين نهاية انقباضة وبداية الانقباضة اللي بعدها، وهي مهمة جداً لوصول الدم والأكسجين للمشيمة والجنين."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "... is rapid progression in cervical dilatation from 3 cm to 10 cm in 6 hrs.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Latent phase"
+      },
+      {
+        "letter": "B",
+        "text": "Active phase",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Menstrual phase"
+      },
+      {
+        "letter": "D",
+        "text": "Secretory phase"
+      }
+    ],
+    "rationale": "المرحلة النشطة (Active phase) في الطور الأول للولادة بيحصل فيها اتساع سريع لعنق الرحم من 3-4 سم لحد 10 سم."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "The first stage of labor is best described as the:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Complete dilatation of the cervix to delivery of the infant"
+      },
+      {
+        "letter": "B",
+        "text": "Delivery of infant to the delivery of the placenta"
+      },
+      {
+        "letter": "C",
+        "text": "Onset of labor to full cervical dilatation.",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Period extending up to 2 hours after delivery of the placenta."
+      }
+    ],
+    "rationale": "المرحلة الأولى من الولادة (Stage of cervical dilatation) بتبدأ من بداية الطلق الحقيقي وتنتهي بالاتساع الكامل لعنق الرحم (10 سم)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "A client asks the nurse what was meant by a positive Chadwick's sign. Which of the following information about the finding would be appropriate?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "It is a purplish stretch mark on your neck."
+      },
+      {
+        "letter": "B",
+        "text": "It is a purplish stretch mark on your abdomen."
+      },
+      {
+        "letter": "C",
+        "text": "It is a bluish coloration of your cervix and vagina.",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "It means the doctor heard abnormal sounds when you breathed in."
+      }
+    ],
+    "rationale": "علامة شادويك (Chadwick's sign) هي تلون عنق الرحم والمهبل والفرج باللون الأزرق أو البنفسجي نتيجة زيادة تدفق الدم والاحتقان في الحوض أثناء الحمل."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "During pregnancy, blood volume typically:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Decreases by 10–20%"
+      },
+      {
+        "letter": "B",
+        "text": "Increases by 40–50%",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Stays constant"
+      },
+      {
+        "letter": "D",
+        "text": "Decreases only in the final trimester"
+      }
+    ],
+    "rationale": "حجم الدم الكلي (Total blood volume) بيزيد أثناء الحمل بنسبة 40% إلى 50% لتلبية احتياجات المشيمة والجنين وتعويض الدم المفقود وقت الولادة."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "The physiological anemia of pregnancy is due to:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Increased destruction of red blood cells"
+      },
+      {
+        "letter": "B",
+        "text": "Decreased production of hemoglobin"
+      },
+      {
+        "letter": "C",
+        "text": "Plasma volume expansion exceeding red blood cell mass",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Iron deficiency"
+      }
+    ],
+    "rationale": "الأنيميا الفسيولوجية للحمل (Hemodilution) بتحصل لأن حجم البلازما بيزيد بنسبة أكبر (حوالي 50%) من زيادة كرات الدم الحمراء (حوالي 20-30%) فبيحصل تخفيف طبيعي للدم."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Which musculoskeletal change is common in pregnancy?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Hyperextension of joints",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Development of hernias"
+      },
+      {
+        "letter": "C",
+        "text": "Decrease in ligament laxity"
+      },
+      {
+        "letter": "D",
+        "text": "Reduction in bone density"
+      }
+    ],
+    "rationale": "بسبب هرمون الريلاكسين (Relaxin) والبروجسترون بتزيد مرونة وليونة الأربطة والمفاصل (Increased joint mobility / hyperextension) لتسهيل مرور الجنين في الحوض."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "What happens to blood pressure during the second trimester of pregnancy?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Increases slightly"
+      },
+      {
+        "letter": "B",
+        "text": "Remains constant"
+      },
+      {
+        "letter": "C",
+        "text": "Decreases slightly",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Drops significantly"
+      }
+    ],
+    "rationale": "في الثلث الثاني من الحمل (Second trimester) ضغط الدم بينخفض قليلاً (حوالي 5-10 مم زئبق) بسبب توسع الأوعية الدموية (Vasodilation) وتقليل المقاومة الطرفية."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "The early diagnosis of pregnancy is a test based on detecting the … hormone secreted by the chorionic villi found in urine and blood serum of the pregnant woman:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Estrogen"
+      },
+      {
+        "letter": "B",
+        "text": "Human chorionic gonadotropin",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Progesterone"
+      },
+      {
+        "letter": "D",
+        "text": "Luteinizing"
+      }
+    ],
+    "rationale": "اختبارات الحمل في البول والدم بتكشف عن وجود هرمون الحمل (hCG - Human chorionic gonadotropin) اللي بتفرزه الخملات المشيمية (Chorionic villi)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "The woman starts to push involuntarily with uterine contraction during …",
+    "options": [
+      {
+        "letter": "A",
+        "text": "First stage of labor"
+      },
+      {
+        "letter": "B",
+        "text": "Second stage of labor",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Third stage of labor"
+      },
+      {
+        "letter": "D",
+        "text": "Fourth stage of labor"
+      }
+    ],
+    "rationale": "الدفع اللاإرادي (Involuntary bearing down / Ferguson reflex) بيبدأ في المرحلة الثانية من الولادة بعد الاتساع الكامل لعنق الرحم ونزول الرأس على قاع الحوض."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Which of the following is a primary physiological process during the second stage of labor?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Effacement of the cervix"
+      },
+      {
+        "letter": "B",
+        "text": "Descent and expulsion of the fetus",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Separation of the placenta"
+      },
+      {
+        "letter": "D",
+        "text": "Formation of the amniotic sac"
+      }
+    ],
+    "rationale": "المرحلة الثانية من الولادة (Expulsion stage) هي مرحلة نزول وخروج الجنين بالكامل من الاتساع الكامل لعنق الرحم وحتى ولادة الطفل."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Painless, intermittent contractions of the uterus that begin in the early weeks of pregnancy and continue through the entire period of gestation are called:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Goodell's sign"
+      },
+      {
+        "letter": "B",
+        "text": "Braxton Hicks Contractions",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Ballottement"
+      },
+      {
+        "letter": "D",
+        "text": "Hegar's sign"
+      }
+    ],
+    "rationale": "انقباضات براكستون هيكس (Braxton Hicks contractions) هي انقباضات رحمية غير منتظمة وغير مؤلمة بتظهر طول فترة الحمل وبتساعد في تنشيط الدورة الدموية للمشيمة."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "The ............ occurs when the biparietal diameter passes through the vulval ring?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Restitution"
+      },
+      {
+        "letter": "B",
+        "text": "Dystocia"
+      },
+      {
+        "letter": "C",
+        "text": "Crowning",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Engagement"
+      }
+    ],
+    "rationale": "التتويج (Crowning) بيحصل لما أكبر قطر عرضي لرأس الجنين (Biparietal diameter) يعدي من حلقة الفرج (Vulval ring) وتفضل الرأس ظاهرة ومش بترجع تاني بين الانقباضات."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "........ means supporting the perineum with sterile dressing and maintaining good flexion of the head at the same time during labor.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ritgen maneuver",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Crowning"
+      },
+      {
+        "letter": "C",
+        "text": "Attitude"
+      },
+      {
+        "letter": "D",
+        "text": "Presentation"
+      }
+    ],
+    "rationale": "مناورة ريتجن (Ritgen maneuver) هي دعم العجان بشاش معقم والتحكم في خروج رأس الجنين ببطء مع الحفاظ على انثنائها لمنع حدوث تمزقات في العجان."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "The ...... occurs when the widest transverse diameter, the biparietal, passes the plane of pelvic inlet.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Engagement",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Crowning"
+      },
+      {
+        "letter": "C",
+        "text": "Episiotomy"
+      },
+      {
+        "letter": "D",
+        "text": "Station"
+      }
+    ],
+    "rationale": "الانحشار أو التثبيت (Engagement) هو عبور أكبر قطر عرضي لرأس الجنين (Biparietal diameter) لمستوى مدخل الحوض (Pelvic inlet)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Second stage of labor takes about ....... in multipara.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "10 - 30 min",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "1 - 2 hrs"
+      },
+      {
+        "letter": "C",
+        "text": "11 - 12 hrs"
+      },
+      {
+        "letter": "D",
+        "text": "16 - 20 hrs"
+      }
+    ],
+    "rationale": "المرحلة الثانية من الولادة في السيدة متعددة الولادات (Multipara) بتستغرق من 10 إلى 30 دقيقة (أما في البكرية Primipara فبتاخد من ساعة لساعتين)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Which of the following is a sign of fetal distress during labor?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Excessive molding",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Fetal movement"
+      },
+      {
+        "letter": "C",
+        "text": "FHR 120 b/m"
+      },
+      {
+        "letter": "D",
+        "text": "Moderate uterine contraction"
+      }
+    ],
+    "rationale": "التراكب الشديد لعظام جمجمة الجنين (Excessive molding) بيدل على ضغط شديد على الرأس ونقص الأكسجين (Fetal distress) بعكس نبض الجنين 120 اللي يعتبر طبيعي (110-160)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Which of the following is the appropriate action if the placenta is not separated within 30 min?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Perform manual extraction of placenta.",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Evacuate the bladder by a catheter."
+      },
+      {
+        "letter": "C",
+        "text": "Massage the uterine fundus."
+      },
+      {
+        "letter": "D",
+        "text": "Perform cord traction"
+      }
+    ],
+    "rationale": "لو المشيمة منفصلتش خلال 30 دقيقة من ولادة الجنين (Retained placenta)، التدخل الطبي المطلوب هو الاستخراج اليدوي للمشيمة (Manual extraction) تحت التخدير."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Active management of third stage of labor includes ..",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Controlled cord traction.",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Manual extraction."
+      },
+      {
+        "letter": "C",
+        "text": "Ritgen maneuver."
+      },
+      {
+        "letter": "D",
+        "text": "McRoberts maneuver."
+      }
+    ],
+    "rationale": "الإدارة النشطة للمرحلة الثالثة (AMTSL) بتشمل: إعطاء قابض للرحم (Oxytocin)، والشد المتحكم به للحبل السري (Controlled cord traction) مع دعم الرحم، وتدليك الرحم بعد خروج المشيمة."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "During third stage of labor, you note a gush of blood and elongation of cord. This indicates ............",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Postpartum hemorrhage."
+      },
+      {
+        "letter": "B",
+        "text": "Imminent delivery of the baby."
+      },
+      {
+        "letter": "C",
+        "text": "Signs of placental separation",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Signs of uterine rupture"
+      }
+    ],
+    "rationale": "اندفاع مفاجئ للدم (Gush of blood) مع استطالة الحبل السري خارج المهبل وارتفاع قاع الرحم وتحوله لشكل كروي صلب هي العلامات الكلاسيكية لانفصال المشيمة."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "What mechanism of placental expulsion starts at the margin and the maternal surface is the first to appear at the vulva?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ritgen mechanism."
+      },
+      {
+        "letter": "B",
+        "text": "Schultz mechanism."
+      },
+      {
+        "letter": "C",
+        "text": "Mathews Duncan mechanism.",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Brandt-Andrews mechanism"
+      }
+    ],
+    "rationale": "طريقة ماثيوز دنكان (Mathews Duncan mechanism) بتنفصل فيها المشيمة من الأطراف (Margin) ويظهر السطح الأمومي (Maternal/Dirty surface) أولاً (عكس شولتز اللي بيظهر فيها السطح الجنيني اللامع)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "In the fourth stage of labor, the nurse observed that the client has a full bladder. The nurse knows that this increases the risk of what postpartum complication?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Shock."
+      },
+      {
+        "letter": "B",
+        "text": "Disseminated Intravascular Coagulation (DIC)."
+      },
+      {
+        "letter": "C",
+        "text": "Hemorrhage.",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Infection"
+      }
+    ],
+    "rationale": "امتلاء المثانة (Full bladder) بيزق الرحم لفوق وللجنب وبيمنعه ينقبض كويس (Uterine atony)، وده بيسبب نزيف ما بعد الولادة (Postpartum hemorrhage)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "....... are called paraurethral glands, they are found lateral to the urethral meatus and have ducts that open into the urethra.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Skene's Glands",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Bartholin's Gland"
+      },
+      {
+        "letter": "C",
+        "text": "Thyroid gland"
+      },
+      {
+        "letter": "D",
+        "text": "Pituitary gland"
+      }
+    ],
+    "rationale": "غدد سكين (Skene's glands) بتقع على جانبي فتحة مجرى البول وتُعرف باسم الغدد المجاورة للإحليل (Paraurethral glands)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "The ....... is the inner lining of the uterus which thickens during the menstrual cycle in preparation for potential implantation of a fertilized egg.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Endometrium",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Myometrium"
+      },
+      {
+        "letter": "C",
+        "text": "Perimetrium"
+      },
+      {
+        "letter": "D",
+        "text": "Corpus"
+      }
+    ],
+    "rationale": "بطانة الرحم الداخلية (Endometrium) هي الطبقة اللي بتتخن كل شهر لاستقبال البويضة المخصبة وبتنزل في صورة حيض لو محصلش حمل."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Incidence of obstructed labor is ........",
+    "options": [
+      {
+        "letter": "A",
+        "text": "8%",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "20%"
+      },
+      {
+        "letter": "C",
+        "text": "1%"
+      },
+      {
+        "letter": "D",
+        "text": "80%"
+      }
+    ],
+    "rationale": "نسبة حدوث تعسر الولادة الانسدادي (Obstructed labor) عالمياً وفي الدول النامية تبلغ حوالي 8% من حالات الولادة."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Vaginal examination is highly contraindicated in case of:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Antepartum hemorrhage",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Postpartum hemorrhage"
+      },
+      {
+        "letter": "C",
+        "text": "Vulval hematoma"
+      },
+      {
+        "letter": "D",
+        "text": "Cervical tear"
+      }
+    ],
+    "rationale": "الفحص المهبلي ممنوع تماماً (Contraindicated) في حالات النزيف قبل الولادة (Antepartum hemorrhage) زي المشيمة المتقدمة (Placenta previa) لأنه ممكن يسبب انفصال كامل ونزيف قاتل."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Vasa previa is fetal hemorrhage due to rupture of the:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Placental vessels"
+      },
+      {
+        "letter": "B",
+        "text": "Uterine vessels"
+      },
+      {
+        "letter": "C",
+        "text": "Umbilical vessels",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Velamentous vessels"
+      }
+    ],
+    "rationale": "في حالة الأوعية المتقدمة (Vasa previa) بتمر الأوعية الدموية السرية للجنين (Umbilical vessels) فوق عنق الرحم مباشرة دون حماية الحبل السري، ولما تنفجر بتسبب نزيف حاد للجنين."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Abruptio placenta is the term used to describe premature separation of a placenta which is implanted:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "In the lower uterine segment"
+      },
+      {
+        "letter": "B",
+        "text": "In the upper uterine segment",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Covering the os when it is closed"
+      },
+      {
+        "letter": "D",
+        "text": "Covering the os when it is fully dilated"
+      }
+    ],
+    "rationale": "انفصال المشيمة المبكر (Abruptio placentae) هو انفصال مشيمة مزروعة في مكانها الطبيعي في الجزء العلوي من الرحم (Upper uterine segment) قبل ولادة الجنين."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "The main cause of accidental hemorrhage is —",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Toxoplasmosis during pregnancy."
+      },
+      {
+        "letter": "B",
+        "text": "Preeclampsia and eclampsia.",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Large placental size."
+      },
+      {
+        "letter": "D",
+        "text": "Pelvic infection."
+      }
+    ],
+    "rationale": "ارتفاع ضغط الدم وتسمم الحمل (Preeclampsia and eclampsia) هما السبب الرئيسي للنزيف العرضي / انفصال المشيمة المبكر (Accidental hemorrhage / Abruptio placentae)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "In placenta previa, expectant management is indicated if:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Minimal bleeding",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Fetus is mature"
+      },
+      {
+        "letter": "C",
+        "text": "Patient in labor"
+      },
+      {
+        "letter": "D",
+        "text": "Fetus is dead"
+      }
+    ],
+    "rationale": "العلاج التحفظي بالملاحظة (Expectant management) في المشيمة المتقدمة بيتعمل لو الجنين لسه غير مكتمل النمو والنزيف بسيط (Minimal bleeding) وحالة الأم مستقرة."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "To accelerate fetal lung maturity, the drugs commonly given are:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Tocolytic drugs"
+      },
+      {
+        "letter": "B",
+        "text": "Glucocorticoids",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Calcium gluconate"
+      },
+      {
+        "letter": "D",
+        "text": "MgSO4 & Hydralazine"
+      }
+    ],
+    "rationale": "الكورتيكوستيرويدات (Glucocorticoids) زي Betamethasone أو Dexamethasone بتُعطى للأم قبل الولادة المبكرة لتسريع نضج رئة الجنين وإنتاج مادة الـ Surfactant."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "In concealed abruptio placenta, vaginal bleeding is ___",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Absent",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Mild"
+      },
+      {
+        "letter": "C",
+        "text": "Moderate"
+      },
+      {
+        "letter": "D",
+        "text": "Severe"
+      }
+    ],
+    "rationale": "في الانفصال المشيمي المختفي (Concealed abruption) الدم بيتجمع خلف المشيمة جوه الرحم ومبينزلش من المهبل، فالنزيف الخارجي بيكون منعدم (Absent) رغم خطورة الحالة."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Upon assessment, the nurse found the following: positive pregnancy test, uterus is 12 weeks gestation, no fetal heartbeat, and no vaginal bleeding. Which of the following is the most possible diagnosis?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Missed Abortion",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Ectopic pregnancy"
+      },
+      {
+        "letter": "C",
+        "text": "Hydatidiform mole"
+      },
+      {
+        "letter": "D",
+        "text": "Accidental hemorrhage"
+      }
+    ],
+    "rationale": "الإجهاض المنسي (Missed abortion) بيتميز بوفاة الجنين داخل الرحم وغياب النبض مع بقاء عنق الرحم مقفول وعدم وجود نزيف مهبلي."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "In threatened abortion, the vaginal bleeding is:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Absent"
+      },
+      {
+        "letter": "B",
+        "text": "Severe"
+      },
+      {
+        "letter": "C",
+        "text": "Moderate"
+      },
+      {
+        "letter": "D",
+        "text": "Mild",
+        "isCorrect": true
+      }
+    ],
+    "rationale": "في الإجهاض المنذر (Threatened abortion) بيكون النزيف المهبلي بسيط (Mild/Slight spotting) وعنق الرحم لسه مقفول والحمل ممكن يكمل."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "A woman has just been admitted to the emergency department after an automobile accident. Her body appears to be uninjured. The nurse carefully monitors the woman for which of the following complications?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Placenta previa"
+      },
+      {
+        "letter": "B",
+        "text": "Transverse fetal lie"
+      },
+      {
+        "letter": "C",
+        "text": "Placental abruption",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Severe preeclampsia"
+      }
+    ],
+    "rationale": "الحوادث والصدمات المباشرة أو غير المباشرة للبطن (Abdominal trauma / Automobile accident) من أهم أسباب حدوث انفصال المشيمة المبكر (Placental abruption) حتى لو مفيش جروح ظاهرة."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Which statement is FALSE about the clinical picture of hydatidiform mole?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Negative pregnancy test",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Positive pregnancy test"
+      },
+      {
+        "letter": "C",
+        "text": "No fetal parts"
+      },
+      {
+        "letter": "D",
+        "text": "Hyperthyroidism"
+      }
+    ],
+    "rationale": "الحمل العنقودي (Hydatidiform mole) بيفرز كميات ضخمة جداً من هرمون hCG، فاختبار الحمل بيكون إيجابي بقوة (Strongly positive)، وبالتالي عبارة 'Negative pregnancy test' خاطئة."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "A patient completes a one-hour glucose tolerance test. The patient's result is 190 mg/dL. As the nurse, you know that the next step in the patient's care is to:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Continue monitoring pregnancy, the test is normal"
+      },
+      {
+        "letter": "B",
+        "text": "Reassess blood glucose in 2 weeks"
+      },
+      {
+        "letter": "C",
+        "text": "Notify the physician who will order a 3-hour glucose tolerance test for the patient",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Provide education to the patient about how to manage gestational diabetes"
+      }
+    ],
+    "rationale": "اختبار السكر أبو ساعة (1-hour GCT) هو اختبار مسح (Screening)، ولو النتيجة طلعت ≥ 140 mg/dL (زي 190 هنا)، الخطوة الجاية هي عمل الاختبار التشخيصي المؤكد وهو الـ 3-hour OGTT."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "In missed abortion, the vaginal bleeding is:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Absent",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Mild"
+      },
+      {
+        "letter": "C",
+        "text": "Moderate"
+      },
+      {
+        "letter": "D",
+        "text": "Severe"
+      }
+    ],
+    "rationale": "في الإجهاض المنسي (Missed abortion) الجنين المتوفى بيفضل محبوس جوه الرحم بدون طلق أو نزيف مهبلي (Absent bleeding)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "... is a condition of delayed uterine descent postpartum as a result of uterine atony.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Uterine hyperinvolution"
+      },
+      {
+        "letter": "B",
+        "text": "Uterine laceration"
+      },
+      {
+        "letter": "C",
+        "text": "Uterine subinvolution",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Uterine perforation"
+      }
+    ],
+    "rationale": "تأخر رجوع الرحم لحجمه ومكانه الطبيعي بعد الولادة اسمه Uterine subinvolution، وأهم أسبابه ارتخاء الرحم أو بقايا المشيمة أو العدوى."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Immediately after labor, where do you expect to assess fundal height?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "At the xiphoid process."
+      },
+      {
+        "letter": "B",
+        "text": "5 cm below the umbilicus."
+      },
+      {
+        "letter": "C",
+        "text": "2 cm above the pubic symphysis."
+      },
+      {
+        "letter": "D",
+        "text": "At or near the umbilicus.",
+        "isCorrect": true
+      }
+    ],
+    "rationale": "بعد الولادة مباشرة، بيكون مستوى قاع الرحم (Fundal height) عند مستوى السرة أو تحتها بحاجة بسيطة (At or near the umbilicus) ثم ينزل بمعدل 1 سم يومياً."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "The second postpartum visit is done at the end of postpartum:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "The 3rd week."
+      },
+      {
+        "letter": "B",
+        "text": "The 4th week."
+      },
+      {
+        "letter": "C",
+        "text": "The 6th week.",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "The 3rd month."
+      }
+    ],
+    "rationale": "الزيارة التانية لمتابعة النفاس بتكون في نهاية الأسبوع السادس بعد الولادة (End of 6th week postpartum) للتأكد من تمام عودة الأعضاء التناسلية لوضعها الطبيعي واختيار وسيلة تنظيم أسرة."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Afterpains during the postpartum period are more common and more severe with...",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Primiparous women"
+      },
+      {
+        "letter": "B",
+        "text": "Multiparous women",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Non-breastfed women"
+      },
+      {
+        "letter": "D",
+        "text": "Primigravid women"
+      }
+    ],
+    "rationale": "مغص ما بعد الولادة (Afterpains) بيكون أكتر وأشد عند السيدات متعددات الولادات (Multiparous women) بسبب ضعف مرونة عضلات الرحم بعد تكرار الحمل، وبيزيد مع الرضاعة الطبيعية بسبب إفراز الأوكسيتوسين."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Mrs. R is a postpartum woman who delivered her baby 6 hours ago. Which of the following is a normal physiological finding?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pulse is 110 b/m"
+      },
+      {
+        "letter": "B",
+        "text": "B.P is 140/90 mmHg"
+      },
+      {
+        "letter": "C",
+        "text": "Temperature is elevated 0.5 degrees.",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Elevation in respiration rate"
+      }
+    ],
+    "rationale": "في أول 24 ساعة بعد الولادة، من الطبيعي ترتفع درجة حرارة الأم بحوالي 0.5 درجة مئوية (لحد 38°C) نتيجة المجهود العضلي والجفاف البسيط، بينما النبض الطبيعي بيميل للبطء (Puerperal bradycardia)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Which hormone falls during 48 hrs and stimulates prolactin production after placental separation?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Estrogen",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "hCG"
+      },
+      {
+        "letter": "C",
+        "text": "Oxytocin"
+      },
+      {
+        "letter": "D",
+        "text": "FSH"
+      }
+    ],
+    "rationale": "بعد خروج المشيمة بينخفض مستوى الإستروجين (Estrogen) والبروجسترون بسرعة خلال 48 ساعة، وده بيرفع التثبيط عن الغدة النخامية فينطلق هرمون البرولاكتين لإدرار اللبن."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "During which of the following postpartum psychological maternal adaptation phases does the mother emphasize the present and start to organize herself and her life?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Taking-hold",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Taking-in"
+      },
+      {
+        "letter": "C",
+        "text": "Letting-out"
+      },
+      {
+        "letter": "D",
+        "text": "Letting-go"
+      }
+    ],
+    "rationale": "مرحلة الـ Taking-hold (من اليوم التاني للتالت تقريباً) الأم بتبدأ تستعيد استقلاليتها وتركز على الحاضر وتتعلم رعاية طفلها وتنظم حياتها."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "... forms the nervous tissue and the epithelium covering the outer body surface.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ectoderm",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Mesoderm"
+      },
+      {
+        "letter": "C",
+        "text": "Endoderm"
+      },
+      {
+        "letter": "D",
+        "text": "Autoderm"
+      }
+    ],
+    "rationale": "طبقة الإكتوديرم (Ectoderm) هي الطبقة الجرثومية الخارجية اللي بتكوّن الجهاز العصبي والجلد والشعر والأظافر."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": ".... starts from conception to implantation.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ovum stage",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Germ stage"
+      },
+      {
+        "letter": "C",
+        "text": "Fetal stage"
+      },
+      {
+        "letter": "D",
+        "text": "Embryonic stage"
+      }
+    ],
+    "rationale": "مرحلة البويضة / ما قبل الانغراس (Ovum / Pre-embryonic stage) بتمتد من لحظة الإخصاب (Conception) وحتى اكتمال الانغراس (Implantation) في الأسبوع التاني."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Soon after sperm fusion with the ovum, penetration of other sperm is prevented by ...........",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Pellucida Reaction"
+      },
+      {
+        "letter": "B",
+        "text": "Zona Reaction",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Capacitation Reaction"
+      },
+      {
+        "letter": "D",
+        "text": "Acrosome Reaction"
+      }
+    ],
+    "rationale": "تفاعل المنطقة الشفافة (Zona reaction) بيحصل فور دخول أول حيوان منوي للبويضة، فيتصلب غلاف الـ Zona pellucida ويمنع دخول أي حيوان منوي تاني (Polyspermy)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": ".. is where fertilization is most likely to take place.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Ovary"
+      },
+      {
+        "letter": "B",
+        "text": "Fallopian tube",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Uterus"
+      },
+      {
+        "letter": "D",
+        "text": "Cervix"
+      }
+    ],
+    "rationale": "الإخصاب (Fertilization) بيحصل في قناة فالوب (Fallopian tube) وتحديداً في الجزء الواسع منها اللي اسمه Ampulla."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "A nurse notes trickling of bright red blood with every postpartum exam since a vaginal delivery, but on assessment, the client's fundus is firm. Based on these findings, the nurse knows that which complication is likely?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Birth trauma",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Uterine atony"
+      },
+      {
+        "letter": "C",
+        "text": "Hypotension"
+      },
+      {
+        "letter": "D",
+        "text": "Retained placenta"
+      }
+    ],
+    "rationale": "نزيف دم أحمر فاتح مستمر (Trickling of bright red blood) مع وجود رحم منقبض وصلب (Firm fundus) ده معناه وجود تهتكات أو جروح في قناة الولادة (Birth trauma / Lacerations) في عنق الرحم أو المهبل."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "A nurse is teaching a patient that the most common cause of primary postpartum hemorrhage is which of the following?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Laceration"
+      },
+      {
+        "letter": "B",
+        "text": "Retained placenta"
+      },
+      {
+        "letter": "C",
+        "text": "Uterine atony",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Multigravida"
+      }
+    ],
+    "rationale": "ارتخاء عضلة الرحم (Uterine atony) هو السبب الأكثر شيوعاً للنزيف الأولي بعد الولادة (حوالي 70-80% من الحالات)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "The best practice when applying active management of third stage of labor to prevent postpartum hemorrhage is....",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Massage the uterus prior to delivery of the placenta"
+      },
+      {
+        "letter": "B",
+        "text": "Use fundal pressure to assist the delivery of the placenta"
+      },
+      {
+        "letter": "C",
+        "text": "Perform Controlled Cord Traction (CCT) without administering a uterotonic drug"
+      },
+      {
+        "letter": "D",
+        "text": "Perform Controlled Cord Traction (CCT) while providing countertraction to support the uterus",
+        "isCorrect": true
+      }
+    ],
+    "rationale": "أثناء عمل الشد المتحكم به للحبل السري (Controlled Cord Traction) لازم الإيد التانية تعمل ضغط مضاد (Countertraction) فوق عظمة العانة لدعم الرحم ومنع حدوث انقلاب للرحم (Uterine inversion)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "The FIRST step in the management of a postpartum haemorrhage (PPH) is:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Find the cause"
+      },
+      {
+        "letter": "B",
+        "text": "Rapid intravenous fluid replacement"
+      },
+      {
+        "letter": "C",
+        "text": "Call for help",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "Administer oxygen"
+      }
+    ],
+    "rationale": "أول خطوة أساسية في بروتوكول التعامل مع نزيف ما بعد الولادة هي طلب المساعدة الفورية (Call for help) لتفعيل فريق الطوارئ والعمل بالتوازي."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Postpartum hemorrhage is ..",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Blood loss of more than 1000 mL in vaginal deliveries"
+      },
+      {
+        "letter": "B",
+        "text": "Blood loss of more than 500 mL in vaginal deliveries or 1000 mL after a cesarean birth",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Any amount of bleeding that cannot cause deterioration in the patient's condition postpartum."
+      },
+      {
+        "letter": "D",
+        "text": "Blood loss leading to fall in HCT of 3% after delivery"
+      }
+    ],
+    "rationale": "نزيف ما بعد الولادة (PPH) يُعرّف بفقدان دم أكتر من 500 مل في الولادة الطبيعية أو أكتر من 1000 مل في الولادة القيصرية (أو أي كمية تسبب عدم استقرار العلامات الحيوية)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "A nurse is caring for a pre-eclamptic patient receiving IV Magnesium Sulfate. Which finding below indicates Magnesium Sulfate toxicity and requires you to notify the physician?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Absent deep tendon reflex",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Respiratory rate of 13 breaths per minute"
+      },
+      {
+        "letter": "C",
+        "text": "Urinary output of 130 mL over 4 hours"
+      }
+    ],
+    "rationale": "غياب ردود الفعل الوترية العميقة (Absent deep tendon reflexes / Patellar reflex) هو أول علامة سريرية مبكرة لتسمم سلفات المغنيسيوم (MgSO4 toxicity)، بينما معدل التنفس 13 (>12) وإخراج البول 130 مل/4 ساعات (>30 مل/ساعة) في الحدود المقبولة."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "What is genital prolapse?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Enlargement of the uterus"
+      },
+      {
+        "letter": "B",
+        "text": "Herniation of the pelvic organs into or out of the vaginal canal",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Inversion of the uterus"
+      },
+      {
+        "letter": "D",
+        "text": "Inflammation of the vaginal walls"
+      }
+    ],
+    "rationale": "السقوط التناسلي (Genital / Pelvic organ prolapse) هو هبوط أو فتق أعضاء الحوض (الرحم، المثانة، المستقيم) لداخل قناة المهبل أو خارجها بسبب ضعف عضلات وأربطة قاع الحوض."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "........ is prolapse of the bladder into the anterior wall of the vagina.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cystocele",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Rectocele"
+      },
+      {
+        "letter": "C",
+        "text": "Enterocele"
+      },
+      {
+        "letter": "D",
+        "text": "Uterocele"
+      }
+    ],
+    "rationale": "الـ Cystocele (القيلة المثانية) هو هبوط المثانة البولية وبروزها في الجدار الأمامي للمهبل (أما Rectocele فهبوط المستقيم في الجدار الخلفي)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Which of the following contraceptives should the nurse advise a breastfeeding mother to use?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Combined contraceptives"
+      },
+      {
+        "letter": "B",
+        "text": "Minipills (progesterone-only pills)",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Patches"
+      },
+      {
+        "letter": "D",
+        "text": "Vaginal ring"
+      }
+    ],
+    "rationale": "الأم المرضعة (Breastfeeding mother) يُنصح لها بوسائل البروجستيرون فقط (Minipills) لأن الوسائل المركبة اللي فيها إستروجين (Combined pills, patches, vaginal ring) بتقلل إدرار اللبن."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "The suitable health education for a woman who uses a skin patch is..",
+    "options": [
+      {
+        "letter": "A",
+        "text": "It contains progesterone only."
+      },
+      {
+        "letter": "B",
+        "text": "It provides protection for 3 years."
+      },
+      {
+        "letter": "C",
+        "text": "It is applied each week for one week then removed."
+      },
+      {
+        "letter": "D",
+        "text": "It is applied each week for 3 weeks then removed for 1 week.",
+        "isCorrect": true
+      }
+    ],
+    "rationale": "لصقة منع الحمل (Contraceptive skin patch) بتتحط لصقة جديدة كل أسبوع لمدة 3 أسابيع متتالية، وبعدين تتشال في الأسبوع الرابع (Patch-free week) لنزول الدورة."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "\"A woman attended a family planning clinic complaining of unprotected intercourse and wants to prevent pregnancy\". The suitable advice is ....",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Taking combined oral contraceptives within 72 hours, then repeated 12 hours later.",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Using copper IUD after 12 days of unprotected intercourse."
+      },
+      {
+        "letter": "C",
+        "text": "Taking progestin-only pills after 5 days, then repeated after 24 hours."
+      },
+      {
+        "letter": "D",
+        "text": "Using vaginal ring as early as possible."
+      }
+    ],
+    "rationale": "منع الحمل الطارئ (Emergency contraception - Yuzpe regimen) بيتم بأخذ جرعة من الحبوب المركبة خلال 72 ساعة من العلاقة وتكرارها بعد 12 ساعة (أو تركيب لولب نحاسي خلال 5 أيام مش 12 يوم)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Which of the following is the long-acting injection that provides contraception for up to three months?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Depo-Provera",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Norplant"
+      },
+      {
+        "letter": "C",
+        "text": "Ortho Evra"
+      },
+      {
+        "letter": "D",
+        "text": "Gynera"
+      }
+    ],
+    "rationale": "حقنة ديبو بروفيرا (Depo-Provera / DMPA) هي حقنة بروجستيرون عضلية طويلة المفعول بتمنع الحمل لمدة 3 شهور (12 أسبوع)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "For a diabetic mother, which type of insulin should be avoided within 48h before delivery?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Short acting"
+      },
+      {
+        "letter": "B",
+        "text": "Long acting",
+        "isCorrect": true
+      },
+      {
+        "letter": "C",
+        "text": "Rapid acting"
+      },
+      {
+        "letter": "D",
+        "text": "Intermittent acting"
+      }
+    ],
+    "rationale": "الأنسولين طويل المفعول (Long-acting insulin) بيتم إيقافه قبل الولادة المخططة بـ 24-48 ساعة واستبداله بالأنسولين قصير المفعول (Short-acting / Regular) لتجنب هبوط السكر الحاد بعد ولادة المشيمة."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "A 32-year-old female is diagnosed with gestational diabetes. As the nurse, you know that what test below is used to diagnose a patient with this condition?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1-hour glucose tolerance test"
+      },
+      {
+        "letter": "B",
+        "text": "24-hour urine collection"
+      },
+      {
+        "letter": "C",
+        "text": "Hemoglobin A1C"
+      },
+      {
+        "letter": "D",
+        "text": "3-hour glucose tolerance test",
+        "isCorrect": true
+      }
+    ],
+    "rationale": "اختبار تحمل الجلوكوز لمدة 3 ساعات (3-hour Oral Glucose Tolerance Test) هو الاختبار التشخيصي المؤكد لسكر الحمل (GDM) (أما اختبار الساعة فهو للمسح المبدئي)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "A pregnant woman with diabetes at 10 weeks gestation has a glycosylated hemoglobin (HbA1c) level of 13%. At this time the nurse should be most concerned about which possible fetal outcome?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Congenital anomalies",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Incompetent cervix"
+      },
+      {
+        "letter": "C",
+        "text": "Placenta previa"
+      },
+      {
+        "letter": "D",
+        "text": "Placental abruption"
+      }
+    ],
+    "rationale": "ارتفاع السكر التراكمي (HbA1c = 13%) في أول 10 أسابيع (فترة تكوّن الأعضاء Organogenesis) بيرفع بشكل كبير خطر حدوث تشوهات خلقية للجنين (Congenital anomalies)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Glucose screening test is given between ....... weeks.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "1-3 weeks"
+      },
+      {
+        "letter": "B",
+        "text": "6-12 weeks"
+      },
+      {
+        "letter": "C",
+        "text": "24-28 weeks",
+        "isCorrect": true
+      },
+      {
+        "letter": "D",
+        "text": "36-38 weeks"
+      }
+    ],
+    "rationale": "فحص المسح لسكر الحمل (Glucose screening test) بيتعمل روتينياً لجميع الحوامل بين الأسبوع 24 و 28 من الحمل لأن مقاومة الأنسولين بتوصل لذروتها في الفترة دي."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "A macrosomic infant is born after a difficult forceps-assisted delivery. After stabilization, the infant is weighed, and the birth weight is 4550g. What is the nurse's first priority?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Leave the infant in the room with the mother"
+      },
+      {
+        "letter": "B",
+        "text": "Perform a gestational age assessment to determine whether the infant is large for gestational age"
+      },
+      {
+        "letter": "C",
+        "text": "Immediately take the infant to the nursery"
+      },
+      {
+        "letter": "D",
+        "text": "Frequently monitor blood glucose levels, and observe the infant for signs of hypoglycemia",
+        "isCorrect": true
+      }
+    ],
+    "rationale": "الطفل كبير الحجم (Macrosomic infant > 4000-4500g) غالباً بيكون ابن أم مصابة بالسكري، وأخطر وأسرع مضاعفة بتهدد حياته بعد الولادة هي هبوط السكر الحاد (Neonatal hypoglycemia) بسبب زيادة إفراز الأنسولين في جسمه."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Of the following, which is considered the most reliable method?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "IUD",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Fertility-awareness method"
+      },
+      {
+        "letter": "C",
+        "text": "Condoms with foam"
+      },
+      {
+        "letter": "D",
+        "text": "Oral contraceptive"
+      }
+    ],
+    "rationale": "اللولب الرحمي (IUD) من أكتر وسائل منع الحمل فاعلية واعتمادية (أقل من 1% نسبة فشل) لأنه مبيعتمدش على تذكّر السيدة اليومي أو الاستخدام وقت العلاقة."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "The following is true regarding barrier contraception EXCEPT:",
+    "options": [
+      {
+        "letter": "A",
+        "text": "They offer protection against STIs"
+      },
+      {
+        "letter": "B",
+        "text": "They are coitus-related"
+      },
+      {
+        "letter": "C",
+        "text": "They sometimes require a prescription"
+      },
+      {
+        "letter": "D",
+        "text": "They require use by both partners to be effective",
+        "isCorrect": true
+      }
+    ],
+    "rationale": "وسائل منع الحمل العازلة (Barrier methods) مش بتتطلب استخدامها من الطرفين مع بعض في نفس الوقت (يكفي الواقي الذكري أو الأنثوي أو الحجاب المهبلي)، وبالتالي الاختيار D هو الاستثناء (EXCEPT)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Calculate the fertility period when the shortest cycle of last 6 is 25 days, and the longest cycle is 31 days.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "The fertility period is between 7th to 20th days of the cycle.",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "The fertility period is between 11th to 30th days of the cycle."
+      },
+      {
+        "letter": "C",
+        "text": "The fertility period is between 11th to 7th days of the cycle."
+      },
+      {
+        "letter": "D",
+        "text": "The fertility period is between 20th to 30th days of the cycle."
+      }
+    ],
+    "rationale": "حسب قاعدة التقويم (Calendar / Ogino-Knaus method): بداية فترة الخصوبة = أقصر دورة - 18 (25 - 18 = اليوم 7)، ونهاية فترة الخصوبة = أطول دورة - 11 (31 - 11 = اليوم 20)."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "During a counseling session on natural family planning techniques, how should the nurse explain the consistency of cervical mucus at the time of ovulation?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "It becomes thin and elastic",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "It becomes opaque and acidic"
+      },
+      {
+        "letter": "C",
+        "text": "It contains numerous leukocytes to prevent vaginal infections."
+      },
+      {
+        "letter": "D",
+        "text": "It decreases in quantity in response to body temperature changes."
+      }
+    ],
+    "rationale": "وقت التبويض وتحت تأثير هرمون الإستروجين، مخاط عنق الرحم بيكون غزير، شفاف، رقيق، ومطاط (Thin, clear, and elastic / Spinnbarkeit) زي بياض البيض النيء لتسهيل مرور الحيوانات المنوية."
+  },
+  {
+    "tag": "MCQ",
+    "dir": "ltr",
+    "question": "Which of the following methods of contraception is a barrier method?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Diaphragm",
+        "isCorrect": true
+      },
+      {
+        "letter": "B",
+        "text": "Birth control pills method"
+      },
+      {
+        "letter": "C",
+        "text": "Vaginal ring"
+      },
+      {
+        "letter": "D",
+        "text": "Implants"
+      }
+    ],
+    "rationale": "الحجاب المهبلي (Diaphragm) هو وسيلة عازلة ميكانيكية (Barrier method) بتمنع وصول الحيوانات المنوية لعنق الرحم، أما الباقي فوسائل هرمونية."
+  }
+];
+
+    const SEARCHABLE_LECTURES = [
+      { id: "mn-1", subjectId: "maternal-nursing", subjectName: "تمريض نسا", icon: "🩺", title: "Menstrual Cycle" },
+      { id: "mn-2", subjectId: "maternal-nursing", subjectName: "تمريض نسا", icon: "🩺", title: "Preconception Care" },
+      { id: "ts-1", subjectId: "teaching-strategies", subjectName: "استراتيجيات تدريس", icon: "🎓", title: "Introduction to Learning – Teaching Process" },
+      { id: "ts-2", subjectId: "teaching-strategies", subjectName: "استراتيجيات تدريس", icon: "🎓", title: "Principles of learning & Conditions facilitate learning" },
+      { id: "ts-3", subjectId: "teaching-strategies", subjectName: "استراتيجيات تدريس", icon: "🎓", title: "Ed spiral & Ed objective" },
+      { id: "inf-1", subjectId: "informatics", subjectName: "معلوماتية", icon: "💻", title: "Introduction to Information Technology" },
+      { id: "inf-2", subjectId: "informatics", subjectName: "معلوماتية", icon: "💻", title: "Web-based educational tools" }
+    ];
+
+    const isEmbeddedFrame = window.self !== window.top;
+    if (isEmbeddedFrame) {
+      document.body.classList.add("in-iframe");
+    }
+
+    const scrollTopBtn = document.getElementById("scroll-top-btn");
+    const themeToggleBtn = document.getElementById("theme-toggle-btn");
+    const themeIconWrap = document.getElementById("theme-icon-wrap");
+    const searchLauncher = document.getElementById("search-launcher");
+    const searchLogoBtn = document.getElementById("search-logo-btn");
+    const glassSearchPopover = document.getElementById("glass-search-popover");
+    const headerSearchInput = document.getElementById("header-search-input");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+    const searchSuggestionsEl = document.getElementById("search-suggestions");
+    const questionNumbersGrid = document.getElementById("question-numbers-grid");
+    const examStage = document.getElementById("exam-stage");
+    const progressBadge = document.getElementById("progress-badge");
+
+    const MOON_SVG = `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+    const SUN_SVG = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+
+    let currentIndex = 0;
+    let visitedIndices = new Set([0]);
+    let selectedAnswers = {};
+    let viewMode = "question"; // "question" | "result" | "review"
+    let searchQuery = "";
+    let isSearchPopoverOpen = false;
+
+    function isDarkMode() {
+      return document.documentElement.getAttribute("data-theme") === "dark";
+    }
+
+    function syncThemeButton() {
+      const dark = isDarkMode();
+      if (themeIconWrap) themeIconWrap.innerHTML = dark ? SUN_SVG : MOON_SVG;
+      if (themeToggleBtn) {themeToggleBtn.setAttribute("aria-pressed", String(dark));themeToggleBtn.setAttribute("title", dark ? "الوضع الفاتح" : "الوضع الداكن");themeToggleBtn.setAttribute("aria-label", dark ? "تبديل إلى الوضع الفاتح" : "تبديل إلى الوضع الداكن");
+      }
+    }
+
+    function toggleDarkMode() {
+      const nextDark = !isDarkMode();
+      if (nextDark) {document.documentElement.setAttribute("data-theme", "dark");
+      } else {document.documentElement.removeAttribute("data-theme");
+      }
+      try {localStorage.setItem("switch-theme", nextDark ? "dark" : "light");
+      } catch (e) {}
+      syncThemeButton();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function renderSuggestions() {
+      if (!searchSuggestionsEl) return;
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) {searchSuggestionsEl.classList.remove("is-visible");searchSuggestionsEl.innerHTML = "";return;
+      }
+      searchSuggestionsEl.classList.add("is-visible");
+      const matches = SEARCHABLE_LECTURES.filter(item => item.title.toLowerCase().includes(q)).slice(0, 6);
+      if (matches.length === 0) {searchSuggestionsEl.innerHTML = `<div class="suggestion-empty">لا توجد محاضرة بهذا الاسم: "<strong>${escapeHtml(searchQuery.trim())}</strong>"</div>`;return;
+      }
+      let html = `<div class="suggestions-label">المحاضرات المطابقة (${matches.length})</div>`;
+      matches.forEach(item => {const targetUrl = `../../index.html#lecture=${encodeURIComponent(item.subjectId + ":" + item.id)}`;html += `  <button type="button" class="suggestion-item" onclick="window.location.href='${targetUrl}'">    <div class="suggestion-main">      <span class="suggestion-icon">${item.icon}</span>      <div class="suggestion-text-group">        <span class="suggestion-title">${escapeHtml(item.title)}</span>        <span class="suggestion-meta">${escapeHtml(item.subjectName)}</span>      </div>    </div>    <span class="suggestion-pill">محاضرة</span>  </button>`;
+      });
+      searchSuggestionsEl.innerHTML = html;
+    }
+
+    function setSearchPopoverOpen(open) {
+      isSearchPopoverOpen = open;
+      glassSearchPopover?.classList.toggle("is-open", open);
+      searchLogoBtn?.classList.toggle("is-active", open);
+      searchLogoBtn?.setAttribute("aria-expanded", String(open));
+      if (open) {renderSuggestions();setTimeout(() => headerSearchInput?.focus(), 80);
+      }
+    }
+
+    function toggleSearchPopover(e) {
+      if (e) e.stopPropagation();
+      setSearchPopoverOpen(!isSearchPopoverOpen);
+    }
+
+    function handleHeaderSearch(val) {
+      searchQuery = val;
+      clearSearchBtn?.classList.toggle("is-visible", val.trim().length > 0);
+      renderSuggestions();
+    }
+
+    function clearHeaderSearch() {
+      searchQuery = "";
+      if (headerSearchInput) headerSearchInput.value = "";
+      clearSearchBtn?.classList.remove("is-visible");
+      renderSuggestions();
+      headerSearchInput?.focus();
+    }
+
+    function getSolvedCount() {
+      return Object.keys(selectedAnswers).length;
+    }
+
+    function updateProgressBadge() {
+      if (progressBadge) {progressBadge.textContent = `${getSolvedCount()} / ${EXAM_QUESTIONS.length} محلول`;
+      }
+    }
+
+    function renderNavigator() {
+      if (!questionNumbersGrid) return;
+      questionNumbersGrid.innerHTML = EXAM_QUESTIONS.map((_, idx) => {const isSolved = selectedAnswers[idx] !== undefined;const isVisited = visitedIndices.has(idx);const stateClass = isSolved ? "state-solved" : (isVisited ? "state-visited" : "state-unopened");const currentClass = (viewMode === "question" && idx === currentIndex) ? "is-current" : "";return `  <button    type="button"    class="q-nav-btn ${stateClass} ${currentClass}"    onclick="openQuestion(${idx})"    aria-label="السؤال ${idx + 1}"  >${idx + 1}</button>`;
+      }).join("");
+    }
+
+    function openQuestion(index) {
+      if (index < 0 || index >= EXAM_QUESTIONS.length) return;
+      currentIndex = index;
+      visitedIndices.add(index);
+      viewMode = "question";
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function selectOption(qIndex, optIndex) {
+      selectedAnswers[qIndex] = optIndex;
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function goPrev() {
+      if (currentIndex > 0) {openQuestion(currentIndex - 1);
+      }
+    }
+
+    function goNext() {
+      if (currentIndex < EXAM_QUESTIONS.length - 1) {openQuestion(currentIndex + 1);
+      }
+    }
+
+    function submitExam() {
+      viewMode = "result";
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function openReview() {
+      viewMode = "review";
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function resetExam() {
+      currentIndex = 0;
+      visitedIndices = new Set([0]);
+      selectedAnswers = {};
+      viewMode = "question";
+      renderAll();
+      if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
+    }
+
+    function calculateResults() {
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+
+      const details = EXAM_QUESTIONS.map((q, idx) => {const chosenIdx = selectedAnswers[idx];const correctOptIndex = q.options.findIndex(o => o.isCorrect === true);const chosenOpt = chosenIdx !== undefined ? q.options[chosenIdx] : null;const correctOpt = correctOptIndex >= 0 ? q.options[correctOptIndex] : null;
+let isCorrect = false;if (chosenIdx === undefined) {  unansweredCount++;} else if (chosenOpt && chosenOpt.isCorrect === true) {  correctCount++;  isCorrect = true;} else {  wrongCount++;}
+return {  index: idx,  questionObj: q,  chosenOpt,  correctOpt,  isCorrect,  isAnswered: chosenIdx !== undefined};
+      });
+
+      const total = EXAM_QUESTIONS.length;
+      const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      return { correctCount, wrongCount, unansweredCount, total, percent, details };
+    }
+
+    async function downloadAnswersPdf(btnEl) {
+      const originalHtml = btnEl ? btnEl.innerHTML : "";
+      if (btnEl) {btnEl.disabled = true;btnEl.innerHTML = "⏳ جاري تجهيز الـ PDF...";
+      }
+
+      const { correctCount, wrongCount, unansweredCount, total, percent, details } = calculateResults();
+      const nowStr = new Date().toLocaleDateString("ar-EG", {year: "numeric",month: "long",day: "numeric"
+      });
+
+      const safeFileLectureName = String(LECTURE_NAME || "Lecture").trim().replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, "-");
+
+      const questionsHtml = details.map(item => {const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";const userAnswerText = isAnswered  ? `${chosenOpt.letter} - ${chosenOpt.text}`  : "لم يتم اختيار إجابة";const rightAnswerText = correctOpt  ? `${correctOpt.letter} - ${correctOpt.text}`  : "غير محدد";
+return `  <div class="pdf-q-block ${isCorrect ? "is-right" : "is-wrong"}">    <div class="pdf-q-top">      <span class="pdf-q-title">السؤال ${index + 1} (${escapeHtml(questionObj.tag || "سؤال")})</span>      <span class="pdf-q-status ${isCorrect ? "right" : "wrong"}">        ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}      </span>    </div>    <div class="pdf-q-stem" ${dirAttr}>${escapeHtml(questionObj.question)}</div>    <div class="pdf-ans-row ${isCorrect ? "right" : "wrong"}">      إجابتك: ${escapeHtml(userAnswerText)}    </div>    ${!isCorrect ? `      <div class="pdf-ans-row right">        التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}      </div>    ` : ""}    ${questionObj.rationale ? `      <div class="pdf-rationale-box">        <strong style="color:#b45309;">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}      </div>    ` : ""}  </div>`;
+      }).join("");
+
+      const sandbox = document.createElement("div");
+      sandbox.className = "pdf-render-sandbox";
+      sandbox.innerHTML = `<div class="switch-pdf-doc" id="switch-pdf-doc">  <div class="pdf-brand-header">    <div class="pdf-brand-left">      <div class="pdf-brand-badge">        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>          <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>        </svg>      </div>      <div>        <div class="pdf-brand-name">Switch</div>        <div class="pdf-brand-sub">${escapeHtml(EXAM_TITLE)} • Lecture: ${escapeHtml(LECTURE_NAME)}</div>      </div>    </div>    <div class="pdf-meta-box">      <div>Lecture: ${escapeHtml(LECTURE_NAME)}</div>      <div>${escapeHtml(nowStr)}</div>    </div>  </div>
+  <div class="pdf-summary-grid">    <div class="pdf-stat-card score">      <span class="pdf-stat-val">${correctCount} / ${total} (${percent}%)</span>      <span class="pdf-stat-lbl">النتيجة النهائية</span>    </div>    <div class="pdf-stat-card right">      <span class="pdf-stat-val">${correctCount}</span>      <span class="pdf-stat-lbl">إجابات صحيحة</span>    </div>    <div class="pdf-stat-card wrong">      <span class="pdf-stat-val">${wrongCount}</span>      <span class="pdf-stat-lbl">إجابات خاطئة</span>    </div>    <div class="pdf-stat-card unanswered">      <span class="pdf-stat-val">${unansweredCount}</span>      <span class="pdf-stat-lbl">غير مجاب</span>    </div>  </div>
+  ${questionsHtml}
+  <div class="pdf-doc-footer">    Lecture: ${escapeHtml(LECTURE_NAME)} • جميع الحقوق محفوظة &copy; 2026 - Switch • Developed by youssef  </div></div>
+      `;
+
+      document.body.appendChild(sandbox);
+
+      try {if (document.fonts && document.fonts.ready) {  await document.fonts.ready;}const element = sandbox.querySelector("#switch-pdf-doc");
+if (typeof html2pdf !== "undefined") {  await html2pdf()    .set({      margin: [10, 10, 10, 10],      filename: `Switch-${safeFileLectureName}-Answers.pdf`,      image: { type: "jpeg", quality: 0.98 },      html2canvas: { scale: 2, useCORS: true, letterRendering: false },      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },      pagebreak: { mode: ["avoid-all", "css", "legacy"] }    })    .from(element)    .save();} else {  window.print();}
+      } catch (err) {console.error("PDF export error:", err);
+      } finally {sandbox.remove();if (btnEl) {  btnEl.disabled = false;  btnEl.innerHTML = originalHtml;}
+      }
+    }
+
+    function renderStage() {
+      if (!examStage) return;
+
+      if (viewMode === "question") {const q = EXAM_QUESTIONS[currentIndex];const chosenIdx = selectedAnswers[currentIndex];const dirAttr = q.dir === "ltr" ? 'dir="ltr"' : "";
+const optionsHtml = q.options.map((opt, oIdx) => {  const isSelected = chosenIdx === oIdx;  return `    <div      class="quiz-option ${isSelected ? "selected" : ""}"      onclick="selectOption(${currentIndex}, ${oIdx})"    >      <span class="opt-letter">${escapeHtml(opt.letter)}</span>      <span>${escapeHtml(opt.text)}</span>    </div>  `;}).join("");
+examStage.innerHTML = `  <article class="quiz-card">    <div class="quiz-q-header">      <span class="quiz-q-num">السؤال ${currentIndex + 1} من ${EXAM_QUESTIONS.length}</span>      <span class="quiz-q-tag">${escapeHtml(q.tag || "سؤال")}</span>    </div>
+    <div class="quiz-q-text" ${dirAttr}>${escapeHtml(q.question)}</div>
+    <div class="quiz-options" ${dirAttr}>      ${optionsHtml}    </div>
+    <div class="q-controls-bar">      <div class="nav-step-group">        <button type="button" class="btn-nav" onclick="goPrev()" ${currentIndex === 0 ? "disabled" : ""}>          → السابق        </button>        <button type="button" class="btn-nav" onclick="goNext()" ${currentIndex === EXAM_QUESTIONS.length - 1 ? "disabled" : ""}>          التالي ←        </button>      </div>
+      <button type="button" class="btn-submit" onclick="submitExam()">        ✓ تسليم الاختبار      </button>    </div>  </article>`;return;
+      }
+
+      if (viewMode === "result") {const { correctCount, wrongCount, unansweredCount, total, percent } = calculateResults();examStage.innerHTML = `  <section class="result-card" aria-label="نتيجة الاختبار">    <div class="result-badge">تم تسليم الاختبار</div>    <div class="result-score-main">نتيجتك: ${correctCount} من ${total}</div>    <div class="result-percent">النسبة المئوية: ${percent}%</div>
+    <div class="result-stats-row">      <div class="stat-box is-correct">        <span class="stat-num">${correctCount}</span>        <span class="stat-label">إجابات صحيحة</span>      </div>      <div class="stat-box is-wrong">        <span class="stat-num">${wrongCount}</span>        <span class="stat-label">إجابات خاطئة</span>      </div>      <div class="stat-box is-unanswered">        <span class="stat-num">${unansweredCount}</span>        <span class="stat-label">غير مجاب</span>      </div>    </div>
+    <div class="result-actions">      <button type="button" class="btn-secondary" onclick="openReview()">        📋 راجع إجاباتك      </button>      <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">        📄 حفظ إجاباتي (PDF)      </button>      <button type="button" class="btn-submit" onclick="resetExam()">        ↺ إعادة الاختبار      </button>    </div>  </section>`;return;
+      }
+
+      if (viewMode === "review") {const { correctCount, total, percent, details } = calculateResults();const cardsHtml = details.map(item => {  const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;  const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";  const userAnswerText = isAnswered    ? `${chosenOpt.letter} - ${chosenOpt.text}`    : "لم يتم اختيار إجابة";  const rightAnswerText = correctOpt    ? `${correctOpt.letter} - ${correctOpt.text}`    : "غير محدد";
+  return `    <article class="review-q-card ${isCorrect ? "is-right" : "is-wrong"}">      <div class="quiz-q-header">        <span class="quiz-q-num">السؤال ${index + 1}</span>        <span class="review-status-pill ${isCorrect ? "pill-right" : "pill-wrong"}">          ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}        </span>      </div>
+      <div class="quiz-q-text" ${dirAttr}>${escapeHtml(questionObj.question)}</div>
+      <div class="review-answers-summary">        <div class="answer-line ${isCorrect ? "user-correct" : "user-wrong"}">          إجابتك: ${escapeHtml(userAnswerText)}        </div>        ${!isCorrect ? `          <div class="answer-line right-model">            التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}          </div>        ` : ""}      </div>
+      ${questionObj.rationale ? `        <div class="quiz-rationale">          <strong style="color: var(--amber);">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}        </div>      ` : ""}    </article>  `;}).join("");
+examStage.innerHTML = `  <section class="review-container" aria-label="مراجعة الإجابات">    <div class="review-topbar">      <div>        <h2 class="navigator-title">مراجعة الإجابات الكاملة (${correctCount} / ${total} • ${percent}%)</h2>      </div>      <div class="result-actions">        <button type="button" class="btn-nav" onclick="submitExam()">          ← العودة للنتيجة        </button>        <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">          📄 حفظ إجاباتي (PDF)        </button>        <button type="button" class="btn-submit" onclick="resetExam()">          ↺ إعادة الاختبار        </button>      </div>    </div>    ${cardsHtml}  </section>`;
+      }
+    }
+
+    function renderAll() {
+      updateProgressBadge();
+      renderNavigator();
+      renderStage();
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateScrollTopVisibility() {
+      if (!scrollTopBtn || isEmbeddedFrame) return;
+      if (window.scrollY > 180) {scrollTopBtn.classList.add("is-visible");
+      } else {scrollTopBtn.classList.remove("is-visible");
+      }
+    }
+
+    document.addEventListener("click", function (e) {
+      if (isSearchPopoverOpen && searchLauncher && !searchLauncher.contains(e.target)) {setSearchPopoverOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isSearchPopoverOpen) {setSearchPopoverOpen(false);
+      }
+    });
+
+    syncThemeButton();
+    renderAll();
+    updateScrollTopVisibility();
+    window.addEventListener("scroll", updateScrollTopVisibility, { passive: true });
+
+    let notifyHeight;
+    if (isEmbeddedFrame) {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector(".lecture-wrapper");
+      notifyHeight = function () {const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 28  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: "lecture-height", height: h }, "*");}
+      };
+      window.addEventListener("load", notifyHeight);
+      if (typeof ResizeObserver !== "undefined" && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

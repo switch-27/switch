@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رعاية ما بعد الولادة (Postpartum Care / Puerperium) - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+    <div class="lecture-wrapper">
+
+    <!-- مقدمة المحاضرة -->
+    <div class="lec-section-banner">رعاية ما بعد الولادة (Postpartum Care / Puerperium) — دليل الفهم العميق وربط الأسئلة بالاستنتاج</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ نظرة عامة:</strong> الدليل الشامل لفترة النفاس مرتب حسب تسلسل المحاضرة الكامل، مع تبسيط المصطلحات وربطها بأسئلة الامتحان.</p>
+
+    <!-- =================================================================== -->
+    <!-- 1. تعريف فترة النفاس ومدتها -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">1. تعريف فترة النفاس ومدتها (Definition and Duration of Postpartum / Puerperium)</div>
+
+    <h4 class="lec-term-heading">التعريف (Definition) — فترة النفاس / ما بعد الولادة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Postpartum / Puerperium:</strong> The <strong class="lec-keyword">period following labor</strong> during which the <strong class="lec-keyword">maternal body in general, and the genital tract, in particular</strong>, <strong class="lec-keyword">return to the non-pregnant condition</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الشرح بالعربي:</strong> هي الفترة اللي بتيجي بعد الولادة مباشرة، وخلالها جسم الأم بصفة عامة والجهاز التناسلي بصفة خاصة بيبدأوا يرجعوا لحالتهم الطبيعية اللي كانت قبل الحمل.</p>
+
+    <h4 class="lec-term-heading">المدة الزمنية (Duration)</h4>
+    <p class="lec-bullet">• <strong>المدة الأساسية للنفاس:</strong> بتستمر <strong>40 يوماً (40 days)</strong> أو من <strong>6 إلى 8 أسابيع (6–8 weeks)</strong>، ودي الفترة اللي بيحصل فيها أقصى انكماش وعودة للرحم (<strong class="lec-keyword">maximum involution</strong>).</p>
+    <p class="lec-bullet">• <strong>فترة إضافية للشفاء التام:</strong> الأم بتحتاج كمان من <strong>4 إلى 6 أسابيع إضافية (another 4 to 6 weeks)</strong> عشان يحصل اكتمال تام للانكماش والشفاء (<strong class="lec-keyword">complete involution</strong>).</p>
+    <p class="lec-bullet">• <strong>حالة الإجهاض (Abortion):</strong> فترة النفاس (<span class="lec-keyword">puerperal period</span>) بتكون أقصر بكثير بعد الإجهاض (<strong class="lec-keyword">much shorter after abortion</strong>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">طب ده معناه إيه في الامتحان؟</strong><br>
+      ليه فترة النفاس أقصر بكتير بعد الـ Abortion؟ لأن الرحم والجسم مالحقوش يكبروا ويتمددوا زي الحمل كامل المدة (Full term)، فبالتالي رجوعهم لحالتهم الطبيعية مبياخدش نفس الوقت الطويل.<br>
+      ولو جالك سؤال عن مدة الـ <strong>maximum involution</strong> اختار <strong>6–8 weeks (40 days)</strong>، ولو سألك عن الـ <strong>complete involution</strong> اعرف إن فيه <strong>4–6 أسابيع زيادة</strong>.
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 2. التغيرات الفسيولوجية العامة -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">2. التغيرات الفسيولوجية العامة (General Physiological Changes)</div>
+
+    <h4 class="lec-term-heading">أولاً: العلامات الحيوية (Vital Signs)</h4>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>العلامة الحيوية</th>
+          <th>التغير الطبيعي وسببه (Normal &amp; Why)</th>
+          <th>خلي بالك! امتى تقلق؟ (Warning Sign)</th>
+        </tr>
+        <tr>
+          <td><strong>درجة الحرارة<br>(Temperature)</strong></td>
+          <td>بترتفع ارتفاع طفيف بمقدار <strong>0.5 درجة</strong> خلال أول 24 ساعة فقط؛ بسبب امتصاص نواتج انقباضات العضلات والمجهود المبذول في الولادة (<span class="lec-keyword">absorption of waste products of muscular contractions of labor / effort</span>).<br>وكمان ممكن يحصل ارتفاع مؤقت لاحقاً في <strong>اليوم الرابع (4th day)</strong> بسبب تحجر واحتقان الثدي باللبن (<span class="lec-keyword">Milk engorgement</span>).</td>
+          <td>أي ارتفاع في الحرارة بعد أول 24 ساعة يوصل أو يعدي <strong class="lec-keyword">38°C (100.4°F)</strong> ده مش طبيعي وبيشير لعدوى (<strong class="lec-keyword">Infection</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>النبض<br>(Pulse)</strong></td>
+          <td>بيكون ممتلئ وبطيء (<strong>60 – 70 b/m</strong>) وبيتسمى <strong class="lec-keyword">Physiological bradycardia</strong> لمدة 24 – 48 ساعة بعد الولادة.<br><strong>السبب:</strong> 1) زيادة حجم الدم في الدورة الدموية بعد التخلص من بركة دم المشيمة (<span class="lec-keyword">elimination of the placental pool</span>). 2) فترة الراحة بعد الولادة (<span class="lec-keyword">rest period after labor</span>).</td>
+          <td>الطبيعي يفضل تحت <strong>100 b/min</strong>. لو بقى سريع (<strong class="lec-keyword">Tachycardia</strong>) تشك فوراً في 4 حاجات: ألم (<span class="lec-keyword">pain</span>)، الرضاعة (<span class="lec-keyword">nursing infant</span>)، نزيف (<span class="lec-keyword">hemorrhage</span>)، أو عدوى (<span class="lec-keyword">infection</span>).</td>
+        </tr>
+        <tr>
+          <td><strong>التنفس<br>(Respiration)</strong></td>
+          <td>معدل التنفس بيقل (<strong class="lec-keyword">Decrease in respiration rate</strong>) بما يتناسب مع النبض والحرارة؛ لأن حجم الرحم صغر وعضلات البطن ارتخت فالحجاب الحاجز أخد راحته.</td>
+          <td>أي انحراف عن الطبيعي (<span class="lec-keyword">Deviation from normal</span>) يخليك تشك في التهاب رئوي (<strong class="lec-keyword">Pneumonia</strong>) أو جلطة رئوية (<strong class="lec-keyword">Embolism</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>ضغط الدم<br>(Blood Pressure)</strong></td>
+          <td>مفيش أي تغيير بيتحسب فيه (<strong class="lec-keyword">No change is counted</strong>).</td>
+          <td>لو حصل هبوط في الضغط (<strong class="lec-keyword">Hypotension</strong>) تشك في نزيف ما بعد الولادة (<strong class="lec-keyword">Postpartum hemorrhage</strong>).<br>لو علي فوق <strong>140/90 mmHg</strong> (<strong class="lec-keyword">Hypertension</strong>) تشك في تسمم حمل ما بعد الولادة (<strong class="lec-keyword">Postpartum toxemia</strong>).</td>
+        </tr>
+      </table>
+    </div>
+
+    <h4 class="lec-term-heading">ثانياً: الجلد (Skin)</h4>
+    <p class="lec-bullet">• بيحصل تعرق غزير جداً (<strong class="lec-keyword">Excessive sweating / Diaphoresis</strong>)، خصوصاً عند الستات اللي كان عندهم تورم (<span class="lec-keyword">edema</span>) في أواخر الحمل، عشان الجسم يتخلص من السوائل الزائدة المحتبسة في الأنسجة.</p>
+    <p class="lec-bullet">• التعرق ده بيقل تدريجياً ويختفي خلال <strong>الأسبوع الأول (1st week)</strong> ويرجع الجلد يتفاعل بشكل طبيعي.</p>
+    <p class="lec-bullet">• التصبغات الجلدية اللي ظهرت في الحمل (<span class="lec-keyword">Skin pigmentation</span>) بتختفي تدريجياً.</p>
+
+    <h4 class="lec-term-heading">ثالثاً: الكلى وإدرار البول (Kidneys and Urinary Output)</h4>
+    <p class="lec-bullet">• بيحصل إدرار بول فسيولوجي زائد (<strong class="lec-keyword">Physiological diuresis / polyuria</strong>) للتخلص من سوائل الحمل.</p>
+    <p class="lec-bullet">• ممكن الأم تحس بتبول مؤلم وصعب (<span class="lec-keyword">Painful, difficult micturition</span>).</p>
+    <p class="lec-bullet">• ممكن نلاقي آثار من الزلال والبيبتون (<span class="lec-keyword">Traces of albumin and peptone</span>) في البول كنتيجة طبيعية لتكسير وتحلل عضلات الرحم (<span class="lec-keyword">muscle involution</span>).</p>
+    <p class="lec-bullet">• ظهور سكر اللاكتوز في البول (<strong class="lec-keyword">Lactosuria</strong>) شائع جداً في <strong>اليوم الرابع</strong> مع احتقان الثدي وبداية الرضاعة (<span class="lec-keyword">milk engorgement at start of lactation</span>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك! أسباب احتباس البول (Retention of urine) في أول كام يوم:</strong><br>
+      لو سألك ليه الست بتعاني من احتباس البول بعد الولادة، اربطها بـ 4 أسباب منطقية:<br>
+      1. ارتخاء عضلات البطن (<span class="lec-keyword">Laxity of the abdominal muscles</span>) فمش قادرة تساعد في الدفع.<br>
+      2. تثبيط عصبي منعكس بسبب ألم خياطة العجان أو كدمة مجرى البول (<span class="lec-keyword">Reflex inhibition due to stitched perineum or bruised urethra</span>).<br>
+      3. ارتخاء وضعف عضلة المثانة نفسها (<span class="lec-keyword">Atony of the bladder</span>).<br>
+      4. انضغاط مجرى البول بسبب تورم أو تجمع دموي (<span class="lec-keyword">Compression of the urethra by edema or hematoma</span>).
+    </div>
+
+    <h4 class="lec-term-heading">رابعاً: الجهاز الهضمي والإخراج المعوي (Bowel Function and Intestinal Elimination)</h4>
+    <p class="lec-bullet">• الأم بتحس بعطش شديد (<strong class="lec-keyword">Thirst</strong>) بسبب فقدان السوائل الكتير عن طريق العرق والبول.</p>
+    <p class="lec-bullet">• بيكون فيه ميل لارتخاء الجهاز الهضمي (<span class="lec-keyword">atony of the gastrointestinal tract</span>) مع غازات وانتفاخ (<span class="lec-keyword">flatulence</span>) وإمساك (<strong class="lec-keyword">constipation</strong>).</p>
+    <p class="lec-bullet">• <strong>أسباب الإمساك (Causes of Constipation) — 6 حاجات:</strong> ارتخاء الأمعاء (<span class="lec-keyword">Intestinal atony</span>)، فقدان سوائل الجسم (<span class="lec-keyword">Loss of body fluid</span>)، ارتخاء جدار البطن (<span class="lec-keyword">Laxity of the abdominal wall</span>)، البواسير (<span class="lec-keyword">Hemorrhoids</span>)، فقدان الشهية بعد الولادة (<span class="lec-keyword">Anorexia after labor</span>)، أو الحقنة الشرجية اللي اتعملت وقت الولادة (<span class="lec-keyword">Enema in labor</span>).</p>
+
+    <h4 class="lec-term-heading">خامساً: صورة الدم والوزن (Blood Picture &amp; Body Weight)</h4>
+    <p class="lec-bullet">• <strong>صورة الدم (Blood Picture):</strong> كمية الدم اللي بتتفقد في المرحلة الثالثة للولادة مابتسببش أنيميا. تخفيف الدم اللي كان موجود في الحمل (<span class="lec-keyword">Hydremia of pregnancy</span>) بيختفي (حجم البلازما/الدم بيقل). بيحصل زيادة متوسطة في كرات الدم البيضاء (<span class="lec-keyword">leucocytic count</span>)، والفيبرينوجين (<span class="lec-keyword">fibrinogen</span>)، ومعدل الترسيب (<span class="lec-keyword">sedimentation rate</span>) في بداية النفاس. كرات الدم الحمراء (<span class="lec-keyword">RBC count</span>) ومكونات الدم بترجع لمستويات ما قبل الحمل خلال <strong>4–6 أسابيع</strong>.</p>
+    <p class="lec-bullet">• <strong>وزن الجسم (Body Weight):</strong> الأم بتفقد وزن ملحوظ في <strong>أول 10 أيام</strong> (خاصة اللي مابيرضعوش)، حوالي <strong>4–5 كجم وأحياناً 8 كجم</strong>؛ وده بسبب تفريغ محتويات الرحم (الجنين والمشيمة والسوائل) وإدرار البول (<span class="lec-keyword">diuresis</span>).</p>
+
+    <h4 class="lec-term-heading">سادساً: آلام ما بعد الولادة (After-pains)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>After-pains:</strong> <strong class="lec-keyword">Spasmodic colicky pain in the lower abdomen</strong> occurring during the first days after delivery due to <strong class="lec-keyword">vigorous contractions of the uterus</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الشرح بالعربي:</strong> هي آلام مغصية متقطعة في أسفل البطن — شبه طلق ولادة مصغر بيروح ويجي — بتحصل في الأيام الأولى بعد الولادة بسبب انقباضات الرحم القوية.</p>
+    <p class="lec-bullet">• <strong>بتزيد عند مين؟</strong> بتكون أكتر وأشد في متعددات الولادات (<strong class="lec-keyword">Multiparas</strong>) بسبب ضعف نغمة العضلات (<span class="lec-keyword">weak muscle tone</span>)، وفي حالات زيادة الضغط جوه البطن زي الحمل في توأم (<span class="lec-keyword">multiple pregnancy</span>)، زيادة السائل الأمنيوسي (<span class="lec-keyword">polyhydramnios</span>)، أو كبر حجم الجنين عند الأمهات المصابات بالسكر.</p>
+    <p class="lec-bullet">• <strong>إيه اللي بيحفزها؟</strong> وجود تجلطات دموية (<span class="lec-keyword">blood clots</span>)، أو قطعة من الأغشية (<span class="lec-keyword">piece of membrane</span>)، أو بقايا مشيمة (<span class="lec-keyword">placental tissue</span>) جوه الرحم.</p>
+    <p class="lec-bullet">• <strong>علاقتها بالرضاعة:</strong> الـ After-pains بتزيد وقت الرضاعة الطبيعية (<span class="lec-keyword">breastfeeding</span>)؛ لأن مص الطفل للحلمة بيحفز الغدة النخامية الخلفية (<span class="lec-keyword">posterior pituitary gland</span>) إنها تفرز هرمون <strong class="lec-keyword">Oxytocin</strong> اللي بيزود انقباضات الرحم.</p>
+
+    <h4 class="lec-term-heading">سابعاً: عودة الدورة الشهرية (Return of Menstruation)</h4>
+    <p class="lec-bullet">• <strong>الأم غير المرضعة (Non-lactating mothers):</strong> الدورة بترجع خلال <strong>6–8 أسابيع</strong> (وممكن تتأخر شوية بدون أي مشكلة مرضية).</p>
+    <p class="lec-bullet">• <strong>الأم المرضعة (Lactating mothers):</strong> الدورة مابترجعش عادةً قبل <strong>4–5 شهور</strong>، وأحياناً بتتأخر لحد <strong>24 شهراً</strong>.</p>
+    <p class="lec-bullet">• أول دورة بتنزل بتكون غزيرة وطويلة (<span class="lec-keyword">profuse and prolonged</span>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك! فخ امتحان مشهور:</strong><br>
+      لازم تفتكر إن التبويض (<strong class="lec-keyword">Ovulation</strong>) ممكن يبدأ ويحصل حمل جديد (<strong class="lec-keyword">another pregnancy</strong>) قبل ما أول دورة شهرية تنزل أصلاً! عشان كدا مينفعش الأم تعتمد على غياب الدورة كوسيلة منع حمل مضمونة لوحدها.
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 3. التغيرات التشريحية الخاصة -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">3. التغيرات التشريحية الخاصة (Specific Anatomical Changes)</div>
+
+    <h4 class="lec-term-heading">أولاً: الرحم وانكماشه (Uterus and Involution)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Involution of the uterus:</strong> The <strong class="lec-keyword">return of the uterus to its pre-pregnant condition</strong>. Normally, it must be <strong class="lec-keyword">firm</strong>, <strong class="lec-keyword">well contracted</strong>, and <strong class="lec-keyword">in the midline</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الشرح بالعربي:</strong> انكماش الرحم هو عودة الرحم لحالته التي كان عليها قبل الحمل. وطبيعياً لازم يكون الرحم صلب ومش طري، منقبض كويس، وفي خط المنتصف.</p>
+    <p class="lec-bullet">• <strong>مستوى قاع الرحم (Fundal height):</strong> بعد الولادة مباشرة بيكون عند مستوى السرة أو تحتها بحاجة بسيطة (<span class="lec-keyword">at or below umbilicus</span>). بينزل تدريجياً بمعدل <strong>عرض صباع واحد يومياً (<span class="lec-keyword">1 finger breadth every day</span>)</strong>. بنهاية الأسبوع الأول بيكون في نص المسافة بين السرة وعظمة العانة (<span class="lec-keyword">midway between umbilicus and symphysis pubis</span>). وبنهاية الأسبوع الثاني بيكون ورا عظمة العانة مباشرة (<span class="lec-keyword">just behind symphysis pubis</span>) ويتحول لعضو حوضي (<span class="lec-keyword">pelvic organ</span>) مايتحسش من البطن.</p>
+    <p class="lec-bullet">• <strong>وزن الرحم (Weight):</strong> بيقل تدريجياً من <strong>1000 جم</strong> أثناء الحمل لحد ما يوصل لـ <strong>50 جم</strong> بنهاية النفاس.</p>
+    <p class="lec-bullet">• <strong>ميكانيكية الانكماش (Mechanisms of involution):</strong> بتحصل بحاجتين:<br>
+      1) <strong>التحلل الذاتي (<span class="lec-keyword">Autolysis / Self Digestion</span>):</strong> إنزيمات بتكسر البروتينات الزيادة في الألياف العضلية، وبتمتص في الدم وتخرج عن طريق الكلى في البول.<br>
+      2) <strong>نقص التروية الدموية (<span class="lec-keyword">Ischemia / Decreased Blood Supply</span>):</strong> انقباض وتراجع ألياف عضلة الرحم (<span class="lec-keyword">contraction and retraction</span>) بيضغط على الأوعية الدموية ويقلل الدم اللي رايح للرحم، فالأوعية القديمة بتتقفل بتجلطات (<span class="lec-keyword">thrombosis</span>) وتتحلل.
+    </p>
+    <p class="lec-bullet">• <strong>مصطلحات الانكماش غير الطبيعي:</strong> لو الانكماش بطيء أو متأخر يتسمى <strong class="lec-keyword">Subinvolution</strong>، ولو سريع زيادة عن اللزوم يتسمى <strong class="lec-keyword">Hyperinvolution</strong>.</p>
+
+    <h4 class="lec-term-heading">ثانياً: بطانة الرحم (The Endometrium)</h4>
+    <p class="lec-bullet">• كل طبقات بطانة الرحم بتنزل في إفرازات النفاس (<span class="lec-keyword">Lochia</span>) ماعدا الطبقة القاعدية (<strong class="lec-keyword">basal layer</strong>) هي اللي بتفضل عشان تبني بطانة جديدة خلال الأسابيع الجاية.</p>
+    <p class="lec-bullet">• لكن مكان اتصال المشيمة (<span class="lec-keyword">placental site</span>) بيكون منطقة مرتفعة فيها جيوب دموية متجلطة، ودي بتلتئم تماماً وتتغطى ببطانة جديدة بنهاية <strong>الأسبوع السابع / 40 يوماً (<span class="lec-keyword">end of 7th week / 40 days</span>)</strong>.</p>
+
+    <h4 class="lec-term-heading">ثالثاً: إفرازات النفاس (Lochia)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Lochia:</strong> The <strong class="lec-keyword">uterine discharge coming through the vagina during the first 3–4 weeks postpartum</strong>. It is <strong class="lec-keyword">alkaline in reaction</strong>, slightly more than menstrual flow, and has a <strong class="lec-keyword">fleshy odor</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الشرح والمكونات:</strong> هي الإفرازات الرحمية الخارجة من المهبل خلال أول 3–4 أسابيع بعد الولادة. تفاعلها قلوي، كميتها أكتر شوية من دم الدورة، وريحتها تشبه ريحة اللحم الطازج. بتحتوي على: دم، فايبرين، كرات دم بيضاء، أنسجة ديسيدوال ميتة، خلايا طلائية مهبلية، بيبتون، كوليسترول، وبكتيريا غير ممرضة (<span class="lec-keyword">nonpathogenic bacteria</span>).</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>النوع (Type)</th>
+          <th>اللون والمحتوى (Color &amp; Content)</th>
+          <th>المدة الزمنية (Duration)</th>
+        </tr>
+        <tr>
+          <td><strong>1. Lochia Rubra</strong></td>
+          <td>لونها <strong>أحمر</strong>؛ لوجود كمية كبيرة من الدم، بقايا الديسيدوا والـ <span class="lec-keyword">chorion</span>، سائل أمنيوسي، شعر الجنين (<span class="lec-keyword">lanugo hair</span>)، المادة الشحمية (<span class="lec-keyword">vernix caseosa</span>)، وممكن عقي (<span class="lec-keyword">meconium</span>).</td>
+          <td>من <strong>اليوم الـ 1 لليوم الـ 4</strong> (وأحياناً لليوم الـ 7).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>2. Lochia Serosa</strong></td>
+          <td>لونها <strong>وردي مائل للأصفر (<span class="lec-keyword">pink yellow</span>)</strong>؛ دم أقل ومصل (<span class="lec-keyword">serum</span>) أكتر.</td>
+          <td>تمتد لـ <strong>3 إلى 4 أيام إضافية</strong> بعد الـ Rubra.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Lochia Alba</strong></td>
+          <td>لونها <strong>كريمي أو أبيض (<span class="lec-keyword">creamy or white</span>)</strong>؛ بتحتوي على كرات دم بيضاء (<span class="lec-keyword">leucocytes</span>) ومخاط (<span class="lec-keyword">mucus</span>).</td>
+          <td>تستمر من <strong>اليوم الـ 10</strong> بعد الولادة فما فوق.</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من الإفرازات غير الطبيعية (Abnormal Lochia):</strong><br>
+      • ريحة كريهة (<strong class="lec-keyword">Offensive lochia</strong>) ⬅️ معناها عدوى أو ركود للإفرازات (<span class="lec-keyword">infection and/or stagnation</span>).<br>
+      • توقف مفاجئ (<strong class="lec-keyword">Sudden suppression</strong>) ⬅️ سببه عدوى شديدة (<span class="lec-keyword">severe infection</span>).<br>
+      • طول مدة الـ <span class="lec-keyword">Lochia rubra</span> أو رجوعها تاني ⬅️ تشك في بقايا مشيمة أو أغشية (<span class="lec-keyword">retained parts</span>)، انقلاب رحمي خلفي (<span class="lec-keyword">RVF</span>)، بطء انكماش (<span class="lec-keyword">subinvolution</span>)، أو أورام ليفية (<span class="lec-keyword">fibromyomas</span>).
+    </div>
+
+    <h4 class="lec-term-heading">رابعاً: الأعضاء التناسلية وجدار البطن (Genital Organs &amp; Abdominal Wall)</h4>
+    <p class="lec-bullet">• <strong>المهبل (Vagina):</strong> حجمه بيقل بس مبيرجعش زي ما كان قبل الحمل بالظبط. الثنيات المهبلية (<span class="lec-keyword">Rugae</span>) بترجع تظهر في <strong>الأسبوع الثالث</strong>. الشغل المنزلي الشاق بدري ممكن يعمل سقوط مثاني أو شرجي أو رحمي (<span class="lec-keyword">cystocele, rectocele, uterine prolapse</span>)، والراحة ورفع الحوض وتمارين الشد بتمنعهم.</p>
+    <p class="lec-bullet">• <strong>الفرج (Vulva):</strong> التورم (<span class="lec-keyword">Edema</span>) بيختفي في أيام، لكن الجروح والتمزقات (<span class="lec-keyword">lacerations</span>) لو متخيطتش كويس ممكن تعمل قرحة نفاسية متعفنة ومؤلمة جداً (<strong class="lec-keyword">postpartum ulcer</strong>).</p>
+    <p class="lec-bullet">• <strong>الأربطة وعضلات قاع الحوض (Ligaments &amp; pelvic floor muscles):</strong> بتبقى مرتخية وبتاخد وقت طويل عشان ترجع لحجمها ومكانها، وبعض الارتخاء ممكن يفضل في عضلات قاع الحوض.</p>
+    <p class="lec-bullet">• <strong>جدار البطن (The Abdominal Wall):</strong> العضلتين المستقيمتين للبطن (<span class="lec-keyword">recti muscles</span>) ممكن يتباعدوا عن بعض لدرجة إن الرحم يتجس بينهم أو الأحشاء تبرز لما الأم تقعد أو تقف؛ ودي حالة اسمها <strong class="lec-keyword">Diastasis recti</strong>.</p>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Diastasis recti:</strong> An <strong class="lec-keyword">abnormal condition during postpartum</strong> in which there is <strong class="lec-keyword">laxity and separation of the recti muscles</strong>.
+    </div>
+
+    <h4 class="lec-term-heading">خامساً: الثدي والرضاعة (Breast and Lactation)</h4>
+    <p class="lec-bullet">• <strong>أثناء الحمل:</strong> الاستروجين والبروجسترون بيجهزوا الثدي للرضاعة. هرمون الـ <span class="lec-keyword">Prolactin</span> بيزيد بالتدريج بس الاستروجين العالي بيمنع تصنيع اللبن.</p>
+    <p class="lec-bullet">• <strong>بعد انفصال المشيمة:</strong> مستوى الاستروجين بيقع خلال <strong>48 ساعة</strong>، فده بيحفز زيادة إفراز الـ <span class="lec-keyword">Prolactin</span> وتصنيع اللبن.</p>
+    <p class="lec-bullet">• <strong>المنعكس العصبي الهرموني (Neuro-hormonal reflex mechanism):</strong> مص الطفل للحلمة وتفريغ مخازن اللبن (<span class="lec-keyword">emptied ampullae</span>) بيحفز حاجتين:<br>
+      1) الغدة النخامية الخلفية (<span class="lec-keyword">Posterior pituitary</span>) تفرز <strong class="lec-keyword">Oxytocin</strong> ⬅️ يقبض الحويصلات (<span class="lec-keyword">alveoli</span>) ويزق اللبن في القنوات اللبنية (<span class="lec-keyword">lactiferous ducts</span>) عشان يتخزن في الـ <span class="lec-keyword">Ampullae</span> تحت الهالة (<span class="lec-keyword">areola</span>).<br>
+      2) الغدة النخامية الأمامية (<span class="lec-keyword">Anterior pituitary</span>) تفرز <strong class="lec-keyword">Prolactin</strong> ⬅️ يشتغل على خلايا الـ <span class="lec-keyword">acini</span> عشان يصنع لبن جديد.
+    </p>
+    <p class="lec-bullet">• مع نزول اللبن، الثدي بيكبر ويبقى صلب وتقيل ومليان لبن. لبن الأم مناسب جداً للطفل؛ دافي، سهل الهضم، ومليان أجسام مضادة (<span class="lec-keyword">antibodies</span>)، فيتامينات، كالسيوم، لاكتوز، بروتين، دهون، أملاح معدنية، ومياه.</p>
+
+    <!-- =================================================================== -->
+    <!-- 4. التغيرات النفسية للأم -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">4. التغيرات النفسية للأم (Psychological Changes During Postpartum: Phases of the Maternal Role)</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ مراحل التكيف النفسي:</strong> الأم بتعدي على 3 مراحل نفسية عشان تتأقلم مع دور الأمومة الجديد:</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المرحلة (Phase)</th>
+          <th>التوقيت (Timing)</th>
+          <th>إيه اللي بيحصل للأم؟ (Characteristics)</th>
+        </tr>
+        <tr>
+          <td><strong>1. Taking-in phase</strong></td>
+          <td>أول <strong>2–3 أيام</strong></td>
+          <td>الأم بتكون سلبية (<strong class="lec-keyword">passive</strong>) ومشغولة باحتياجاتها الشخصية هي (راحة، نوم، أكل، تحكي عن ولادتها).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>2. Taking-hold phase</strong></td>
+          <td>تبدأ من <strong>اليوم الـ 3</strong></td>
+          <td>تركز على الحاضر وتبدأ تنظم نفسها وحياتها وتهتم بتعلم رعاية طفلها.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Letting-go phase</strong></td>
+          <td>المرحلة الثالثة</td>
+          <td>تتقبل الانفصال الجسدي عن طفلها (<strong class="lec-keyword">physically separation</strong>)، وتتحمل المسؤوليات الضخمة كأم وتتخلى عن دورها القديم كشخص بدون أطفال.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 5. علامات الخطر في النفاس -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">5. علامات الخطر في النفاس (Danger Signs During Postpartum)</div>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>علامات الخطر المبكرة (Early Danger Signs)</th>
+          <th>علامات الخطر في الأسابيع الأولى (Early / First Weeks Danger Signs)</th>
+        </tr>
+        <tr>
+          <td>
+            1. حرارة أعلى من <strong class="lec-keyword">100.4°F (38°C)</strong> بعد أول 24 ساعة.<br>
+            2. سرعة نبض (<span class="lec-keyword">Tachycardia</span>) أو بطء شديد (<span class="lec-keyword">Marked bradycardia</span>).<br>
+            3. هبوط ضغط (<span class="lec-keyword">Hypotension</span>) أو ارتفاع ضغط (<span class="lec-keyword">Hypertension</span>).<br>
+            4. بقاء الرحم فوق السرة بعد 24 ساعة، أو كونه رخواً ومسترخياً (<strong class="lec-keyword">boggy</strong>)، أو منحرفاً عن خط المنتصف (<span class="lec-keyword">deviated from midline</span> — غالباً بسبب امتلاء المثانة!).<br>
+            5. إفرازات نفاس غزيرة جداً (<span class="lec-keyword">Heavy lochia</span>)، ريحة كريهة (<span class="lec-keyword">foul odor</span>)، أو نزيف أحمر صريح مش لوكيا (<span class="lec-keyword">bright red bleeding that is not lochia</span>).
+          </td>
+          <td>
+            1. منطقة العجان (<span class="lec-keyword">Perineum</span>) مش سليمة، تورم واضح، علامات عدوى، أو ألم شديد.<br>
+            2. علامة هومان الموجبة (<strong class="lec-keyword">Positive Homans’ sign</strong>)، ألم/احمرار/سخونة في عضلة السمانة الخلفية (<span class="lec-keyword">calf</span>) ⬅️ دليل جلطة الأوردة العميقة!<br>
+            3. الثدي: احمرار، سخونة، ألم، حلمات مشققة (<span class="lec-keyword">cracked/fissured</span>)، حلمات غائرة (<span class="lec-keyword">inverted</span>)، أو وجود كتلة محسوسة (<span class="lec-keyword">palpable mass</span>).<br>
+            4. احتباس البول (<span class="lec-keyword">Urine retention</span>) أو صعوبة وألم التبول (<span class="lec-keyword">Dysuria</span>).<br>
+            5. إمساك (<span class="lec-keyword">Constipation</span>) أو إسهال (<span class="lec-keyword">Diarrhea</span>).<br>
+            6. فقدان شهية (<span class="lec-keyword">Lack of appetite</span>)، خمول وإرهاق شديد (<span class="lec-keyword">Lethargy, extreme fatigue</span>)، وعدم القدرة على الراحة أو النوم.
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 6. مضاعفات ما بعد الولادة -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">6. مضاعفات ما بعد الولادة (Postpartum Complications)</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ أهم 5 مضاعفات ممكن تحصل لو متابعناش علامات الخطر دي:</strong></p>
+    <p class="lec-bullet">• <strong>1. النزيف (<span class="lec-keyword">Hemorrhage</span>)</strong></p>
+    <p class="lec-bullet">• <strong>2. العدوى (<span class="lec-keyword">Infections</span>)</strong></p>
+    <p class="lec-bullet">• <strong>3. التهاب الأوردة التجلطي (<span class="lec-keyword">Thrombophlebitis</span>)</strong></p>
+    <p class="lec-bullet">• <strong>4. مشاكل الجهاز البولي (<span class="lec-keyword">Urinary system problems</span>)</strong></p>
+    <p class="lec-bullet">• <strong>5. الاضطرابات النفسية (<span class="lec-keyword">Psychological disorders</span>)</strong></p>
+
+    <!-- =================================================================== -->
+    <!-- 7. الرعاية التمريضية في فترة النفاس -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">7. الرعاية التمريضية في فترة النفاس (Nursing Management During Postpartum)</div>
+
+    <h4 class="lec-term-heading">أولاً: مكونات الرعاية والتقييم (Components of Care &amp; Assessment)</h4>
+    <p class="lec-bullet">• <strong>مكونات الرعاية الـ 3:</strong> 1) الرعاية الفورية للأم في المرحلة الرابعة للولادة (<span class="lec-keyword">Immediate care / 4th stage</span>)، 2) الرعاية اليومية اللاحقة للأم (<span class="lec-keyword">Subsequent daily care</span>)، 3) رعاية المولود (<span class="lec-keyword">Care of the newborn infant</span>).</p>
+    <p class="lec-bullet">• <strong>تقييم علامات النزيف (Observation of bleeding):</strong> 1) جس قاع الرحم من البطن (لازم يكون <span class="lec-keyword">firm, round, small, central, well contracted</span>). 2) فحص العجان والفوطة الصحية (<span class="lec-keyword">perineal pad</span>). 3) قياس وتسجيل العلامات الحيوية <strong>كل 15 دقيقة</strong> خلال أول ساعة بعد الولادة.</p>
+    <p class="lec-bullet">• <strong>تقييم الساقين لجلطة الأوردة العميقة (DVT):</strong> خاصة بعد القيصرية (<span class="lec-keyword">C.S</span>) — ندور على ألم (<span class="lec-keyword">pain</span>)، سخونة (<span class="lec-keyword">warmth</span>)، وجع مع اللمس (<span class="lec-keyword">tenderness</span>)، ووريد متورم ومحمر وصلب تحت الإيد.</p>
+    <p class="lec-bullet">• <strong>التشخيص التمريضي (Nursing Diagnosis):</strong> احتمالية حدوث (<span class="lec-keyword">Potential for</span>): نزيف ما بعد الولادة، جلطة أوردة عميقة (<span class="lec-keyword">DVT</span>)، عدوى، أو انزعاجات النفاس البسيطة (<span class="lec-keyword">PP minor discomforts</span>).</p>
+
+    <h4 class="lec-term-heading">ثانياً: إجراءات منع النزيف، الجلطات، والعدوى (Preventive Measures)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ 1) منع النزيف (Measures to prevent bleeding):</strong></p>
+    <p class="lec-bullet">• <strong>فحص الرحم:</strong> لو صلب ومنقبض ومبيكبرش متعملوش تدليك أو تحفيز (<span class="lec-keyword">neither necessary nor desirable</span>). لو لقيته طري ورخو (<strong class="lec-keyword">soft and boggy</strong>) ⬅️ تدليك فوري لقاع الرحم (<strong class="lec-keyword">massaged immediately</strong>) لحد ما ينقبض.</p>
+    <p class="lec-bullet">• إعطاء قابضات الرحم (<span class="lec-keyword">Oxytocics</span>) زي <span class="lec-keyword">Ergometrine 5 mg IM</span> حسب أمر الطبيب.</p>
+    <p class="lec-bullet">• فحص الـ <span class="lec-keyword">Lochia</span> (اللون، الكمية، القوام، ووجود تجلطات).</p>
+    <p class="lec-bullet">• <strong>تشجيع التبول (Encourage urination):</strong> لأن المثانة الممتلئة بتمنع انكماش الرحم وتسبب ارتخاءه (<span class="lec-keyword">uterine atony</span>) ونزيف غزير.</p>
+    <p class="lec-bullet">• قياس العلامات الحيوية <strong>مرتين يومياً</strong>، والتشجيع على الرضاعة الطبيعية المبكرة لتحفيز الانكماش والارتباط العاطفي.</p>
+    <p class="lec-bullet">• <strong>الوضعيات الصحيحة (Proper positioning):</strong> النوم على البطن (<span class="lec-keyword">Prone</span>)، أو الجنب (<span class="lec-keyword">Lateral</span>)، أو الجلوس (<span class="lec-keyword">Sitting</span>) بيساعد تصريف الـ <span class="lec-keyword">lochia</span> وانكماش الرحم. نتجنب النوم على الظهر (<span class="lec-keyword">Supine</span>) ونصف الجلوس (<span class="lec-keyword">Semi-sitting</span>).</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ 2) منع جلطة الأوردة العميقة (Measures to prevent DVT):</strong></p>
+    <p class="lec-bullet">• الحركة المبكرة (<strong class="lec-keyword">Early ambulation</strong>) وتمارين الأرجل خاصة بعد الولادة الجراحية/القيصرية (<span class="lec-keyword">Operative delivery</span>) مع تجنب المجهود الشاق.</p>
+    <p class="lec-bullet">• إعطاء مضادات التجلط الوقائية (<span class="lec-keyword">Prophylactic anticoagulant therapy</span>) حسب أمر الطبيب.</p>
+    <p class="lec-bullet">• علاج الجفاف فوراً بشرب السوائل (<span class="lec-keyword">orally</span>) أو محاليل وريدية (<span class="lec-keyword">IV fluid</span>).</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ 3) منع العدوى (Measures to prevent infections):</strong></p>
+    <p class="lec-bullet">• <strong>العناية بالعجان (Perineal care):</strong> فحص مكان شق العجان (<span class="lec-keyword">episiotomy</span>) أو التمزقات أو التورم، والمحافظة على المنطقة نظيفة وجافة بتعقيم كامل (<span class="lec-keyword">aseptic technique</span>)، وتعليم الأم العناية بنفسها.</p>
+
+    <h4 class="lec-term-heading">ثالثاً: جوانب رعاية أخرى (Other Aspects of Care)</h4>
+    <p class="lec-bullet">• <strong>النظافة العامة (General hygiene):</strong> مسموح بالاستحمام (<span class="lec-keyword">shower</span>) لتنظيف وإنعاش الأم بعد استقرار العلامات الحيوية حسب سياسة المستشفى.</p>
+    <p class="lec-bullet">• <strong>التغذية:</strong> تقديم أكل غني بالبروتين، السعرات الحرارية، الحديد، والسوائل (<span class="lec-keyword">protein, calories, iron, and fluid</span>) بعد استقرار العلامات الحيوية.</p>
+    <p class="lec-bullet">• <strong>التمارين الرياضية:</strong> تمارين عضلات البطن (<span class="lec-keyword">Abdominal muscle exercise</span>) وتمارين عضلات قاع الحوض (<span class="lec-keyword">Pelvic floor muscles exercise</span>).</p>
+    <p class="lec-bullet">• <strong>الراحة والنوم الكافي:</strong> الأم محتاجة <strong>8 ساعات بالليل وساعتين بالنهار/الظهر</strong> (<span class="lec-keyword">8hr at night and 2hr afternoon</span>).</p>
+    <p class="lec-bullet">• مساعدة الأم في رعاية نفسها والطفل، ومتابعة علامات كآبة النفاس (<span class="lec-keyword">PP blues</span>)، وتقييم احتياج الأم لتطعيم الحصبة الألماني (<span class="lec-keyword">Rubella vaccine</span>).</p>
+    <p class="lec-bullet">• <strong>التثقيف الصحي (Health teaching):</strong> حول الانزعاجات البسيطة وكيفية التعامل معها، زيارات ما بعد الولادة، ووسائل تنظيم الأسرة (<span class="lec-keyword">Family planning methods</span>).</p>
+
+    <!-- =================================================================== -->
+    <!-- 8. الانزعاجات البسيطة في النفاس -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">8. الانزعاجات البسيطة في النفاس (Minor Discomforts During Postpartum)</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ تشمل:</strong> <span class="lec-keyword">After-pains</span>، <span class="lec-keyword">Urinary retention</span>، <span class="lec-keyword">Constipation</span>، <span class="lec-keyword">Engorged breast</span>، <span class="lec-keyword">Cracked nipple</span>، <span class="lec-keyword">Perineal discomfort</span>، و <span class="lec-keyword">PP depression</span>. ودي طريقة التعامل التمريضي مع أهم 4 منهم:</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>الانزعاج البسيط (Discomfort)</th>
+          <th>السبب والأعراض (Cause &amp; Signs)</th>
+          <th>الرعاية التمريضية (Nursing Management)</th>
+        </tr>
+        <tr>
+          <td><strong>1. مغص ما بعد الولادة<br>(After-pains)</strong></td>
+          <td>انقباضات رحمية قوية متكررة، تزيد مع الرضاعة، تعدد الولادات، أو وجود تجلطات.</td>
+          <td>تدليك بسيط للرحم، طمأنة الأم وشرح السبب، وضع الاستلقاء على البطن (<span class="lec-keyword">prone</span>) أو الجلوس، تجنب امتلاء المثانة، مشروبات دافئة، ومسكن خفيف قبل الرضاعة بأمر الطبيب.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>2. احتقان الثدي<br>(Engorged breast)</strong></td>
+          <td>تجمع لبن ودم وسوائل بالثدي بسبب عدم كفاية أو قلة مرات الرضاعة. الثدي يكون تقيل، صلب، متورم، مؤلم، وسخن.</td>
+          <td>1) كمادات دافئة (<span class="lec-keyword">Warm compresses</span>) قبل كل رضعة.<br>2) تدليك وعصر يدوي للبن لتخفيف احتقان الهالة وتسهيل التقام الطفل.<br>3) كمادات باردة (<span class="lec-keyword">Cold application</span>) بعد الرضاعة.<br>4) مسكن خفيف (أو جرعتين مدر بول <span class="lec-keyword">diuretic</span> في الحالات الشديدة)، والرضاعة المتكررة الكافية.</td>
+        </tr>
+        <tr>
+          <td><strong>3. تشقق الحلمات<br>(Cracked nipple)</strong></td>
+          <td>تشقق في الحلمة بسبب وضعية رضاعة خاطئة، الرضاعة المطولة، أو استخدام مهيجات زي الصابون. يصاحبه ألم مستمر وقد يحدث التهاب ونزيف.</td>
+          <td>اتباع وضعية رضاعة صحيحة، رضعات قصيرة ومتكررة (<span class="lec-keyword">frequent, short feeding</span>)، كمادات دافئة رطبة قبل الرضاعة، تجنب المهيجات، ودهان مرهم <strong class="lec-keyword">Panthenol ointment</strong>.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>4. كآبة ما بعد الولادة<br>(Postpartum Blues / Depression)</strong></td>
+          <td>فجوة بين التوقعات والواقع؛ حالة مؤقتة بسبب تغيرات هرمونية والتكيف النفسي. أعراضها: اضطراب أكل ونوم، إرهاق، بكاء بدون سبب، وشعور بالذنب. تزيد في الحمل الأول، العزلة الاجتماعية، والولادة الصعبة.</td>
+          <td>طمأنة الأم إن دي حالة مؤقتة وطبيعية بتصاحب التحول لدور الأمومة، وتشجيع دعم الزوج والأسرة (<span class="lec-keyword">partner and family support</span>).</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 9. زيارات المتابعة بعد الولادة -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">9. زيارات المتابعة بعد الولادة (Postpartum Visits)</div>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>الزيارة (Visit)</th>
+          <th>الموعد (Timing)</th>
+          <th>إيه اللي بنعمله فيها؟ (Activities &amp; Focus)</th>
+        </tr>
+        <tr>
+          <td><strong>الزيارة الأولى<br>(First visit)</strong></td>
+          <td>عند <strong>3 – 4 أسابيع</strong> بعد الولادة</td>
+          <td>قياس ضغط الدم (<span class="lec-keyword">BL.P</span>)، نسبة الهيموجلوبين (<span class="lec-keyword">Hb%</span>)، تحليل بول للسكر والزلال، فحص جرح العجان والـ <span class="lec-keyword">lochia</span>، فحص مهبلي دقيق لحجم وموقع الرحم وحالة عنق الرحم، تقييم عضلات البطن وقاع الحوض، فحص الثدي والحلمات، وعلاج أي مشكلة فوراً.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>الزيارة الثانية<br>(Second visit)</strong></td>
+          <td>بنهاية <strong>الأسبوع الـ 6</strong></td>
+          <td>فحص عام ومحلي، علاج أي مضاعفات، وأهم نقطة: التثقيف الصحي والاستشارة حول وسائل تنظيم الأسرة (<strong class="lec-keyword">Family planning methods</strong>).</td>
+        </tr>
+        <tr>
+          <td><strong>الزيارة الثالثة<br>(Third visit)</strong></td>
+          <td>بنهاية <strong>الشهر الـ 3</strong></td>
+          <td>فحص عام ومحلي ومتابعة وعلاج المضاعفات المتأخرة زي قرحة عنق الرحم (<strong class="lec-keyword">Cervical erosion</strong>) أو الانقلاب الرحمي الخلفي (<strong class="lec-keyword">RVF</strong>).</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

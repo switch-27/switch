@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technological Communication - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- 1. المقدمة -->
+    <div class="lec-section-banner">1. Introduction — المقدمة (Technological Communication)</div>
+
+    <div class="lec-def-box" dir="ltr">
+      • Technology has <strong class="lec-keyword">transformed healthcare communication</strong>, making the sharing of information between <strong class="lec-keyword">healthcare professionals</strong>, <strong class="lec-keyword">patients</strong>, and <strong class="lec-keyword">their families</strong> <strong class="lec-keyword">faster</strong>, <strong class="lec-keyword">more efficient</strong>, and <strong class="lec-keyword">accurate</strong>.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الفكرة الأساسية للمحاضرة:</strong> زمان في المستشفيات، التواصل كان ماشي بالورق والقلم أو التليفون الأرضي، وده كان بيضيع وقت وممكن يضيع معلومات. دلوقتي <strong>Technology</strong> غيّرت شكل التواصل الصحي تماماً (<strong>transformed healthcare communication</strong>).</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> إن التكنولوجيا خلت تبادل المعلومات (<strong>sharing of information</strong>) بين الدكاترة والتمريض (<strong>healthcare professionals</strong>)، وبينهم وبين المرضى وأهلهم (<strong>patients and their families</strong>) يتم بثلاث صفات أساسية لازم تركز فيهم:</p>
+    <p class="lec-bullet">• <strong>أسرع (Faster):</strong> وصول المعلومة في لحظتها بدون تأخير.</p>
+    <p class="lec-bullet">• <strong>أكفأ (More efficient):</strong> توفير الوقت والمجهود وتقليل الهدر.</p>
+    <p class="lec-bullet">• <strong>أدق (Accurate):</strong> تقليل الأخطاء البشرية الناتجة عن سوء الخط أو ضياع الأوراق.</p>
+
+    <!-- 2. دور التكنولوجيا في التواصل الصحي -->
+    <div class="lec-section-banner">2. Role of Technology in Healthcare Communication — دور التكنولوجيا في التواصل الصحي</div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> التكنولوجيا في التواصل الصحي مش مجرد شات أو مكالمات، دي بتلعب <strong>6 أدوار رئيسية</strong> بتغطي المستشفى كلها من أول الدكاترة لحد المريض في بيته:
+    </div>
+
+    <p class="lec-bullet">• <strong>تسهيل التواصل اللحظي (Facilitating real-time communication):</strong> بتخلي الفريق الطبي يتواصل في نفس اللحظة (<strong>real-time</strong>) حتى لو كل واحد في قسم أو مستشفى تانية (<strong>across different healthcare settings</strong>). يعني مريض اتنقل من الطوارئ للعناية، معلوماته توصل في ثانية.</p>
+    <p class="lec-bullet">• <strong>تحسين الوصول للمعلومات الصحية (Improving access to health information):</strong> عن طريق تحويل ملفات المرضى لملفات رقمية (<strong>digitizing patient health records</strong>)، فبتكون متاحة للفريق الطبي في أي وقت وأي مكان (<strong>whenever and wherever required</strong>) بدل ما ندور على دوسيه ورق في الأرشيف.</p>
+    <p class="lec-bullet">• <strong>تعزيز مشاركة المريض وإدارته لنفسه (Enhancing patient engagement and self-management):</strong> المريض مبقاش سلبي بيستنى الدكتور، بقى بيشارك ويتابع حالته بنفسه باستخدام <strong>telehealth</strong> و<strong>mobile health apps</strong> والأدوات الرقمية التانية.</p>
+    <p class="lec-bullet">• <strong>تفعيل الاستشارات والتشخيص عن بُعد (Enabling remote consultations and diagnosis):</strong> وده مهم جداً بالذات في المناطق النائية أو المحرومة من الخدمات (<strong>remote or underserved areas</strong>) اللي مفيهاش دكاترة متخصصين.</p>
+    <p class="lec-bullet">• <strong>دعم القرار الطبي (Providing decision support):</strong> بتساعد الطاقم الطبي ياخد قرار صح عن طريق أنظمة دعم القرار الإكلينيكي (<strong>Clinical Decision Support Systems - CDSS</strong>) وتحليل البيانات (<strong>data analytics</strong>).</p>
+    <p class="lec-bullet">• <strong>ضمان مشاركة آمنة وسرية للبيانات (Ensuring safe and secure sharing):</strong> المعلومات الصحية الشخصية (<strong>personal health information</strong>) بتتشارك بأمان عشان نحمي سرية وخصوصية المريض (<strong>patient confidentiality and privacy</strong>).</p>
+
+    <!-- 3. أدوات التواصل التكنولوجية -->
+    <div class="lec-section-banner">3. Various Technological Communication Tools Used in Healthcare — أدوات التواصل التكنولوجية</div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">تِركة امتحان:</strong> في الامتحان ممكن يجيبلك سيناريو ويسألك ده أنهي أداة من الـ 5 أدوات؟ عشان تعرف تفرق بينهم من غير حفظ، ركز في الوظيفة الأساسية والكلمة المفتاحية لكل أداة:
+    </div>
+
+    <h4 class="lec-term-heading">أولاً: Electronic Health Records (EHRs) — السجلات الصحية الإلكترونية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong class="lec-keyword">Digital versions</strong> of a patient's medical chart that are accessible to healthcare providers <strong class="lec-keyword">across different healthcare settings</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> إن الملف مش محبوس في عيادة واحدة؛ أي دكتور أو ممرضة في مستشفى تانية يقدر يشوف التاريخ المرضي. وده بيعمل 3 حاجات:</p>
+    <p class="lec-bullet">• بيحسن دقة واكتمال السجلات (<strong>accuracy and completeness</strong>).</p>
+    <p class="lec-bullet">• بيسهل التواصل بين الفريق الطبي.</p>
+    <p class="lec-bullet">• بيقلل الأخطاء الناتجة عن نقص أو عدم اكتمال المعلومات (<strong>reduce errors caused by missing or incomplete information</strong>).</p>
+
+    <h4 class="lec-term-heading">ثانياً: Telehealth — الرعاية الصحية عن بُعد</h4>
+    <div class="lec-def-box" dir="ltr">
+      • The use of <strong class="lec-keyword">digital communication tools</strong> to provide <strong class="lec-keyword">remote healthcare services</strong> to patients.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ خلي بالك:</strong> ده المظلة الكبيرة للرعاية عن بُعد، وبيحقق 3 نتائج واضحة:</p>
+    <p class="lec-bullet">• بيحسن الوصول للرعاية (<strong>improve access to care</strong>)، وخصوصاً للي عايشين في المناطق النائية أو المحرومة (<strong>remote or underserved areas</strong>).</p>
+    <p class="lec-bullet">• بيقلل تكاليف الرعاية الصحية (<strong>reduce healthcare costs</strong>).</p>
+    <p class="lec-bullet">• بيحسن نتائج المرضى (<strong>improve patient outcomes</strong>).</p>
+
+    <h4 class="lec-term-heading">ثالثاً: Video Conferencing — مؤتمرات الفيديو</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Allows healthcare professionals to communicate remotely with each other and with patients using <strong class="lec-keyword">video and audio technologies</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ فايدتها إيه؟</strong></p>
+    <p class="lec-bullet">• بتوفر الوقت (<strong>save time</strong>) وبتحسن اتخاذ القرار (<strong>improve decision-making</strong>).</p>
+    <p class="lec-bullet">• بتقلل الحاجة للمواعيد الحضورية (<strong>reduce the need for in-person appointments</strong>) — يعني بدل ما المريض يسافر عشان متابعة بسيطة، بيكلم الدكتور صوت وصورة.</p>
+
+    <h4 class="lec-term-heading">رابعاً: Mobile Health Apps — تطبيقات الصحة على الموبايل</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong class="lec-keyword">Software applications</strong> downloaded on smartphones or tablets to <strong class="lec-keyword">track medical information</strong>, <strong class="lec-keyword">monitor symptoms</strong>, and provide <strong class="lec-keyword">self-management tools</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده بيفيد المريض في إيه؟</strong></p>
+    <p class="lec-bullet">• إدارة الأمراض المزمنة (<strong>manage chronic conditions</strong>) زي السكر والضغط.</p>
+    <p class="lec-bullet">• تحسين الالتزام بالأدوية (<strong>improve medication adherence</strong>) زي منبه الجرعات.</p>
+    <p class="lec-bullet">• تشجيع السلوكيات الصحية (<strong>promote healthy behaviors</strong>).</p>
+
+    <h4 class="lec-term-heading">خامساً: Clinical Decision Support Systems (CDSS) — أنظمة دعم القرار الإكلينيكي</h4>
+    <div class="lec-def-box" dir="ltr">
+      • A <strong class="lec-keyword">computerized tool</strong> that assists healthcare professionals in making clinical decisions by providing <strong class="lec-keyword">patient-specific information</strong> and <strong class="lec-keyword">evidence-based recommendations</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ ركز في الحتة دي:</strong> الـ <strong>CDSS</strong> مش بديل للدكتور أو الممرضة، ده مساعد ذكي بينبههم (مثلاً لو في تفاعل دوائي خطير)، فبالتالي بيحسن جودة الرعاية (<strong>care quality</strong>)، يقلل الأخطاء (<strong>reduce errors</strong>)، ويعزز أمان المريض (<strong>patient safety</strong>).</p>
+
+    <p class="lec-table-caption">جدول مقارنة سريع لأدوات التواصل التكنولوجية (الـ 5 Tools):</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>الأداة (Tool)</th>
+          <th>الفكرة الأساسية (Core Idea)</th>
+          <th>النتيجة المباشرة (Key Impact)</th>
+        </tr>
+        <tr>
+          <td><strong>EHRs</strong></td>
+          <td>ملف طبي رقمي متاح عبر أماكن مختلفة</td>
+          <td>دقة واكتمال السجلات + تقليل أخطاء نقص المعلومات</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Telehealth</strong></td>
+          <td>تقديم خدمات رعاية صحية عن بُعد</td>
+          <td>وصول أسهل للمناطق النائية + تقليل التكلفة + نتائج أفضل</td>
+        </tr>
+        <tr>
+          <td><strong>Video Conferencing</strong></td>
+          <td>تواصل بالصوت والصورة عن بُعد</td>
+          <td>توفير الوقت + تحسين القرار + تقليل الزيارات الحضورية</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Mobile Health Apps</strong></td>
+          <td>تطبيقات موبايل لمتابعة الأعراض والالتزام بالعلاج</td>
+          <td>إدارة الأمراض المزمنة + الالتزام بالدواء + سلوك صحي</td>
+        </tr>
+        <tr>
+          <td><strong>CDSS</strong></td>
+          <td>نظام حاسوبي يدي توصيات مبنية على الدليل العلمي</td>
+          <td>تحسين الجودة + تقليل الأخطاء + أمان المريض</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 4. مميزات استخدام التكنولوجيا في التواصل -->
+    <div class="lec-section-banner">4. Advantages of Using Technology for Communication — مميزات استخدام التكنولوجيا في التواصل</div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> عشان متتلخبطش بين <strong>المميزات (Advantages)</strong> و<strong>الأدوار (Roles)</strong>، دول الـ 4 مميزات المباشرة اللي بتعود على المنظومة والمريض:
+    </div>
+
+    <p class="lec-bullet">• <strong>1. Improved communication (تحسين التواصل):</strong> التكنولوجيا خلت التواصل بين الفريق الطبي والمرضى وأهلهم أسرع وأكفأ، وده بيؤدي لـ 3 نتائج: تنسيق أفضل للرعاية (<strong>better coordination of care</strong>)، تحسن نتائج المريض (<strong>improved patient outcomes</strong>)، وزيادة رضا المريض (<strong>increased patient satisfaction</strong>).</p>
+    <p class="lec-bullet">• <strong>2. Increased access to medical information (زيادة الوصول للمعلومات الطبية):</strong> لما السجلات بقت رقمية ومتاحة في مختلف الأماكن، بقى سهل توصل للمعلومة الطبية، وده قلل احتمالية الأخطاء اللي بتحصل بسبب المعلومات الناقصة أو المفقودة (<strong>missing or incomplete information</strong>).</p>
+    <p class="lec-bullet">• <strong>3. Reduced healthcare costs (تقليل تكاليف الرعاية الصحية):</strong> التكلفة بتقل من خلال 3 حاجات: رفع الكفاءة (<strong>improving efficiency</strong>)، تقليل الحاجة للمواعيد الحضورية (<strong>reducing in-person appointments</strong>)، وتفعيل المراقبة والرعاية عن بُعد (<strong>remote monitoring and care</strong>).</p>
+    <p class="lec-bullet">• <strong>4. Enhanced patient engagement (تعزيز مشاركة المريض):</strong> المريض بقى عنده وصول أسهل لمعلوماته الطبية وأدوات للمراقبة الذاتية والعناية بنفسه (<strong>self-monitoring and self-care</strong>)، فبقى شريك في علاجه.</p>
+
+    <!-- 5. التحديات والمعوقات -->
+    <div class="lec-section-banner">5. Challenges of Using Technology for Communication — التحديات والمعوقات</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ زي ما التكنولوجيا ليها مميزات، في 4 تحديات حقيقية بتواجهنا لما نيجي نطبقها في المستشفيات:</strong></p>
+    <p class="lec-bullet">• <strong>1. Limited technological literacy (محدودية المعرفة التكنولوجية):</strong> مش كل أفراد الطاقم الطبي أو المرضى وأهلهم عندهم المعرفة والمهارة التكنولوجية الكافية (<strong>necessary technological literacy</strong>) عشان يستخدموا أدوات التواصل الرقمية بفعالية (زي مريض كبير في السن مش بيعرف يستخدم تطبيق أو بورتال).</p>
+    <p class="lec-bullet">• <strong>2. Privacy and security concerns (مخاوف الخصوصية والأمان):</strong> نقل بيانات المرضى عبر الإنترنت والشبكات بيفتح باب للقلق من اختراق خصوصية وأمان بيانات المريض (<strong>patient privacy and security</strong>).</p>
+    <p class="lec-bullet">• <strong>3. Technical challenges (التحديات التقنية):</strong> زي مشاكل البنية التحتية (<strong>infrastructure issues</strong>)، ضعف الاتصال بالإنترنت (<strong>poor connectivity</strong>)، وأعطال أو خلل البرمجيات (<strong>software glitches</strong>) — تخيل السيستم يقع في نص شفت العناية!</p>
+    <p class="lec-bullet">• <strong>4. Legal and ethical considerations (الاعتبارات القانونية والأخلاقية):</strong> استخدام التكنولوجيا بيثير قضايا قانونية وأخلاقية مرتبطة بـ سرية وخصوصية المريض (<strong>patient confidentiality and privacy</strong>).</p>
+
+    <!-- 6. الاعتبارات الأخلاقية والقانونية -->
+    <div class="lec-section-banner">6. Legal and Ethical Considerations — الاعتبارات الأخلاقية والقانونية</div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">تِركة امتحان مهمة جداً:</strong> المحاضرة قسّمت الاعتبارات لنوعين: <strong>أخلاقية (Ethical)</strong> ودول 3 حاجات (الخصوصية، الموافقة المستنيرة، العدالة)، و<strong>قانونية (Legal)</strong> ودي حاجة واحدة وهي المساءلة القانونية (<strong>Liability</strong>). ركز في الفرق ده عشان لو جالك سؤال تصنيف!
+    </div>
+
+    <h4 class="lec-term-heading">أولاً: Ethical Considerations — الاعتبارات الأخلاقية (3 عناصر)</h4>
+    <p class="lec-bullet">• <strong>1. Patient privacy and confidentiality (خصوصية وسرية المريض):</strong> التزام أخلاقي على الطاقم الطبي إنهم ياخدوا إجراءات تضمن إن معلومات المريض تفضل آمنة وسرية (<strong>kept secure and confidential</strong>).</p>
+    <p class="lec-bullet">• <strong>2. Informed consent (الموافقة المستنيرة):</strong> المريض من حقه يعرف إزاي بياناته الشخصية هتتستخدم (<strong>how their personal information will be used</strong>). وعشان كدا لازم الطاقم الطبي ياخد موافقة مستنيرة (<strong>obtain informed consent</strong>) من المريض قبل استخدام التكنولوجيا في التواصل.</p>
+    <p class="lec-bullet">• <strong>3. Equity (العدالة والمساواة في الوصول):</strong> إن التكنولوجيا متبقاش سبب في حرمان فئة من المرضى من الخدمة! لازم نراعي إن في مرضى عندهم محدودية معرفة تكنولوجية (<strong>limited technological literacy</strong>) أو إنترنت ضعيف (<strong>poor connectivity</strong>)، فالتكنولوجيا ممكن تخلق عوائق (<strong>barriers to access</strong>) لبعض المرضى.</p>
+
+    <h4 class="lec-term-heading">ثانياً: Legal Considerations — الاعتبارات القانونية (عنصر واحد)</h4>
+    <p class="lec-bullet">• <strong>Liability (المساءلة القانونية):</strong> استخدام التكنولوجيا ممكن يسبب مساءلة قانونية (<strong>liability concerns</strong>) في حالتين محددتين: لو معلومات المريض اتشاركت بشكل غير سليم (<strong>shared improperly</strong>)، أو لو حصلت أخطاء بسبب مشاكل تقنية (<strong>errors occur due to technical problems</strong>).</p>
+
+    <!-- 7. المهارات اللازمة للتواصل الفعال -->
+    <div class="lec-section-banner">7. Necessary Skills to Communicate Effectively Using Technology — المهارات اللازمة للتواصل الفعّال</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الـ 5 مهارات اللي لازم تكون عند أخصائي التمريض المعلوماتي (Nursing Informatics Professionals):</strong></p>
+    <p class="lec-bullet">• <strong>1. Writing clear and concise emails (كتابة إيميلات واضحة ومختصرة):</strong> الإيميل لازم يكون مترتب صح (<strong>structured appropriately</strong>)، فيه عنوان واضح للموضوع (<strong>clear subject line</strong>)، ونبرة احترافية (<strong>professional tone</strong>)، والرسالة قصيرة ومباشرة (<strong>short and to the point</strong>) بس بتوصل كل المعلومات المطلوبة.</p>
+    <p class="lec-bullet">• <strong>2. Writing concise messages (كتابة رسائل مختصرة):</strong> لما تتواصل على منصات الشات والمراسلة (<strong>messaging platforms</strong>)، اكتب رسائل موجزة ومباشرة (<strong>brief and to the point</strong>) من غير رغي أو تطويل ملوش لازمة (<strong>without unnecessary elaboration</strong>).</p>
+    <p class="lec-bullet">• <strong>3. Writing effective reports (كتابة تقارير فعّالة):</strong> التقارير اللي بتلخص نتائج تحليل البيانات أو النتائج المهمة لازم تكون: منظمة كويس (<strong>well-organized</strong>) بعناوين رئيسية وفرعية واضحة (<strong>clear headings and subheadings</strong>)، ومكتوبة بلغة سهلة يفهمها الجمهور غير التقني (<strong>non-technical audience</strong>) زي المديرين أو المرضى.</p>
+    <p class="lec-bullet">• <strong>4. Understanding the appropriate use of different communication channels (فهم الاستخدام المناسب لقنوات التواصل):</strong> كل موقف ليه قناته الصح! مثلاً: <strong>Email</strong> مناسب لـ المعلومات الطويلة والتفصيلية (<strong>long-form information</strong>)، بينما <strong>Messaging</strong> مناسب لـ الاتصالات المختصرة والعاجلة (<strong>brief, urgent communications</strong>).</p>
+    <p class="lec-bullet">• <strong>5. Using appropriate etiquette (استخدام آداب التواصل الإلكتروني - Netiquette):</strong> لازم نستخدم لغة مناسبة، ونتجنب العامية والفكاهة غير اللائقة (<strong>avoiding slang and inappropriate humor</strong>)، ونحترم خصوصية الآخرين ووقتهم (<strong>respecting others' privacy and time</strong>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">قاعدة الـ 4 P's of Netiquette (من شريحة المحاضرة):</strong> لما تتواصل أونلاين مع أي حد، التزم بالـ 4 كلمات دول: خليك <strong>Polite</strong> (مؤدب)، <strong>Professional</strong> (محترف)، <strong>Positive</strong> (إيجابي)، و<strong>Participate</strong> (مشارك بفعالية).
+    </div>
+
+    <!-- 8. تسهيل التواصل التعاوني -->
+    <div class="lec-section-banner">8. Facilitating Collaborative Communication — تسهيل التواصل التعاوني</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ إزاي نستخدم التكنولوجيا عشان نسهل التواصل التعاوني (Collaborative Communication) بين الـ 3 أطراف (الطاقم الطبي + المرضى + أهلهم)؟ المحاضرة حددت 5 أدوات بتعمل الربط ده:</strong></p>
+    <p class="lec-bullet">• <strong>1. Electronic Health Records (EHRs):</strong> بتوفر مكان مركزي (<strong>central location</strong>) يقدر كل أفراد الطاقم الطبي يشوفوا منه سجل المريض، فده بيزود التواصل وتنسيق الرعاية (<strong>coordination of care</strong>) بينهم.</p>
+    <p class="lec-bullet">• <strong>2. Patient Portals (بوابات المرضى):</strong> منصات إلكترونية آمنة (<strong>secure online platforms</strong>) للمريض يقدر يدخل عليها عشان يتابع معلوماته الطبية ويتواصل مع الطاقم الطبي ويدير احتياجاته الصحية. طب يقدر يعمل عليها إيه بالظبط؟ 4 حاجات: يبعت رسائل ويستلم إشعارات (<strong>send messages & receive notifications</strong>)، يشوف نتائج التحاليل (<strong>view lab results</strong>)، يطلب تجديد الروشتة (<strong>request prescription refills</strong>)، ويحجز مواعيد (<strong>schedule appointments</strong>).</p>
+    <p class="lec-bullet">• <strong>3. Telehealth:</strong> بتمكن الطاقم الطبي يتواصلوا مع المرضى في المناطق النائية أو المحرومة (<strong>remote or underserved areas</strong>) عن طريق الفيديو أو الرسائل أو منصات رقمية تانية، وده بيحسن الوصول للرعاية ويزود التواصل.</p>
+    <p class="lec-bullet">• <strong>4. Collaborative Workspaces (مساحات العمل التعاونية):</strong> منصات أونلاين بيقدر الطاقم الطبي يتشارك عليها المعلومات ويتواصلوا ويتعاونوا في وضع خطط رعاية المرضى (<strong>patient care plans</strong>).</p>
+    <p class="lec-bullet">• <strong>5. Social Media (وسائل التواصل الاجتماعي):</strong> ممكن تستخدم كأداة لتوصيل المعلومات الصحية (<strong>health information</strong>)، نتائج الأبحاث (<strong>research findings</strong>)، والتثقيف الصحي (<strong>education</strong>) للمرضى وأهلهم.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">الخلاصة النهائية (الـ So What بتاع المحاضرة):</strong> لما أخصائي التمريض المعلوماتي يتعلم يستخدم الأدوات دي بفعالية، بنحقق حاجتين كبار: على مستوى المريض بتتحسن نتائج المريض (<strong>improve patient outcomes</strong>)، ويزيد رضا المريض (<strong>increase patient satisfaction</strong>)، وتقل التكاليف (<strong>reduce healthcare costs</strong>). وعلى مستوى الفريق الطبي بيتحسن العمل الجماعي والتنسيق والتواصل (<strong>enhance teamwork, coordination, and communication</strong>).
+    </div>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

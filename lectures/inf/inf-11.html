@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Nursing and Establishing Electronic Health System - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- =================================================================== -->
+    <!-- المحاضرة: E-Nursing and Establishing Electronic Health System        -->
+    <!-- =================================================================== -->
+
+    <!-- 1. المقدمة -->
+    <div class="lec-section-banner">أولاً | Introduction — المقدمة: ليه العالم الطبي بقى يعتمد على التكنولوجيا؟</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الصورة الكبيرة:</strong> التمريض النهاردة مابقاش مجرد شغل يدوي وورق وقلم؛ الـ <strong>E-nursing</strong> بيلعب دور حاسم جداً في دفع عجلة الرعاية الصحية لقدام من خلال 4 حاجات رئيسية:</p>
+    <p class="lec-bullet">• <strong>تعزيز الابتكار الصحي (<span class="lec-keyword">Promoting healthcare innovation</span>):</strong> يعني بندخل أفكار وأدوات ذكية جديدة تحسن الشغل.</p>
+    <p class="lec-bullet">• <strong>تحسين نتائج المرضى (<span class="lec-keyword">Improving patient outcomes</span>):</strong> المريض يخف أسرع وبأمان أعلى.</p>
+    <p class="lec-bullet">• <strong>تقليل تكاليف الرعاية الصحية (<span class="lec-keyword">Reducing healthcare costs</span>):</strong> بنمنع الهدر والتكرار والأخطاء اللي بتكلف المستشفى والمريض فلوس كتير.</p>
+    <p class="lec-bullet">• <strong>تطوير ممارسة مهنة التمريض نفسها (<span class="lec-keyword">Enhancing the nursing profession's practice</span>):</strong> شغل الممرض بيبقى أدق وأسرع وأسهل.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه بالنسبة للأنظمة الإلكترونية؟</strong></p>
+    <div class="lec-def-box" dir="ltr">
+      • <strong class="lec-keyword">Electronic health systems</strong> have become <strong class="lec-keyword">essential components</strong> in modern healthcare because they <strong class="lec-keyword">enhance patient safety</strong>, <strong class="lec-keyword">streamline clinical workflows</strong>, <strong class="lec-keyword">provide data analytics</strong>, and facilitate faster, more efficient <strong class="lec-keyword">communication and coordination</strong> among <strong class="lec-keyword">healthcare providers</strong>.
+    </div>
+    <p class="lec-bullet">• بتزود أمان المريض (<strong>enhance patient safety</strong>).</p>
+    <p class="lec-bullet">• بتنظم وتسهّل سير الشغل الإكلينيكي (<strong>streamline clinical workflows</strong>).</p>
+    <p class="lec-bullet">• بتوفر تحليلات للبيانات (<strong>provide data analytics</strong>).</p>
+    <p class="lec-bullet">• بتخلي التواصل والتنسيق (<strong>communication and coordination</strong>) بين مقدمي الرعاية الصحية (<strong>healthcare providers</strong>) أسرع وأكفأ.</p>
+
+    <!-- 2. مفهوم وأهمية التمريض الإلكتروني -->
+    <div class="lec-section-banner">ثانياً | Concept and Importance of E-Nursing — مفهوم وأهمية التمريض الإلكتروني</div>
+
+    <h4 class="lec-term-heading">1. E-Nursing — التمريض الإلكتروني</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong class="lec-keyword">E-nursing:</strong> The <strong class="lec-keyword">use of technology</strong> to support and enhance <strong class="lec-keyword">nursing practice</strong>, <strong class="lec-keyword">education</strong>, <strong class="lec-keyword">research</strong>, and <strong class="lec-keyword">management</strong>. It encompasses the integration of <strong class="lec-keyword">electronic health records (EHRs)</strong>, <strong class="lec-keyword">telehealth</strong>, <strong class="lec-keyword">mobile health</strong>, <strong class="lec-keyword">virtual education</strong>, and other forms of <strong class="lec-keyword">health information technology (HIT)</strong> into nursing care.
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / تِركة امتحان:</strong> لو جالك سؤال في الامتحان بيقولك الـ <strong>E-nursing</strong> مقتصر على الرعاية السريرية بس؟ الإجابة طبعاً <strong>غلط</strong>، لأنه بيشمل الـ 4 مجالات (<span class="lec-keyword">Practice, Education, Research, Management</span>). كمان التعريف بيتضمن دمج أدوات زي: السجلات الصحية الإلكترونية (<strong>EHRs</strong>)، الرعاية عن بُعد (<strong>Telehealth</strong>)، الصحة عبر الموبايل (<strong>Mobile health</strong>)، التعليم الافتراضي (<strong>Virtual education</strong>)، وأي أشكال تانية من تكنولوجيا المعلومات الصحية (<strong>HIT</strong>).
+    </div>
+
+    <h4 class="lec-term-heading">2. ليه الـ E-Nursing مهم جداً في الرعاية الصحية الحديثة؟</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الفكرة الأساسية:</strong> بيمكّن الممرض إنه يقدم <span class="lec-keyword">safe, efficient, and quality care</span> (رعاية آمنة، فعّالة، وبجودة عالية)، وبيحقق فوائد مباشرة للطرفين:</p>
+    <p class="lec-bullet">• <strong>بالنسبة للممرض (<span class="lec-keyword">Nurses</span>):</strong> بيخليه يوصل لبيانات المريض بسرعة وسهولة (<strong>access patient data quickly and easily</strong>)، يتواصل مع باقي الفريق الطبي (<strong>communicate with other healthcare providers</strong>)، يتابع المرضى عن بُعد (<strong>monitor patients remotely</strong>)، ويدير خطوات شغل التمريض بكفاءة (<strong>manage nursing workflows efficiently</strong>).</p>
+    <p class="lec-bullet">• <strong>بالنسبة للمريض (<span class="lec-keyword">Patients</span>):</strong> بيوفرله وصول أكبر لمعلوماته الصحية (<strong>greater access to health information</strong>)، وبيشجع الإدارة الذاتية لصحته (<strong>promotes self-management</strong>)، وبيحسن التواصل بين المريض ومقدم الرعاية (<strong>enhances patient-provider communication</strong>).</p>
+
+    <!-- 3. أنواع الأنظمة الصحية الإلكترونية -->
+    <div class="lec-section-banner">ثالثاً | Types of Electronic Health Systems — أنواع الأنظمة الصحية الإلكترونية</div>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong class="lec-keyword">Electronic Health Systems (EHS):</strong> <strong class="lec-keyword">Computerized systems</strong> used to manage <strong class="lec-keyword">patient health information</strong>, <strong class="lec-keyword">clinical workflow</strong>, and <strong class="lec-keyword">communication</strong> within healthcare organizations.
+    </div>
+
+    <h4 class="lec-term-heading">1) Electronic Health Records (EHRs) — السجل الصحي الإلكتروني</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong class="lec-keyword">Electronic Health Records (EHRs):</strong> <strong class="lec-keyword">Digital versions of paper patient records</strong> containing a patient's <strong class="lec-keyword">complete medical history</strong> (diagnoses, medications, treatments, lab results, and medical images). They allow providers to <strong class="lec-keyword">share patient data</strong> and facilitate <strong class="lec-keyword">clinical decision-making</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> جوه الملف ده هتلاقي كل حاجة: التشخيصات (<strong>diagnoses</strong>)، الأدوية (<strong>medications</strong>)، العلاجات (<strong>treatments</strong>)، نتائج المعامل (<strong>lab results</strong>)، وصور الأشعة (<strong>medical images</strong>). والفايدة الأساسية للـ EHRs إنها بتسمح لمقدمي الرعاية بمشاركة بيانات المريض وبتسهل اتخاذ القرار الإكلينيكي.</p>
+
+    <h4 class="lec-term-heading">2) Computerized Physician Order Entry (CPOE) — نظام إدخال أوامر الطبيب إلكترونياً</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong class="lec-keyword">Computerized Physician Order Entry (CPOE):</strong> A system that enables physicians to <strong class="lec-keyword">enter prescriptions, lab requests, and other orders electronically</strong>, helping to <strong class="lec-keyword">reduce errors associated with handwritten orders</strong> and <strong class="lec-keyword">improve medication safety</strong>.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> افتكر دايماً مشكلة خط الدكتور اللي محدش بيعرف يقراه على الورق! الـ <strong>CPOE</strong> جه عشان يحل الأزمة دي: بيقلل الأخطاء الناتجة عن الأوامر المكتوبة بخط اليد (<span class="lec-keyword">handwritten orders</span>) وبيحسن أمان الدواء (<span class="lec-keyword">medication safety</span>).
+    </div>
+
+    <h4 class="lec-term-heading">3) Clinical Decision Support Systems (CDSS) — نظم دعم القرار الإكلينيكي</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong class="lec-keyword">Clinical Decision Support Systems (CDSS):</strong> Systems that provide clinicians and nurses with <strong class="lec-keyword">alerts, reminders, and expert guidelines</strong> to <strong class="lec-keyword">improve patient outcomes</strong>, <strong class="lec-keyword">avoid medical errors</strong>, <strong class="lec-keyword">reduce variability in care</strong>, and <strong class="lec-keyword">improve compliance with clinical protocols</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> تخيل إن السيستم شغال معاك زي مساعد ذكي بيفكرك لو نسيت حاجة أو يحذرك لو في تعارض دوائي. الـ <strong>CDSS</strong> بيساعد مقدمي الرعاية إنهم يتجنبوا الأخطاء الطبية، يقللوا التفاوت أو العشوائية في تقديم الرعاية، ويحسنوا الالتزام بالبروتوكولات الإكلينيكية.</p>
+
+    <h4 class="lec-term-heading">4) Telehealth Systems — أنظمة الرعاية الصحية عن بُعد</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong class="lec-keyword">Telehealth Systems:</strong> Systems that use <strong class="lec-keyword">advanced technology to provide healthcare services remotely</strong>, enabling patients to <strong class="lec-keyword">consult with healthcare providers</strong>, <strong class="lec-keyword">access medical records</strong>, and <strong class="lec-keyword">receive remote monitoring</strong> via <strong class="lec-keyword">videoconferencing</strong>, <strong class="lec-keyword">remote sensors</strong>, or other tools.
+    </div>
+
+    <h4 class="lec-term-heading">5) Personal Health Records (PHRs) — السجل الصحي الشخصي</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong class="lec-keyword">Personal Health Records (PHRs):</strong> <strong class="lec-keyword">Electronic tools</strong> that allow <strong class="lec-keyword">patients themselves</strong> to manage their health information, access medical records, <strong class="lec-keyword">track health indicators</strong>, and <strong class="lec-keyword">engage in self-management</strong>, making them <strong class="lec-keyword">more active and informed participants</strong> in their care.
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">تِركة امتحان جوهرية (EHRs vs PHRs):</strong> الـ <strong>EHRs</strong> بيديرها المستشفى أو الطبيب، إنما الـ <strong>PHRs</strong> بيديرها <strong>المريض بنفسه</strong>! يتابع مؤشراته الصحية (<strong>track health indicators</strong>) ويعمل إدارة ذاتية (<strong>self-management</strong>)، وده بيخليه مشارك أكثر نشاطاً ووعياً في علاجه.
+    </div>
+
+    <p class="lec-table-caption">مقارنة سريعة تلخص الفروق بين الأنظمة للـ MCQs:</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>النظام (System)</th>
+          <th>الفكرة الأساسية (Core Idea)</th>
+          <th>الهدف / الميزة الأهم (Key Impact)</th>
+        </tr>
+        <tr>
+          <td><strong>EHRs</strong></td>
+          <td>نسخة رقمية من ملف المريض الكامل (تشخيصات، أدوية، تحاليل، أشعة)</td>
+          <td>مشاركة البيانات وتسهيل القرار الإكلينيكي</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>CPOE</strong></td>
+          <td>إدخال الطبيب للروشتات وطلبات التحاليل إلكترونياً</td>
+          <td>منع أخطاء الخط اليدوي وتحسين أمان الدواء</td>
+        </tr>
+        <tr>
+          <td><strong>CDSS</strong></td>
+          <td>تنبيهات وتذكيرات وإرشادات خبراء وقت الشغل</td>
+          <td>تجنب الأخطاء، تقليل التفاوت، الالتزام بالبروتوكول</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Telehealth</strong></td>
+          <td>تقديم الرعاية عن بُعد بالفيديو وأجهزة الاستشعار</td>
+          <td>استشارات ومتابعة المريض في مكانه عن بُعد</td>
+        </tr>
+        <tr>
+          <td><strong>PHRs</strong></td>
+          <td>أداة إلكترونية يديرها المريض بنفسه لمتابعة صحته</td>
+          <td>جعل المريض مشاركاً نشطاً وواعياً (Self-management)</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 4. فوائد الأنظمة الصحية الإلكترونية -->
+    <div class="lec-section-banner">رابعاً | Benefits of E-Health Systems — فوائد الأنظمة الصحية الإلكترونية</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الأطراف المستفيدة:</strong> الأنظمة دي بتفيد 3 أطراف: المرضى (<strong>patients</strong>)، مقدمي الرعاية (<strong>healthcare providers</strong>)، والمؤسسات الصحية (<strong>healthcare organizations</strong>) من خلال 4 فوائد كبرى:</p>
+
+    <h4 class="lec-term-heading">1) Improved Quality of Care — تحسين جودة الرعاية</h4>
+    <p class="lec-bullet">• بتخلي الرعاية أكثر كفاءة وفعالية ومبنية على الدليل العلمي (<span class="lec-keyword">more efficient, effective, and evidence-based care</span>).</p>
+    <p class="lec-bullet">• <strong>EHRs:</strong> بتخلي الفريق الطبي يوصل للبيانات بسرعة وسهولة فياخد قرارات مستنيرة وفي وقتها (<span class="lec-keyword">informed and timely decisions</span>).</p>
+    <p class="lec-bullet">• <strong>CDSS:</strong> بيدي توجيه لحظي في الوقت الحقيقي (<span class="lec-keyword">real-time guidance</span>) فبيقلل خطر الأخطاء الطبية (<span class="lec-keyword">medical errors</span>).</p>
+
+    <h4 class="lec-term-heading">2) Reduced Costs — تقليل التكاليف</h4>
+    <p class="lec-bullet">• التكلفة بتقل عن طريق حاجتين: تحسين الكفاءة (<span class="lec-keyword">improving efficiency</span>) وتقليل التكرار (<span class="lec-keyword">reducing duplication</span>).</p>
+    <p class="lec-bullet">• <strong>Electronic prescribing systems:</strong> بتقلل أخطاء الروشتات الورقية اللي ممكن تدخل المريض المستشفى وتكلف مصاريف ضخمة (<span class="lec-keyword">costly hospitalizations</span>).</p>
+    <p class="lec-bullet">• <strong>تجنب التكرار:</strong> بتساعد الفريق الطبي يتجنب التحاليل والإجراءات غير الضرورية (<span class="lec-keyword">avoid unnecessary tests and procedures</span>) لأن النتيجة موجودة قدام الكل بالفعل.</p>
+
+    <h4 class="lec-term-heading">3) Enhanced Patient Safety — تعزيز أمان المريض</h4>
+    <p class="lec-bullet">• أمان المريض بيزيد لما نوفر بيانات دقيقة ومحدثة (<span class="lec-keyword">accurate and up-to-date patient data</span>).</p>
+    <p class="lec-bullet">• <strong>EHRs:</strong> بتقلل أخطاء الأدوية (<span class="lec-keyword">medication errors</span>) لما تنبه الطبيب والممرض لوجود تفاعلات دوائية محتملة (<span class="lec-keyword">potential drug interactions</span>) أو حساسية عند المريض (<span class="lec-keyword">allergies</span>).</p>
+    <p class="lec-bullet">• <strong>Telehealth systems:</strong> بتقلل خطر العدوى المرتبطة بالرعاية الصحية (<span class="lec-keyword">healthcare-associated infections</span>) لأنها بتقلل الحاجة للزيارات الشخصية للمستشفى (<span class="lec-keyword">in-person visits</span>).</p>
+
+    <h4 class="lec-term-heading">4) Improved Patient Engagement — زيادة مشاركة وتفاعل المريض</h4>
+    <p class="lec-bullet">• <strong>Patient portals (بوابات المرضى):</strong> بتسمح للمريض إنه يشوف سجلاته الطبية (<span class="lec-keyword">view medical records</span>)، يحجز مواعيد (<span class="lec-keyword">schedule appointments</span>)، ويطلب إعادة صرف الدواء (<span class="lec-keyword">request prescription refills</span>).</p>
+    <p class="lec-bullet">• <strong>Telehealth systems:</strong> بتحسن وصول المريض للرعاية (<span class="lec-keyword">improve patient access to care</span>) خصوصاً للناس اللي ساكنين في المناطق الريفية أو البعيدة (<span class="lec-keyword">rural or remote areas</span>).</p>
+
+    <!-- 5. تحديات تطبيق الأنظمة الإلكترونية -->
+    <div class="lec-section-banner">خامساً | Challenges of Implementing E-Health Systems — تحديات تطبيق الأنظمة الإلكترونية</div>
+
+    <h4 class="lec-term-heading">1) Resistance to Change — مقاومة التغيير</h4>
+    <p class="lec-bullet">• تحدي طبيعي في أي تطبيق تكنولوجي؛ كتير من مقدمي الرعاية بيكونوا متخوفين أو مترددين (<span class="lec-keyword">hesitant</span>) في تغيير طريقة شغلهم المعتادة (<span class="lec-keyword">workflows</span>)، وده بيؤدي لرفض أو رد فعل عكسي (<span class="lec-keyword">pushback</span>) وبطء تبني التكنولوجيا الجديدة (<span class="lec-keyword">slow adoption</span>).</p>
+
+    <h4 class="lec-term-heading">2) High Costs — التكاليف المرتفعة</h4>
+    <p class="lec-bullet">• الأنظمة دي غالية في التركيب والصيانة (<span class="lec-keyword">implement and maintain</span>). التكاليف بتشمل: شراء الأجهزة والبرمجيات (<span class="lec-keyword">purchasing hardware and software</span>)، تدريب الموظفين (<span class="lec-keyword">training staff</span>)، وصيانة النظام (<span class="lec-keyword">maintaining the system</span>)، وده عبء كبير خصوصاً على العيادات والمؤسسات الصحية الصغيرة (<span class="lec-keyword">smaller practices and healthcare organizations</span>).</p>
+
+    <h4 class="lec-term-heading">3) Technical Issues — المشاكل التقنية</h4>
+    <p class="lec-bullet">• أي عطل تقني بيعمل تعطيل في سير الشغل (<span class="lec-keyword">disruptions in workflow</span>)، والمشاكل دي بتيجي من 3 مصادر: مشاكل اتصال الشبكة (<span class="lec-keyword">network connectivity problems</span>)، أعطال الأجهزة أو البرامج (<span class="lec-keyword">hardware or software failures</span>)، والهجمات السيبرانية (<span class="lec-keyword">cyber attacks</span>).</p>
+
+    <h4 class="lec-term-heading">4) Interoperability — قابلية التشغيل البيني (التفاهم بين الأنظمة)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong class="lec-keyword">Interoperability Challenge:</strong> Occurs when <strong class="lec-keyword">different vendors</strong> use <strong class="lec-keyword">different systems and data standards</strong> to store information with varying capabilities, making it difficult to <strong class="lec-keyword">share data effectively across different systems</strong>.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من المصطلح ده:</strong> الـ <strong>Interoperability</strong> معناه قدرة الأنظمة المختلفة من شركات موردة مختلفة (<strong>different vendors</strong>) ومعايير بيانات مختلفة (<strong>data standards</strong>) إنها تتفاهم وتشارك البيانات مع بعضها بكفاءة.
+    </div>
+
+    <!-- 6. استراتيجيات التغلب على التحديات -->
+    <div class="lec-section-banner">سادساً | Strategies to Overcome Challenges — استراتيجيات التغلب على التحديات</div>
+
+    <p class="lec-bullet">• <strong>1) Ensure top-level support and effective communication (دعم الإدارة العليا والتواصل الفعال):</strong> وجود دعم من القيادات التنفيذية (<span class="lec-keyword">executive support</span>) وتواصل مفتوح ونقاش (<span class="lec-keyword">open communication and discussion</span>) ضروري للمؤسسة كلها عشان نكتشف ونعالج أي مقاومة أو مخاوف (<span class="lec-keyword">resistance and concerns</span>) بدري.</p>
+    <p class="lec-bullet">• <strong>2) Develop a comprehensive plan (وضع خطة شاملة):</strong> خطة واضحة بتحدد الأهداف (<span class="lec-keyword">specific goals</span>)، الميزانيات (<span class="lec-keyword">budgets</span>)، الجداول الزمنية (<span class="lec-keyword">timelines</span>)، ومؤشرات قياس الأداء (<span class="lec-keyword">performance metrics</span>) لضمان تنفيذ سلس ونجاح للنظام.</p>
+    <p class="lec-bullet">• <strong>3) Train and educate staff (تدريب وتعليم الموظفين):</strong> تقديم برامج وجلسات تدريبية (<span class="lec-keyword">training programs and sessions</span>) تساعد الموظفين يكتسبوا المهارات والمعرفة اللازمة بخصوص دمج وتشغيل الأنظمة (<span class="lec-keyword">integration and interoperability</span>).</p>
+    <p class="lec-bullet">• <strong>4) Address cyber security issues (معالجة قضايا الأمن السيبراني):</strong> وضع بروتوكولات أمنية (<span class="lec-keyword">security protocols</span>) تتوافق مع أفضل الممارسات والمعايير العالمية زي قانون <span class="lec-keyword">HIPAA</span> لحماية خصوصية المريض (<span class="lec-keyword">safeguard patient privacy</span>).</p>
+    <p class="lec-bullet">• <strong>5) Work with vendors (التعاون مع الشركات الموردة):</strong> التعاقد والتواصل مع موردين (<span class="lec-keyword">vendors</span>) يقدموا خدمات دعم وصيانة مخصصة (<span class="lec-keyword">customized support and maintenance services</span>) لتقليل مشاكل الـ interoperability والأعطال التقنية.</p>
+
+    <!-- 7. مهارات استخدام الأنظمة الصحية -->
+    <div class="lec-section-banner">سابعاً | Skills in Using and Navigating E-Health Systems & EMRs — مهارات استخدام الأنظمة الصحية</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الـ 5 طرق لتطوير مهارات الممرض في استخدام السجلات الطبية الإلكترونية (<span class="lec-keyword">EMRs</span>):</strong></p>
+    <p class="lec-bullet">• <strong>1) Attend training programs (حضور برامج التدريب):</strong> شركات الـ EHR بتقدم جلسات تدريب للتمريض (<span class="lec-keyword">nursing training sessions</span>) غالباً قبل أو أثناء تطبيق النظام (<span class="lec-keyword">before or during implementation</span>) عشان الممرض يتعلم يستخدم النظام ويتنقل جواه.</p>
+    <p class="lec-bullet">• <strong>2) Use E-health systems and EMRs regularly (الاستخدام المنتظم للأنظمة):</strong> الممارسة الفعلية على حالات مرضى حقيقيين (<span class="lec-keyword">Practice navigating the system with real patients</span>)؛ كل ما الممرض يستخدم النظام أكتر، كل ما هيبقى مرتاح ومتقن ليه (<span class="lec-keyword">comfortable and proficient</span>).</p>
+    <p class="lec-bullet">• <strong>3) Collaborate with colleagues (التعاون مع الزملاء):</strong> تبادل المعرفة والخبرة وحل المشاكل (<span class="lec-keyword">share knowledge, experience and troubleshoot problems</span>) اللي بتظهر وقت استخدام الـ EHR.</p>
+    <p class="lec-bullet">• <strong>4) Attend Conferences and Workshops (حضور المؤتمرات وورش العمل):</strong> المؤتمرات والندوات وورش العمل (<span class="lec-keyword">conferences, seminars and workshops</span>) المتخصصة في أنظمة الـ EHR و EMR بتدي الممرض مهارات ومعرفة جديدة لتحسين رعاية المريض.</p>
+    <p class="lec-bullet">• <strong>5) Familiarize with E-health system and regulatory policies and guidelines (الإلمام بالسياسات واللوائح التنظيمية):</strong> ضروري جداً الممرض يفهم لوائح الخصوصية والأمان (<span class="lec-keyword">privacy and security regulations</span>) المرتبطة بالـ EHR، ويعرف إزاي يكتشف أي انتهاكات للخصوصية والأمان (<span class="lec-keyword">identify privacy and security violations</span>) وإزاي يتصرف ويرد عليها (<span class="lec-keyword">how to respond to them</span>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلاصة إتقان المهارات:</strong> محتاجة خلطة من 4 حاجات: ممارسة عملية فعّالة (<span class="lec-keyword">active hands-on usage</span>)، تدريب وتعلم مستمر (<span class="lec-keyword">ongoing training and learning</span>)، تعاون مع الزملاء، ومتابعة اللوائح والقوانين — وده اللي بيخلي الممرض يقدم رعاية عالية الجودة مع ضمان خصوصية وأمان المريض.
+    </div>
+
+    <!-- 8. فرص التعاون والتواصل -->
+    <div class="lec-section-banner">ثامناً | Opportunities for Collaboration and Communication — فرص التعاون والتواصل</div>
+
+    <p class="lec-bullet">• <strong>1) Use secure messaging (استخدام الرسائل الآمنة):</strong> ميزة الرسائل المشفرة الآمنة (<span class="lec-keyword">secure messaging features</span>) اللي بتسمح للممرض بمشاركة بيانات المريض (<span class="lec-keyword">share patient data</span>)، طلب استشارة (<span class="lec-keyword">ask for consultations</span>)، أو تحويل المريض لمقدم رعاية تاني (<span class="lec-keyword">refer a patient to another provider</span>).</p>
+    <p class="lec-bullet">• <strong>2) Use telehealth (استخدام الرعاية عن بُعد):</strong> بتسمح بعمل استشارات افتراضية (<span class="lec-keyword">virtual consultations</span>)، والممرض يقدر يستخدمها لتقديم دعم إكلينيكي (<span class="lec-keyword">clinical support</span>) خصوصاً للمناطق المحرومة أو التي تفتقر للخدمات الصحية (<span class="lec-keyword">underserved healthcare areas</span>).</p>
+    <p class="lec-bullet">• <strong>3) Documentation and share care plan electronically (التوثيق ومشاركة خطة الرعاية إلكترونياً):</strong> منصة للممرض عشان يوثق حالة المريض (<span class="lec-keyword">document patient's condition</span>) ويشاركها مع باقي الفريق الطبي، وده بيضمن استمرارية الرعاية (<span class="lec-keyword">continuity of care</span>).</p>
+    <p class="lec-bullet">• <strong>4) Access to Electronic Health Record (الوصول للسجل الصحي الإلكتروني):</strong> الوصول لبيانات محدثة (<span class="lec-keyword">up-to-date patient data</span>) تشمل التاريخ الطبي السابق، الأدوية، ونتائج التحاليل، وده بيحسن تنسيق الرعاية (<span class="lec-keyword">care coordination</span>) وبيساعد في اتخاذ قرارات إكلينيكية أكثر استنارة (<span class="lec-keyword">more informed clinical decisions</span>).</p>
+    <p class="lec-bullet">• <strong>5) Attend interprofessional coordination meetings (حضور اجتماعات التنسيق بين التخصصات):</strong> اجتماعات بيقعد فيها مقدمو الرعاية من مختلف التخصصات يناقشوا حالة المريض؛ الممرض يقدر يشارك بفاعلية بخبراته واقتراحاته (<span class="lec-keyword">share their experiences and suggestions</span>)، وده بيحسن التواصل لتقديم رعاية فعالة.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">القاعدة الذهبية في النهاية:</strong> عشان نستفيد من فرص التعاون دي، لازم نشتغل بنهج الفريق متعدد التخصصات (<span class="lec-keyword">interprofessional team approach</span>) ونستفيد من وجهات النظر والخبرات الفريدة لكل عضو في الفريق الطبي (<span class="lec-keyword">leveraging caregivers' unique perspectives, experiences and expertise</span>)، لأن ده اللي بيرفع جودة الرعاية ويحسن نتائج المرضى من خلال التكامل والتواصل والتعاون.
+    </div>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

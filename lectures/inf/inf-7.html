@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healthcare Information System (HCIS) - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- 1. المقدمة -->
+    <div class="lec-section-banner">أولاً | المقدمة (Introduction)</div>
+
+    <p class="lec-subpoint">عشان تفهم يعني إيه <strong>Healthcare Information Systems (HCIS)</strong>، تخيل إن المستشفى أو المنظومة الطبية كلها جسم بشري؛ الـ HCIS دي بقى هي العقل المدبر (<strong class="lec-keyword">the brains of the medical world</strong>)، وليها دور حيوي جداً في التمريض.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> الأنظمة دي عاملة زي كمبيوترات قوية جداً بتخزن كل المعلومات المهمة عن المرضى، زي التاريخ المرضي (<strong class="lec-keyword">medical history</strong>) والعلاجات (<strong class="lec-keyword">treatments</strong>). بالنسبة للتمريض، الأنظمة دي مهمة بشكل لا يُصدق لأنها بتساعدهم يقدموا أفضل رعاية ممكنة (<strong class="lec-keyword">best care possible</strong>)، وده من خلال إنها بتخلي الممرض أو الممرضة:</p>
+    <p class="lec-bullet">• <strong>الوصول السريع:</strong> يوصلوا بسرعة لسجلات المرضى (<strong class="lec-keyword">quickly access patient records</strong>).</p>
+    <p class="lec-bullet">• <strong>أمان الأدوية:</strong> يتأكدوا إن المريض بياخد الأدوية الصح (<strong class="lec-keyword">right medicines</strong>).</p>
+    <p class="lec-bullet">• <strong>التنظيم:</strong> يحافظوا على كل حاجة منظمة (<strong class="lec-keyword">keep everything organized</strong>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> عشان كده بنسمي أنظمة الـ HCIS <strong>"المساعدين السريين" (secret helpers)</strong> اللي بيخلوا شغل التمريض يمشي بسلاسة وبيحافظوا على أمان المرضى (<strong class="lec-keyword">keep patients safe</strong>).
+    </div>
+
+    <!-- 2. تعريف نظام المعلومات الصحية -->
+    <div class="lec-section-banner">ثانياً | تعريف نظام المعلومات الصحية (Definition of HCIS)</div>
+
+    <h4 class="lec-term-heading">Healthcare Information System (HCIS) — نظام المعلومات الصحية</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      • A system that <strong class="lec-keyword">manages</strong>, <strong class="lec-keyword">stores</strong>, <strong class="lec-keyword">retrieves</strong>, and <strong class="lec-keyword">shares</strong> healthcare-related data and information <strong class="lec-keyword">within and between</strong> healthcare organizations.
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / تِركة امتحان:</strong> بص كدا على الكلمات المفتاحية في التعريف: أي سؤال يجيلك عن وظيفة الـ HCIS الأساسية، افتكر الأربع أفعال دول: <strong class="lec-keyword">manages – stores – retrieves – shares</strong>، وكمان النطاق بتاعه مش مقفول على مستشفى واحدة، لأ ده <strong class="lec-keyword">within and between</strong> (جوه المؤسسة الواحدة وبين المؤسسات وبعضها).
+    </div>
+
+    <!-- 3. أنواع أنظمة المعلومات الصحية -->
+    <div class="lec-section-banner">ثالثاً | أنواع أنظمة المعلومات الصحية (Types of HCIS)</div>
+
+    <p class="lec-subpoint">المستشفى فيها أقسام كتير، وكل قسم أو وظيفة ليها نظام مخصوص بيديرها. ركز في الكلمة المفتاحية بتاعة كل نوع من الـ <strong>10 أنواع</strong> دول عشان تقدر تفرق بينهم في أي سؤال من غير ما تتلخبط:</p>
+
+    <h4 class="lec-term-heading">1. Electronic Health Record (EHR) — السجل الصحي الإلكتروني</h4>
+    <div class="lec-def-box" dir="ltr">
+      • A <strong class="lec-keyword">digital version</strong> of a patient's medical history that contains information <strong class="lec-keyword">from all providers</strong> the patient has seen.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> يعني مش مجرد ملف في عيادة واحدة، لأ ده ملف شامل متجمع فيه كل تاريخك الطبي عند كل الدكاترة والمستشفيات اللي روحتها.</p>
+
+    <h4 class="lec-term-heading">2. Clinical Decision Support System (CDSS) — نظام دعم القرار السريري</h4>
+    <div class="lec-def-box" dir="ltr">
+      • A system that assists healthcare providers in making clinical decisions by providing <strong class="lec-keyword">evidence-based knowledge</strong>, <strong class="lec-keyword">guidelines</strong>, and <strong class="lec-keyword">suggested actions</strong>.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> النظام ده مش هو اللي بيعالج، هو "مستشار ذكي" بيقولك أحدث الأبحاث والـ <strong class="lec-keyword">guidelines</strong> بتقول إيه في الحالة دي، وبيديك تنبيهات لو في خطر.
+    </div>
+
+    <h4 class="lec-term-heading">3. Computerized Physician Order Entry (CPOE) — إدخال أوامر الطبيب إلكترونياً</h4>
+    <div class="lec-def-box" dir="ltr">
+      • A system that enables healthcare providers to <strong class="lec-keyword">place orders electronically</strong> (such as medication or laboratory tests), <strong class="lec-keyword">reducing the risk of errors</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> بدل ما الدكتور يكتب روشتة أو طلب تحليل بخط إيد مش مفهوم والممرضة أو الصيدلي يقرأه غلط، الدكتور بيكتب الأمر على الكمبيوتر مباشرة، فالأخطاء بتقل جداً.</p>
+
+    <h4 class="lec-term-heading">4. Picture Archiving and Communication System (PACS) — نظام أرشفة الصور والاتصالات</h4>
+    <div class="lec-def-box" dir="ltr">
+      • A system that <strong class="lec-keyword">stores and retrieves digital images</strong> from various medical imaging devices (such as <strong class="lec-keyword">X-ray</strong> or <strong class="lec-keyword">MRI</strong> machines).
+    </div>
+
+    <h4 class="lec-term-heading">5. Pharmacy Information System (PIS) — نظام معلومات الصيدلية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • A system that manages <strong class="lec-keyword">medication dispensing and billing</strong>, provides information on <strong class="lec-keyword">drug interactions and side effects</strong>, and <strong class="lec-keyword">tracks inventory</strong>.
+    </div>
+
+    <h4 class="lec-term-heading">6. Laboratory Information System (LIS) — نظام معلومات المعمل</h4>
+    <div class="lec-def-box" dir="ltr">
+      • A system that manages laboratory operations and data, including <strong class="lec-keyword">sample tracking</strong>, <strong class="lec-keyword">test results</strong>, and <strong class="lec-keyword">quality control</strong>.
+    </div>
+
+    <h4 class="lec-term-heading">7. Radiology Information System (RIS) — نظام معلومات الأشعة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • A system that manages radiology imaging operations, including <strong class="lec-keyword">scheduling</strong>, <strong class="lec-keyword">reporting</strong>, and <strong class="lec-keyword">image storage</strong>.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من الفرق بين PACS و RIS:</strong> الاتنين ليهم علاقة بالأشعة، بس لو السؤال ركز على تخزين واسترجاع الصور الرقمية من أجهزة الأشعة (<strong class="lec-keyword">stores and retrieves digital images from X-ray/MRI</strong>) يبقى <strong>PACS</strong>. أما لو ركز على إدارة عمليات قسم الأشعة كلها من مواعيد وتقارير وتخزين (<strong class="lec-keyword">scheduling, reporting, and image storage</strong>) يبقى <strong>RIS</strong>.
+    </div>
+
+    <h4 class="lec-term-heading">8. Health Information Exchange (HIE) — تبادل المعلومات الصحية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • A system that enables the <strong class="lec-keyword">exchange of health-related data</strong> between <strong class="lec-keyword">different healthcare providers and organizations</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> لو مريض عمل تحاليل في مستشفى (أ) وراح يكمل علاج في مستشفى (ب)، الـ HIE هي الشبكة أو الجسر اللي بينقل بياناته بين المستشفيتين بأمان.</p>
+
+    <h4 class="lec-term-heading">9. Telemedicine System — نظام التطبيب عن بُعد</h4>
+    <div class="lec-def-box" dir="ltr">
+      • A system that enables healthcare providers to <strong class="lec-keyword">remotely diagnose and treat patients</strong> using <strong class="lec-keyword">telecommunication technologies</strong>.
+    </div>
+
+    <h4 class="lec-term-heading">10. Patient Portal — بوابة المريض</h4>
+    <div class="lec-def-box" dir="ltr">
+      • A <strong class="lec-keyword">secure online platform</strong> that provides patients with access to their own health information (such as <strong class="lec-keyword">test results</strong>, <strong class="lec-keyword">medical history</strong>, and <strong class="lec-keyword">appointment scheduling</strong>).
+    </div>
+
+    <p class="lec-table-caption">جدول تلخيصي لمراجعة الـ 10 أنواع بسرعة:</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>النظام (System)</th>
+          <th>الاختصار</th>
+          <th>الكلمة المفتاحية / دوره الأساسي</th>
+        </tr>
+        <tr>
+          <td><strong>Electronic Health Record</strong></td>
+          <td><strong>EHR</strong></td>
+          <td>نسخة رقمية من التاريخ المرضي من كل مقدمي الرعاية (<strong class="lec-keyword">all providers</strong>)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Clinical Decision Support System</strong></td>
+          <td><strong>CDSS</strong></td>
+          <td>مساعدة في القرار السريري بـ <strong class="lec-keyword">evidence-based knowledge</strong> و <strong class="lec-keyword">guidelines</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Computerized Physician Order Entry</strong></td>
+          <td><strong>CPOE</strong></td>
+          <td>إدخال الأوامر الطبية (أدوية/تحاليل) إلكترونياً لتقليل الأخطاء (<strong class="lec-keyword">place orders electronically</strong>)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Picture Archiving &amp; Communication System</strong></td>
+          <td><strong>PACS</strong></td>
+          <td>تخزين واسترجاع الصور الرقمية من أجهزة <strong class="lec-keyword">X-ray</strong> و <strong class="lec-keyword">MRI</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Pharmacy Information System</strong></td>
+          <td><strong>PIS</strong></td>
+          <td>صرف الأدوية والفواتير، التفاعلات الدوائية، ومتابعة المخزون</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Laboratory Information System</strong></td>
+          <td><strong>LIS</strong></td>
+          <td>عمليات المعمل: تتبع العينات (<strong class="lec-keyword">sample tracking</strong>)، النتائج، ومراقبة الجودة</td>
+        </tr>
+        <tr>
+          <td><strong>Radiology Information System</strong></td>
+          <td><strong>RIS</strong></td>
+          <td>إدارة عمليات الأشعة: جدولة المواعيد، التقارير، وتخزين الصور (<strong class="lec-keyword">scheduling, reporting</strong>)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Health Information Exchange</strong></td>
+          <td><strong>HIE</strong></td>
+          <td>تبادل البيانات الصحية بين المؤسسات ومقدمي الرعاية المختلفين</td>
+        </tr>
+        <tr>
+          <td><strong>Telemedicine System</strong></td>
+          <td>—</td>
+          <td>تشخيص وعلاج المرضى عن بُعد (<strong class="lec-keyword">remotely</strong>) بتكنولوجيا الاتصالات</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Patient Portal</strong></td>
+          <td>—</td>
+          <td>منصة آمنة (<strong class="lec-keyword">secure online platform</strong>) للمريض يشوف منها نتائجه وتاريخه ويحجز مواعيد</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 4. مميزات استخدام الـ HCIS -->
+    <div class="lec-section-banner">رابعاً | مميزات استخدام الـ HCIS في التمريض (Advantages)</div>
+
+    <p class="lec-subpoint">ليه المستشفيات بتجري ورا الأنظمة دي؟ بص كدا على الـ <strong>7 مميزات</strong> اللي بتقدمها للتمريض:</p>
+    <p class="lec-bullet">• <strong>1. تحسين أمان المريض (Improved patient safety):</strong> بتقلل خطر الأخطاء في اتخاذ القرار السريري (<strong class="lec-keyword">clinical decision-making</strong>) وإعطاء الأدوية (<strong class="lec-keyword">medication administration</strong>).</p>
+    <p class="lec-bullet">• <strong>2. زيادة كفاءة سير عمل التمريض (Increased efficiency in nursing workflows):</strong> بتقلل الوقت اللي الممرض بيضيعه في الكتابة والتوثيق الورقي (<strong class="lec-keyword">documentation time</strong>)، فبتسيبله وقت أطول يقضيه مع المريض نفسه (<strong class="lec-keyword">spend more time on patient care</strong>).</p>
+    <p class="lec-bullet">• <strong>3. توثيق دقيق وفي وقته (Timely and accurate documentation):</strong> بتضمن إن بيانات المريض متسجلة بدقة وفي لحظتها، وبالتالي تبقى جاهزة ومتاحة فوراً (<strong class="lec-keyword">readily available</strong>) لأي حد من الفريق الطبي يحتاجها.</p>
+    <p class="lec-bullet">• <strong>4. تحسين التواصل والتعاون بين التخصصات (Improved interdisciplinary communication and collaboration):</strong> بتخلي التمريض يشتغل بكفاءة أعلى مع باقي الفريق الصحي (دكاترة، صيادلة، فنيين) لأن كلهم شايفين نفس البيانات.</p>
+    <p class="lec-bullet">• <strong>5. الوصول لأحدث المعارف والإرشادات (Access to the latest evidence-based knowledge and guidelines):</strong> ده بيحسن نتائج المرضى (<strong class="lec-keyword">improve patient outcomes</strong>) وبيقلل التفاوت العشوائي في الممارسة الطبية (<strong class="lec-keyword">reduce practice variation</strong>) لأن الكل ماشي على دليل علمي موحد.</p>
+    <p class="lec-bullet">• <strong>6. تعزيز مشاركة المريض (Enhanced patient engagement):</strong> بتخلي المريض يشارك بفاعلية أكتر في رعايته الصحية ويقدر يوصل لبياناته بنفسه (زي عن طريق الـ Patient Portal).</p>
+    <p class="lec-bullet">• <strong>7. إدارة وتخصيص الموارد بكفاءة أعلى (More effective resource allocation and management):</strong> لما نمنع تكرار التحاليل وننظم المخزون، ده ممكن يقلل تكاليف الرعاية الصحية (<strong class="lec-keyword">reduce healthcare costs</strong>).</p>
+
+    <!-- 5. عيوب استخدام الـ HCIS -->
+    <div class="lec-section-banner">خامساً | عيوب استخدام الـ HCIS في التمريض (Disadvantages)</div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> زي ما أي تكنولوجيا ليها مميزات، ليها برضه <strong>6 عيوب</strong> لازم تبقى عارفها وتفرق بينها وبين التحديات (Challenges):
+    </div>
+
+    <p class="lec-bullet">• <strong>1. تكاليف التنفيذ والصيانة عالية (Implementation and maintenance costs):</strong> التكلفة بتكون ضخمة جداً (<strong class="lec-keyword">significant</strong>) خصوصاً للأنظمة الكبيرة.</p>
+    <p class="lec-bullet">• <strong>2. صعوبة التعلم والتعقيد (Complex to learn to use):</strong> الأنظمة دي ممكن تكون معقدة، فبتحتاج تدريب وتعليم مكثف (<strong class="lec-keyword">extensive training and education</strong>) لمقدمي الرعاية الصحية.</p>
+    <p class="lec-bullet">• <strong>3. المشاكل التقنية (Technical problems):</strong> زي إن السيستم يقع (<strong class="lec-keyword">system downtime</strong>) أو استجابته تبقى بطيئة (<strong class="lec-keyword">slow response times</strong>)، وده بيأثر مباشرة على توافر بيانات المريض وقت الحاجة.</p>
+    <p class="lec-bullet">• <strong>4. مخاوف الخصوصية والأمان (Privacy and security concerns):</strong> خطر تسريب البيانات (<strong class="lec-keyword">data breaches</strong>) والوصول غير المصرح به لمعلومات المرضى (<strong class="lec-keyword">unauthorized access</strong>) لسه بيمثل مشكلة كبيرة.</p>
+    <p class="lec-bullet">• <strong>5. تقليل التواصل وجهاً لوجه (Reduction in face-to-face interactions):</strong> انشغال التمريض بالشاشة والكمبيوتر ممكن يقلل التفاعل المباشر وجهاً لوجه بين الممرض والمريض.</p>
+    <p class="lec-bullet">• <strong>6. تراجع بعض مهارات التمريض بسبب الأتمتة (Automation may lead to a decline in certain nursing skills):</strong> الاعتماد الكلي على السيستم في كل حاجة ممكن يضعف مهارات أساسية عند الممرض زي مهارة التوثيق اليدوي أو حساب وإعطاء الأدوية (<strong class="lec-keyword">documentation or medication administration</strong>).</p>
+
+    <!-- 6. تأثير الـ HCIS على الرعاية الصحية -->
+    <div class="lec-section-banner">سادساً | تأثير الـ HCIS على الرعاية الصحية (Impact of HCIS)</div>
+
+    <p class="lec-subpoint">تأثير الـ HCIS بيتلخص في <strong>3 محاور رئيسية</strong>: Patient Safety، و Nursing Workflow، و Quality of Care:</p>
+
+    <h4 class="lec-term-heading">1. التأثير على أمان المريض (Impact on Patient Safety)</h4>
+    <p class="lec-bullet">• <strong>تقليل أخطاء الأدوية (Reduce medication errors):</strong> من خلال توفير دعم القرار (<strong class="lec-keyword">decision support</strong>)، واكتشاف التفاعلات الدوائية (<strong class="lec-keyword">identifying drug interactions</strong>)، وتنبيه الطاقم الطبي لو فيه وصفة دوائية غلط أو خطيرة (<strong class="lec-keyword">inappropriate or dangerous prescriptions</strong>).</p>
+    <p class="lec-bullet">• <strong>الإتاحة الفورية للبيانات الحساسة via EHRs:</strong> السجلات الإلكترونية بتضمن إن كل أدوية المريض، والحساسية اللي عنده (<strong class="lec-keyword">allergies</strong>)، وأي تفاصيل مهمة تانية تكون متاحة فوراً للدكاترة والتمريض وقت احتياجها.</p>
+    <p class="lec-bullet">• <strong>دور الـ CDSS في الوقاية والتشخيص:</strong> بتدي تنبيهات للرعاية الوقائية (<strong class="lec-keyword">reminders about preventive care</strong>)، وبتعلم بعلامة حمراء على الأوامر الخطيرة المحتملة (<strong class="lec-keyword">flag potentially dangerous orders</strong>)، وبتساعد في التشخيص بأدوات دعم القرار.</p>
+    <p class="lec-bullet">• <strong>تتبع ومراقبة المريض داخل المستشفى:</strong> زي استخدام معلومات حركة المريض داخل المنشأة الصحية لتحديد الأماكن عالية الخطورة (<strong class="lec-keyword">high-risk locations</strong>)، وكمان تركيب أنظمة الإنذار (<strong class="lec-keyword">alarm systems</strong>) وكاميرات المراقبة (<strong class="lec-keyword">surveillance cameras</strong>) لمتابعة المرضى.</p>
+
+    <h4 class="lec-term-heading">2. التأثير على سير عمل التمريض (Impact on Nursing Workflow)</h4>
+    <p class="lec-bullet">• <strong>تقليل وقت التوثيق وضغط الشغل:</strong> بتقلل الوقت المستهلك في الكتابة (<strong class="lec-keyword">documentation</strong>)، فبتوفر وقت للممرض يقضيه مع المرضى وبتقلل ضغط الشغل (<strong class="lec-keyword">reducing job stress</strong>).</p>
+    <p class="lec-bullet">• <strong>بيانات فورية في وقتها الحقيقي (Real-time data):</strong> بتوفر البيانات الحرجة زي العلامات الحيوية (<strong class="lec-keyword">vital signs</strong>) ونتائج المعامل (<strong class="lec-keyword">lab results</strong>) لحظة بلحظة (<strong class="lec-keyword">in real-time</strong>).</p>
+    <p class="lec-bullet">• <strong>الوصول والمشاركة عن بُعد (Remote access &amp; easy sharing):</strong> الـ Electronic Medical Records بتسمح للتمريض يوصل لبيانات المريض عن بُعد، وده بيخليهم يقدروا يشاركوا المعلومات بسرعة وبسهولة مع باقي الطاقم الطبي.</p>
+
+    <h4 class="lec-term-heading">3. التأثير على جودة الرعاية (Impact on Quality of Care)</h4>
+    <p class="lec-bullet">• <strong>قرارات مبنية على معلومات وتنسيق أفضل:</strong> بتسمح باتخاذ قرارات طبية أوضح (<strong class="lec-keyword">more informed decision-making</strong>) وبتحسن تنسيق الرعاية (<strong class="lec-keyword">care coordination</strong>) عبر كل أماكن تقديم الخدمة الصحية.</p>
+    <p class="lec-bullet">• <strong>إشراك المريض في قراراته الصحية:</strong> الطاقم الطبي يقدر يشارك المعلومات من الـ HCIS مع المرضى، وده بيشركهم في علاجهم وبيساعدهم ياخدوا قرارات واعية عن صحتهم.</p>
+    <p class="lec-bullet">• <strong>تحسين الشفافية (Improve transparency):</strong> بتزود شفافية الرعاية الطبية من خلال توثيق وتسجيل أفضل لكل خطوة في رعاية المريض.</p>
+    <p class="lec-bullet">• <strong>توحيد الممارسة ودعم الأبحاث:</strong> بتساعد على توحيد الممارسة السريرية (<strong class="lec-keyword">standardize clinical practice</strong>)، وتشجيع الأبحاث السريرية (<strong class="lec-keyword">promote clinical research</strong>)، وتمكين مقدمي الرعاية من مشاركة أفضل الممارسات (<strong class="lec-keyword">share best practices</strong>)، وكل ده في الآخر بيرفع جودة الرعاية.</p>
+
+    <!-- 7. استراتيجيات تطبيق واستخدام الـ HCIS -->
+    <div class="lec-section-banner">سابعاً | استراتيجيات تطبيق واستخدام الـ HCIS بفاعلية (Strategies)</div>
+
+    <p class="lec-subpoint">عشان نطبق النظام ده في المستشفى وينجح بجد وميفشلش، لازم نمشي على <strong>7 استراتيجيات أساسية</strong>:</p>
+    <p class="lec-bullet">• <strong>1. إشراك التمريض في التصميم والتطبيق (Involve nurses in the design and implementation of HCIS):</strong> قبل ما تطبق السيستم، لازم التمريض يشارك بفاعلية في عملية التصميم عشان نضمن إنه بيلبي احتياجاتهم الفعلية. وكمان يشاركوا في اختباره (<strong class="lec-keyword">testing</strong>) وإعطاء رأيهم وملاحظاتهم (<strong class="lec-keyword">providing feedback</strong>) أثناء التطبيق.</p>
+    <p class="lec-bullet">• <strong>2. توفير التدريب والتعليم الكافي (Provide sufficient training and education):</strong> التمريض لازم ياخد تدريب كافي عشان يستخدم النظام بكفاءة وفاعلية. التدريب لازم يبدأ في أول التطبيق ويستمر حسب الحاجة (<strong class="lec-keyword">continue as needed</strong>)، ولازم يراعي اختلاف أساليب التعلم بين الممرضين وبعضهم (<strong class="lec-keyword">varying learning styles of individual nurses</strong>).</p>
+    <p class="lec-bullet">• <strong>3. خلق بيئة داعمة (Create a supportive environment):</strong> التمريض لازم يشتغل في بيئة بتدعم التطبيق السلس للنظام؛ وده معناه نوفر لهم موارد كافية زي الكمبيوترات والأجهزة التكنولوجية التانية، وكمان دعم فني لحل المشاكل (<strong class="lec-keyword">troubleshooting support</strong>) وقت ما يحتاجوا.</p>
+    <p class="lec-bullet">• <strong>4. تعزيز التعاون بين التخصصات (Promote interdisciplinary collaboration):</strong> الـ HCIS لازم يشجع الشغل الجماعي بين التمريض وباقي الفريق الصحي (دكاترة، صيادلة، وغيرهم) عشان رعاية المريض تكون منسقة وفعالة.</p>
+    <p class="lec-bullet">• <strong>5. استخدام التوثيق الموحد (Use standardized documentation):</strong> لازم نطبق طرق توثيق قياسية وموحدة عشان بيانات المريض تتسجل بشكل ثابت ودقيق (<strong class="lec-keyword">consistently and accurately</strong>)، وده بيسهّل تحليل البيانات وتبادلها بين مقدمي الرعاية المختلفين وبيرفع جودة الرعاية.</p>
+    <p class="lec-bullet">• <strong>6. تقييم ومراقبة فاعلية النظام (Evaluate and monitor the effectiveness of HCIS):</strong> عشان نضمن إن النظام شغال صح، التمريض لازم يراقب تطبيقه واستخدامه، ويقيّم بشكل مستمر تأثيره على: <strong>رعاية المريض</strong>، و<strong>سير عمل التمريض</strong>، و<strong>جودة الرعاية المقدمة</strong>.</p>
+    <p class="lec-bullet">• <strong>7. ضمان خصوصية وسرية المريض (Ensure patient privacy and confidentiality):</strong> النظام لازم يتصمم بحيث يحمي خصوصية وسرية المريض عن طريق: تأمين البيانات (<strong class="lec-keyword">securing data</strong>)، وتقييد الوصول (<strong class="lec-keyword">limiting access</strong>)، ووضع قواعد صارمة لمشاركة البيانات، وإدارة صلاحيات الدخول (<strong class="lec-keyword">access privileges</strong>) للسجلات الإلكترونية بشكل سليم.</p>
+
+    <!-- 8. التحديات والمعوقات -->
+    <div class="lec-section-banner">ثامناً | التحديات والمعوقات لتطبيق الـ HCIS (Challenges &amp; Barriers)</div>
+
+    <p class="lec-subpoint">إيه اللي بيعطّل المستشفيات؟ المحاضرة حددت <strong>7 تحديات ومعوقات رئيسية</strong>:</p>
+    <p class="lec-bullet">• <strong>1. مقاومة التغيير (Resistance to Change):</strong> تطبيق الـ HCIS بيواجه دايماً مقاومة من أصحاب المصلحة (<strong class="lec-keyword">stakeholders</strong>) اللي مش مرتاحين للتكنولوجيا الجديدة أو خايفين يغيروا روتين الشغل اللي اتعودوا عليه (<strong class="lec-keyword">established work routines</strong>).</p>
+    <p class="lec-bullet">• <strong>2. التدريب والتعليم (Training and Education):</strong> الأنظمة دي محتاجة تدريب وتعليم لكل الطاقم الطبي. قلة التدريب أو عدم توفر فرص للتدريب (<strong class="lec-keyword">inadequate training or lack of access</strong>) بيعوق تبني النظام.</p>
+    <p class="lec-bullet">• <strong>3. الصيانة والدعم الفني (Maintenance and Support):</strong> الأنظمة بتحتاج تحديثات روتينية وصيانة مستمرة عشان تفضل شغالة بكفاءة. نقص الصيانة أو الدعم بيؤدي لوقوع السيستم (<strong class="lec-keyword">system downtime</strong>) أو ضعف الأداء (<strong class="lec-keyword">poor performance</strong>)، وده بيأثر سلبياً على رعاية المريض.</p>
+    <p class="lec-bullet">• <strong>4. التكلفة (Cost):</strong> تكلفة شراء وتطبيق وصيانة الـ HCIS عالية جداً، وده عائق ضخم قدام المؤسسات الصحية اللي مواردها محدودة (<strong class="lec-keyword">resource-strapped healthcare organizations</strong>).</p>
+    <p class="lec-bullet">• <strong>5. التوافق التشغيلي بين الأنظمة (Interoperability):</strong> معناه قدرة الأنظمة الصحية المختلفة إنها تتبادل البيانات وتشتغل مع بعض بكفاءة. المشكلة إن غياب الـ <strong class="lec-keyword">interoperability</strong> بين الأنظمة والمنصات المختلفة بيمثل عائق كبير قدام التطبيق الفعال للـ HCIS.</p>
+    <p class="lec-bullet">• <strong>6. الخصوصية والأمان (Privacy and Security):</strong> ربط الأنظمة وتبادل المعلومات بيفتح الباب للمخترقين (<strong class="lec-keyword">hackers</strong>) اللي بيستهدفوا البيانات الحساسة زي السجلات الصحية الإلكترونية (<strong class="lec-keyword">EHRs</strong>) وغيرها.</p>
+    <p class="lec-bullet">• <strong>7. التجزؤ والتشتت (Fragmentation):</strong> النظام الصحي بطبيعته مجزأ (<strong class="lec-keyword">fragmented</strong>) وفيه فرق وأقسام وأنظمة صحية كتير متفرقة، وعشان كده إدارة نظام معقد زي الـ HCIS مبتبقاش مهمة سهلة.</p>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

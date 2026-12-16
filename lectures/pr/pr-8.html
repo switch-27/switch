@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تشيك ليست المعامل - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --done-bg: #f0fdf9;
+      --done-border: #99f6e4;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --done-bg: rgba(20, 184, 166, 0.09);
+      --done-border: rgba(20, 184, 166, 0.35);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    .labs-page-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* حاوية كل معمل على حدة */
+    .lab-container {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    body.standalone .lab-container {
+      background: var(--bg-card);
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ترويسة اسم المعمل */
+    .lab-header-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .lab-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lab-badge {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.3px;
+    }
+
+    html[data-theme="dark"] .lab-badge {
+      background: linear-gradient(135deg, #094c63 0%, #1488a8 100%);
+    }
+
+    .lab-main-title {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    /* شريط التقدم الخاص بالمعمل */
+    .chk-overview-card {
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chk-overview-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .chk-overview-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .chk-overview-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chk-counter-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 110, 140, 0.2);
+    }
+
+    .chk-reset-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chk-reset-btn:hover {
+      color: var(--keyword-color);
+      border-color: var(--keyword-color);
+      background: rgba(192, 57, 43, 0.06);
+    }
+
+    .chk-progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .chk-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 999px;
+      transition: width 0.35s var(--ease-smooth);
+    }
+
+    /* مجموعة خطوات */
+    .chk-group {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chk-group-header {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chk-group-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .chk-group-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .chk-group-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .chk-group-bar {
+      height: 4px;
+      width: 100%;
+      background: var(--primary-light);
+    }
+
+    .chk-group-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.3s var(--ease-smooth);
+    }
+
+    .chk-steps-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* عنصر الخطوة المدمج */
+    .chk-step {
+      border: 1.3px solid var(--border);
+      background: var(--bg-surface-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      transition: all 0.22s ease;
+    }
+
+    .chk-step:hover {
+      border-color: var(--primary);
+    }
+
+    .chk-step.is-done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+    }
+
+    .chk-step-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chk-checkbox {
+      position: relative;
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+      border: 2px solid var(--primary);
+      border-radius: 6px;
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chk-checkbox:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .chk-checkbox:checked::after {
+      content: "";
+      position: absolute;
+      right: 6px;
+      top: 2px;
+      width: 6px;
+      height: 11px;
+      border: solid #ffffff;
+      border-width: 0 2.4px 2.4px 0;
+      transform: rotate(42deg);
+    }
+
+    .chk-step-text {
+      flex: 1;
+      min-width: 0;
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .chk-step-text strong {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .chk-step.is-done .chk-step-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .chk-step.is-done .chk-step-text strong {
+      color: var(--text-muted);
+    }
+
+    .chk-step-note {
+      margin-top: 8px;
+      margin-right: 34px;
+      background: var(--trick-bg);
+      border: 1px solid var(--trick-border);
+      border-right: 4px solid var(--trick-accent);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .chk-step-note strong {
+      color: var(--trick-accent);
+    }
+
+    /* جداول المقارنة المدمجة جوه الخطوات */
+    .chk-table-wrap {
+      margin-top: 10px;
+      margin-right: 34px;
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1.2px solid var(--border);
+    }
+
+    .chk-mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: right;
+    }
+
+    .chk-mini-table th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      padding: 8px 12px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .chk-mini-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .chk-mini-table tr:nth-child(even) td {
+      background: var(--bg-row-alt);
+    }
+
+    .chk-mini-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .chk-sublist {
+      margin-top: 6px;
+      padding-right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lab-container {
+        padding: 18px 14px;
+      }
+      .lab-main-title {
+        font-size: 1.15rem;
+      }
+      .chk-group-title {
+        font-size: 1rem;
+      }
+      .chk-step-note,
+      .chk-table-wrap {
+        margin-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="labs-page-wrapper" id="labs-wrapper">
+
+    <!-- ========================================================= -->
+    <!-- المعمل الأول: Palpation of Uterine Contraction            -->
+    <!-- ========================================================= -->
+    <article class="lab-container" data-lab-id="obgyn-palpation-contraction-v1">
+      
+      <header class="lab-header-banner">
+        <div class="lab-title-group">
+          <span class="lab-badge">معمل 01</span>
+          <h1 class="lab-main-title">Palpation of Uterine Contraction</h1>
+        </div>
+      </header>
+
+      <div class="chk-overview-card">
+        <div class="chk-overview-top">
+          <div class="chk-overview-title">إنجاز المعمل</div>
+          <div class="chk-overview-actions">
+            <span class="chk-counter-badge" data-lab-counter>0 / 0 خلص (0%)</span>
+            <button type="button" class="chk-reset-btn" data-lab-reset>تصفير المعمل</button>
+          </div>
+        </div>
+        <div class="chk-progress-track">
+          <div class="chk-progress-fill" data-lab-bar></div>
+        </div>
+      </div>
+
+      <!-- المجموعة الأولى -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Preparation & Patient Setup</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                أول حاجة قبل ما أدخل للأم، براجع الـ <strong>Admission history</strong> والـ <strong>Record</strong> بتاعها عشان أعرف الـ <strong>Onset</strong> والـ <strong>Frequency</strong> والـ <strong>Duration</strong> والـ <strong>Intensity</strong> بتاعة الـ <strong>Contractions</strong> من وقت ما دخلت المستشفى، وبناءً عليه أبقى عارف هقارن بإيه.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بعد ما راجعت الملف، بدخل على الأم وأعمل <strong>Introduction</strong> وأشرح لها الـ <strong>Procedure</strong> اللي هعمله، وطبعًا بستخدم كلمة <strong>Contraction</strong> مش كلمة Pains عشان مش كل الانقباضات بتكون مؤلمة وكلمة وجع ممكن توترها وتأثر على الـ <strong>Maternal conditioning for childbirth</strong>، وطالما فهمت ووافقت باخد منها <strong>Informed consent</strong> (وكمان باخد وزنها قبل ما أبدأ الـ <strong>Palpation</strong>).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما أخدت موافقتها، بجهز الـ <strong>Equipment</strong> بتاعتي اللي هي <strong>Watch / clock with a second hand</strong> و<strong>Pencil and paper</strong> وأجيبهم جنب السرير (<strong>Bedside</strong>).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وعشان أحافظ على خصوصيتها قبل أي كشف، بقفل الستاير والشبابيك والأبواب (<strong>Keep privacy</strong>)، وبعدها بغسل إيدي كويس وأتأكد إنها دافية (<strong>Wash hands and keep it warm</strong>) عشان الإيد الساقعة ممكن تحفز <strong>Unnecessary contractions</strong> وتخلي الفحص مش دقيق.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما إيدي جاهزة والمكان مقفول، بحط الأم في <strong>Comfortable position</strong> وبعملها <strong>Drape</strong> بحيث أكشف منطقة الـ <strong>Abdomen</strong> بس وأغطي باقي جسمها.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثانية -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Palpation & Contraction Assessment</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                دلوقتي الـ <strong>Abdomen</strong> مكشوفة، فبحط الـ <strong>Palmar surface</strong> بتاع صوابعي كلها على الـ <strong>Uterine fundus</strong> وبعمل <strong>Light palpation</strong>، وبثبت إيدي وأحس بطول الصوابع كلها مش بالـ <strong>Fingertips</strong> عشان أقدر ألقط الـ <strong>Uterine tightening</strong> والـ <strong>Abdominal lifting</strong> أول ما الانقباضة تبدأ.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما حسيت إن الرحم بدأ ينقبض ويشد تحت إيدي، بقيم الأول الـ <strong>Intensity</strong> (أو الـ <strong>Strength</strong>) من درجة صلابة الـ <strong>Uterine fundus</strong>: لو لقيته بيضغط معايا بسهولة زي الـ <strong>Chin</strong> يبقى دي <strong>Mild contraction</strong>، ولو بيضغط بصعوبة شوية زي الـ <strong>Nose</strong> يبقى <strong>Moderate contraction</strong>، ولو ناشف جدًا ومش بيضغط زي الـ <strong>Forehead</strong> يبقى دي <strong>Severe / strong contraction</strong>.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبما إني مابشيلش إيدي طول فترة الانقباضة، بحسب بالـ <strong>Second hand</strong> الوقت من أول ما حسيت الصلابة لحد ما الرحم يرتخي تاني، وده بيحدد لي الـ <strong>Duration</strong> بتاعة الـ <strong>Contraction</strong> بالثواني.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبعد ما الانقباضة بتخلص، بسيب إيدي ثابتة على الـ <strong>Abdomen</strong> لمدة <strong>10 minutes</strong> عشان أستنى الانقباضة اللي بعدها؛ وبكده بقدر أحسب حاجتين مع بعض: الـ <strong>Frequency</strong> (اللي هو عدد الـ <strong>Contractions</strong> في 10 minutes) والـ <strong>Interval</strong> (اللي هو الوقت من بداية انقباضة لبداية الانقباضة اللي بعدها).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وأنا مستني بين الانقباضتين، لازم أقيم الـ <strong>Relaxation time</strong> والـ <strong>Resting tone</strong> بتاع الرحم، فالمفروض لما أضغط بصوابعي على جدار البطن ألاقي إحساس طري زي ما بضغط على <strong>Foam</strong>؛ لإن لو الـ <strong>Relaxation time</strong> طلع قصير أو مش موجود، ده معناه إن البيبي ممكن يتعرض لـ <strong>Lack of oxygen</strong>، ولو الرحم فضل متحجر وناشف على طول فده ممكن يكون علامة على <strong>Abruptio placenta</strong>.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطبعًا طول الـ <strong>10 minutes</strong> بلاحظ لو في أي <strong>Irregularity</strong> أو <strong>Abnormality</strong> في الانقباضات، وكمان بشوف الأم بتتعامل إزاي مع عدم الارتياح من خلال الـ <strong>Breathing</strong> والـ <strong>Relaxation techniques</strong> بتاعتها عشان ده اللي هيوجهني في خطة الـ <strong>Intervention</strong> بعد كده.
+              </div>
+            </label>
+            <div class="chk-table-wrap">
+              <table class="chk-mini-table">
+                <thead>
+                  <tr>
+                    <th>Intensity Level</th>
+                    <th>Fundus Feel (Palpation)</th>
+                    <th>Clinical Comparison</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Mild contraction</strong></td>
+                    <td>Indents easily</td>
+                    <td>Feels like a <strong>Chin</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Moderate contraction</strong></td>
+                    <td>Indents less easily</td>
+                    <td>Feels like a <strong>Nose</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Severe / strong contraction</strong></td>
+                    <td>Resists indenting (very hard)</td>
+                    <td>Feels like a <strong>Forehead</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Resting tone (between)</strong></td>
+                    <td>Soft, depresses easily</td>
+                    <td>Feels like <strong>Foam</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثالثة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Post-Procedure & Documentation</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بعد ما الـ <strong>10 minutes</strong> خلصوا وجمعت كل القراءات، برجع أغطي بطن الأم (<strong>Drape the exposed abdomen</strong>) وأناقش معاها النتيجة اللي طلعت عشان أطمنها.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما خلصت مع الأم، بسجل (<strong>Record / Documentation</strong>) كل حاجة قستها بالوقت: عدد الـ <strong>Contractions</strong> في 10 minutes (<strong>Frequency</strong>)، والـ <strong>Duration</strong> بالثواني، والـ <strong>Interval</strong> بالدقايق، والـ <strong>Periods of relaxation</strong> بالدقايق، والـ <strong>Intensity</strong> (<strong>Mild</strong> أو <strong>Moderate</strong> أو <strong>Strong</strong>)، وكمان الـ <strong>Woman's tolerance</strong>.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وفي الآخر خالص بشيل الـ <strong>Equipment</strong> من جنب السرير وبغسل إيدي (<strong>Wash hands</strong>).
+              </div>
+            </label>
+            <div class="chk-step-note">
+              <strong>Clinical Timing Note:</strong> تقييم الانقباضات بيتكرر كل ساعة في الـ <strong>Latent phase</strong> وكل نص ساعة في الـ <strong>Active phase</strong> عشان نتابع تقدم الولادة ونطمن على سلامة الأم والبيبي.
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- المعمل الثاني: Oxytocin Administration                    -->
+    <!-- ========================================================= -->
+    <article class="lab-container" data-lab-id="obgyn-oxytocin-admin-v1">
+      
+      <header class="lab-header-banner">
+        <div class="lab-title-group">
+          <span class="lab-badge">معمل 02</span>
+          <h1 class="lab-main-title">Oxytocin Administration (During Labor and Delivery)</h1>
+        </div>
+      </header>
+
+      <div class="chk-overview-card">
+        <div class="chk-overview-top">
+          <div class="chk-overview-title">إنجاز المعمل</div>
+          <div class="chk-overview-actions">
+            <span class="chk-counter-badge" data-lab-counter>0 / 0 خلص (0%)</span>
+            <button type="button" class="chk-reset-btn" data-lab-reset>تصفير المعمل</button>
+          </div>
+        </div>
+        <div class="chk-progress-track">
+          <div class="chk-progress-fill" data-lab-bar></div>
+        </div>
+      </div>
+
+      <!-- المجموعة الأولى -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Preparation & Baseline Assessment</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                أول حاجة ببدأ بيها إني أتأكد إن في <strong>Doctor's written order</strong> أو <strong>Hospital protocol</strong> للأوكسيتوسين، وأراجع الـ <strong>Record</strong> بتاع الأم وأستبعد أي <strong>Contraindications</strong> زي الـ <strong>Obstructed labor</strong> أو <strong>Placental insufficiency</strong> أو <strong>Malpresentation</strong> (<strong>Transverse</strong> أو <strong>Oblique lie</strong>) أو <strong>Scar in the uterus</strong> أو <strong>Fetal distress</strong> أو <strong>Grandmultipara</strong>.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما مفيش موانع، بجهز الـ <strong>Equipment</strong> المطلوبة (<strong>Intravenous cannula</strong>، <strong>Alcohol swab</strong>، <strong>Label</strong>، <strong>Elastic adhesive tab</strong>، <strong>Tourniquet</strong>، <strong>Giving set</strong>، <strong>Syringe with normal saline</strong>، <strong>Drip stand</strong>، <strong>IV solution</strong> كـ <strong>Primary line</strong>، <strong>Oxytocin solution</strong>، <strong>Fetal monitoring</strong>، و<strong>Fluid balance chart</strong>) وأجيبهم جنب السرير، وبشرح للأم الـ <strong>Procedure</strong> وفائدة الـ <strong>Oxytocin</strong> عشان تطمن.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبعدين بخلي الأم تنام في <strong>Lateral position</strong> وأحط مخدة تسند بيها الـ <strong>Hip</strong> بتاعها ومبخليهاش تنام <strong>Supine</strong> أبدًا، لإن الوضع الجانبي بيحسن الـ <strong>Uterine perfusion</strong> ويمنع حدوث <strong>Maternal supine hypotension</strong>.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وقبل ما أركب المحلول، باخد الـ <strong>Baseline data</strong> كاملة؛ يعني بقيس الـ <strong>Vital signs</strong> بتاعة الأم وبشوف <strong>Position of fetus</strong>، والـ <strong>Uterine contraction</strong>، والـ <strong>Cervical dilatation</strong>، والـ <strong>Fetal heart sounds</strong>، وبعدها بغسل إيدي وأنشفها كويس (<strong>Wash hands and dry well</strong>).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما غسلت إيدي، بوصل الأم بجهاز الـ <strong>CTG</strong> (<strong>Fetal monitor</strong>) قبل ما أبتدي المحلول خالص عشان يبقى عندي <strong>Baseline</strong> لنشاط الرحم وأطمن على الـ <strong>Fetal wellbeing</strong> طول فترة الـ <strong>Infusion</strong>.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثانية -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Solution Dilution & IV Line Setup</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                دلوقتي باجي أحضر المحلول، فبسحب أمبول الـ <strong>Oxytocin (10 IU)</strong> وأعمله <strong>Dilution</strong> مع <strong>10 cm</strong> من <strong>Ringer lactate</strong> أو <strong>Dextrose 5%</strong> بحيث كل <strong>1 cm</strong> من المحلول المخفف يبقى فيه <strong>1 IU oxytocin</strong>.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبما إني مش محتاج الـ <strong>10 IU</strong> كلهم، باخد <strong>5 cm</strong> بس من الجرعة المتحضرة وأحقنهم جوه أزازة محلول <strong>500 cc IV fluid</strong> وبعمل <strong>Discard</strong> للباقي، وبعدين بلف الأزازة (<strong>Rotate the IV bag</strong>) عشان الدواء يتوزع كويس وألزق عليها <strong>Label</strong> مكتوب عليه اسم الدواء والجرعة (<strong>Medication name and dose</strong>).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما المحلول بقى جاهز ومكتوب عليه الـ <strong>Label</strong>، بركب الـ <strong>IV set</strong> في الأزازة وأعلقها على الـ <strong>Drip stand</strong> وأظبطها على الـ <strong>Infusion pump</strong>.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بعدين بنضف مكان التركيب بقطنة وكحول (<strong>Alcohol swab</strong>) وأركب الـ <strong>Cannula</strong> في الـ <strong>Right hand</strong> وأثبتها ببلاستر مناسب، وأوصلها بالمحلول، وأتأكد إن إيدها مفرودة في <strong>Straight position</strong> وسانداها بمخدة تحت دراعها (وكمان ساندة راسها بـ <strong>Rolled towel</strong> عشان تبقى مرتاحة)، لإن لو إيدها اتنت ده ممكن يغير معدل التنقيط (<strong>Flow rate</strong>).
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثالثة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Infusion Management & Hyperstimulation Action</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                دلوقتي بشغل الـ <strong>Oxytocin infusion</strong> حسب الـ <strong>Doctor's order</strong>، وقبل كل مرة أزود فيها الجرعة لازم أقيس وأسجل الـ <strong>Blood pressure</strong> بتاع الأم، والـ <strong>Uterine contractions</strong> (<strong>Frequency</strong>، <strong>Duration</strong>، <strong>Intensity</strong>)، والـ <strong>Fetal heart rate</strong> من الـ <strong>CTG</strong>.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما القراءات طبيعية، بزود الجرعة <strong>Gradually</strong> بمعدل <strong>1 to 2 IU</strong> (وبزود معدل التنقيط <strong>10 drops per minute</strong> كل <strong>30 minutes</strong>) ومبزودش مرة واحدة، وبفضل أزود تدريجي لحد ما أوصل لـ <strong>Good contraction pattern</strong> اللي هو <strong>3 contractions in 10 minutes</strong> ومدة كل انقباضة <strong>40 seconds</strong> أو أكتر، وبثبت على المعدل ده لحد ما الولادة تتم.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطول ما المحلول شغال، ممكن أغير وضع الأم للجنب التاني (<strong>Reposition to the other side</strong>) عند اللزوم عشان أريحها وأقلل الـ <strong>Uterine irritability</strong>.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                لكن لو لاحظت من الـ <strong>CTG</strong> والمتابعة إن حصل <strong>Uterine hyperstimulation</strong> — يعني الانقباضة بتقعد <strong>90 seconds or longer</strong> أو الـ <strong>Relaxation time</strong> بين الانقباضات بقى أقل من <strong>2 minutes</strong> — أو ظهر <strong>Fetal distress</strong> أو <strong>Maternal distress</strong>، لازم آخد <strong>Rapid action</strong> فورًا:
+                <ul class="chk-sublist">
+                  <li>أوقف الـ <strong>Oxytocin infusion</strong> فورًا وأشغل الـ <strong>Primary infusion</strong> (محلول فاضي من غير أوكسيتوسين) بسرعة عشان أزود الـ <strong>Uterine blood flow</strong>.</li>
+                  <li>أقلب الأم على جنبها التاني (<strong>Change position to the other side</strong>) وأركبلها <strong>Mask oxygen</strong>.</li>
+                  <li>أبلغ الدكتور فورًا (<strong>Notify the doctor</strong>) وأسجل كل اللي حصل والإجراءات اللي أخدتها.</li>
+                </ul>
+              </div>
+            </label>
+            <div class="chk-table-wrap">
+              <table class="chk-mini-table">
+                <thead>
+                  <tr>
+                    <th>Parameter</th>
+                    <th>Target (Good Pattern)</th>
+                    <th>Hyperstimulation Alert</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Frequency / Interval</strong></td>
+                    <td>3 contractions in 10 minutes</td>
+                    <td>Contractions less than 2 minutes apart</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Duration</strong></td>
+                    <td>40 seconds or more</td>
+                    <td>90 seconds or longer</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Action</strong></td>
+                    <td>Maintain rate until delivery</td>
+                    <td>Stop Oxytocin, speed up Primary line, side-lying, Mask oxygen, notify doctor</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الرابعة -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Post-Procedure & Documentation</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطول فترة المتابعة وبعد الولادة، بسجل الـ <strong>Intake and output</strong> كل ساعتين في الـ <strong>Fluid balance chart</strong> وأتأكد إن الـ <strong>Urine output</strong> مش أقل من <strong>30 ml/hour</strong> (عشان أتجنب مضاعفات زي الـ <strong>Water intoxication</strong>).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبعد الولادة، بسيب باقي محلول الـ <strong>Oxytocin</strong> يكمل لحد ما الجرعة تخلص مع الملاحظة الدقيقة لأي علامات لـ <strong>Postpartum hemorrhage (PPH)</strong>، وبكمل تسجيل كل البيانات في الـ <strong>Partogram</strong>، وفي الآخر بشيل الـ <strong>Equipment</strong> وأغسل إيدي (<strong>Wash hands</strong>).
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+  </div>
+
+  <script>
+    (function () {
+      const pageWrapper = document.getElementById("labs-wrapper");
+      const labs = Array.from(document.querySelectorAll(".lab-container"));
+
+      function syncParentTheme() {
+        try {
+          if (window.parent && window.parent !== window && window.parent.document) {
+            const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+            if (parentTheme === "dark") {
+              document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+              document.documentElement.removeAttribute("data-theme");
+            }
+          }
+        } catch (e) {}
+      }
+
+      let lastSentHeight = 0;
+      function notifyHeight() {
+        syncParentTheme();
+        if (window.self === window.top) return;
+        const h = pageWrapper
+          ? Math.ceil(pageWrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: "lecture-height", height: h }, "*");
+        }
+      }
+
+      // تهيئة كل معمل بشكل مستقل تماماً
+      labs.forEach((lab, labIdx) => {
+        const labId = lab.dataset.labId || `lab-${labIdx + 1}`;
+        const storageKey = "switch-checklist-" + labId;
+        const checkboxes = Array.from(lab.querySelectorAll(".chk-checkbox"));
+        const groups = Array.from(lab.querySelectorAll("[data-group]"));
+        const labCounter = lab.querySelector("[data-lab-counter]");
+        const labBar = lab.querySelector("[data-lab-bar]");
+        const resetBtn = lab.querySelector("[data-lab-reset]");
+
+        checkboxes.forEach((box, idx) => {
+          if (!box.dataset.stepIndex) box.dataset.stepIndex = String(idx);
+        });
+
+        function loadState() {
+          try {
+            const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            checkboxes.forEach((box) => {
+              const checked = Boolean(saved[box.dataset.stepIndex]);
+              box.checked = checked;
+              box.closest(".chk-step")?.classList.toggle("is-done", checked);
+            });
+          } catch (e) {}
+        }
+
+        function saveState() {
+          try {
+            const state = {};
+            checkboxes.forEach((box) => {
+              state[box.dataset.stepIndex] = box.checked;
+            });
+            localStorage.setItem(storageKey, JSON.stringify(state));
+          } catch (e) {}
+        }
+
+        function updateProgress() {
+          const total = checkboxes.length;
+          const done = checkboxes.filter((b) => b.checked).length;
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+          if (labCounter) labCounter.textContent = `${done} / ${total} خلص (${pct}%)`;
+          if (labBar) labBar.style.width = `${pct}%`;
+
+          groups.forEach((group) => {
+            const gBoxes = Array.from(group.querySelectorAll(".chk-checkbox"));
+            const gTotal = gBoxes.length;
+            const gDone = gBoxes.filter((b) => b.checked).length;
+            const gPct = gTotal > 0 ? Math.round((gDone / gTotal) * 100) : 0;
+
+            const pill = group.querySelector("[data-group-counter]");
+            const bar = group.querySelector("[data-group-bar]");
+            if (pill) pill.textContent = `${gDone} / ${gTotal} (${gPct}%)`;
+            if (bar) bar.style.width = `${gPct}%`;
+          });
+
+          notifyHeight();
+        }
+
+        checkboxes.forEach((box) => {
+          box.addEventListener("change", () => {
+            box.closest(".chk-step")?.classList.toggle("is-done", box.checked);
+            saveState();
+            updateProgress();
+          });
+        });
+
+        resetBtn?.addEventListener("click", () => {
+          checkboxes.forEach((box) => {
+            box.checked = false;
+            box.closest(".chk-step")?.classList.remove("is-done");
+          });
+          saveState();
+          updateProgress();
+        });
+
+        loadState();
+        updateProgress();
+      });
+
+      syncParentTheme();
+      if (window.self === window.top) {
+        document.body.classList.add("standalone");
+      }
+
+      window.addEventListener("load", notifyHeight);
+      if (typeof ResizeObserver !== "undefined" && pageWrapper) {
+        new ResizeObserver(notifyHeight).observe(pageWrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ["data-theme"]
+          });
+        } catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    })();
+  </script>
+</body>
+</html>

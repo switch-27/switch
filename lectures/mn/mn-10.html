@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hypertension During Pregnancy - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- عنوان المحاضرة الرئيسي -->
+    <div class="lec-section-banner">Hypertension During Pregnancy | ارتفاع ضغط الدم أثناء الحمل (تسمم الحمل والارتعاج) — شرح تفصيلي للفهم والاستنتاج</div>
+
+    <!-- 1. أنواع وتصنيف ارتفاع ضغط الدم أثناء الحمل -->
+    <div class="lec-section-banner">1. أنواع وتصنيف ارتفاع ضغط الدم أثناء الحمل (Types and Classification)</div>
+    <p class="lec-subpoint">عشان نفهم الموضوع من أوله، لازم نعرف إن مش كل ست حامل ضغطها عالي يبقى عندها نفس المشكلة. المحاضرة بتقسم ارتفاع الضغط في الحمل لأنواع واضحة جداً، والفيصل بينها هو سؤالين: <strong>هل الضغط بدأ قبل الأسبوع الـ 20 ولا بعده؟</strong> و<strong>هل معاه زلال (proteinuria) أو تأثر في الأعضاء ولا لأ؟</strong></p>
+
+    <h4 class="lec-term-heading">أولاً: الأنواع الرئيسية (Types)</h4>
+    <p class="lec-bullet">• <strong>Pregnancy Induced Hypertension (PIH) — أو Pre-eclamptic toxemia (PET):</strong> ده ارتفاع في ضغط الدم بيحصل بعد الأسبوع الـ 20 من الحمل (<strong class="lec-keyword">occurs after 20 weeks of gestation</strong>) في ست ضغطها كان طبيعي قبل كده (<strong class="lec-keyword">previously normal pressure</strong>). والـ PIH ده بيشمل 3 حاجات: <strong class="lec-keyword">Gestational hypertension</strong>، و <strong class="lec-keyword">Preeclampsia</strong>، و <strong class="lec-keyword">Eclampsia</strong>.</p>
+    <p class="lec-bullet">• <strong>Chronic hypertension:</strong> ده ضغط مزمن موجود قبل الحمل أصلاً (<strong class="lec-keyword">predates pregnancy</strong>)، سواء كان سببه أساسي (<strong class="lec-keyword">essential</strong>)، أو كلوي (<strong class="lec-keyword">renal</strong>)، أو أسباب تانية (<strong class="lec-keyword">others</strong>).</p>
+    <p class="lec-bullet">• <strong>Hypertension worsened by pregnancy:</strong> ضغط كان موجود وزاد سوءاً مع الحمل.</p>
+
+    <h4 class="lec-term-heading">ثانياً: التصنيف والتعريفات الدقيقة (Classification of Hypertension in Pregnancy)</h4>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>التصنيف (Classification)</th>
+          <th>التعريف والمفتاح التشخيصي (Key Definition)</th>
+        </tr>
+        <tr>
+          <td><strong>Gestational hypertension</strong></td>
+          <td>ارتفاع ضغط الدم بعد الأسبوع الـ 20 من الحمل ولكن بدون زلال في البول أو أعراض جهازية (<strong class="lec-keyword">absence of proteinuria or systemic findings</strong>). يعني ضغط عالي لوحده.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Preeclampsia (PET)</strong></td>
+          <td>اضطراب متعدد الأجهزة (<strong class="lec-keyword">multi-system disorder</strong>) يتميز بـ بداية جديدة لارتفاع الضغط (<strong class="lec-keyword">new onset of hypertension</strong>) ومعاه زلال في البول (<strong class="lec-keyword">proteinuria</strong>) أو خلل في وظائف الأعضاء (<strong class="lec-keyword">end-organ dysfunction</strong>) في النصف الثاني من الحمل (<strong class="lec-keyword">last half of pregnancy / after 20th week</strong>).</td>
+        </tr>
+        <tr>
+          <td><strong>Eclampsia</strong></td>
+          <td>حالة تسمم حمل حادة وشديدة (<strong class="lec-keyword">acute severe pre-eclampsia</strong>) مصحوبة بـ تشنجات (<strong class="lec-keyword">associated with fits / seizures</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Chronic hypertension</strong></td>
+          <td>ارتفاع ضغط الدم الذي يسبق الحمل (<strong class="lec-keyword">predates pregnancy</strong>) (أو يظهر قبل الأسبوع الـ 20).</td>
+        </tr>
+        <tr>
+          <td><strong>Superimposed preeclampsia</strong></td>
+          <td>ست عندها أصلاً ضغط مزمن (<strong class="lec-keyword">chronic hypertension</strong>) وركب عليه تسمم حمل (<strong class="lec-keyword">in association with preeclampsia</strong>) أثناء الحمل.</td>
+        </tr>
+      </table>
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong></p>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Preeclampsia (PET)</strong> is a <strong class="lec-keyword">serious multi-organ system disorder</strong> characterized by <strong class="lec-keyword">global endothelial cell dysfunction</strong>. The true <strong class="lec-keyword">cause remains unknown</strong>, and there is <strong class="lec-keyword">no effective prophylaxis</strong> that prevents it 100%.
+    </div>
+    <p class="lec-subpoint">الـ Preeclampsia (PET) مرض خطير بيصيب أجهزة متعددة في الجسم (<strong class="lec-keyword">serious multi-organ system disorder</strong>)، وبيتميز بـ خلل عام في بطانة الأوعية الدموية (<strong class="lec-keyword">global endothelial cell dysfunction</strong>). وخلي بالك إن السبب الحقيقي لسه مش معروف (<strong class="lec-keyword">cause remains unknown</strong>)، ومفيش وقاية فعالة 100% تمنعه تماماً (<strong class="lec-keyword">no effective prophylaxis</strong>).</p>
+
+    <!-- 2. الفسيولوجيا المرضية -->
+    <div class="lec-section-banner">2. الفسيولوجيا المرضية (Pathophysiology of PIH)</div>
+    <p class="lec-subpoint">عشان متضطرش تحفظ الأعراض والمضاعفات، افهم القصة من جذورها. القصة بتبدأ من المشيمة عبر نظرية نقص التروية خلف المشيمة (<strong class="lec-keyword">Theory of Retro-placental Ischemia</strong>):</p>
+    <p class="lec-bullet">• <strong>ليه بيحصل نقص دم للمشيمة (Retro-placental ischemia)؟</strong> إما بسبب كبر حجم المشيمة (<strong class="lec-keyword">large placenta</strong>) زي في حالات التوأم (<strong class="lec-keyword">twins</strong>) والحمل العنقودي (<strong class="lec-keyword">vesicular mole</strong>) فبتحتاج دم أكتر من قدرة الرحم، أو بسبب ضعف الدورة الدموية (<strong class="lec-keyword">bad circulation</strong>) نتيجة ضيق الأوعية الدموية الرحمية في الست البكرية (<strong class="lec-keyword">narrow uterine vein / spiral arteries in primigravida</strong>).</p>
+    <p class="lec-bullet">• <strong>إيه اللي بيحصل في الأوعية الدموية؟</strong> في الحمل الطبيعي، خلايا المشيمة (<strong class="lec-keyword">endovascular trophoblast - ENVT</strong>) بتدخل توسع الشرايين الحلزونية (<strong class="lec-keyword">Spiral arteries</strong>) عشان توصل <strong class="lec-keyword">High blood flow</strong> للجنين. في حالة الـ Preeclampsia، الشرايين دي بتفضل ضيقة (بسبب تفاعل مناعي بين <strong class="lec-keyword">HLA-C</strong> و <strong class="lec-keyword">KIR</strong> و <strong class="lec-keyword">Cytokines</strong> و <strong class="lec-keyword">NK cells</strong>)، فبيوصل <strong class="lec-keyword">Low blood flow</strong> وبيحصل خلل في المشيمة (<strong class="lec-keyword">Placental dysfunction</strong>).</p>
+    <p class="lec-bullet">• <strong>النتيجة الكارثية (Vascular Endothelial Damage):</strong> المشيمة اللي مش واصلها دم كويس بتفرز مواد في الدورة الدموية (<strong class="lec-keyword">Circulating factors</strong>) تدمر البطانة الداخلية للأوعية الدموية في الجسم كله (<strong class="lec-keyword">Vascular endothelial damage / dysfunction</strong>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">بص كدا على الربط العبقري ده!</strong><br>
+      تدمير بطانة الأوعية الدموية (<strong class="lec-keyword">Vascular endothelial dysfunction</strong>) بيضرب <strong>4 أجهزة رئيسية</strong> في الجسم، ومنهم بتستنتج كل الأعراض:<br>
+      1. <strong>الأوعية الدموية تنقبض</strong> ⬅️ يرفع الضغط (<strong class="lec-keyword">Hypertension</strong>).<br>
+      2. <strong>الكلى تتضرب (Glomerular endotheliosis)</strong> ⬅️ تسرب بروتين (<strong class="lec-keyword">Proteinuria</strong>) وتحبس مية (<strong class="lec-keyword">Edema</strong>) وتعمل فشل كلوي (<strong class="lec-keyword">Renal insufficiency</strong>).<br>
+      3. <strong>المخ يتضرب</strong> ⬅️ صداع (<strong class="lec-keyword">Headache</strong>) وارتشاح في المخ (<strong class="lec-keyword">Cerebral edema</strong>) وتشنجات (<strong class="lec-keyword">Seizures</strong>).<br>
+      4. <strong>الكبد يتضرب</strong> ⬅️ تزيد إنزيمات الكبد (<strong class="lec-keyword">↑ LFTs</strong>) وتحصل متلازمة <strong class="lec-keyword">HELLP syndrome</strong>.
+    </div>
+
+    <!-- 3. العوامل المؤهبة للإصابة -->
+    <div class="lec-section-banner">3. العوامل المؤهبة للإصابة (Predisposing Factors)</div>
+    <p class="lec-subpoint">مين الستات اللي نخاف عليهم أكتر من غيرهم إنهم يدخلوا في تسمم حمل؟ بنقسمهم لعوامل تخص الأم (<strong class="lec-keyword">Maternal</strong>) وعوامل تخص الجنين والمشيمة (<strong class="lec-keyword">Fetal</strong>):</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>عوامل خاصة بالأم (Maternal Factors)</th>
+          <th>عوامل خاصة بالجنين والمشيمة (Fetal Factors)</th>
+        </tr>
+        <tr>
+          <td>
+            <strong>1. العمر (Age):</strong> أقل من 20 سنة (<strong class="lec-keyword">before 20 years</strong>) أو أكبر من 35 سنة (<strong class="lec-keyword">after 35 years</strong>).<br><br>
+            <strong>2. عدد مرات الحمل (Parity):</strong> البكرية (<strong class="lec-keyword">Primigravida</strong>) أو كثيرة الولادات (<strong class="lec-keyword">Grand multipara</strong>).<br><br>
+            <strong>3. سوء التغذية (Malnutrition).</strong><br><br>
+            <strong>4. أمراض مزمنة (Medical conditions):</strong><br>
+            • ضغط دم أساسي (<strong class="lec-keyword">Essential hypertension</strong>)<br>
+            • السمنة (<strong class="lec-keyword">Obesity</strong>)<br>
+            • السكر (<strong class="lec-keyword">D.M - Diabetes Mellitus</strong>)<br>
+            • أمراض الأوعية الدموية المزمنة (<strong class="lec-keyword">Chronic vascular diseases</strong>)<br>
+            • التهاب الكلى المزمن (<strong class="lec-keyword">Chronic nephritis</strong>)
+          </td>
+          <td>
+            كلها حالات بتعمل تضخم في حجم المشيمة (<strong class="lec-keyword">Enlarged placenta</strong>) وبالتالي تعمل نقص تروية:<br><br>
+            <strong>1. الحمل العنقودي</strong> (<strong class="lec-keyword">Hydatiform mole / Vesicular mole</strong>).<br><br>
+            <strong>2. الحمل في توأم</strong> (<strong class="lec-keyword">Twin pregnancy</strong>).<br><br>
+            <strong>3. عدم توافق عامل ريساس</strong> (<strong class="lec-keyword">RH isoimmunization</strong>).
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 4. معايير تشخيص تسمم الحمل -->
+    <div class="lec-section-banner">4. معايير تشخيص تسمم الحمل (Criteria for the Diagnosis of Preeclampsia)</div>
+    <p class="lec-subpoint">إمتى أقول إن الست دي عندها Preeclampsia رسمياً؟ لازم يتحقق الشرط الأساسي (ارتفاع الضغط) ومعاه إما الزلال في البول (<strong class="lec-keyword">Proteinuria</strong>) أو علامة من علامات تأثر الأعضاء (<strong class="lec-keyword">End-organ dysfunction</strong>):</p>
+
+    <h4 class="lec-term-heading">أولاً: شرط الضغط (Hypertension)</h4>
+    <p class="lec-bullet">• ضغط انقباضي <strong class="lec-keyword">Systolic BP ≥ 140 mmHg</strong> أو انبساطي <strong class="lec-keyword">Diastolic BP ≥ 90 mmHg</strong> في قراءتين بينهم على الأقل 4 ساعات (<strong class="lec-keyword">two occasions at least 4 hours apart</strong>) بعد الأسبوع الـ 20 من الحمل في ست كان ضغطها طبيعي قبل كده (<strong class="lec-keyword">previously normotensive</strong>).</p>
+
+    <h4 class="lec-term-heading">ثانياً: شرط الزلال في البول (Proteinuria)</h4>
+    <p class="lec-subpoint">لازم نلاقي واحد من التلاتة دول:</p>
+    <p class="lec-bullet">• كمية البروتين في بول 24 ساعة <strong class="lec-keyword">≥ 0.3 grams (300 mg) in a 24-hour urine specimen</strong>.</p>
+    <p class="lec-bullet">• أو نسبة البروتين للكرياتينين <strong class="lec-keyword">Protein (mg/dL) / Creatinine (mg/dL) ratio ≥ 0.3</strong>.</p>
+    <p class="lec-bullet">• أو بشريط البول <strong class="lec-keyword">Dipstick 1+</strong> لو القياس الكمي مش متاح.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك! (حالة تشخيصية مهمة جداً بدون زلال)</strong><br>
+      ممكن الست يجيلها ضغط جديد (<strong class="lec-keyword">new-onset hypertension</strong>) ومعندهاش زلال في البول (<strong class="lec-keyword">without proteinuria</strong>) ومع ذلك نشخصها Preeclampsia! إمتى؟ لو ظهر عندها أي عرض من الـ <strong>5 علامات دول</strong> (معناها إن الأعضاء بدأت تتضرب):<br>
+      1. <strong>نقص الصفائح الدموية:</strong> <strong class="lec-keyword">Platelet count &lt; 100,000/microliter</strong>.<br>
+      2. <strong>تأثر الكلى:</strong> <strong class="lec-keyword">Serum creatinine &gt; 1.1 mg/dL</strong> أو تضاعف نسبته بدون مرض كلوي آخر.<br>
+      3. <strong>تأثر الكبد:</strong> ارتفاع إنزيمات الكبد (<strong class="lec-keyword">Liver transaminases</strong>) للضعف على الأقل (<strong class="lec-keyword">at least twice normal</strong>).<br>
+      4. <strong>ارتشاح رئوي:</strong> <strong class="lec-keyword">Pulmonary edema</strong>.<br>
+      5. <strong>أعراض عصبية أو بصرية:</strong> <strong class="lec-keyword">Cerebral or visual symptoms</strong> (زي الصداع والزغللة).
+    </div>
+
+    <!-- 5. تشخيص تسمم الحمل ذو الأعراض الشديدة -->
+    <div class="lec-section-banner">5. تشخيص تسمم الحمل ذو الأعراض الشديدة (Preeclampsia with Severe Features)</div>
+    <p class="lec-subpoint">إمتى نحكم إن الحالة قلبت لـ <strong>Severe Features</strong> (خطر شديد يهدد الأم والجنين)؟ لو ظهر <strong>أي واحد فقط (Any of these findings)</strong> من الـ 6 علامات دول:</p>
+    <p class="lec-bullet">• <strong>1. ارتفاع حاد في الضغط:</strong> <strong class="lec-keyword">Systolic BP ≥ 160 mmHg</strong> أو <strong class="lec-keyword">Diastolic BP ≥ 110 mmHg</strong> في قراءتين بينهم على الأقل 4 ساعات والست مستريحة في السرير (<strong class="lec-keyword">unless antihypertensive therapy is initiated before this time</strong>).</p>
+    <p class="lec-bullet">• <strong>2. نقص الصفائح الدموية (Thrombocytopenia):</strong> <strong class="lec-keyword">Platelet count &lt; 100,000/microliter</strong>.</p>
+    <p class="lec-bullet">• <strong>3. اختلال وظائف الكبد (Impaired liver function):</strong> ارتفاع إنزيمات الكبد لـ ضعف الطبيعي (<strong class="lec-keyword">twice normal concentration</strong>)، أو ألم شديد مستمر في الربع العلوي الأيمن أو فم المعدة (<strong class="lec-keyword">severe persistent right upper quadrant or epigastric pain</strong>) مبيروحش بالمسكنات ومفيش تشخيص بديل يفسره (أو الاتنين مع بعض).</p>
+    <p class="lec-bullet">• <strong>4. قصور كلوي متزايد (Progressive renal insufficiency):</strong> <strong class="lec-keyword">Serum creatinine &gt; 1.1 mg/dL</strong> أو تضاعفه في غياب أمراض كلى أخرى.</p>
+    <p class="lec-bullet">• <strong>5. ارتشاح رئوي (Pulmonary edema).</strong></p>
+    <p class="lec-bullet">• <strong>6. اضطرابات دماغية أو بصرية جديدة (New-onset cerebral or visual disturbances).</strong></p>
+
+    <!-- 6. الفحوصات المطلوبة -->
+    <div class="lec-section-banner">6. الفحوصات المطلوبة (Investigations)</div>
+    <p class="lec-subpoint">لو ربطت الفحوصات بالـ Pathophysiology اللي شرحناه فوق، هتلاقي نفسك بتستنتج كل تحليل ليه بيتعمل:</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>الفحص (Investigation)</th>
+          <th>بنشوف إيه وليه؟ (Clinical Reasoning)</th>
+        </tr>
+        <tr>
+          <td><strong>تحليل البول (Urine)</strong></td>
+          <td>تجميع بول 24 ساعة (<strong class="lec-keyword">24h urine</strong>) لقياس نسبة البروتين (<strong class="lec-keyword">Proteinuria</strong>) وتقييم الكلى.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>وظائف الكلى (Kidney function)</strong></td>
+          <td><strong class="lec-keyword">Serum creatinine, Urea, Uric acid</strong> — عشان نعرف الكلى شغالة كويس ولا بدأت تتأثر.</td>
+        </tr>
+        <tr>
+          <td><strong>وظائف الكبد (Liver function)</strong></td>
+          <td><strong class="lec-keyword">Bilirubin &amp; Liver enzymes</strong> — لاكتشاف التهاب الكبد أو بداية <strong class="lec-keyword">HELLP syndrome</strong>.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>صورة الدم والهيماتوكريت (Blood picture, Hematocrit)</strong></td>
+          <td>نشوف الصفائح الدموية (<strong class="lec-keyword">Platelets</strong>)، وتكسر الدم (<strong class="lec-keyword">Hemolysis</strong>)، والهيماتوكريت.</td>
+        </tr>
+        <tr>
+          <td><strong>بروفايل التجلط (Coagulation profile)</strong></td>
+          <td><strong class="lec-keyword">Bleeding and clotting time</strong> — عشان نطمن إن مفيش نزيف أو سيولة خطيرة.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>فحص قاع العين (Fundus examination)</strong></td>
+          <td>ندور على ارتشاح الشبكية أو نزيف (<strong class="lec-keyword">retinal edema or hemorrhage</strong>) لأن شريان العين مراية لشرايين المخ.</td>
+        </tr>
+        <tr>
+          <td><strong>أشعة مقطعية على المخ (CT)</strong></td>
+          <td>لاكتشاف نزيف المخ (<strong class="lec-keyword">to detect cerebral hemorrhage</strong>) لو الأعراض العصبية شديدة.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>السونار (Ultrasound)</strong></td>
+          <td>تحديد عمر الحمل (<strong class="lec-keyword">gestational age</strong>)، نبض وحياة الجنين (<strong class="lec-keyword">fetal life</strong>)، تأخر النمو (<strong class="lec-keyword">IUGR</strong>)، موت الجنين (<strong class="lec-keyword">IUFD</strong>)، أو وجود تجمع دموي خلف المشيمة (<strong class="lec-keyword">retroplacental hematoma</strong>).</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 7. المضاعفات الخطيرة -->
+    <div class="lec-section-banner">7. المضاعفات الخطيرة (Complications)</div>
+    <p class="lec-subpoint">لو متعالجتش الحالة صح، الـ Endothelial damage والضغط العالي هيعملوا مضاعفات قاتلة للأم والجنين:</p>
+    <p class="lec-bullet">• <strong>انفصال المشيمة المبكر (Accidental hemorrhage):</strong> بسبب الضغط العالي والنزيف خلف المشيمة.</p>
+    <p class="lec-bullet">• <strong>نزيف المخ (Cerebral hemorrhage) و فقدان البصر (Blindness).</strong></p>
+    <p class="lec-bullet">• <strong>متلازمة هيلب (HELLP syndrome):</strong> اختصار خطير جداً لـ 3 كوارث مع بعض: <strong class="lec-keyword">H = Hemolysis</strong> (تكسر كرات الدم الحمراء)، <strong class="lec-keyword">EL = Elevated Liver enzymes</strong> (ارتفاع إنزيمات الكبد — وممكن يحصل تمزق في غلاف الكبد وتجمع دموي تحته: <strong class="lec-keyword">Ruptured liver capsule with a large subcapsular haematoma</strong>)، <strong class="lec-keyword">LP = Low Platelets</strong> (نقص الصفائح).</p>
+    <p class="lec-bullet">• <strong>فشل كبدي (Liver failure)، فشل كلوي (Renal failure)، وفشل القلب (Heart failure).</strong></p>
+    <p class="lec-bullet">• <strong>وفاة الجنين داخل الرحم (Intrauterine fetal death - IUFD).</strong></p>
+    <p class="lec-bullet">• <strong>الارتعاج / تشنجات الحمل (Eclampsia):</strong> عبارة عن <strong class="lec-keyword">Pre-eclampsia + Seizures</strong>.</p>
+
+    <!-- 8. الرعاية التمريضية: الوقاية والتقييم -->
+    <div class="lec-section-banner">8. الرعاية التمريضية: الوقاية والتقييم (Prevention &amp; Assessment)</div>
+
+    <h4 class="lec-term-heading">أولاً: الوقاية (Prevention)</h4>
+    <p class="lec-bullet">• <strong>A. قبل الحمل (Pre-conceptual care):</strong> تقليل عوامل الخطر عن طريق تصحيح نقص التغذية (<strong class="lec-keyword">correct dietary deficiencies</strong>)، التوقف عن التدخين (<strong class="lec-keyword">stop smoking</strong>)، إدارة التوتر (<strong class="lec-keyword">manage stress</strong>)، والحفاظ على الوزن المثالي (<strong class="lec-keyword">maintain ideal weight</strong>).</p>
+    <p class="lec-bullet">• <strong>B. فرز الفئات عالية الخطورة (Screen high risk groups):</strong> نعرفهم ونعلمهم علامات الخطر (<strong class="lec-keyword">S&amp;S indicative of a problem</strong>) عشان يلحقوا نفسهم بدري.</p>
+    <p class="lec-bullet">• <strong>C. المتابعة أثناء الحمل (Antenatal visits):</strong> الفحص الدوري لاكتشاف أي علامات أو أعراض لـ PET بدري.</p>
+    <p class="lec-bullet">• <strong>D. الأسبرين بجرعة منخفضة (Low-dose aspirin):</strong> هو الدواء الوحيد (<strong class="lec-keyword">only drug</strong>) اللي عليه دليل علمي إنه بيقلل خطر الإصابة بـ Preeclampsia.</p>
+
+    <h4 class="lec-term-heading">ثانياً: التقييم التمريضي (Assessment)</h4>
+    <p class="lec-bullet">• <strong>التاريخ المرضي (Complete History):</strong> لتحديد الفئات عالية الخطورة (<strong class="lec-keyword">High risk group</strong>)، والستات اللي بيشتكوا من أعراض PET (زي الصداع، الزغللة، ألم فم المعدة).</p>
+    <p class="lec-bullet">• <strong>الفحص البدني (Physical Examination):</strong> تقدير عمر الحمل (<strong class="lec-keyword">Estimate gestational age</strong>)، البحث عن علامات تسمم الحمل (<strong class="lec-keyword">hypertension, proteinuria, edema</strong>)، سماع نبض الجنين (<strong class="lec-keyword">Fetal heart rate</strong>)، قياس الوزن (<strong class="lec-keyword">Weight</strong> — الزيادة المفاجئة في الوزن دليل احتباس سوائل)، وفحص منعكس الوتر العميق (<strong class="lec-keyword">Deep tendon reflex</strong>).</p>
+    <p class="lec-bullet">• <strong>تحليل البول للزلال (Urine analysis for protein).</strong></p>
+
+    <!-- 9. الرعاية التمريضية لتسمم الحمل بدون أعراض شديدة -->
+    <div class="lec-section-banner">9. الرعاية التمريضية لتسمم الحمل بدون أعراض شديدة (Without Severe Features)</div>
+    <p class="lec-subpoint">الهدف الرئيسي هنا (<strong class="lec-keyword">Aims of care</strong>) هو إننا نمنع 3 كوارث: <strong class="lec-keyword">Eclampsia</strong> (التشنجات)، <strong class="lec-keyword">Accidental hemorrhage</strong> (انفصال المشيمة)، و <strong class="lec-keyword">Intrauterine fetal death</strong> (وفاة الجنين). وده بيتم بالخطوات دي:</p>
+    <p class="lec-bullet">• <strong>الراحة في السرير والوضع الجانبي (Bed rest in lateral position):</strong> خلي بالك! ليه Lateral position بالذات؟ عشان نشيل ثقل الرحم من على الأوردة الكبيرة (<strong class="lec-keyword">IVC</strong>) فـ نزود الدم الواصل للمشيمة والكلى.</p>
+    <p class="lec-bullet">• <strong>بيئة هادئة (Improve quiet environment):</strong> تقليل الإضاءة والضوضاء عشان منستفزش الجهاز العصبي وتدخل في تشنجات.</p>
+    <p class="lec-bullet">• <strong>المتابعة الدقيقة:</strong> قياس العلامات الحيوية كل 4 ساعات (<strong class="lec-keyword">Vital signs / 4 h</strong>)، فحص <strong class="lec-keyword">Deep tendon reflex</strong>، قياس الوزن يومياً (<strong class="lec-keyword">Record weight daily</strong>)، عمل خريطة السوائل الداخلة والخارجة (<strong class="lec-keyword">Intake &amp; output chart</strong>)، متابعة علامات النزيف، وتحليل البول للبروتين والدم للتجلط.</p>
+    <p class="lec-bullet">• <strong>متابعة حركة الجنين (Fetal movement):</strong> الست تعد حركة الجنين لمدة ساعة 3 مرات يومياً (<strong class="lec-keyword">1h / 3 times / daily</strong>).</p>
+    <p class="lec-bullet">• <strong>التغذية المناسبة (Diet):</strong> عالية الكربوهيدرات (<strong class="lec-keyword">high in carbohydrate</strong>)، قليلة الدهون (<strong class="lec-keyword">low fat</strong>)، وبروتين من <strong class="lec-keyword">70-100g protein/day</strong> لتعويض البروتين المفقود في البول.</p>
+    <p class="lec-bullet">• <strong>الأدوية (Medications):</strong> أدوية الضغط المسموحة في الحمل: <strong class="lec-keyword">Methyldopa, Labetalol, Hydralazine, Nifedipine</strong> + المهدئات (<strong class="lec-keyword">Sedatives</strong>) + <strong class="lec-keyword">MgSO4</strong> لمنع التشنجات.</p>
+    <p class="lec-bullet">• <strong>جدول المتابعة (Follow up):</strong> من الشهر 1 لـ 7: زيارة كل أسبوعين (<strong class="lec-keyword">1 visit / 2 weeks</strong>) | من الشهر 7 لـ 8: زيارة كل أسبوع (<strong class="lec-keyword">1 visit / week</strong>) | من الشهر 8 للولادة: حجز في المستشفى (<strong class="lec-keyword">Hospitalization</strong>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك! (قاعدة ذهبية في أدوية الضغط)</strong><br>
+      إوعى تنزل ضغط الست فجأة وبشكل حاد (<strong class="lec-keyword">Avoid marked fall of BP</strong>)! ليه؟ لأن النزول المفاجئ في الضغط هيقلل الدم الواصل للمشيمة (<strong class="lec-keyword">reduce uteroplacental circulation</strong>) ويخنق الجنين. الهدف إن الضغط الانبساطي (<strong class="lec-keyword">Diastole</strong>) يفضل ما بين <strong class="lec-keyword">90 - 100 mmHg</strong>.
+    </div>
+
+    <!-- 10. بروتوكول كبريتات المغنيسيوم والمراقبة -->
+    <div class="lec-section-banner">10. بروتوكول كبريتات المغنيسيوم والمراقبة (Magnesium Sulfate Regimen &amp; Monitoring)</div>
+    <p class="lec-subpoint">الـ <strong class="lec-keyword">Magnesium Sulfate (MgSO4)</strong> هو خط الدفاع الأول لمنع وعلاج التشنجات (مش دواء ضغط في الأساس!).</p>
+    <p class="lec-bullet">• <strong>الجرعات (Dosing):</strong> الجرعة التحميلية (<strong class="lec-keyword">Loading dose</strong>): <strong class="lec-keyword">4 to 6 grams IV</strong> (والبروتوكول الأشهر هو <strong class="lec-keyword">6 grams IV over 15 to 20 minutes</strong>)، تتبعها جرعة الاستمرار (<strong class="lec-keyword">Maintenance dose</strong>): <strong class="lec-keyword">1 to 2 grams per hour as a continuous infusion</strong>.</p>
+    <p class="lec-bullet">• <strong>شروط إعطاء جرعة الاستمرار (3 شروط أمان قبل كل جرعة):</strong> ممنوع تدي الـ Maintenance dose إلا لو اتأكدت من الـ 3 حاجات دول:<br>
+      1. وجود منعكس الركبة (<strong class="lec-keyword">Patellar reflex is present</strong>): لأن اختفاء المنعكسات هو أول علامة لزيادة المغنيسيوم (<strong class="lec-keyword">first manifestation of symptomatic hypermagnesemia</strong>).<br>
+      2. معدل التنفس (<strong class="lec-keyword">Respirations</strong>): أكتر من 12 نفس في الدقيقة (<strong class="lec-keyword">&gt; 12/min</strong>).<br>
+      3. إخراج البول (<strong class="lec-keyword">Urine output</strong>): أكتر من 100 mL كل 4 ساعات (<strong class="lec-keyword">&gt; 100 mL / 4 hrs</strong>) لأن المغنيسيوم بيخرج عن طريق الكلى، ولو البول قل هيتراكم في الدم ويعمل تسمم.</p>
+    <p class="lec-bullet">• <strong>الاستمرار بعد الولادة:</strong> يستمر الـ MgSO4 عادة لمدة 24 ساعة بعد الولادة (<strong class="lec-keyword">24 hours postpartum</strong>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">الترياق المضاد (Antidote): Calcium Gluconate</strong><br>
+      لو حصل تسمم بالماغنيسيوم وهدد حياة الأم (<strong class="lec-keyword">cardiorespiratory compromise</strong>)، الترياق هو: <strong class="lec-keyword">Calcium gluconate (10 ml of 10% solution given slowly IV over 10 minutes)</strong>. والمستوى الطبيعي للمغنيسيوم في الدم بيكون حوالي <strong class="lec-keyword">1.25 - 2.5 mEq/L</strong>.
+    </div>
+
+    <!-- 11. الرعاية أثناء الولادة وما بعدها -->
+    <div class="lec-section-banner">11. الرعاية أثناء الولادة وما بعدها (Management During Labor &amp; Postpartum)</div>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المرحلة (Stage)</th>
+          <th>الإجراءات الخاصة (بالإضافة للرعاية الروتينية Routine Care)</th>
+        </tr>
+        <tr>
+          <td><strong>First Stage</strong></td>
+          <td>
+            • علامات حيوية كل نص ساعة (<strong class="lec-keyword">Vital signs every 1/2 h</strong>).<br>
+            • خريطة السوائل (<strong class="lec-keyword">I&amp;O chart</strong>).<br>
+            • مراقبة مستمرة لحركة ونبض الجنين.<br>
+            • إعطاء فيتامين ك (<strong class="lec-keyword">Administer Vit. K as ordered</strong>) لمنع النزيف.
+          </td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Second Stage</strong></td>
+          <td>
+            • ملاحظة دقيقة لضغط الدم (<strong class="lec-keyword">Careful observation of BP</strong>).<br>
+            • تقصير المرحلة الثانية بالجفت وشق العجان (<strong class="lec-keyword">Shortening of 2nd stage by forceps &amp; episiotomy</strong>) عشان الحزق المستمر هيرفع ضغط الأم جداً وممكن يعمل نزيف مخ أو تشنجات.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Third Stage</strong></td>
+          <td>
+            • ملاحظة دقيقة للنزيف (<strong class="lec-keyword">Careful observation of bleeding</strong>).<br>
+            • ممنوع تماماً إعطاء الميثرجين (<strong class="lec-keyword">Avoiding Methergine</strong>) لأنه قابض للأوعية الدموية وبيرفع ضغط الدم جداً.
+          </td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Postpartum</strong></td>
+          <td>
+            • الاستمرار على MgSO4 لمدة 24 ساعة.<br>
+            • الاستمرار على أدوية الضغط لو الضغط منزلش للطبيعي.<br>
+            • متابعة وفحص الزلال في البول (<strong class="lec-keyword">Check for proteinuria</strong>).
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 12. الارتعاج ومراحل التشنج -->
+    <div class="lec-section-banner">12. الارتعاج ومراحل التشنج (Eclampsia: Definition &amp; Clinical Features)</div>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Eclampsia</strong> is <strong class="lec-keyword">acute severe pre-eclampsia associated with fits</strong> (seizures). It can occur <strong class="lec-keyword">antepartum</strong>, <strong class="lec-keyword">intrapartum</strong>, or <strong class="lec-keyword">postpartum</strong>.
+    </div>
+    <p class="lec-subpoint">تعريف الـ Eclampsia: هي حالة تسمم حمل حادة وشديدة (<strong class="lec-keyword">acute severe pre-eclampsia</strong>) مصحوبة بـ تشنجات (<strong class="lec-keyword">associated with fits</strong>). وممكن تحصل قبل الولادة (<strong class="lec-keyword">antepartum</strong>)، أو أثناء الولادة (<strong class="lec-keyword">intrapartum</strong>)، أو بعد الولادة (<strong class="lec-keyword">postpartum</strong>).</p>
+
+    <h4 class="lec-term-heading">نوبة التشنج بتمر بـ 5 مراحل متتالية بالترتيب:</h4>
+    <p class="lec-bullet">• <strong>1. المرحلة البادرية (Prodromal stage):</strong> تحذيرات قبل النوبة: ألم شديد في فم المعدة (<strong class="lec-keyword">Severe epigastric pain</strong>)، صداع (<strong class="lec-keyword">headache</strong>)، زغللة واضطراب في الرؤية (<strong class="lec-keyword">visual disturbance</strong>)، وقيء مستمر (<strong class="lec-keyword">persistent vomiting</strong>).</p>
+    <p class="lec-bullet">• <strong>2. المرحلة المنذرة (Premonitory stage):</strong> رعشة خفيفة في عضلات الوجه واليدين (<strong class="lec-keyword">facial and hand muscle twitch</strong>) مع انقلاب العين لأعلى (<strong class="lec-keyword">rolling of the eye</strong>).</p>
+    <p class="lec-bullet">• <strong>3. المرحلة التوترية (Tonic stage - 1/2 min):</strong> الجسم كله بيتخشب ويتصلب (<strong class="lec-keyword">whole body becomes rigid</strong>)، تقوس الظهر للخلف (<strong class="lec-keyword">arching back</strong>)، قفل الفكين بقوة (<strong class="lec-keyword">clenching of the jaws</strong>)، وزرقة (<strong class="lec-keyword">cyanosis</strong>) لأن النفس بيقف.</p>
+    <p class="lec-bullet">• <strong>4. المرحلة الرمعية (Clonic stage - 1-2 min):</strong> انتفاضات ورعشة عنيفة في عضلات الوجه تنتقل للأطراف ثم للجسم كله (<strong class="lec-keyword">twitching of facial muscle passing to limbs then whole body</strong>).</p>
+    <p class="lec-bullet">• <strong>5. مرحلة الغيبوبة (Coma stage):</strong> بعد انتهاء التشنجات تدخل الأم في غيبوبة وإرهاق شديد.</p>
+
+    <!-- 13. الرعاية التمريضية للـ Eclampsia والتعامل مع تسمم الـ MgSO4 -->
+    <div class="lec-section-banner">13. الرعاية التمريضية للـ Eclampsia والتعامل مع تسمم الـ MgSO4</div>
+
+    <h4 class="lec-term-heading">أولاً: تجهيز المريضة والرعاية العامة (General Nursing Care)</h4>
+    <p class="lec-bullet">• غرفة هادئة (<strong class="lec-keyword">Calm room</strong>)، ووضع المريضة على سرير مفرد بدون مخدات مع رفع جوانب السرير (<strong class="lec-keyword">Single bed without pillows and with bed side rails</strong>) لمنع السقوط.</p>
+    <p class="lec-bullet">• وضع المريضة في الوضع الجانبي (<strong class="lec-keyword">Lateral position</strong>) لتسهيل تصريف الإفرازات ومنع الاختناق.</p>
+    <p class="lec-bullet">• تجهيز الأكسجين وصينية الطوارئ (<strong class="lec-keyword">Emergency tray</strong>): <strong class="lec-keyword">Airway, oxygen source, suction apparatus, Calcium (Ca+), MgSO4, sedatives, antihypertensives</strong>.</p>
+    <p class="lec-bullet">• متابعة العلامات الحيوية (<strong class="lec-keyword">Vital signs</strong>)، تركيب قسطرة بولية (<strong class="lec-keyword">Catheterized</strong>)، وعمل خريطة السوائل (<strong class="lec-keyword">I&amp;O chart</strong>).</p>
+    <p class="lec-bullet">• إعطاء الأدوية الموصوفة: <strong class="lec-keyword">Atropine, Morphine, MgSO4, and Hydralazine</strong>.</p>
+
+    <h4 class="lec-term-heading">ثانياً: أثناء حدوث التشنجات (If Fits Occur)</h4>
+    <p class="lec-bullet">• <strong>1. تسليك مجرى الهواء بالشفط</strong> (<strong class="lec-keyword">Clear airway by suction</strong>).</p>
+    <p class="lec-bullet">• <strong>2. إعطاء أكسجين</strong> (<strong class="lec-keyword">O2 inhalation</strong>).</p>
+    <p class="lec-bullet">• <strong>3. وضع حافظ لسان / كمامة فموية لمنع عض اللسان</strong> (<strong class="lec-keyword">Gag mouth to prevent bite of tongue</strong>).</p>
+    <p class="lec-bullet">• <strong>4. الاستمرار في إعطاء الدواء</strong> (<strong class="lec-keyword">Continue medication — MgSO4</strong>).</p>
+
+    <h4 class="lec-term-heading">ثالثاً: علامات تسمم الـ MgSO4 والمراقبة المستمرة (MgSO4 Toxicity)</h4>
+    <p class="lec-subpoint">لازم تراقب المريضة اللي بتاخد MgSO4 باستمرار (مستوى الوعي <strong class="lec-keyword">Level of consciousness</strong>، العلامات الحيوية <strong class="lec-keyword">Vital signs</strong>، نسبة الأكسجين <strong class="lec-keyword">O2 sats</strong>، القدرة على تحريك الأطراف، معدل المحاليل، والتحاليل المخبرية). وأهم علامات التسمم هي:</p>
+    <p class="lec-bullet">• انخفاض معدل التنفس (<strong class="lec-keyword">Decrease respiration rate / Respiratory depression</strong>) — أقل من 12 نفس/دقيقة.</p>
+    <p class="lec-bullet">• نقص أو اختفاء منعكس الركبة (<strong class="lec-keyword">Decrease knee jerk reflex / Hyporeflexia</strong>).</p>
+    <p class="lec-bullet">• انخفاض مستوى الوعي (<strong class="lec-keyword">Decrease in level of consciousness</strong>) وانخفاض ضغط الدم (<strong class="lec-keyword">Hypotension</strong>).</p>
+    <p class="lec-bullet">• <strong>الترياق الفوري (Antidote):</strong> <strong class="lec-keyword">Calcium Gluconate (Ca+)</strong>.</p>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

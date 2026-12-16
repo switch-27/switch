@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تشيك ليست المعامل - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --done-bg: #f0fdf9;
+      --done-border: #99f6e4;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --done-bg: rgba(20, 184, 166, 0.09);
+      --done-border: rgba(20, 184, 166, 0.35);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    .labs-page-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .lab-container {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    body.standalone .lab-container {
+      background: var(--bg-card);
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lab-header-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .lab-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lab-badge {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.3px;
+    }
+
+    html[data-theme="dark"] .lab-badge {
+      background: linear-gradient(135deg, #094c63 0%, #1488a8 100%);
+    }
+
+    .lab-main-title {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    .chk-overview-card {
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chk-overview-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .chk-overview-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .chk-overview-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chk-counter-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 110, 140, 0.2);
+    }
+
+    .chk-reset-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chk-reset-btn:hover {
+      color: var(--keyword-color);
+      border-color: var(--keyword-color);
+      background: rgba(192, 57, 43, 0.06);
+    }
+
+    .chk-progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .chk-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 999px;
+      transition: width 0.35s var(--ease-smooth);
+    }
+
+    .chk-group {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chk-group-header {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chk-group-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .chk-group-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .chk-group-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .chk-group-bar {
+      height: 4px;
+      width: 100%;
+      background: var(--primary-light);
+    }
+
+    .chk-group-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.3s var(--ease-smooth);
+    }
+
+    .chk-steps-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chk-step {
+      border: 1.3px solid var(--border);
+      background: var(--bg-surface-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      transition: all 0.22s ease;
+    }
+
+    .chk-step:hover {
+      border-color: var(--primary);
+    }
+
+    .chk-step.is-done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+    }
+
+    .chk-step-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chk-checkbox {
+      position: relative;
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+      border: 2px solid var(--primary);
+      border-radius: 6px;
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chk-checkbox:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .chk-checkbox:checked::after {
+      content: "";
+      position: absolute;
+      right: 6px;
+      top: 2px;
+      width: 6px;
+      height: 11px;
+      border: solid #ffffff;
+      border-width: 0 2.4px 2.4px 0;
+      transform: rotate(42deg);
+    }
+
+    .chk-step-text {
+      flex: 1;
+      min-width: 0;
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .chk-step-text strong {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .chk-step.is-done .chk-step-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .chk-step.is-done .chk-step-text strong {
+      color: var(--text-muted);
+    }
+
+    .chk-step-note {
+      margin-top: 8px;
+      margin-right: 34px;
+      background: var(--trick-bg);
+      border: 1px solid var(--trick-border);
+      border-right: 4px solid var(--trick-accent);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .chk-step-note strong {
+      color: var(--trick-accent);
+    }
+
+    .ref-table-wrap {
+      overflow-x: auto;
+      padding: 12px;
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    .ref-table th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      text-align: right;
+      padding: 10px 14px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .ref-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+      vertical-align: top;
+    }
+
+    .ref-table tr:nth-child(even) td {
+      background: var(--bg-row-alt);
+    }
+
+    .ref-table td:first-child {
+      font-weight: 800;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      width: 24%;
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lab-container {
+        padding: 18px 14px;
+      }
+      .lab-main-title {
+        font-size: 1.15rem;
+      }
+      .chk-group-title {
+        font-size: 1rem;
+      }
+      .chk-step-note {
+        margin-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="labs-page-wrapper" id="labs-wrapper">
+
+    <article class="lab-container" data-lab-id="pr-6-pv-labor-v1">
+      
+      <header class="lab-header-banner">
+        <div class="lab-title-group">
+          <span class="lab-badge">معمل 06</span>
+          <h1 class="lab-main-title">Vaginal Examination During Labor (PV Labor)</h1>
+        </div>
+      </header>
+
+      <div class="chk-overview-card">
+        <div class="chk-overview-top">
+          <div class="chk-overview-title">إنجاز المعمل</div>
+          <div class="chk-overview-actions">
+            <span class="chk-counter-badge" data-lab-counter>0 / 0 خلص (0%)</span>
+            <button type="button" class="chk-reset-btn" data-lab-reset>تصفير المعمل</button>
+          </div>
+        </div>
+        <div class="chk-progress-track">
+          <div class="chk-progress-fill" data-lab-bar></div>
+        </div>
+      </div>
+
+      <!-- Group 1 -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Preparation, Privacy &amp; Positioning</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                أول ما بدخل على الست بعرفها بنفسي وبشرح لها الـ Procedure عشان أطمنها وأقلل توترها وآخد منها Verbal consent وتبقى متعاونة معايا.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                طالما فهمتني ووافقت، بطلب منها تفضي الـ Bladder قبل الفحص عشان ده بيزود راحتها وبيخليني أعرف أقيم الحالة بدقة من غير ما المثانة المليانة تعيق الفحص.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بعد ما فضت المثانة، بحافظ على الـ Privacy وبساعدها تاخد الوضع المناسب فبخليها تنام في وضع الـ Lithotomy أو الـ Dorsal recumbent أو الـ Lateral position حسب ما يناسب الفحص.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وعشان الوضع ده يفضل مريح وآمن، بحط Rolled towel تحت الـ Right hip ومخدة تحت راسها؛ الـ Rolled towel تحت الـ Right hip بتمنع الـ Aorto-caval occlusion، وبقولها تحط إيديها على بطنها أو جنبها ومترفعهاش فوق راسها عشان عضلات البطن متتشدش وتصعّب الفحص.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                ولما تبقى مستريحة، بغطيها بـ Drape على شكل Diamond shape بحيث أغطي جسمها كله وأكشف منطقة الـ Perineal area بس، وفي نفس الوقت أتأكد إني شايف وشها طول الفحص عشان ألاحظ أي علامة Fear أو Discomfort أو Embarrassment.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وقبل ما أبدأ أي فحص، بحط Rubber sheet تحت الـ Buttocks وبشيل أي Sanitary towels أو Underwear عشان أحمي ملاية السرير وأجهز المنطقة للفحص.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Group 2 -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Pre-Examination Abdominal Assessment &amp; Infection Control</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                قبل الفحص الداخلي، لازم أعمل Abdominal palpation وأسمع الـ FHR الأول عشان أحدد الـ Lie والـ Presentation والـ Position والـ Degree of engagement وأطمن على نبض الجنين قبل ما ألمس من تحت.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما خلصت فحص البطن، بغسل إيدي (Wash hands) وألبس الـ Gloves؛ لو شاكك إن في Ruptured membrane لازم ألبس Sterile gloves عشان أمنع العدوى، ولو الـ Membrane intact بلبس Clean أو Sterile gloves.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Group 3 -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">External Inspection, Antisepsis &amp; Preparation for Insertion</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وأنا لابس الـ Gloves، بطلب من الأم بهدوء تفتح رجليها (Separate her legs) أول ما تبقى جاهزة وأكشف المنطقة ومينفعش أستعمل أي قوة عشان ده فحص حساس، وبمجرد ما أكشف المنطقة بعمل Inspection للـ Vulva والـ Perineum عشان أشوف لو في أي Abnormalities زي Varicosities أو Edema أو Warts أو Signs of infection أو Congestion أو Sores أو Tears أو Episiotomy، وكمان ببص على أي Discharge أو Bleeding من الـ Vaginal orifice وألاحظ لونه وكميته وقوامه وريحته.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بعد ما اطمنت بالـ Inspection، بعقّم الـ Perineum بـ Cotton ball أو Gauze مبلولة بـ Antiseptic solution وبمسح من قدام لورا (From front to back)، وكل مسحة بستخدمها مرة واحدة وأرميها عشان أمنع حدوث Ascending infection.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                طالما المنطقة اتعقمت، بحط Lubricant على أول صباعين من إيدي اللي هفحص بيها (Index &amp; middle fingers)، ولو الـ Membrane ruptured بستخدم Antiseptic solution بدل الـ Lubricant، ولو هعمل اختبار بـ Nitrazine paper بأجّل الـ Lubricant لحد ما أخلص الاختبار الأول.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وقبل ما أدخل صوابعي، بطلب من الأم ترخي الـ Pelvic muscles بإنها تاخد كام نفس عميق وتطلعه بالراحة عشان متشدش عضلات البطن والحوض والفخذين والفحص يبقى أسهل وأقل ألم.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Group 4 -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Internal Examination: Vaginal Wall &amp; Cervix</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وأنا واقف، بستخدم الـ Thumb والـ Forefinger بتوع الـ Non-dominant hand عشان أفتح الـ Labia، وبستنى لحد ما الست تبقى بين الطلقات (In between contractions) — إلا لو في آخر الـ 1st stage وبقيّم الـ Fetal descent أثناء الـ Contraction — وبعدين بدخل صباعين الإيد اليمين (Index &amp; middle fingers) فوق بعض جوه الـ Longitudinal slit of the introitus في اتجاه Downwards and backwards، وبخلي باقي صوابعي متنية (Flexed) عشان ملمسش الـ Clitoris أو الـ Anus.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                أول ما صوابعي تدخل، بحس الـ Vaginal wall الأول؛ الطبيعي إنها تبقى Warm and moist وSoft and distensible، فلو لقيتها Hot and dry ده ممكن يدل على Dehydration أو Infection أو Obstructed labor، ولو لقيتها Tense ممكن يكون بسبب الخوف أو Previous scarring، وكمان بلاحظ لو في Varicosities أو Cystocele أو Full rectum.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بعد ما قيمت الـ Vagina، بطلع لفوق شوية عشان أعمل Palpation للـ Cervix وأحدد مكانه (Position) لأن في الـ True labor أو الـ Late labor بيكون غالبًا Anterior وسهل ألاقيه، أما في الـ False أو الـ Preterm labor بيكون Posterior ومحتاج أوصل أبعد شوية.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبمجرد ما ألاقي الـ Cervix، بلف صوابعي لفوق عشان أحس الـ Consistency والطول والسمك بتاعه (Effacement) وبقدر نسبة الـ Effacement من 0% (طويل وسميك) لحد 100% (رقيق زي الورقة).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما حددت الـ Effacement، بحرك صوابعي لفوق سنة بسيطة عشان أوصل للـ Internal cervical OS وبفتح صوابعي عن بعض عشان أقدر الـ Cervical dilatation بالسنتيمتر من 0 cm (مقفول) لحد 10 cm (Fully dilated).
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Group 5 -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Internal Examination: Presenting Part, Station &amp; Membranes</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وعشان أعرف أقيم الجزء اللي نازل من الجنين كويس، بثبت الـ Uterus من بره بإيدي الـ Non-dominant hand وبضغط ضغطة خفيفة وثابتة على البطن عشان أثبّت الـ Fetal presenting part قدام الـ Cervix.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بعد ما ثبته، بحس الـ Presenting part بإيدي اللي جوه عشان أعرف هو Cephalic (Vertex) ولا Breech ولا Face أو Shoulder أو Brow أو Arm، وبزقه بالراحة عشان أشوف لو هو Ballottable ولا Well applied to the cervix.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما وصلت للـ Presenting part، بحس الـ Ischial spines في حوض الأم عشان أحدد الـ Station؛ لو أوطى جزء من الـ Presenting part عند مستوى الـ Ischial spines يبقى 0 station، ولو فوقيها يبقى بالسالب (من -3 لـ -1)، ولو تحتيها يبقى بالموجب (من +1 لـ +3).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وبعدين بحدد الـ Position بتاع الـ Presenting part بالنسبة لحوض الأم عن طريق تلات حاجات: الناحية (Left أو Right)، والـ Denominator (زي الـ Occiput في الـ Vertex، أو الـ Sacrum في الـ Breech، أو الـ Mentum في الـ Face، أو الـ Scapula في الـ Shoulder)، والاتجاه (Anterior أو Posterior أو Transverse) عشان أطلع بوصف كامل زي LOA أو ROA أو LOP أو ROT.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وقبل ما أطلع إيدي، بتأكد من حالة الـ Amniotic membrane؛ لو Intact بحسها كـ Shiny surface فوق الـ Presenting part، ولو Ruptured أو اتفتحت أثناء الفحص لازم أسجل الـ FHR والوقت ولون وريحة وكمية السائل، وبمجرد ما أخلص تجميع المعلومات بسحب صوابعي بالراحة من الـ Vagina.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Group 6 -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Post-Procedure Care &amp; Documentation</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بعد ما أسحب إيدي، بغسل الـ Vulva بـ Antiseptic solution وأحط لها Clean pad عشان راحتها ونظافتها ومنع أي عدوى بعد الفحص.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وطالما اطمنت عليها وغطيتها، بشرح للست النتيجة (Explain the findings) عشان تبقى عارفة تطور الولادة وتطمن.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                بعدين برجع الأدوات مكانها، وأقلع الـ Gloves، وأغسل إيدي (Wash hands) عشان أحافظ على النظافة وأمنع انتشار العدوى.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                وفي الآخر خالص، بسجل كل اللي لقيته في الـ Partograph وببلغ بيه (Record and report) عشان نتابع تطور الولادة وناخد أي قرار طبي في وقته.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Reference Section -->
+      <section class="chk-group">
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Internal Assessment Quick Reference</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill">مراجعة سريعة</span>
+          </div>
+        </div>
+        <div class="ref-table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Structure</th>
+                <th>What to Assess</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vaginal wall</td>
+                <td>Warm &amp; moist, soft &amp; distensible (vs. hot/dry, tense, varicosities, cystocele, full rectum)</td>
+              </tr>
+              <tr>
+                <td>Cervix</td>
+                <td>Position (anterior/posterior), consistency, effacement (0%–100%), dilatation (0–10 cm)</td>
+              </tr>
+              <tr>
+                <td>Presenting part</td>
+                <td>Vertex / Breech / Face / Shoulder / Brow / Arm + ballottable or well applied</td>
+              </tr>
+              <tr>
+                <td>Station</td>
+                <td>Relation to Ischial spines: 0 station at spines, -3 to -1 above, +1 to +3 below</td>
+              </tr>
+              <tr>
+                <td>Position</td>
+                <td>Left/Right + Denominator (Occiput/Sacrum/Mentum/Scapula) + Anterior/Posterior/Transverse</td>
+              </tr>
+              <tr>
+                <td>Amniotic membrane</td>
+                <td>Intact (shiny surface) or Ruptured (note FHR, time, color, odor, amount)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </article>
+
+  </div>
+
+  <script>
+    (function () {
+      const pageWrapper = document.getElementById("labs-wrapper");
+      const labs = Array.from(document.querySelectorAll(".lab-container"));
+
+      function syncParentTheme() {
+        try {
+          if (window.parent && window.parent !== window && window.parent.document) {
+            const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+            if (parentTheme === "dark") {
+              document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+              document.documentElement.removeAttribute("data-theme");
+            }
+          }
+        } catch (e) {}
+      }
+
+      let lastSentHeight = 0;
+      function notifyHeight() {
+        syncParentTheme();
+        if (window.self === window.top) return;
+        const h = pageWrapper
+          ? Math.ceil(pageWrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: "lecture-height", height: h }, "*");
+        }
+      }
+
+      labs.forEach((lab, labIdx) => {
+        const labId = lab.dataset.labId || `lab-${labIdx + 1}`;
+        const storageKey = "switch-checklist-" + labId;
+        const checkboxes = Array.from(lab.querySelectorAll(".chk-checkbox"));
+        const groups = Array.from(lab.querySelectorAll("[data-group]"));
+        const labCounter = lab.querySelector("[data-lab-counter]");
+        const labBar = lab.querySelector("[data-lab-bar]");
+        const resetBtn = lab.querySelector("[data-lab-reset]");
+
+        checkboxes.forEach((box, idx) => {
+          if (!box.dataset.stepIndex) box.dataset.stepIndex = String(idx);
+        });
+
+        function loadState() {
+          try {
+            const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            checkboxes.forEach((box) => {
+              const checked = Boolean(saved[box.dataset.stepIndex]);
+              box.checked = checked;
+              box.closest(".chk-step")?.classList.toggle("is-done", checked);
+            });
+          } catch (e) {}
+        }
+
+        function saveState() {
+          try {
+            const state = {};
+            checkboxes.forEach((box) => {
+              state[box.dataset.stepIndex] = box.checked;
+            });
+            localStorage.setItem(storageKey, JSON.stringify(state));
+          } catch (e) {}
+        }
+
+        function updateProgress() {
+          const total = checkboxes.length;
+          const done = checkboxes.filter((b) => b.checked).length;
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+          if (labCounter) labCounter.textContent = `${done} / ${total} خلص (${pct}%)`;
+          if (labBar) labBar.style.width = `${pct}%`;
+
+          groups.forEach((group) => {
+            const gBoxes = Array.from(group.querySelectorAll(".chk-checkbox"));
+            const gTotal = gBoxes.length;
+            const gDone = gBoxes.filter((b) => b.checked).length;
+            const gPct = gTotal > 0 ? Math.round((gDone / gTotal) * 100) : 0;
+
+            const pill = group.querySelector("[data-group-counter]");
+            const bar = group.querySelector("[data-group-bar]");
+            if (pill) pill.textContent = `${gDone} / ${gTotal} (${gPct}%)`;
+            if (bar) bar.style.width = `${gPct}%`;
+          });
+
+          notifyHeight();
+        }
+
+        checkboxes.forEach((box) => {
+          box.addEventListener("change", () => {
+            box.closest(".chk-step")?.classList.toggle("is-done", box.checked);
+            saveState();
+            updateProgress();
+          });
+        });
+
+        resetBtn?.addEventListener("click", () => {
+          checkboxes.forEach((box) => {
+            box.checked = false;
+            box.closest(".chk-step")?.classList.remove("is-done");
+          });
+          saveState();
+          updateProgress();
+        });
+
+        loadState();
+        updateProgress();
+      });
+
+      syncParentTheme();
+      if (window.self === window.top) {
+        document.body.classList.add("standalone");
+      }
+
+      window.addEventListener("load", notifyHeight);
+      if (typeof ResizeObserver !== "undefined" && pageWrapper) {
+        new ResizeObserver(notifyHeight).observe(pageWrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ["data-theme"]
+          });
+        } catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأورام الليفية في الرحم (Uterine Fibroids) - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+          (e.ctrlKey && ["u", "s", "c"].includes(key))
+        ) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper { padding: 20px 16px; }
+      .lec-section-banner { font-size: 1.02rem; padding: 12px 14px; }
+      .lec-term-heading { font-size: 1.02rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- عنوان المحاضرة -->
+    <div class="lec-section-banner">الأورام الليفية في الرحم (Uterine Fibroids) — شرح مبسط للفهم والاستنتاج</div>
+    <p class="lec-subpoint" style="color: var(--text-muted); font-weight: 600;">شامل كل تفاصيل المحاضرة بدون أي نقص</p>
+
+    <!-- 1. التعريف -->
+    <h4 class="lec-term-heading">1. التعريف (Uterine Fibroids — Definition)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • A <strong class="lec-keyword">Uterine fibroid</strong> is a <strong class="lec-keyword">leiomyoma</strong> — a <strong class="lec-keyword">benign (non-cancerous) tumor</strong> arising from <strong class="lec-keyword">smooth muscle tissue</strong>, specifically the <strong class="lec-keyword">myometrium</strong> of the uterus.<br>
+      • It is the <strong class="lec-keyword">most common type of pelvic tumour</strong> and a <strong class="lec-keyword">leading cause of hysterectomy</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الشرح المبسط:</strong> الـ Uterine fibroid عبارة عن <strong>leiomyoma</strong> يعني ورم حميد مش سرطاني (benign / non-cancerous tumor) طالع من الـ smooth muscle tissue، وتحديداً بينشأ من طبقة العضلات الملساء بتاعة الرحم اللي اسمها الـ <strong>myometrium</strong>.</p>
+    <p class="lec-bullet">• <strong>أشهر ورم في الحوض:</strong> ده الـ <strong>most common type of pelvic tumour</strong> (أشهر ورم في الحوض عند الستات عموماً).</p>
+    <p class="lec-bullet">• <strong>سبب رئيسي لاستئصال الرحم:</strong> وهو كمان <strong>leading cause of hysterectomy</strong> (من أهم وأشهر الأسباب اللي بتخلي الدكاترة تضطر تشيل الرحم).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / تِركة امتحان:</strong> طب ده معناه إيه؟ لو جالك سؤال يقولك إنه <strong>rhabdomyoma</strong> (ورم عضلي مخطط) أو ورم خبيث، تبقى عارف فوراً إن الكلام ده غلط، لأن الكلمة المفتاحية هي <strong>leiomyoma</strong> من الـ <strong>smooth muscle</strong>.
+    </div>
+
+    <!-- 2. الأسباب وطبيعة النمو -->
+    <div class="lec-section-banner">2. الأسباب وطبيعة النمو (Etiology &amp; Pathology)</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الفكرة الأساسية اللي هتحل لك نص أسئلة المحاضرة:</strong> الـ Fibroids عبارة عن <strong>hormone-driven growths</strong>، يعني أورام بتتغذى وتكبر وتستمر بالهرمونات، وتحديداً المستويات العالية من الـ <strong>estrogen</strong> والـ <strong>progestogens</strong>.</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟ إيه الدليل على إنها معتمدة على الهرمونات (hormonal-mediated growth)؟</strong></p>
+    <p class="lec-bullet">• <strong>مبتحصلش أبداً في البنات قبل البلوغ (do not occur in pre-pubescent girls):</strong> لأن مفيش لسه مستويات عالية من الـ estrogen والـ progestogens.</p>
+    <p class="lec-bullet">• <strong>زيادة الانتشار مع العمر:</strong> نسبة انتشارها بتزيد تدريجياً كل ما الست تقرب من سن انقطاع الطمث (<strong>overall prevalence progressively increases towards menopause</strong>).</p>
+    <p class="lec-bullet">• <strong>أسباب تانية مذكورة بجانب الهرمونات:</strong> <strong>Genetic factors</strong> (عوامل جينية)، <strong>hereditary</strong> (وراثة في العيلة)، و <strong>unknown causes</strong> (أسباب غير معروفة).</p>
+
+    <!-- 3. عوامل الخطورة -->
+    <div class="lec-section-banner">3. عوامل الخطورة (Risk Factors)</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ مفتاح الفهم:</strong> عشان تفهم الـ Risk Factors من غير ما تحفظها صم، اربطها دايماً بفكرة التعرض للـ <strong>Estrogen</strong> لفترة أطول أو بمستوى أعلى.</p>
+
+    <h4 class="lec-term-heading">أولاً: حاجات بتزود فرصة حدوث الـ Fibroids (Risk factors that increase the chances)</h4>
+    <p class="lec-bullet">• <strong>Early age of puberty (البلوغ المبكر):</strong> يعني جسم البنت بدأ يفرز estrogen بدري، فمدة التعرض للهرمون زادت.</p>
+    <p class="lec-bullet">• <strong>Increasing age (التقدم في العمر):</strong> كل ما السن يكبر لحد قبل الـ menopause، تراكم السنين والتعرض للهرمونات بيزيد.</p>
+    <p class="lec-bullet">• <strong>Obesity (السمنة):</strong> الدهون الزيادة مرتبطة بزيادة النشاط الهرموني وفرصة ظهور الـ fibroids.</p>
+    <p class="lec-bullet">• <strong>Ethnicity — black females (العِرق — السيدات ذوات البشرة السمراء):</strong> أكثر عرضة جينياً وعرقياً.</p>
+
+    <h4 class="lec-term-heading">ثانياً: حاجات بتقلل خطر حدوث الـ Fibroids (Decrease the risk)</h4>
+    <p class="lec-bullet">• <strong>Pregnancy (الحمل):</strong> بيقلل خطر تكوّن الـ fibroids.</p>
+    <p class="lec-bullet">• <strong>Progestogen-only contraceptives (وسائل منع الحمل اللي فيها progestogen فقط):</strong> بتظهر برضه إنها بتقلل الخطر.</p>
+
+    <!-- 4. أنواع الأورام الليفية -->
+    <div class="lec-section-banner">4. أنواع الأورام الليفية (Types of Fibroids)</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ التقسيمة حسب المكان في الرحم:</strong> عندنا نوعين رئيسيين — أورام في جسم الرحم (<strong>Body or Corporeal Fibroids</strong>) وأورام في عنق الرحم (<strong>Cervical Fibroids</strong>) ونسبتها <strong>1–2%</strong> فقط.</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>النوع (Type)</th>
+          <th>المكان والتعريف (Location &amp; Definition)</th>
+          <th>خلي بالك — النقطة الاستنتاجية</th>
+        </tr>
+        <tr>
+          <td><strong>Intramural (or Interstitial) fibroids</strong></td>
+          <td><strong>Grown within the uterine wall</strong> (بتنمو جوه سمك جدار الرحم العضلي نفسه).</td>
+          <td><strong>Most common type</strong> (أشهر نوع على الإطلاق).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Subserosal fibroids</strong></td>
+          <td><strong>Grown on the outside of the uterine wall</strong> (بتطلع لبره على السطح الخارجي للرحم ناحية الحوض).</td>
+          <td>بما إنها لبره، تأثيرها الأساسي بيبقى ضغط على الأعضاء المجاورة أو كتلة في البطن أكتر من النزيف.</td>
+        </tr>
+        <tr>
+          <td><strong>Submucosal fibroids</strong></td>
+          <td><strong>Grow in the submucosa</strong> (تحت البطانة الرقيقة للرحم مباشرة) وممكن <strong>protrude into the uterine cavity</strong> (تبرز جوه تجويف الرحم).</td>
+          <td><strong>Rarest type</strong> (أندر نوع)، لكن خلي بالك: ده أشهر نوع يسبب نزيف غزير (<strong>excessive bleeding</strong>) ومشاكل خصوبة لأنه جوه التجويف مباشرة!</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Pedunculated fibroids</strong></td>
+          <td><strong>Types of fibroids that grow on stalks or stems</strong> (بتبقى متعلقة بعُنق أو ساق — سواء Pedunculated Subserosal لبره أو Pedunculated Submucosal جوه التجويف).</td>
+          <td>وجود الساق بيخليها تتحرك أو تتلوي، وده ممكن يفسر الألم الحاد لو حصلت مشكلة.</td>
+        </tr>
+        <tr>
+          <td><strong>Cervical fibroids</strong></td>
+          <td>بتطلع في عنق الرحم (<strong>Cervix</strong>) ونسبتها <strong>1–2%</strong>.</td>
+          <td>نسبة قليلة جداً، فلو جالك سؤال بيقول إن أشهر مكان هو الـ cervix تبقى عارف فوراً إنه غلط.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 5. الأعراض الإكلينيكية -->
+    <div class="lec-section-banner">5. الأعراض الإكلينيكية (Clinical Features)</div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من أكبر خدعة في الأسئلة:</strong> <strong>75%</strong> من حالات الـ Fibroids بتفضل <strong>asymptomatic</strong> (بدون أي أعراض تماماً)! يعني الست ممكن تعيش بيها وتكتشفها بالصدفة في السونار. فلو جالك اختيار بيقول إن 80% عندهم أعراض أو إنها دايماً بتحتاج جراحة، الإجابة الصح إنها <strong>commonly asymptomatic</strong>.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ أما الـ 25% اللي بيظهر عليهم أعراض، فهتستنتج أعراضهم بسهولة من مكان الورم وحجمه:</strong></p>
+    <p class="lec-bullet">• <strong>Menstrual abnormalities (اضطرابات الدورة الشهرية):</strong> ودي بتشمل <strong>Menorrhagia (30%)</strong> (نزيف غزير أو طويل وقت الدورة) أو <strong>Metrorrhagia / irregular bleeding</strong> (نزيف غير منتظم في أوقات مش وقت الدورة).</p>
+    <p class="lec-bullet">• <strong>Dysmenorrhea:</strong> ألم شديد مع الدورة الشهرية.</p>
+    <p class="lec-bullet">• <strong>Infertility (30%):</strong> تأخر الإنجاب / العقم بنسبة 30%.</p>
+    <p class="lec-bullet">• <strong>Pain lower abdomen:</strong> ألم في أسفل البطن.</p>
+    <p class="lec-bullet">• <strong>Abdominal swelling:</strong> تورم أو انتفاخ محسوس في البطن لو الورم كبر.</p>
+    <p class="lec-bullet">• <strong>Pressure symptoms:</strong> أعراض ضغط على الأعضاء اللي حوالين الرحم زي المثانة أو المستقيم.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> الـ <strong>Deep vein thrombosis (DVT)</strong> والـ <strong>Congenital anomalies</strong> مش من الأعراض أو الحاجات المصاحبة للـ fibroids في المحاضرة.
+    </div>
+
+    <!-- 6. مضاعفات الحمل والخصوبة -->
+    <div class="lec-section-banner">6. مضاعفات الحمل والخصوبة (Pregnancy-Related Complications)</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> تخيل رحم جواه كتلة عضلية واخدة مساحة أو ضاغطة على التجويف أو الأنابيب — طبيعي تعمل إيه في الحمل؟</p>
+    <p class="lec-bullet">• <strong>Infertility (العقم):</strong> ليه؟ بسبب حاجتين محددين: <strong>distortion of uterine cavity</strong> (تشوه شكل تجويف الرحم فالبويضة المخصبة متعرفش تتزرع) و <strong>occlusion of tubes</strong> (انسداد قنوات فالوب).</p>
+    <p class="lec-bullet">• <strong>Malpresentation (وضع الجنين مش مظبوط):</strong> وده بيؤدي لـ <strong>obstructed labor</strong> (تعسر الولادة) وبالتالي زيادة فرصة الـ <strong>cesarean section</strong> (الولادة القيصرية).</p>
+    <p class="lec-bullet">• <strong>Placental abruption:</strong> انفصال مبكر للمشيمة.</p>
+    <p class="lec-bullet">• <strong>Placenta previa:</strong> المشيمة المتقدمة.</p>
+    <p class="lec-bullet">• <strong>Intrauterine growth restriction (IUGR):</strong> تقييد نمو الجنين جوه الرحم.</p>
+    <p class="lec-bullet">• <strong>Preterm labor:</strong> ولادة مبكرة.</p>
+
+    <!-- 7. التغيرات التنكسية في الورم -->
+    <div class="lec-section-banner">7. التغيرات التنكسية في الورم (Degenerative Changes)</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الفكرة الأساسية:</strong> الورم الليفي بيكبر، وساعات بيكبر أسرع من الدم اللي واصل له (<strong>outgrows its blood supply</strong>) أو بتحصل له تغيرات مع العمر أو الحمل. تعال نشوف كل نوع وكلمته المفتاحية:</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>نوع التغير (Degeneration)</th>
+          <th>الميكانيزم والشكل (Mechanism &amp; Features)</th>
+        </tr>
+        <tr>
+          <td><strong>Hyaline degeneration (2/3 of fibroids)</strong></td>
+          <td>الأشهر على الإطلاق (تلتين الأورام). بيحصل لما الورم <strong>gradually outgrows its blood supply</strong> (يكبر بالتدريج عن إمداده الدموي)، وممكن يتطور لـ <strong>central necrosis</strong> (موت للخلايا في المركز) ويسيب <strong>cystic spaces</strong>.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Cystic degeneration</strong></td>
+          <td>ممكن ييجي بعد الـ hyaline degeneration. النسيج الهياليني بيسيح (<strong>liquefies</strong>) ويعمل أكياس، فيخلي الورم كله <strong>soft and cystic</strong> (طري وكيسي بدل ما هو ناشف).</td>
+        </tr>
+        <tr>
+          <td><strong>Fatty degeneration</strong></td>
+          <td>بيحصل لما <strong>fat is deposited</strong> (تترسب دهون) جوه الورم، فبياخد <strong>yellowish appearance</strong> (لون مصفر).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Red degeneration (Necrobiosis)</strong></td>
+          <td>خلي بالك جداً! بيحصل بسبب <strong>acute disruption of the blood supply</strong> (انقطاع مفاجئ/حاد في الدم) أثناء <strong>active growth</strong>، وبيحصل بشكل كلاسيكي في <strong>mid-second trimester of pregnancy</strong> (نص التلت التاني من الحمل).</td>
+        </tr>
+        <tr>
+          <td><strong>Calcification</strong></td>
+          <td>الورم بيترسب فيه كالسيوم ويتكلس، وده بيبقى <strong>visible on an X-ray</strong> (باين في الأشعة العادية)، وممكن يحصل <strong>post-menopausally</strong> (بعد انقطاع الطمث).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Sarcomatous change</strong></td>
+          <td>التحول لورم خبيث (سرطان)، ونسبته نادرة جداً: <strong>0.2–0.5%</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Atrophy</strong></td>
+          <td>ضمور وانكماش في حجم الورم (زي بعد الـ <strong>menopause</strong> لما الهرمونات تقل).</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 8. التشخيص -->
+    <div class="lec-section-banner">8. التشخيص (Diagnosis)</div>
+
+    <h4 class="lec-term-heading">أولاً: فحص البطن (Abdominal Examination)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ لما تحط إيدك على بطن المريضة، هتحس إيه؟</strong></p>
+    <p class="lec-bullet">• <strong>Feel is firm, more towards hard:</strong> ملمسه متماسك يميل للصلابة — خلي بالك: ممكن يبقى <strong>cystic</strong> في حالة الـ cystic degeneration.</p>
+    <p class="lec-bullet">• <strong>Margins are well defined except the lower pole:</strong> حدوده واضحة ما عدا القطب السفلي لأنه نازل جوه الحوض.</p>
+    <p class="lec-bullet">• <strong>Nodular, may be uniformly enlarged:</strong> ممكن تحسه مكلكع/عقدي أو الرحم كله كبران بشكل منتظم.</p>
+    <p class="lec-bullet">• <strong>The cervix moves with the movement of the tumor felt per abdomen:</strong> عنق الرحم بيتحرك مع حركة الورم اللي حاسه من البطن — ودي علامة بتأكد إن الورم طالع من الرحم نفسه مش من المبيض.</p>
+
+    <h4 class="lec-term-heading">ثانياً: الفحوصات والأشعة والمناظير (Investigations &amp; Imaging)</h4>
+    <p class="lec-bullet">• <strong>Abdominal, transvaginal or pelvic ultrasound:</strong> السونار على البطن أو المهبلي أو الحوض.</p>
+    <p class="lec-bullet">• <strong>Pelvic MRI:</strong> رنين مغناطيسي على الحوض.</p>
+    <p class="lec-bullet">• <strong>Labs:</strong> <strong>CBC, PT, liver and kidney function</strong> (صورة دم كاملة، سيولة، وظائف كبد وكلى — عشان نطمن على الأنيميا من النزيف ونجهز لو فيه جراحة).</p>
+    <p class="lec-bullet">• <strong>Endometrial biopsy:</strong> عينة من بطانة الرحم.</p>
+    <p class="lec-bullet">• <strong>Hysteroscopy:</strong> منظار رحمي — ممتاز خاصة للـ <strong>submucosal fibroids</strong>.</p>
+    <p class="lec-bullet">• <strong>Hysterosalpingography (HSG):</strong> أشعة بالصبغة على الرحم والأنابيب.</p>
+    <p class="lec-bullet">• <strong>Laparoscopy:</strong> منظار بطن.</p>
+
+    <!-- 9. العلاج -->
+    <div class="lec-section-banner">9. العلاج (Treatment)</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ قبل ما تختار أي علاج، اسأل نفسك 5 أسئلة — قرار العلاج بيعتمد على الـ 5 حاجات دول:</strong></p>
+    <p class="lec-bullet">• <strong>Size of the fibroid:</strong> حجم الورم.</p>
+    <p class="lec-bullet">• <strong>Presenting symptoms:</strong> الأعراض اللي جاية بيها المريضة.</p>
+    <p class="lec-bullet">• <strong>Reproductive wishes of the woman:</strong> هل الست لسه عايزة تخلف ولا خلصت؟</p>
+    <p class="lec-bullet">• <strong>Surgical fitness:</strong> هل حالتها الصحية تسمح بجراحة؟</p>
+    <p class="lec-bullet">• <strong>Desire to retain the uterus:</strong> هل عايزة تحتفظ بالرحم؟</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">قاعدة ذهبية في العلاج (مهمة جداً للاستنتاج):</strong><br>
+      • <strong>Treatment is not required if a fibroid is asymptomatic:</strong> لو مفيش أعراض مش بنعالج — بنعمل <strong>assurance and just follow up</strong>، يعني نطمن الست ونتابعها، زي حالة عروسة جديدة 30 سنة اتعملها سونار بالصدفة وطلع عندها subserous myoma 2×3 cm.<br>
+      • <strong>However:</strong> لو الـ fibroids مكبرة الرحم لحجم يوازي <strong>about 12 weeks</strong> (حجم حمل 12 أسبوع)، <strong>should be removed</strong> (لازم يتشال حتى لو مفيش أعراض).
+    </div>
+
+    <h4 class="lec-term-heading">أولاً: العلاج الدوائي (Medical Management)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ إمتى نلجأ للعلاج الدوائي؟ (Indications for Medical Management):</strong></p>
+    <p class="lec-bullet">• <strong>To control menorrhagia:</strong> للتحكم في النزيف الغزير.</p>
+    <p class="lec-bullet">• <strong>For patients that are not ready for surgery:</strong> مريضة مش جاهزة نفسياً أو صحياً للعملية دلوقتي.</p>
+    <p class="lec-bullet">• <strong>Unfit for surgery:</strong> غير لائقة طبياً للتخدير والجراحة.</p>
+    <p class="lec-bullet">• <strong>To reduce tumor size before surgery:</strong> عشان نصغّر حجم الورم قبل العملية فتبقى أسهل وأقل نزيفاً.</p>
+    <p class="lec-bullet">• <strong>Perimenopausal patient:</strong> مريضة قربت من سن انقطاع الطمث — يعني شوية والهرمونات هتقل لوحدها والورم هيضمر.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الأدوية المستخدمة (Drugs):</strong></p>
+    <p class="lec-bullet">• <strong>Gonadotropin releasing hormone (GnRH) analogues:</strong> زي الـ <strong>Goserelin</strong>.</p>
+    <p class="lec-bullet">• <strong>Danazol</strong>.</p>
+    <p class="lec-bullet">• <strong>Antiprogestrogen:</strong> زي الـ <strong>Mifepristone</strong>.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ أدوية مخصوصة لعلاج الـ Menorrhagia (To treat menorrhagia):</strong></p>
+    <p class="lec-bullet">• <strong>Antifibrinolytic:</strong> <strong>Tranexamic acid</strong>.</p>
+    <p class="lec-bullet">• <strong>NSAIDs:</strong> <strong>Mefenamic acid</strong>.</p>
+
+    <h4 class="lec-term-heading">ثانياً: العلاج الجراحي والتداخلي (Surgical Management)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ عندنا 3 خيارات رئيسية في الجراحة والتدخل:</strong></p>
+
+    <p class="lec-subpoint" style="margin-top: 8px;"><strong class="lec-subpoint-label">1. استئصال الورم الليفي فقط (Myomectomy) — بنشيل الورم ونسيب الرحم:</strong></p>
+    <p class="lec-bullet">• <strong>When patient is desirous of pregnancy:</strong> لما المريضة تكون عايزة تحمل.</p>
+    <p class="lec-bullet">• <strong>In childbearing age to preserve the uterus:</strong> في سن الإنجاب للحفاظ على الرحم.</p>
+    <p class="lec-bullet">• <strong>Pain:</strong> وجود ألم.</p>
+    <p class="lec-bullet">• <strong>Pressure effect:</strong> تأثير ضغط على الأعضاء المجاورة.</p>
+    <p class="lec-bullet">• <strong>Abnormal bleeding:</strong> نزيف غير طبيعي.</p>
+    <p class="lec-bullet">• <strong>Infertility after other causes have been ruled out:</strong> تأخر الإنجاب بعد استبعاد باقي الأسباب — خلي بالك من الرقم ده: في الستات اللي عندهم unexplained infertility مع uterine fibroids، حوالي <strong>20–40%</strong> بيحملوا بعد عملية الـ myomectomy.</p>
+    <p class="lec-bullet">• <strong>Uterine size greater than or equal to 20 weeks:</strong> حجم الرحم أكبر من أو يساوي 20 أسبوع.</p>
+
+    <p class="lec-subpoint" style="margin-top: 8px;"><strong class="lec-subpoint-label">2. استئصال الرحم (Hysterectomy):</strong></p>
+    <p class="lec-bullet">• <strong>طب ده معناه إيه؟</strong> لما تيجي لك حالة ست كبيرة نسبياً في السن وخلصت خلفه (مثلاً 45 سنة، Para 5) وعندها ألم مزمن في الحوض وأورام متعددة (subserous, submucous, intramural) وأحجامها كبيرة (3–9 cm)، مش هنقعد نشيل ورم ورم ولا نديها مسكنات — القرار الأفضل هنا هو <strong>Hysterectomy</strong>.</p>
+
+    <p class="lec-subpoint" style="margin-top: 8px;"><strong class="lec-subpoint-label">3. قسطرة الشريان الرحمي (Uterine artery embolization):</strong></p>
+    <p class="lec-bullet">• إجراء بيقفل الإمداد الدموي اللي رايح للورم الليفي عشان ينكمش ويضمر.</p>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {
+        if (window.parent && window.parent !== window && window.parent.document) {
+          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+          if (parentTheme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+          }
+        }
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {
+        syncParentTheme();
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+          });
+        } catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+          (e.ctrlKey && ["u", "s", "c"].includes(key))
+        ) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قائمة خطوات المعامل (Checklist) - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --done-bg: #f0fdf9;
+      --done-border: #99f6e4;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --done-bg: rgba(20, 184, 166, 0.09);
+      --done-border: rgba(20, 184, 166, 0.35);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    .labs-page-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* حاوية كل معمل على حدة */
+    .lab-container {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    body.standalone .lab-container {
+      background: var(--bg-card);
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ترويسة اسم المعمل */
+    .lab-header-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .lab-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lab-badge {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.3px;
+      flex-shrink: 0;
+    }
+
+    html[data-theme="dark"] .lab-badge {
+      background: linear-gradient(135deg, #094c63 0%, #1488a8 100%);
+    }
+
+    .lab-main-title {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    /* صندوق الهدف السريري (Clinical Goal) */
+    .lab-goal-box {
+      background: var(--primary-light);
+      border: 1.4px solid rgba(15, 110, 140, 0.25);
+      border-right: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    .lab-goal-box strong {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    /* شريط التقدم الخاص بالمعمل */
+    .chk-overview-card {
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chk-overview-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .chk-overview-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .chk-overview-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chk-counter-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 110, 140, 0.2);
+    }
+
+    .chk-reset-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chk-reset-btn:hover {
+      color: var(--keyword-color);
+      border-color: var(--keyword-color);
+      background: rgba(192, 57, 43, 0.06);
+    }
+
+    .chk-progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .chk-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 999px;
+      transition: width 0.35s var(--ease-smooth);
+    }
+
+    /* مجموعة خطوات */
+    .chk-group {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chk-group-header {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chk-group-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .chk-group-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .chk-group-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .chk-group-bar {
+      height: 4px;
+      width: 100%;
+      background: var(--primary-light);
+    }
+
+    .chk-group-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.3s var(--ease-smooth);
+    }
+
+    .chk-steps-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* عنصر الخطوة المدمج */
+    .chk-step {
+      border: 1.3px solid var(--border);
+      background: var(--bg-surface-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      transition: all 0.22s ease;
+    }
+
+    .chk-step:hover {
+      border-color: var(--primary);
+    }
+
+    .chk-step.is-done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+    }
+
+    .chk-step-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chk-checkbox {
+      position: relative;
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+      border: 2px solid var(--primary);
+      border-radius: 6px;
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chk-checkbox:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .chk-checkbox:checked::after {
+      content: "";
+      position: absolute;
+      right: 6px;
+      top: 2px;
+      width: 6px;
+      height: 11px;
+      border: solid #ffffff;
+      border-width: 0 2.4px 2.4px 0;
+      transform: rotate(42deg);
+    }
+
+    .chk-step-text {
+      flex: 1;
+      min-width: 0;
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .chk-step.is-done .chk-step-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .chk-step-note {
+      margin-top: 8px;
+      margin-right: 34px;
+      background: var(--trick-bg);
+      border: 1px solid var(--trick-border);
+      border-right: 4px solid var(--trick-accent);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .chk-step-note strong {
+      color: var(--trick-accent);
+    }
+
+    /* جداول المرجع السريع داخل الملاحظات */
+    .ref-table-wrap {
+      margin-top: 10px;
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: right;
+    }
+
+    .ref-table th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      padding: 9px 12px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .ref-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    .ref-table tr:nth-child(even) td {
+      background: var(--bg-row-alt);
+    }
+
+    .ref-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lab-container {
+        padding: 18px 14px;
+      }
+      .lab-main-title {
+        font-size: 1.15rem;
+      }
+      .chk-group-title {
+        font-size: 1rem;
+      }
+      .chk-step-note {
+        margin-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="labs-page-wrapper" id="labs-wrapper">
+
+    <!-- ========================================================= -->
+    <!-- Skill 1: Postnatal Abdominal Examination                  -->
+    <!-- ========================================================= -->
+    <article class="lab-container" data-lab-id="postnatal-abdominal-exam-v1">
+      
+      <!-- عنوان المعمل -->
+      <header class="lab-header-banner">
+        <div class="lab-title-group">
+          <span class="lab-badge">Skill 01</span>
+          <h1 class="lab-main-title">Postnatal Abdominal Examination (Fundal &amp; Lochia Assessment)</h1>
+        </div>
+      </header>
+
+      <!-- الهدف السريري -->
+      <div class="lab-goal-box">
+        <strong>الهدف من المهارة (Clinical Goal):</strong> المهارة دي جزء من الـ Postpartum Assessment الشامل اللي بنلخصه بكلمة <strong>BUBBLE-HE</strong> (Breasts, Uterus, Bladder, Bowels, Lochia, Episiotomy, Legs/Homans' sign, Emotions, Bonding). هدفنا هنا نقيّم الـ <strong>Uterine Involution</strong> (رجوع الرحم لمكانه وحجمه الطبيعي) والـ <strong>Lochia</strong>، ونمنع إن الـ Fundus يبقى Relaxed أو Boggy فيحصل لا قدر الله Postpartum Hemorrhage أو Shock.
+      </div>
+
+      <!-- شريط التقدم الخاص بالمهارة الأولى -->
+      <div class="chk-overview-card">
+        <div class="chk-overview-top">
+          <div class="chk-overview-title">نسبة إنجاز المهارة</div>
+          <div class="chk-overview-actions">
+            <span class="chk-counter-badge" data-lab-counter>0 / 0 مكتمل (0%)</span>
+            <button type="button" class="chk-reset-btn" data-lab-reset>إعادة ضبط المهارة</button>
+          </div>
+        </div>
+        <div class="chk-progress-track">
+          <div class="chk-progress-fill" data-lab-bar></div>
+        </div>
+      </div>
+
+      <!-- المجموعة الأولى: Preparation, Consent & Bladder Emptying -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Preparation, Consent &amp; Bladder Emptying</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                1. أول حاجة بجهّز الـ Equipment قبل ما أروح للأم بجمّع أدواتي الأول عشان أعمل Save time؛ فبحضّر Clean Gloves، وBedpan، وMackintosh، وBetadine (Antiseptic Solution)، وCotton Balls أو Gauze، وNew Perineal Pad.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                2. أول ما بدخل للأم بسلّم عليها وأعرّفها بنفسي (Introduce myself)، وبشرح لها الـ Procedure وإني هطمن على رجوع الرحم لمكانه؛ عشان ده بيقلل الـ Anxiety عندها ويخلّيها متعاونة معايا (Elicit cooperation).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                3. طالما لسه هبدأ فحص البطن، لازم الأول أطلب من الأم تعمل Empty for the bladder لو معملتش Voiding قريب؛ لأن لو المثانة مليانة (Distended Bladder) هتزق الرحم وتعمله Displacement وتخليه Deviated على الجنب، فبالتالي مش هعرف أحدد مكانه الحقيقي.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                4. بعد ما تتأكد إنها فضّت المثانة، بقفل الستاير وأحافظ على الـ Privacy بتاعتها، وبغسل إيدي كويس (Hand washing) عشان أقلل انتشار أي Microorganisms قبل ما ألمسها.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثانية: Positioning, Exposure & Gloves -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Positioning, Exposure &amp; Gloves</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                5. بنيم الأم في الـ Supine Position وأخليها تعمل Slight flexion للركبتين (Slight knee flexion)؛ والوضع ده بالذات بيخلّي الـ Abdominal Muscles ترتاح، فبالتالي إيدي تقدر تحس الـ Fundus بوضوح ودقة.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                6. بعمل Expose للـ Abdomen بس في المنطقة اللي هفحصها عشان أحافظ على الـ Privacy، وطالما هتعامل مع Body Fluids أو إفرازات، بلبس الـ Clean Gloves على طول، وبنزّل الـ Previous Perineal Pad لتحت شوية عشان ألاحظ الـ Lochia وأنا بعمل Palpation للـ Fundus.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثالثة: Fundal Palpation & Assessment -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Fundal Palpation &amp; Assessment</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                7. عشان مسببش أي Trauma أو شد على الأربطة وأنا بفحص، بحط الـ Non-dominant Hand ثابتة فوق الـ Symphysis Pubis عشان تعمل Support وAnchor للـ Lower Uterine Segment.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                8. وإيدي التانية ثابتة تحت، ببدأ بالـ Flat part of the fingers بتاعة الـ Dominant Hand أعمل Gentle Palpation من عند الـ Umbilicus وأتحرك لحد ما أوصل لحافة الـ Fundus (استخدام بطن الصوابع مريح أكتر للأم).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                9. أول ما بحس الـ Fundus تحت إيدي، بقيم على طول تلات نقط: الـ Size/Height (بقيس بالـ Fingerbreadth هو فوق ولا تحت الـ Umbilicus)، والـ Position (هل هو في الـ Midline ولا حصل له Displacement يمين أو شمال بسبب مثانة مليانة)، والـ Consistency (هل هو Firm &amp; Contracted ولا Boggy &amp; Soft).
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الرابعة: Uterine Massage & Lochia Assessment -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Uterine Massage &amp; Lochia Assessment</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                10. لو حسيت تحت إيدي إن الـ Fundus طري أو صعب ألاقيه، بسيب الـ Non-dominant Hand ثابتة فوق الـ Symphysis Pubis زي ما هي عشان تحمي الرحم، وبعمل بالـ Dominant Hand شكل Cupped hand وأعمل Uterine Massage في Circular motion لمدة 15 إلى 20 ثانية لحد ما يرجع Firm &amp; Contracted؛ لأن الرحم بينقبض استجابة للـ Tactile Stimulation، والانقباض ده أساسي عشان نوقف أي Excessive Bleeding.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                11. طالما بعمل Palpation ومساج، طبيعي ينزل شوية دم على الـ Perineal Pad، فببص على الـ Previous Pad وأقيّم الـ Lochia من حيث الـ Type (هل هي Rubra أو Serosa أو Alba)، والـ Amount، وهل في Clots أو Free flow.
+              </div>
+            </label>
+            <div class="chk-step-note">
+              <strong>المعدلات الطبيعية للتقييم (Normal Findings &amp; Grading):</strong>
+              <div class="ref-table-wrap">
+                <table class="ref-table">
+                  <thead>
+                    <tr>
+                      <th>العنصر (Parameter)</th>
+                      <th>التفاصيل والمعدلات الطبيعية (Normal Findings &amp; Grading)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Descent of Uterine Fundus</strong></td>
+                      <td>بعد الولادة مباشرة عند الـ Umbilicus أو تحتها، وبينزل بمعدل 1 fingerbreadth يومياً؛ بنهاية الأسبوع الأول بيبقى في المنتصف بين الـ Umbilicus والـ Symphysis Pubis، وفي الأسبوع الثاني ورا الـ Symphysis Pubis.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Types of Lochia</strong></td>
+                      <td><strong>Lochia Rubra:</strong> حمراء (يوم 1–4 وقد تمتد لـ 7) | <strong>Lochia Serosa:</strong> Pink-yellow (3–4 أيام بعدها) | <strong>Lochia Alba:</strong> Creamy/white (تستمر لحد 10 أيام Postpartum).</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Lochial Amount</strong></td>
+                      <td><strong>Scant:</strong> بقعة 1–2 inch (10 ml) | <strong>Light:</strong> بقعة ~4 inch (10–25 ml) | <strong>Moderate:</strong> بقعة 4–6 inch (25–50 ml) | <strong>Heavy:</strong> Pad مشبعة بالكامل خلال ساعة واحدة.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                12. بعد ما اطمنت على الرحم وقيّمت الـ Lochia، لو لقيت الـ Pad القديمة Soiled بشيلها وأعمل لها Discard، وبعمل Perineal Care (أو Episiotomy Care لو في جرح)، وبعدين بحط New Perineal Pad عشان راحة الأم.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الخامسة: Post-Procedure & Documentation -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Post-Procedure &amp; Documentation</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                13. بعد ما أخلص، بغطي بطن الأم (Recover the abdomen) وأساعدها ترجع لـ Comfortable Position، وبناقش معاها الـ Findings عشان تبقى مطمنة وفاهمة وضعها.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                14. بقلع الـ Gloves وأغسل إيدي، وبسجل الـ Date وTime والـ Signature وحالة الـ Fundus بدقة: يعني لو كان منقبض وتحت السرة بصباعين بكتب <code>(Fundus firm, U-2)</code>، ولو كان احتاج مساج وفوق السرة بصباعين بكتب <code>(Fundus firm with light massage, U+2)</code> أو <code>(Boggy)</code> لو مرجعش جامد؛ ولو لقيت أي Abnormalities أو استمر Boggy رغم المساج، بعمل Report للدكتور فوراً.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+    <!-- ========================================================= -->
+    <!-- Skill 2: Episiotomy Care & Perineal Assessment            -->
+    <!-- ========================================================= -->
+    <article class="lab-container" data-lab-id="episiotomy-care-v1">
+      
+      <!-- عنوان المعمل الثاني -->
+      <header class="lab-header-banner">
+        <div class="lab-title-group">
+          <span class="lab-badge">Skill 02</span>
+          <h1 class="lab-main-title">Episiotomy Care &amp; Perineal Assessment</h1>
+        </div>
+      </header>
+
+      <!-- الهدف السريري -->
+      <div class="lab-goal-box">
+        <strong>الهدف من المهارة (Clinical Goal):</strong> بنعمل المهارة دي بعد فحص البطن لو لقينا عند الأم <strong>Episiotomy</strong> أو <strong>Laceration</strong>؛ هدفنا نقيّم التئام الجرح والـ Sutures باستخدام مقياس <strong>REEDA</strong>، وننضف المنطقة بتكنيك يمنع الـ <strong>Ascending Infection</strong> ويخفف الألم عند الأم.
+      </div>
+
+      <!-- شريط التقدم الخاص بالمهارة الثانية -->
+      <div class="chk-overview-card">
+        <div class="chk-overview-top">
+          <div class="chk-overview-title">نسبة إنجاز المهارة</div>
+          <div class="chk-overview-actions">
+            <span class="chk-counter-badge" data-lab-counter>0 / 0 مكتمل (0%)</span>
+            <button type="button" class="chk-reset-btn" data-lab-reset>إعادة ضبط المهارة</button>
+          </div>
+        </div>
+        <div class="chk-progress-track">
+          <div class="chk-progress-fill" data-lab-bar></div>
+        </div>
+      </div>
+
+      <!-- المجموعة الأولى: Preparation, Consent & Privacy -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Preparation, Consent &amp; Privacy</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                1. أول حاجة بجهز كل أدواتي وآخدها عند الـ Bedside table عشان مسيبش المريضة في نص الشغل: Examination Gloves، وMackintosh كبير، وBedpan، وKidney Basin، وWarm water with Antiseptic Solution (Betadine)، وCotton Balls أو Gauze، وTowels، وNew Sterile Perineal Pad، وLight Source (Flashlight).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                2. بدخل للأم وأحييها باحترام (Greet respectfully)، وأعرّفها بنفسي وأشرح لها الـ Procedure عشان أقلل الـ Anxiety وأضمن إنها متعاونة وموافقة (Obtain consent).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                3. قبل ما أكشف أي جزء، بقفل الستاير وأحمي الأم من أي تيار هواء (Protect from air drafts) عشان أحافظ على الـ Privacy والراحة، وبعدين بغسل إيدي وأنشفها كويس وألبس الـ Examination Gloves.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثانية: Perineal Assessment (REEDA) -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Perineal Assessment (REEDA)</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                4. عشان أشوف جرح الـ Episiotomy بوضوح قبل ما أمد إيدي وأنضف، بطلب من الأم تلف على جنبها (Lateral / Side-lying Position) وتتني رجلها اللي فوق (Flex upper leg)، وبنزّل الـ Perineal Pad وأرفع الـ Upper Buttock لفوق، ولو الإضاءة ضعيفة بستخدم الـ Flashlight عشان يبقى عندي Full exposure للـ Perineum.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                5. وهي على جنبها بعمل Inspection للـ Episiotomy والـ Sutures عشان أشوف الـ Healing process أو أي Hematoma أو Infection حسب حروف REEDA، وكمان ببص لو في Hemorrhoids وأحدد عددها وحجمها.
+              </div>
+            </label>
+            <div class="chk-step-note">
+              <strong>مقياس تقييم الجرح (REEDA Scale):</strong>
+              <div class="ref-table-wrap">
+                <table class="ref-table">
+                  <thead>
+                    <tr>
+                      <th>الحرف (Letter)</th>
+                      <th>المعنى (Component)</th>
+                      <th>اللي بدوّر عليه والدلالة بتاعته (What to Assess &amp; Interpretation)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>R</strong></td>
+                      <td><strong>Redness</strong></td>
+                      <td>بشوف لو في احمرار (Inflammatory response)؛ ولو معاه Pain أو Tenderness ده بيدل على Localized Infection.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>E</strong></td>
+                      <td><strong>Edema</strong></td>
+                      <td>بشوف لو في تورم (Edema &amp; Tenderness)؛ ووجوده بيدل برضه على Localized Infection.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>E</strong></td>
+                      <td><strong>Ecchymosis</strong></td>
+                      <td>بشوف لو في كدمات أو تغير لون أزرق/بنفسجي؛ وده بيدل على Soft Tissue Damage أو Hematoma.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>D</strong></td>
+                      <td><strong>Discharge</strong></td>
+                      <td>بشوف لو في أي إفرازات صديدية أو غير طبيعية من الجرح؛ وده علامة على Localized Infection.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>A</strong></td>
+                      <td><strong>Approximation</strong></td>
+                      <td>بتأكد إن حواف الجرح (Edges) مقفولة ومتصلة ببعض كويس بالـ Sutures عشان أقيّم الـ Healing process.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثالثة: Positioning, Protection & Voiding -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Positioning, Protection &amp; Voiding</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                6. طالما خلصت الـ Inspection على الجنب، برجع الأم تنام على ضهرها في الـ Supine / Dorsal Recumbent Position وأخليها تتني ركبتها شوية وتفتح رجليها (Knees slightly bent and legs opened)؛ والوضع ده بيديني Easy access لمنطقة الـ Perineum عشان أبدأ التنضيف.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                7. قبل ما أستخدم أي سوائل، بفرش الـ Large Mackintosh وتحت الـ Hips بحط الـ Bedpan عشان أحمي ملايات السرير (Protect bed linen)، وبشيل الـ Soiled Perineal Pad وأتخلص منها بعد ما أقيّم الـ Lochia وحالة الـ Vulva.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                8. لو الأم محتاجة تدخل الحمام، بشجعها تعمل Voiding في الـ Bedpan قبل ما أنضف الجرح عشان متتضايقش أثناء الـ Procedure وعشان البول ميلوثش الجرح بعد ما أطهره؛ وبعد ما تخلص بشيل الـ Bedpan وأعمل له Discard.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الرابعة: Perineal & Episiotomy Cleaning -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Perineal &amp; Episiotomy Cleaning</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                9. بعد ما الأم فضّت المثانة، بعمل الأول Perineal Care (من بره لجوه بماء دافئ)، وبعدين بمسك Cotton أو Gauze مبلولة بـ Antiseptic Solution (Betadine) وأنضف الـ Episiotomy site بالراحة جداً (Gentle pressure technique) ومن غير ما أشد أو أحتك بالـ Sutures لأن المنطقة دي Very sensitive.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                10. أهم قاعدة هنا إن كل مسحة تبقى من قدام لورا (From front to back)؛ يعني ببدأ من Inside of the vagina لـ Outside، وبعدين على الـ Suture line من فتحة الـ Vagina لتحت في اتجاه الـ Rectum (Down to rectum direction)، وكل مسحة بقطنة جديدة وأعمل Discard للي استخدمتها عشان أمنع أي Ascending Infection.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                11. بعد ما خلصت التطهير، بطلب من الأم تلف على جنبها عشان أشيل الـ Bedpan والـ Mackintosh من تحتها، وبنشف الـ Buttocks والـ Thighs كويس وبهدوء عشان راحتها ومنع الرطوبة.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الخامسة: Dressing, Comfort & Post-Procedure Tasks -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">Dressing, Comfort &amp; Post-Procedure Tasks</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                12. برجع الأم لوضعها المريح، وبحط New Sterile Perineal Pad من قدام لورا (From up to down) من غير ما ألمس سطحها الداخلي أو أضغط على الـ Sutures. ولو الدكتورة كاتبة Topical Agents زي Epifoam أو Local Antibiotic Ointment أو Analgesic أو Ice packs أول 24 ساعة وبعدها Warm Sitz Bath، بديها لها According to doctor's order.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                13. بساعد الأم تعدل هدومها وترتاح في Comfortable Position، وبناقش معاها الـ Findings ولو في أي شكوى، وبعدين بشيل كل الـ Used Equipment لمكان التنضيف (Cleaning area)، وبقلع الـ Gloves بطريقة Inside out وأتخلص منها عشان أمنع الـ Cross-infection، وبغسل إيدي وأنشفها كويس.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                14. في الآخر بسجل كل الـ Findings بدقة في ملف المريضة (خصوصاً تقييم الـ REEDA والـ Date وTime)، وبدي الأم Health Education إزاي تعتني بالجرح في البيت (تشطيف بماء دافئ وتنشيف جنتلي Front to back)؛ ولو لقيت أي علامة Infection أو Hematoma أو مشكلة في الغرز، بعمل Report للدكتور فوراً.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+  </div>
+
+  <script>
+    (function () {
+      const pageWrapper = document.getElementById("labs-wrapper");
+      const labs = Array.from(document.querySelectorAll(".lab-container"));
+
+      function syncParentTheme() {
+        try {
+          if (window.parent && window.parent !== window && window.parent.document) {
+            const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+            if (parentTheme === "dark") {
+              document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+              document.documentElement.removeAttribute("data-theme");
+            }
+          }
+        } catch (e) {}
+      }
+
+      let lastSentHeight = 0;
+      function notifyHeight() {
+        syncParentTheme();
+        if (window.self === window.top) return;
+        const h = pageWrapper
+          ? Math.ceil(pageWrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: "lecture-height", height: h }, "*");
+        }
+      }
+
+      // تهيئة كل معمل بشكل مستقل تماماً
+      labs.forEach((lab, labIdx) => {
+        const labId = lab.dataset.labId || `lab-${labIdx + 1}`;
+        const storageKey = "switch-checklist-" + labId;
+        const checkboxes = Array.from(lab.querySelectorAll(".chk-checkbox"));
+        const groups = Array.from(lab.querySelectorAll("[data-group]"));
+        const labCounter = lab.querySelector("[data-lab-counter]");
+        const labBar = lab.querySelector("[data-lab-bar]");
+        const resetBtn = lab.querySelector("[data-lab-reset]");
+
+        checkboxes.forEach((box, idx) => {
+          if (!box.dataset.stepIndex) box.dataset.stepIndex = String(idx);
+        });
+
+        function loadState() {
+          try {
+            const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            checkboxes.forEach((box) => {
+              const checked = Boolean(saved[box.dataset.stepIndex]);
+              box.checked = checked;
+              box.closest(".chk-step")?.classList.toggle("is-done", checked);
+            });
+          } catch (e) {}
+        }
+
+        function saveState() {
+          try {
+            const state = {};
+            checkboxes.forEach((box) => {
+              state[box.dataset.stepIndex] = box.checked;
+            });
+            localStorage.setItem(storageKey, JSON.stringify(state));
+          } catch (e) {}
+        }
+
+        function updateProgress() {
+          const total = checkboxes.length;
+          const done = checkboxes.filter((b) => b.checked).length;
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+          if (labCounter) labCounter.textContent = `${done} / ${total} مكتمل (${pct}%)`;
+          if (labBar) labBar.style.width = `${pct}%`;
+
+          groups.forEach((group) => {
+            const gBoxes = Array.from(group.querySelectorAll(".chk-checkbox"));
+            const gTotal = gBoxes.length;
+            const gDone = gBoxes.filter((b) => b.checked).length;
+            const gPct = gTotal > 0 ? Math.round((gDone / gTotal) * 100) : 0;
+
+            const pill = group.querySelector("[data-group-counter]");
+            const bar = group.querySelector("[data-group-bar]");
+            if (pill) pill.textContent = `${gDone} / ${gTotal} (${gPct}%)`;
+            if (bar) bar.style.width = `${gPct}%`;
+          });
+
+          notifyHeight();
+        }
+
+        checkboxes.forEach((box) => {
+          box.addEventListener("change", () => {
+            box.closest(".chk-step")?.classList.toggle("is-done", box.checked);
+            saveState();
+            updateProgress();
+          });
+        });
+
+        resetBtn?.addEventListener("click", () => {
+          checkboxes.forEach((box) => {
+            box.checked = false;
+            box.closest(".chk-step")?.classList.remove("is-done");
+          });
+          saveState();
+          updateProgress();
+        });
+
+        loadState();
+        updateProgress();
+      });
+
+      syncParentTheme();
+      if (window.self === window.top) {
+        document.body.classList.add("standalone");
+      }
+
+      window.addEventListener("load", notifyHeight);
+      if (typeof ResizeObserver !== "undefined" && pageWrapper) {
+        new ResizeObserver(notifyHeight).observe(pageWrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ["data-theme"]
+          });
+        } catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    })();
+  </script>
+</body>
+</html>

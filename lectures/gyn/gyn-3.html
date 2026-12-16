@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Types of Abortion (أنواع الإجهاض) - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <div class="lec-section-banner">Types of Abortion (أنواع الإجهاض)</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ شرح مبني على الفهم والاستنتاج الإكلينيكي:</strong> عشان تربط الأعراض بالفحص والتصرف الطبي في أي سؤال.</p>
+
+    <!-- 1. Abortion (Definition & Classification) -->
+    <div class="lec-section-banner">1. Abortion (Definition & Classification) — يعني إيه إجهاض وإزاي بنقسمه؟</div>
+
+    <h4 class="lec-term-heading">التعريف: Abortion</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Abortion</strong> is the <strong class="lec-keyword">termination of gestation before the end of the 28th week</strong> of pregnancy, involving the <strong class="lec-keyword">expulsion of all or any part of the placenta or membranes</strong>, with or without an identifiable fetus, or a live or dead fetus <strong class="lec-keyword">weighing less than 1000 g</strong>.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟ (بص كدا على الأرقام دي)</strong></p>
+    <p class="lec-bullet">• الحد الفاصل بين كلمة <strong>Abortion</strong> والولادة المبكرة (<strong>Preterm labor</strong>) في المحاضرة هنا هو نهاية <strong>الأسبوع الـ 28</strong> أو وزن جنين أقل من <strong>1000 g</strong>. يعني أي فقدان أو نزول لمحتويات الحمل قبل الرقمين دول بيتصنف Abortion حتى لو نزل جزء من المشيمة أو الأغشية بس من غير ما نشوف جنين واضح.</p>
+
+    <h4 class="lec-term-heading">التقسيمة الزمنية (Classification)</h4>
+    <p class="lec-bullet">• <strong>Early abortion:</strong> لو الإجهاض حصل قبل 12 أسبوع (<strong>before 12 weeks</strong>) — يعني في الثلث الأول من الحمل (<strong>First Trimester</strong>).</p>
+    <p class="lec-bullet">• <strong>Late abortion:</strong> لو الإجهاض حصل بعد 12 أسبوع (<strong>thereafter</strong>) لحد نهاية الأسبوع الـ 28.</p>
+
+    <!-- 2. Types of Abortion -->
+    <div class="lec-section-banner">2. Types of Abortion — إزاي تفرق بين الأنواع الستة بالفهم؟</div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">مفتاح الفهم (3 أسئلة بالترتيب):</strong> الفكرة كلها عشان متتلخبطش في أي حالة إكلينيكية هي إنك تسأل نفسك 3 أسئلة بالترتيب: <strong>1)</strong> عنق الرحم (Cervix) مقفول ولا مفتوح؟ <strong>2)</strong> في أنسجة (Products of conception) نزلت ولا لأ؟ <strong>3)</strong> اللي نزل ده جزء ولا كله؟
+    </div>
+
+    <h4 class="lec-term-heading">أولاً: Threatened abortion (الإجهاض المنذر)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Threatened abortion:</strong> Pregnancy complicated by <strong class="lec-keyword">vaginal bleeding before the 20th week</strong> of gestation with a <strong class="lec-keyword">closed cervix</strong> on vaginal examination.
+    </div>
+    <p class="lec-bullet">• <strong>الألم (Pain):</strong> ممكن ميكونش علامة واضحة أو أساسية (may not be a prominent feature)، لكن أحياناً بيكون فيه وجع خفيف/مكتوم أسفل البطن (<strong>lower abdominal dull ache</strong>) مصاحب للنزيف.</p>
+    <p class="lec-bullet">• <strong>المصير (Prognosis):</strong> خلي بالك! نسبة <strong>25% إلى 50%</strong> من حالات الـ Threatened abortion بتنتهي في الآخر بفقدان الحمل (loss of the pregnancy)، لكن الباقي بيكمل عادي عشان عنق الرحم لسه مقفول.</p>
+
+    <h4 class="lec-term-heading">ثانياً: Inevitable abortion (الإجهاض الحتمي)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Inevitable abortion:</strong> Pregnancy complicated by <strong class="lec-keyword">vaginal bleeding</strong> and <strong class="lec-keyword">cramp-like lower abdominal pain</strong>, where the <strong class="lec-keyword">cervix is frequently partially dilated</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟ (الفرق الجوهري بين Threatened و Inevitable)</strong></p>
+    <p class="lec-bullet">• في الـ <strong>Threatened</strong> عنق الرحم مقفول والوجع خفيف أو مش موجود، فالحمل لسه فيه أمل يكمل. أما في الـ <strong>Inevitable</strong> الرحم بدأ ينقبض جامد (<strong>cramp-like pain</strong>) وفتح عنق الرحم (<strong>partially dilated</strong>) — يعني العملية بدأت خلاص ومينفعش ترجع لورا، بس لسه مفيش أنسجة نزلت.</p>
+
+    <h4 class="lec-term-heading">ثالثاً: Incomplete Abortion (الإجهاض غير المكتمل)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Incomplete Abortion:</strong> In addition to <strong class="lec-keyword">vaginal bleeding</strong>, <strong class="lec-keyword">cramp-like pain</strong>, and <strong class="lec-keyword">cervical dilatation</strong>, this involves the <strong class="lec-keyword">passage of products of conception</strong> with retention of part of them inside the uterus.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">وصف الست في العيادة (تِركة امتحان):</strong> خلي بالك من الكلمة دي في الأسئلة! الست غالباً بتوصف اللي نزل منها إنه شبه <strong>قطع جلد أو كبدة (pieces of skin or liver)</strong>.
+    </div>
+
+    <h4 class="lec-term-heading">رابعاً: Complete Abortion (الإجهاض المكتمل)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Complete Abortion:</strong> Occurs after the <strong class="lec-keyword">passage of all the products of conception</strong>; uterine contractions and bleeding <strong class="lec-keyword">abate</strong>, and the <strong class="lec-keyword">cervix closes</strong>.
+    </div>
+    <p class="lec-bullet">• <strong>حجم الرحم:</strong> بتلاقي الرحم أصغر من مدة انقطاع الدورة (<strong>smaller than the period of amenorrhea would suggest</strong>)، وده منطقي جداً لأن الرحم فضي خلاص وانكمش.</p>
+    <p class="lec-bullet">• <strong>أعراض الحمل واختبار الحمل:</strong> أعراض الحمل بتختفي (<strong>no longer present</strong>)، واختبار الحمل بيبقى سلبي (<strong>pregnancy test becomes negative</strong>).</p>
+
+    <h4 class="lec-term-heading">خامساً: Missed Abortion (الإجهاض المنسي)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Missed Abortion:</strong> Used when the <strong class="lec-keyword">fetus has died</strong> but is <strong class="lec-keyword">retained in the uterus</strong>, usually for <strong class="lec-keyword">some weeks</strong>.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من السن الزمني ده:</strong> بعد <strong>الأسبوع الـ 16 من الحمل (After 16 weeks' gestation)</strong>، عملية التوسيع والكحت (<strong>dilatation and curettage - D&amp;C</strong>) ممكن تبقى مشكلة وصعبة (may become a problem).
+    </div>
+
+    <h4 class="lec-term-heading">سادساً: Recurrent Abortion (الإجهاض المتكرر)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Recurrent Abortion:</strong> Defined as <strong class="lec-keyword">three consecutive spontaneous abortions</strong>.
+    </div>
+    <p class="lec-bullet">• <strong>الأسباب المحتملة (Possible causes):</strong> 1) خلل جيني (<strong>genetic error</strong>)، 2) تشوهات تشريحية في الجهاز التناسلي (<strong>anatomic abnormalities of the genital tract</strong>)، 3) خلل هرموني (<strong>hormonal abnormalities</strong>)، 4) عدوى (<strong>infection</strong>)، 5) عوامل مناعية (<strong>immunologic factors</strong>)، أو 6) أمراض جهازية عامة (<strong>systemic disease</strong>).</p>
+
+    <p class="lec-table-caption">بص كدا على الجدول ده — مقارنة سريعة للاستنتاج في الامتحان:</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>النوع (Type)</th>
+          <th>النزيف والألم</th>
+          <th>عنق الرحم (Cervix)</th>
+          <th>نزول أنسجة (Products)</th>
+          <th>علامة مميزة (Key Clue)</th>
+        </tr>
+        <tr>
+          <td><strong>Threatened</strong></td>
+          <td>نزيف قبل 20 أسبوع؛ ألم خفيف (dull ache) أو مفيش</td>
+          <td>مقفول (Closed)</td>
+          <td>مفيش</td>
+          <td>25%–50% بيفقدوا الحمل والباقي بيكمل</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Inevitable</strong></td>
+          <td>نزيف + مغص شديد (cramp-like pain)</td>
+          <td>مفتوح جزئياً (Partially dilated)</td>
+          <td>مفيش لسه</td>
+          <td>الحتمية: عنق الرحم فتح والمغص شغال</td>
+        </tr>
+        <tr>
+          <td><strong>Incomplete</strong></td>
+          <td>نزيف + مغص شديد</td>
+          <td>مفتوح (Dilated)</td>
+          <td>نزل جزء (قطع جلد أو كبدة)</td>
+          <td>بقاء جزء من المشيمة يعمل نزيف وعدوى</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Complete</strong></td>
+          <td>النزيف والمغص وقفوا/هدوا</td>
+          <td>قفل تاني (Closes)</td>
+          <td>نزل كله</td>
+          <td>الرحم أصغر من المتوقع + اختبار الحمل سلبي</td>
+        </tr>
+        <tr>
+          <td><strong>Missed</strong></td>
+          <td>الجنين مات ومحبوس لأسابيع</td>
+          <td>مقفول غالباً</td>
+          <td>مفيش</td>
+          <td>بعد 16 أسبوع الـ D&amp;C بيكون مشكلة</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Recurrent</strong></td>
+          <td>تكرار الإجهاض التلقائي</td>
+          <td>حسب الحالة</td>
+          <td>حسب الحالة</td>
+          <td>3 مرات متتالية (three consecutive)</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 3. Etiology -->
+    <div class="lec-section-banner">3. Etiology — إيه الأسباب اللي بتخلي الإجهاض يحصل؟</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ تقسيمة الأسباب في المحاضرة:</strong> متقسمة لـ 3 مجموعات كبيرة: عوامل عامة في الأم (<strong>General Maternal Factors</strong>)، عوامل موضعية في الرحم وعنقه (<strong>Local Maternal Factors</strong>)، وعوامل خاصة بالجنين نفسه (<strong>Fetal Factors</strong>).</p>
+
+    <h4 class="lec-term-heading">أ) General Maternal Factors (عوامل عامة في جسم الأم)</h4>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">1. Infections (العدوى):</strong></p>
+    <p class="lec-bullet">• <strong>صعوبة التحديد:</strong> رغم إننا عارفين إن الميكروبات (<strong>microorganisms</strong>) ممكن تسبب إجهاض تلقائي، إلا إنه غالباً صعب نحدد بالظبط (<strong>unequivocally</strong>) أنهي ميكروب هو السبب في فقدان حمل معين.</p>
+    <p class="lec-bullet">• <strong>الميكانيزم (بتعمل إجهاض إزاي؟):</strong> بعض الميكروبات ليها تأثير موضعي مباشر على الجنين ومحتوياته (<strong>specific local effect on the conceptus</strong>)، بينما عدوى تانية بتعمل تأثير عام في الجسم كله وسخونية عالية (<strong>general systemic effects and a fever</strong>) وده اللي بيؤدي للإجهاض.</p>
+    <p class="lec-bullet">• <strong>في حالة الإجهاض المتكرر (Recurrent abortions):</strong> ميكروبات قليلة جداً ليها علاقة بيه، لكن لازم ندور بالذات على 3 ميكروبات: <strong>Mycoplasma, Listeria, Toxoplasma</strong> — ليه؟ لأنهم رغم إنهم نادرين، إلا إنهم كلهم بيتعالجوا بالمضادات الحيوية الحديثة (<strong>treatable with modern antibiotics</strong>)، فلو لقيناهم هنقدر ننقذ الحمل الجاي.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">2. Environmental Exposure (التعرض البيئي والعادات):</strong></p>
+    <p class="lec-bullet">• <strong>القاعدة العامة:</strong> الأدلة على إن التعرض لمواد مسببة للطفرات أو التشوهات (<strong>mutagenic or teratogenic agents</strong>) يسبب إجهاض قليلة (<strong>sparse</strong>) ومش سبب رئيسي في عموم الناس.</p>
+    <p class="lec-bullet">• <strong>الاستثناء المهم (Exceptions):</strong> التدخين وشرب الكحول عند الأم (<strong>maternal smoking and alcohol consumption</strong>) — دول بيزودوا نسبة الإجهاض حتى لو الجنين كروموسوماته سليمة تماماً (<strong>chromosomally normal abortions</strong>).</p>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">الأرقام اللي تخلي بالك منها:</strong> الست اللي بتدخن <strong>20 سيجارة يومياً</strong> وبتشرب أكثر من <strong>7 مشروبات كحولية أسبوعياً</strong>، خطر الإجهاض التلقائي عندها بيزيد <strong>4 أضعاف (fourfold increase)</strong>. وكمان شرب <strong>مشروبين بس في الأسبوع (as little as two drinks a week)</strong> بيضاعف الخطر (<strong>doubling of the risk</strong>).
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">3. Psychological Factors (العوامل النفسية):</strong></p>
+    <p class="lec-bullet">• مذكورة في المحاضرة كأحد العوامل العامة المؤثرة تحت بند <strong>Psychological Factors</strong>.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">4. Systemic Disorders (الأمراض الجهازية المزمنة):</strong></p>
+    <p class="lec-bullet">• أشهر 3 أمراض عامة مرتبطة بالإجهاض التلقائي: <strong>1)</strong> السكر (<strong>Diabetes Mellitus - DM</strong>)، <strong>2)</strong> قصور الغدة الدرقية (<strong>Hypothyroidism</strong>)، <strong>3)</strong> الذئبة الحمراء (<strong>Systemic Lupus Erythematosus - SLE</strong>).</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">5. Maternal Age (عمر الأم):</strong></p>
+    <p class="lec-bullet">• <strong>القاعدة:</strong> خطر الإجهاض بيزيد مع تقدم عمر الأم. ولو عملنا سونار (<strong>ultrasonography</strong>) عند الأسبوع الـ 8 ولقينا جنين عايش:</p>
+    <p class="lec-bullet">• لو الأم أصغر من <strong>30 سنة</strong> ← نسبة الإجهاض التلقائي بتكون أقل من <strong>2% (fewer than 2%)</strong>.</p>
+    <p class="lec-bullet">• لو الأم أكبر من <strong>40 سنة</strong> ← الخطر بيتعدى <strong>10%</strong>، وممكن يوصل لـ <strong>50%</strong> عند سن <strong>45 سنة</strong>.</p>
+    <p class="lec-bullet">• <strong>طب ده سببه إيه؟</strong> التفسير المحتمل هو زيادة نسبة الأجنة اللي عندها خلل في الكروموسومات (<strong>chromosomally abnormal conceptuses</strong>) في الستات الأكبر سناً.</p>
+
+    <h4 class="lec-term-heading">ب) Local Maternal Factors (عوامل موضعية في الرحم وعنق الرحم)</h4>
+    <p class="lec-bullet">• <strong>1. Endocrine Factors (عوامل هرمونية موضعية):</strong> نقص إفراز هرمون البروجسترون (<strong>insufficient production of progesterone</strong>) من الجسم الأصفر (<strong>corpus luteum</strong>) قبل ما المشيمة تكتمل (<strong>before the placenta is fully formed</strong>) بيؤدي لنمو غير كافٍ لبطانة الرحم (<strong>inadequate development of the decidua</strong>) وبالتالي بيحصل الإجهاض.</p>
+    <p class="lec-bullet">• <strong>2. Uterine Abnormalities (تشوهات ومشاكل الرحم وعنقه):</strong></p>
+    <p class="lec-bullet">• <strong>الرحم المزدوج أو ذو الحاجز (double or septate uterus):</strong> بيزود نسبة حدوث الإجهاض.</p>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">تِركة MCQ مهمة جداً:</strong> انقلاب الرحم للخلف (<strong>Retroversion of the uterus</strong>): خلي بالك! ده <strong>ليس سبباً للإجهاض (is NOT a cause of miscarriage)</strong> — لو جالك في سؤال إنه سبب إجهاض، الإجابة غلط فوراً!
+    </div>
+    <p class="lec-bullet">• <strong>الأورام الليفية (Fibromyoma of the uterus):</strong> الورم الليفي القريب جداً من تجويف الرحم (<strong>closely related to the uterine cavity</strong>) هو بس اللي ممكن يسبب إجهاض، لكن أي fibromyoma تانية بعيدة عن التجويف مش هتعمل إجهاض.</p>
+    <p class="lec-bullet">• <strong>تمزقات وضعف عنق الرحم (Lacerations / weakness of the cervix):</strong> تمزق عنق الرحم اللي بيمتد لحد فتحة عنق الرحم الداخلية (<strong>internal os</strong>) ممكن يسبب إجهاض في الثلث الأوسط من الحمل (<strong>middle trimester</strong>) أو ولادة مبكرة (<strong>premature labor</strong>). ونادراً جداً ما بيكون ضعف عنق الرحم خلقي (<strong>congenital</strong>)، لكنه غالباً نتيجة إصابة أثناء ولادة سابقة (<strong>obstetric damage</strong>) أو توسيع جراحي مؤذي لعنق الرحم (<strong>injurious surgical dilatation</strong>).</p>
+    <p class="lec-bullet">• <strong>3. Trauma (العمليات الجراحية):</strong> الإجهاض ممكن يحصل بعد عمليات جراحية زي: استئصال ورم ليفي (<strong>myomectomy</strong>)، أو استئصال المبيض اللي فيه الجسم الأصفر للحمل (<strong>removal of an ovary containing the corpus luteum of pregnancy</strong>) (لأنه المصدر الوحيد للبروجسترون في الأول)، أو استئصال الزائدة الدودية (<strong>appendectomy</strong>).</p>
+
+    <h4 class="lec-term-heading">ج) Fetal Factors (عوامل خاصة بالجنين)</h4>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك — أشهر سبب للإجهاض التلقائي على الإطلاق!</strong><br/>
+      أشهر سبب للإجهاض التلقائي (<strong>The most common cause of spontaneous abortion</strong>) هو وجود خلل جيني كبير في الجنين (<strong>significant genetic abnormality of the conceptus</strong>).<br/>
+      وفي حالات الإجهاض التلقائي في الثلث الأول من الحمل (<strong>first-trimester abortion</strong>)، حوالي تلتين الأجنة المجهضة (<strong>approximately two thirds</strong>) بيكون عندهم تشوهات كروموسومية كبيرة (<strong>significant chromosomal anomalies</strong>).
+    </div>
+
+    <!-- 4. Pathology -->
+    <div class="lec-section-banner">4. Pathology — إيه اللي بيحصل جوه الرحم خطوة بخطوة؟</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ السيناريو التسلسلي جوه الرحم:</strong> عشان تفهم الأعراض اللي شفناها فوق، بص كدا على الخطوات الخمسة دي:</p>
+    <p class="lec-bullet">• <strong>الخطوة 1 (موت/تضرر الجنين):</strong> في الإجهاض التلقائي، غالباً الجنين (<strong>embryo or fetus</strong>) بيتضرر الأول (<strong>compromised first</strong>).</p>
+    <p class="lec-bullet">• <strong>الخطوة 2 (نزيف ونخر):</strong> بعدها بيحصل نزيف جوه طبقة الـ decidua basalis (<strong>hemorrhage into the decidua basalis</strong>)، وبيظهر موت في الأنسجة والتهاب (<strong>necrosis and inflammation</strong>) في منطقة الانغراس (<strong>region of implantation</strong>).</p>
+    <p class="lec-bullet">• <strong>الخطوة 3 (جسم غريب وانقباضات):</strong> لما الجنين ومحتوياته ينفصلوا (<strong>detached conceptus</strong>)، بيتحول فعلياً لـ جسم غريب جوه الرحم (<strong>a foreign body in the uterus</strong>)، وده بيستفز الرحم ويعمل انقباضات قوية (<strong>strong uterine contractions</strong>).</p>
+    <p class="lec-bullet">• <strong>الخطوة 4 (ولادة مصغرة):</strong> الانقباضات دي مع اتساع عنق الرحم بتطرد جزء أو كل نواتج الحمل. عشان كده الإجهاض بيتوصف إنه ولادة مصغرة (<strong>miniature labour</strong>): انقباضات منتظمة (<strong>rhythmical uterine contractions</strong>) بتفتح عنق الرحم وتطرد الجنين بأغشيته أو من غيرها.</p>
+    <p class="lec-bullet">• <strong>الخطوة 5 (النهاية — كامل ولا ناقص؟):</strong> لو كل نواتج الحمل اتطردت، الانقباضات بتقف والنزيف بيقف (ده الـ <strong>Complete</strong>). أما في بعض حالات الـ <strong>Incomplete abortion</strong>، قطعة من نسيج المشيمة (<strong>piece of placental tissue</strong>) بتفضل لازقة في الرحم لأنها متثبتة في قاعدتها (<strong>fixed at its base</strong>)، وده بيخليها عرضة لـ غزو البكتيريا (<strong>bacterial invasion</strong>) وحدوث عدوى.</p>
+
+    <!-- 5. Management -->
+    <div class="lec-section-banner">5. Management — نتصرف إزاي مع كل نوع؟</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ القاعدة الاستنتاجية:</strong> العلاج هنا استنتاجي 100%: لو الحمل لسه فيه أمل (<strong>Threatened</strong>) هنحافظ عليه؛ لو انتهى أو فيه بقايا عاملة نزيف وعدوى، هدفنا نفضي الرحم بأمان.</p>
+
+    <h4 class="lec-term-heading">1) Management of Threatened Abortion</h4>
+    <p class="lec-bullet">• <strong>الراحة التامة في السرير (Rest in bed):</strong> تفضل مستريحة في السرير لحد يومين بعد ما النزيف يقف (<strong>until 2 days after blood loss has ceased</strong>).</p>
+    <p class="lec-bullet">• <strong>منع الجماع (Intercourse is forbidden):</strong> ممنوع تماماً عشان منستفزش انقباضات الرحم.</p>
+    <p class="lec-bullet">• <strong>السونار (Ultrasound scan):</strong> أول ما النزيف المبدئي يقف، بنعمل سونار عشان نعرف هل الحمل لسه سليم ومكمل (<strong>intact</strong>) ولا لأ.</p>
+    <p class="lec-bullet">• <strong>المؤشر الكويس (Prognosis is good):</strong> لما كل الأعراض والعلامات غير الطبيعية تختفي، ونشوف إن الحمل رجع يكبر ويتقدم بشكل واضح.</p>
+
+    <h4 class="lec-term-heading">2) Management of Inevitable Abortion</h4>
+    <p class="lec-bullet">• <strong>الطرد التلقائي والتعقيم:</strong> الرحم عادةً بيطرد محتوياته لوحده (<strong>expels its contents unaided</strong>)، وأي فحص لازم يتعمل بـ تعقيم صارم (<strong>strict aseptic technique</strong>) عشان مننقلش عدوى.</p>
+    <p class="lec-bullet">• <strong>إمتى نتدخل؟</strong> لو الإجهاض مكملش بسرعة (<strong>not quickly completed</strong>) أو النزيف بقى شديد (<strong>hemorrhage becomes severe</strong>) ← بنشيل محتويات الرحم بالشفط (<strong>suction curettage</strong>).</p>
+
+    <h4 class="lec-term-heading">3) Management of Incomplete Abortion</h4>
+    <p class="lec-bullet">• <strong>دخول المستشفى:</strong> المريضة لازم تتحجز في المستشفى (<strong>require admission to the hospital</strong>).</p>
+    <p class="lec-bullet">• <strong>أهداف العلاج التلاتة:</strong> <strong>1)</strong> منع العدوى (<strong>preventing infection</strong>)، <strong>2)</strong> السيطرة على النزيف (<strong>controlling bleeding</strong>)، <strong>3)</strong> الحصول على رحم فاضي ومنقبض/بيرجع لحجمه (<strong>empty and involuting uterus</strong>).</p>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من الخطرين الكبار:</strong> أهم مخاطر بقاء نواتج الحمل جوه الرحم (<strong>retained products</strong>) هما النزيف الحاد (<strong>hemorrhage</strong>) وتسمم الدم/العدوى الشديدة (<strong>sepsis</strong>).
+    </div>
+
+    <h4 class="lec-term-heading">4) Management of Missed Abortion</h4>
+    <p class="lec-bullet">• <strong>القاعدة الذهبية:</strong> بمجرد تأكيد التشخيص، لازم نفضي الرحم (<strong>the uterus should be emptied</strong>).</p>
+    <p class="lec-bullet">• <strong>الطريقة في الشهور الأولى (Early in gestation):</strong> تفريغ الرحم غالباً بيتم عن طريق <strong>suction curettage</strong>.</p>
+    <p class="lec-bullet">• <strong>المصير (Prognosis):</strong> التوقعات للأم كويسة (<strong>prognosis for the mother is good</strong>)، والمضاعفات الخطيرة غير شائعة (<strong>serious complications are uncommon</strong>).</p>
+
+    <h4 class="lec-term-heading">5) Management of Recurrent Abortion</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الهدف:</strong> هنا مش بنعالج إجهاض واحد، إحنا بندور على السبب اللي بيكرر المأساة عشان نمنعه المرة الجاية:</p>
+    <p class="lec-bullet">• <strong>تقييم الجينات:</strong> فحص كروموسومات الأب والأم (<strong>Paternal and maternal chromosomes should be evaluated</strong>).</p>
+    <p class="lec-bullet">• <strong>استبعاد الأمراض الجهازية:</strong> لازم نستبعد وجود أمراض عند الأم زي السكر (<strong>DM</strong>)، الذئبة الحمراء (<strong>SLE</strong>)، وأمراض الغدة الدرقية (<strong>thyroid disease</strong>).</p>
+    <p class="lec-bullet">• <strong>استبعاد العدوى:</strong> لازم نستبعد وجود عدوى بـ <strong>Mycoplasma, Listeria, Toxoplasma</strong> وغيرها من الأمراض المعدية (عشان نديها المضاد الحيوي المناسب).</p>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

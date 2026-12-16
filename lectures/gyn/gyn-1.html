@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diabetes Mellitus with Pregnancy - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- القسم الأول -->
+    <div class="lec-section-banner">أولاً | مقدمة وتصنيف السكر مع الحمل (Diabetes Mellitus with Pregnancy)</div>
+
+    <h4 class="lec-term-heading">1. Diabetes Mellitus (DM) — القصة بتبدأ منين؟</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الجسم الطبيعي بيشتغل إزاي بعد أي وجبة؟</strong> الأمعاء (<strong class="lec-keyword">Intestine</strong>) بتمتص السكر (<strong class="lec-keyword">Glucose</strong>) بعد الأكل وتنزله الدم. أول ما السكر يعلى في الدم، البنكرياس (<strong class="lec-keyword">Pancreas</strong>) بيفرز هرمون الأنسولين (<strong class="lec-keyword">Insulin</strong>). وظيفة الأنسولين هنا إنه زي "المفتاح" اللي بياخد السكر من الدم ويدخله يتخزن في الكبد (<strong class="lec-keyword">Liver</strong>)، العضلات (<strong class="lec-keyword">Skeletal muscle</strong>)، وباقي الأنسجة، فبيرجع مستوى السكر في الدم للمعدل الطبيعي (<strong class="lec-keyword">Normal blood glucose level</strong>).</p>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Diabetes Mellitus (DM):</strong> A <strong class="lec-keyword">metabolic disorder</strong> characterized by <strong class="lec-keyword">impaired glucose metabolism</strong> and <strong class="lec-keyword">hyperglycemia</strong> resulting from <strong class="lec-keyword">insulin deficiency</strong> (absolute or relative) from the <strong class="lec-keyword">pancreas</strong>.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> معناه إن أي مشكلة تمنع الأنسولين يشتغل صح — سواء البنكرياس مبيطلعش أنسولين خالص (<strong class="lec-keyword">Absolute deficiency</strong>) أو بيطلع أنسولين بس الخلايا مش مستجيبة ليه فمكفيش (<strong class="lec-keyword">Relative deficiency</strong>) — هتخلي السكر يفضل محبوس في الدم ويعلى، وده اللي بنسميه <strong class="lec-keyword">Hyperglycemia</strong>.</p>
+
+    <h4 class="lec-term-heading">2. Diabetes with Pregnancy — أنواع السكر مع الحمل</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ السؤال الأهم عند تشخيص حامل عندها سكر:</strong> "هل السكر ده كان موجود قبل الحمل، ولا ظهر لأول مرة مع الحمل؟" وبناءً على الإجابة بنقسمهم لنوعين كبار:</p>
+    <p class="lec-bullet">• <strong>أولاً: Pre-gestational DM (السكر اللي كان موجود قبل الحمل):</strong> وده بيشمل نوعين: <strong class="lec-keyword">Type 1 DM</strong> (insulin-dependent DM) وسببه <strong class="lec-keyword">Absolute insulin deficiency</strong>، و <strong class="lec-keyword">Type 2 DM</strong> (non-insulin dependent DM) وسببه <strong class="lec-keyword">Insulin resistance</strong>.</p>
+    <p class="lec-bullet">• <strong>ثانياً: Gestational DM (GDM) (سكر الحمل):</strong> بيبدأ أو بيتشخص لأول مرة أثناء الحمل (سواء في التلت التاني أو أي وقت في الحمل، المهم إنه مكنش معروف قبل كده).</p>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Gestational Diabetes Mellitus (GDM):</strong> <strong class="lec-keyword">Glucose intolerance</strong> that <strong class="lec-keyword">starts or is first diagnosed during pregnancy</strong>.
+    </div>
+
+    <h4 class="lec-term-heading">3. Type I and Type II DM — الفرق الجوهري بين النوعين</h4>
+    <p class="lec-table-caption">مقارنة شاملة بين Type I DM و Type II DM:</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>وجه المقارنة</th>
+          <th>Type I DM</th>
+          <th>Type II DM</th>
+        </tr>
+        <tr>
+          <td><strong>Onset (سن الظهور)</strong></td>
+          <td>11 - 14 years (سن صغير/مراهقة)</td>
+          <td>Adults (البالغين والكبار)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Weight (الوزن)</strong></td>
+          <td>Normal or thin (وزن طبيعي أو رفيع)</td>
+          <td>Obese (سمنة وزيادة وزن)</td>
+        </tr>
+        <tr>
+          <td><strong>Cause (السبب)</strong></td>
+          <td><strong class="lec-keyword">Absolute insulin deficiency</strong> (مفيش أنسولين أصلاً)</td>
+          <td><strong class="lec-keyword">Insulin resistance</strong> (الأنسولين موجود بس الخلايا بتقاومه)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Treatment (العلاج)</strong></td>
+          <td><strong class="lec-keyword">Insulin</strong> (أنسولين فقط)</td>
+          <td>Oral hypoglycemic drugs OR Insulin + <strong class="lec-keyword">Weight loss</strong> (أقراص أو أنسولين + تخسيس)</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / اربطهم ببعض:</strong> مريض <strong>Type I</strong> جسمه مفيهوش أنسولين خالص، وبالتالي السكر مبيخشش الخلايا يتخزن فبيفضل رفيع (Thin)، ومفيش أي أقراص هتنفع تحفز بنكرياس فاضي، فلازم ياخد <strong>Insulin</strong> من بره. أما مريض <strong>Type II</strong> غالباً عنده سمنة (Obese) والدهون عاملة مقاومة للأنسولين (Insulin resistance)، عشان كده أول خطوة في علاجه هي تقليل الوزن (Weight loss) مع Oral hypoglycemic drugs أو Insulin.
+    </div>
+
+    <!-- القسم الثاني -->
+    <div class="lec-section-banner">ثانياً | التأثير المتبادل بين الحمل والسكر (Maternal & Fetal Effects)</div>
+
+    <h4 class="lec-term-heading">4. Effect of Pregnancy on Diabetes — الحمل بيعمل إيه في السكر؟</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ تأثير هرمونات الحمل:</strong> الحمل بيغير هرمونات الجسم كله، وده بيأثر على مريضة السكر في 3 حاجات رئيسية:</p>
+    <p class="lec-bullet">• <strong>1. Difficult control of blood glucose during pregnancy (صعوبة تظبيط السكر):</strong> ودي بتنقسم مرحلتين عكس بعض تماماً:<br>
+    — في الـ <strong class="lec-keyword">1st trimester</strong> (أول 3 شهور): احتياج الجسم للأنسولين بيقل (<strong class="lec-keyword">Insulin requirements decrease</strong>) بسبب الترجيع والغثيان (<strong class="lec-keyword">Nausea & vomiting</strong>) وقلة الأكل، فلو الأم فضلت تاخد نفس جرعة الأنسولين القديمة هيجيلها هبوط حاد في السكر (<strong class="lec-keyword">Increased risk of hypoglycemia</strong>).<br>
+    — في الـ <strong class="lec-keyword">2nd & 3rd trimester</strong> (من الشهر الرابع للتاسع): بتحتاج جرعات أعلى من الأنسولين (<strong class="lec-keyword">Higher doses of insulin are required</strong>) لأن هرمونات المشيمة بتزيد وتعمل مقاومة للأنسولين.</p>
+    <p class="lec-bullet">• <strong>2. Progression of diabetic nephropathy:</strong> تدهور وظائف الكلى الناتج عن السكر.</p>
+    <p class="lec-bullet">• <strong>3. Progression of diabetic retinopathy:</strong> تدهور شبكية العين الناتج عن السكر.</p>
+
+    <h4 class="lec-term-heading">5. Effect of Diabetes on Pregnancy (Maternal Effects) — السكر بيعمل إيه في الأم؟</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ افهمها بالمنطق:</strong> السكر العالي بيبوظ الأوعية الدموية، بيضعف المناعة، وبيكبر حجم البيبي. وده بيؤدي لـ 7 مضاعفات للأم:</p>
+    <p class="lec-bullet">• <strong>1. Hypertension & Preeclampsia:</strong> زيادة خطر ارتفاع ضغط الدم وتسمم الحمل.</p>
+    <p class="lec-bullet">• <strong>2. Infections:</strong> زيادة الالتهابات والعدوى أثناء الحمل وبعد الولادة (لأن السكر بيئة ممتازة للبكتيريا).</p>
+    <p class="lec-bullet">• <strong>3. Postpartum hemorrhage (PPH):</strong> نزيف ما بعد الولادة (لأن الرحم بيكون مشدود أوي بسبب كبر حجم البيبي والمية الكتير فمبينقبضش كويس بعد الولادة).</p>
+    <p class="lec-bullet">• <strong>4. Caesarean delivery:</strong> زيادة الاحتياج للولادة القيصرية بسبب كبر حجم البيبي (<strong class="lec-keyword">Large baby</strong>).</p>
+    <p class="lec-bullet">• <strong>5. Diabetic coma:</strong> صعوبة تظبيط السكر في الحمل بتزود خطر الغيبوبة السكرية.</p>
+    <p class="lec-bullet">• <strong>6. Progression of diabetes complications:</strong> تدهور مضاعفات السكر أثناء الحمل زي اعتلال شبكية العين (<strong class="lec-keyword">Retinopathy</strong>).</p>
+    <p class="lec-bullet">• <strong>7. Future risk:</strong> زيادة خطر تكرار سكر الحمل في الحمل القادم، والإصابة بـ <strong class="lec-keyword">Type 2 diabetes</strong> لاحقاً في حياتها.</p>
+
+    <h4 class="lec-term-heading">6. Effect of Diabetes on the Baby — السكر بيعمل إيه في الجنين والبيبي؟</h4>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">القاعدة الذهبية لفهم مضاعفات الجنين:</strong> السكر (<strong class="lec-keyword">Glucose</strong>) بيعدي المشيمة ويروح للبيبي بسهولة، لكن أنسولين الأم <strong>مبيعديش المشيمة</strong>! فالبيبي بيوصل له سكر كتير أوي، فيضطر بنكرياس البيبي يفرز أنسولين كتير جداً من عنده، والأنسولين ده هرمون نمو! من الفكرة دي تقدر تستنتج الـ 10 مضاعفات الجاية:
+    </div>
+    <p class="lec-bullet">• <strong>1. Abortion & preterm labour:</strong> إجهاض أو ولادة مبكرة.</p>
+    <p class="lec-bullet">• <strong>2. Fetal malformations:</strong> تشوهات خلقية في الجنين، وأشهرها <strong class="lec-keyword">Congenital heart disease</strong> (تشوهات القلب الخلقية — بتحصل مع السكر الموجود قبل الحمل في أول 3 شهور).</p>
+    <p class="lec-bullet">• <strong>3. Fetal macrosomia:</strong> زيادة وزن الجنين عن الطبيعي (<strong class="lec-keyword">&gt; 4500 gm</strong>) بسبب الأنسولين الكتير اللي بيخزن دهون وجليكوجين في جسمه.</p>
+    <p class="lec-bullet">• <strong>4. Polyhydramnios:</strong> زيادة غير طبيعية في السائل الأمنيوسي (<strong class="lec-keyword">Abnormal increase in amount of amniotic fluid</strong>) لأن السكر العالي بيخلي البيبي يتبول كتير في السائل ده.</p>
+    <p class="lec-bullet">• <strong>5. Unexplained intrauterine fetal death (IUFD):</strong> وفاة الجنين جوه الرحم بشكل مفاجئ ومش مفسر.</p>
+    <p class="lec-bullet">• <strong>6. Neonatal hypoglycemia:</strong> هبوط حاد في سكر البيبي أول ما يتولد (لأنه أول ما الحبل السري يتقطع، إمداد السكر العالي من الأم وقف فجأة، بس بنكرياس البيبي لسه بيطلع أنسولين كتير فيحرق السكر اللي في جسمه).</p>
+    <p class="lec-bullet">• <strong>7. Neonatal hypocalcemia:</strong> نقص الكالسيوم عند المولود.</p>
+    <p class="lec-bullet">• <strong>8. Respiratory distress syndrome (RDS):</strong> متلازمة الضائقة التنفسية (لأن الأنسولين العالي بيأخر نضج رئة الجنين).</p>
+    <p class="lec-bullet">• <strong>9. Trauma during labour:</strong> إصابات أثناء الولادة الطبيعية، وأشهرها عسر ولادة الكتفين (<strong class="lec-keyword">Shoulder dystocia</strong>) بسبب كبر حجم البيبي.</p>
+    <p class="lec-bullet">• <strong>10. Developing diabetes later in life:</strong> زيادة احتمالية إصابة الطفل بالسكر لاحقاً في حياته سواء <strong class="lec-keyword">Type 1</strong> أو <strong class="lec-keyword">Type 2 DM</strong>.</p>
+
+    <!-- القسم الثالث -->
+    <div class="lec-section-banner">ثالثاً | الفحص والتشخيص لسكر الحمل (Screening & Diagnosis of GDM)</div>
+
+    <h4 class="lec-term-heading">7. Gestational Diabetes Risk Factors — مين الستات اللي عرضة لسكر الحمل؟</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ عوامل الخطورة الـ 6 (سن، وزن، تاريخ عائلي، وتاريخ حمل سابق):</strong></p>
+    <p class="lec-bullet">• <strong>1. Age &gt; 25:</strong> السن أكبر من 25 سنة.</p>
+    <p class="lec-bullet">• <strong>2. Obesity / overweight before pregnancy:</strong> السمنة أو زيادة الوزن قبل الحمل.</p>
+    <p class="lec-bullet">• <strong>3. Excessive weight gain during pregnancy:</strong> زيادة الوزن بشكل مبالغ فيه أثناء الحمل.</p>
+    <p class="lec-bullet">• <strong>4. Family history of diabetes:</strong> وجود تاريخ مرضي للسكر في قرايب الدرجة الأولى (<strong class="lec-keyword">1st degree relatives</strong> زي الأب أو الأم أو الإخوات).</p>
+    <p class="lec-bullet">• <strong>5. Past history of GDM:</strong> تاريخ سابق لسكر حمل في حمل فات.</p>
+    <p class="lec-bullet">• <strong>6. Past history of poor obstetric events:</strong> تاريخ ولادات سابقة فيها مشاكل زي وفاة الجنين جوه الرحم (<strong class="lec-keyword">IUFD</strong>) أو ولادة طفل وزنه كبير (<strong class="lec-keyword">Macrosomia</strong>).</p>
+
+    <h4 class="lec-term-heading">8. Screening for Gestational Diabetes — إزاي بندور على سكر الحمل؟</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Screening:</strong> Applying a test to <strong class="lec-keyword">apparently normal people</strong> to identify <strong class="lec-keyword">unrecognized disease</strong>.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بنعمل Screening لسكر الحمل إمتى؟ (على حسب خطورة الحالة):</strong></p>
+    <p class="lec-bullet">• <strong>Low risk (مفيش عوامل خطورة):</strong> بيتعمل مرة واحدة عند الأسبوع <strong class="lec-keyword">24 - 28 weeks</strong>.</p>
+    <p class="lec-bullet">• <strong>High risk (عندها عوامل خطورة):</strong> بيتعمل <strong class="lec-keyword">2 times (مرتين)</strong> — المرة الأولى في الـ <strong class="lec-keyword">1st trimester</strong> (أول 3 شهور)، ولو طلع سليم بيتعاد تاني عند <strong class="lec-keyword">24 - 28 weeks</strong>.</p>
+    <p class="lec-bullet">• <strong>طريقة الاختبار (50 gm oral glucose challenge test):</strong> الست بتشرب <strong class="lec-keyword">50 gm oral glucose</strong> (من غير صيام)، وبعد <strong class="lec-keyword">1 hour later</strong> بنقيس سكر الدم (<strong class="lec-keyword">Plasma glucose level</strong>). لو طلع <strong class="lec-keyword">Positive screen: &gt; 140 mg/dl</strong>، ده مش تشخيص نهائي! معناه إنها لازم تروح تعمل الاختبار التأكيدي (<strong class="lec-keyword">Diagnostic test</strong>).</p>
+
+    <h4 class="lec-term-heading">9. Diagnosis of Gestational Diabetes — إزاي بنأكد التشخيص؟</h4>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">تِركة امتحان مهمة جداً:</strong> سكر الحمل غالباً بيكون <strong>Asymptomatic</strong> (من غير أعراض واضحة على الأم)، وكمان <strong>NO increase in congenital malformations with GDM</strong> — ليه؟ لأن التشوهات الخلقية بتحصل في أول 8 أسابيع وقت تكوين الأعضاء، وسكر الحمل غالباً بيظهر في النص التاني من الحمل بعد ما الأعضاء تكون اتكونت خلاص!
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ إمتى بنعمل الاختبار التأكيدي (Diagnostic test)؟ في 3 حالات:</strong></p>
+    <p class="lec-bullet">• <strong>1. Positive screening test:</strong> لو اختبار الـ 50 جم طلع <strong class="lec-keyword">&gt; 140 mg/dl</strong>.</p>
+    <p class="lec-bullet">• <strong>2. Complications in pregnancy:</strong> لو ظهر أثناء الحمل مضاعفات تشككنا إن فيه سكر (<strong class="lec-keyword">Macrosomia - Polyhydramnios - Recurrent infection</strong>).</p>
+    <p class="lec-bullet">• <strong>3. Complications after delivery:</strong> لو حصل بعد الولادة (<strong class="lec-keyword">Fetal death – Traumatic delivery</strong>).</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الاختبار التشخيصي — 100 gm Oral Glucose Tolerance Test (OGTT):</strong> الست بتصوم 8 ساعات (<strong class="lec-keyword">Fasting 8 hours</strong>) ونقيس السكر صائم، وبعدين بتشرب <strong class="lec-keyword">100 gm oral glucose</strong> ونقيس السكر بعد ساعة وساعتين و3 ساعات (<strong class="lec-keyword">1, 2 &amp; 3 hours</strong>). بنشخص سكر حمل لو طلع <strong class="lec-keyword">2 or &gt; readings above limit</strong> (قراءتين أو أكتر فوق الحدود دي):</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>التوقيت (Timing)</th>
+          <th>الحد الأقصى الطبيعي (Upper Limit)</th>
+        </tr>
+        <tr>
+          <td><strong>Fasting (صائم 8 ساعات)</strong></td>
+          <td><strong class="lec-keyword">95 mg/dl</strong></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>1 hr (بعد ساعة)</strong></td>
+          <td><strong class="lec-keyword">180 mg/dl</strong></td>
+        </tr>
+        <tr>
+          <td><strong>2 hr (بعد ساعتين)</strong></td>
+          <td><strong class="lec-keyword">155 mg/dl</strong></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>3 hr (بعد 3 ساعات)</strong></td>
+          <td><strong class="lec-keyword">140 mg/dl</strong></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- القسم الرابع -->
+    <div class="lec-section-banner">رابعاً | العلاج والمتابعة أثناء الحمل (Treatment & Antenatal Care)</div>
+
+    <h4 class="lec-term-heading">10. Treatment of Gestational Diabetes — خطة العلاج</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ تسلسل خطة العلاج:</strong> العلاج بيبدأ دائماً بتعديل أسلوب الحياة (<strong class="lec-keyword">1. Lifestyle modification: Diet &amp; Exercise</strong>)، ولو ده مكنش كفاية بنضيف <strong class="lec-keyword">2. Oral hypoglycemic drugs</strong> أو <strong class="lec-keyword">3. Insulin</strong>.</p>
+    <p class="lec-bullet">• <strong>أولاً: Dietary Modification (النظام الغذائي):</strong><br>
+    — وجبات صغيرة متكررة: <strong class="lec-keyword">Small frequent meals</strong> throughout the day at regular times (<strong class="lec-keyword">3 main meals &amp; 2-3 snacks</strong>) عشان السكر ميرفعش فجأة ولا يوطى فجأة.<br>
+    — منع السكريات البسيطة: <strong class="lec-keyword">Avoid concentrated sweets &amp; added sugar</strong>.<br>
+    — حساب السعرات: Limit caloric intake to <strong class="lec-keyword">30-35 kcal/kg/day</strong> (أقل لو الست عندها سمنة less for obese women).<br>
+    — توزيع السعرات اليومية: <strong class="lec-keyword">40% Carbohydrates</strong>، و <strong class="lec-keyword">20% Proteins</strong>، و <strong class="lec-keyword">40% Fat</strong>.</p>
+    <p class="lec-bullet">• <strong>ثانياً: Exercise (الرياضة):</strong><br>
+    — <strong class="lec-keyword">Regular daily exercise</strong> زي المشي 30 دقيقة بعد الأكل (<strong class="lec-keyword">walking for 30 minutes after a meal</strong>).<br>
+    — الفايدة: <strong class="lec-keyword">Improve blood glucose levels – decrease insulin requirements</strong> (بتحسن حرق السكر وتقلل احتياج الجسم للأنسولين).</p>
+    <p class="lec-bullet">• <strong>ثالثاً: Medications (الأدوية):</strong><br>
+    — <strong class="lec-keyword">Oral hypoglycemic drugs</strong> (زي Metformin).<br>
+    — <strong class="lec-keyword">Insulin injections</strong> (حقن الأنسولين) أو <strong class="lec-keyword">Combination of both</strong>.</p>
+
+    <h4 class="lec-term-heading">11. Antenatal Care for Diabetics — متابعة الحامل المصابة بالسكر</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ خطوات المتابعة لضمان سلامة الأم والجنين:</strong></p>
+    <p class="lec-bullet">• <strong>1. Preconception (= pre-pregnancy) counselling:</strong> الاستشارة والتجهيز قبل الحمل — دي <strong class="lec-keyword">Mandatory (إلزامية)</strong> لمريضات الـ <strong class="lec-keyword">PGD (Pre-gestational diabetes)</strong> عشان نظبط السكر من قبل الحمل وفي أول 3 شهور (<strong class="lec-keyword">1st trimester</strong>) وبالتالي نمنع التشوهات الخلقية (<strong class="lec-keyword">Avoid fetal malformations</strong>).</p>
+    <p class="lec-bullet">• <strong>2. Self monitoring of glucose at home:</strong> قياس السكر في البيت بنفسها — خطوة أساسية عشان نقيم تظبيط السكر.</p>
+    <p class="lec-bullet">• <strong>3. Good glycemic control:</strong> التحكم الجيد في السكر بيقلل مخاطر الـ <strong class="lec-keyword">Macrosomia, birth trauma, CS (caesarean section), IUFD, &amp; neonatal complications</strong>.</p>
+    <p class="lec-bullet">• <strong>4. Ultrasound scan at 18-21 weeks:</strong> سونار تفصيلي بين الأسبوع 18 و 21 لاكتشاف أي تشوهات في الجنين (<strong class="lec-keyword">Detect fetal anomalies</strong>).</p>
+    <p class="lec-bullet">• <strong>5. Ultrasound assessment for fetal growth &amp; amniotic fluid:</strong> متابعة نمو الجنين وكمية السائل الأمنيوسي بالسونار — بتتعمل <strong class="lec-keyword">every 4 weeks starting at 28 weeks</strong> (كل 4 أسابيع بداية من الأسبوع الـ 28).</p>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

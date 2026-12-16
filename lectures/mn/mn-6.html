@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>First Stage of Labor - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+          (e.ctrlKey && ["u", "s", "c"].includes(key))
+        ) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-header-box {
+      text-align: center;
+      padding: 16px 20px;
+      background: var(--bg-surface-soft);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+
+    .lec-main-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .lec-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-bullet-nested {
+      padding-right: 36px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {
+        padding: 20px 16px;
+      }
+      .lec-section-banner {
+        font-size: 1.02rem;
+        padding: 12px 14px;
+      }
+      .lec-term-heading {
+        font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <div class="lec-header-box">
+      <div class="lec-main-title">المرحلة الأولى من الولادة (First Stage of Labor)</div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- القسم الأول -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">1. المرحلة الأولى للولادة: التغيرات الأساسية (First Stage of Labor: Effacement and Dilatation)</div>
+
+    <h4 class="lec-term-heading">ايه هي المرحلة الأولى (First stage of labor)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>First stage of labor:</strong> It <strong class="lec-keyword">starts from the onset of labor</strong> and <strong class="lec-keyword">ends when the cervix is fully dilated</strong> (reaches 10 cm).
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> الرحم عامل زي بالونة مقفولة من تحت بأنبوبة ضيقة وطويلة اسمها عنق الرحم (cervix). طول فترة الحمل الأنبوبة دي قافلة على الجنين، وفي المرحلة الأولى هدفنا نفتح البوابة دي على الآخر عشان الجنين يقدر ينزل في المرحلة التانية.</p>
+
+    <h4 class="lec-term-heading">التغيران الأساسيان في عنق الرحم (Two main changes)</h4>
+
+    <p class="lec-bullet">• <strong>1- محو أو قصر عنق الرحم (Effacement of the cervical canal):</strong> التعريف بتاعها هو <strong class="lec-keyword">Taking up of the cervical canal</strong> — يعني عنق الرحم بدل ما كان أنبوبة ليها طول وسُمك، بيتسحب لفوق ويدمج مع الجزء السفلي من الرحم، فيقصر ويبقى رقيق جداً زي الورقة. ومعاه بتخرج السدادة المخاطية (Mucous plug) اللي كانت قافلة القناة، وعشان كده في الرسمة بتلاقي عنق الرحم وهو Not effaced لسه سميك وطويل وقافل، ولما يبقى Effaced بيتفرد ويبقى رفيع جداً لدرجة إن رأس الجنين تبقى ملامسة له مباشرة فوق المهبل (Vagina).</p>
+
+    <p class="lec-bullet">• <strong>2- اتساع الفتحة الخارجية لعنق الرحم (Dilatation of the external os):</strong> يعني توسيع فتحة عنق الرحم الخارجية (<strong class="lec-keyword">opening/widening of the external os</strong>) تدريجياً من 0 سم لحد ما توصل للاتساع الكامل (10 سم) عشان رأس البيبي تعدي.</p>
+
+    <!-- =================================================================== -->
+    <!-- القسم الثاني -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">2. مراحل اتساع عنق الرحم (Phases of Cervical Dilation: Latent and Active Phases)</div>
+
+    <p class="lec-subpoint">اتساع عنق الرحم (Cervical dilation) مش بيمشي بسرعة واحدة طول الوقت، لا ده بيتقسم لجزأين (2 parts):</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المرحلة (Phase)</th>
+          <th>معدل التقدم (Progression)</th>
+          <th>مقدار الاتساع والمدة</th>
+          <th>التقسيمات الداخلية</th>
+        </tr>
+        <tr>
+          <td><strong>المرحلة الكامنة (Latent phase)</strong></td>
+          <td>تقدم بطيء في اتساع عنق الرحم<br>(Slow progression in cervical dilation)</td>
+          <td>من 0 لحد 3 cm في خلال 8 hours</td>
+          <td>—</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>المرحلة النشطة (Active phase)</strong></td>
+          <td>تقدم سريع في اتساع عنق الرحم<br>(Rapid progression in dilation)</td>
+          <td>من 3 cm إلى 10 cm في خلال 6 hrs</td>
+          <td>
+            بتشمل 3 مراحل فرعية:<br>
+            1. <strong>Acceleration phase</strong> (بداية التسارع)<br>
+            2. <strong>Maximum slope</strong> (أقصى سرعة للاتساع)<br>
+            3. <strong>Deceleration phase</strong> (التباطؤ قبل الـ 10 سم)
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من الرسم البياني في المحاضرة!</strong> بص كده على التسلسل الزمني قبل وبعد المرحلة الأولى: الأول بيحصل <strong>False labor</strong>، وبعدين يبدأ الوجع الحقيقي (<strong>Begin pain</strong>)، ثم يبدأ الاتساع (<strong>Begin dilation</strong>) وتنطلق <strong>Stage 1</strong> (واللي بتاخد حوالي 5–8 ساعات في المخطط العام أو 8+6 ساعات بالتفصيل في البكرية) مقسومة لـ Latent ثم Active لحد Complete dilation/effacement (10 cm). بعدها بتيجي <strong>Stage 2</strong> (من 20–50 دقيقة) وتنتهي بـ Delivery of infant، ثم <strong>Stage 3</strong> (20 دقيقة) وتنتهي بـ Placenta delivered، وأخيراً <strong>Stage 4</strong> (ساعة للملاحظة).
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- القسم الثالث -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">3. أسباب وميكانيكية اتساع عنق الرحم (Causes and Mechanism of Cervical Dilation)</div>
+
+    <h4 class="lec-term-heading">أولاً: أسباب اتساع عنق الرحم (Causes of Cervical Dilation)</h4>
+    <p class="lec-subpoint">إيه القوة اللي بتخلي عنق الرحم المقفول ده يفتح؟ في سببين رئيسيين:</p>
+    <p class="lec-bullet">• <strong>1. انقباض وتراجع عضلات الرحم (Uterine contraction and retraction):</strong> لما عضلة الرحم بتنقبض وترجع تقصر (retraction) بتشد عنق الرحم لفوق وتفتحه.</p>
+    <p class="lec-bullet">• <strong>2. نضج وتليين عنق الرحم (Cervical ripening):</strong> وده بيحصل بسبب حاجتين بيضغطوا من جوه على عنق الرحم زي الوتد:</p>
+    <p class="lec-bullet-nested">a- ضغط كيس المياه الأمامي (Pressure of the bag of fore-water).</p>
+    <p class="lec-bullet-nested">b- ضغط الجزء المتقدم من الجنين على عنق الرحم (Pressure of the presenting part on the cervix).</p>
+
+    <h4 class="lec-term-heading">ثانياً: الميكانيكية والفرق بين البكرية والمتعددة (Mechanism: Primigravida vs. Multipara)</h4>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>وجه المقارنة</th>
+          <th>البكرية (Primigravida / Nullipara)</th>
+          <th>متعددة الولادات (Multipara)</th>
+        </tr>
+        <tr>
+          <td><strong>الترتيب الزمني للفتح</strong></td>
+          <td>بيحصل <strong>Effacement first</strong> (المحو والترقيق الأول)، وبعده يحصل <strong>Dilatation of the external os</strong> (اتساع الفتحة الخارجية).</td>
+          <td>الاتنين <strong>Effacement and dilatation</strong> بيحصلوا <strong>simultaneously</strong> (مع بعض في نفس الوقت).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>شكل الفتحة الخارجية (External os)</strong></td>
+          <td>نقطة صغيرة مدورة ومقفولة (Pinpoint / round os).</td>
+          <td>فتحة عرضية على شكل شق (Transverse slit-like os).</td>
+        </tr>
+        <tr>
+          <td><strong>تدرج الـ Effacement</strong></td>
+          <td>بيبدأ باتساع الفتحة الداخلية (internal os) وتاخد القناة شكل القمع (funnel-shaped cervical canal) لحد ما القناة تختفي تماماً (obliterated / completely effaced) قبل ما الفتحة الخارجية تفتح.</td>
+          <td>القناة بتتقصر وتوسع من جوه ومن بره في نفس اللحظة، فبتفتح أسرع بكتير.</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">طب ده معناه إيه في الامتحان؟</strong> لو جالك سؤال عن سيدة بتولد لأول مرة (Primigravida) وكشفت عليها لقيت عنق الرحم لسه طويل (Not effaced) بس بدأ يوسع؟ ده مستحيل يحصل في البكرية؛ لأن في الـ Primigravida لازم Effacement يسبق Dilatation، على عكس الـ Multipara اللي الاتنين بيحصلوا فيها simultaneously.
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- القسم الرابع -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">4. إدارة المرحلة الأولى والمتطلبات الأساسية (Management of 1st Stage: Fundamental Requirements)</div>
+
+    <p class="lec-subpoint">طول ما الست في المرحلة الأولى من الولادة، شغلك كممرض أو طبيب بيرتكز على 3 ركائز أساسية (Fundamental Requirements) لازم تطمن عليهم طول الوقت:</p>
+    <p class="lec-bullet">• <strong>1. الأم بخير</strong> (The mother is well).</p>
+    <p class="lec-bullet">• <strong>2. الجنين بخير</strong> (The fetus is well).</p>
+    <p class="lec-bullet">• <strong>3. الولادة بتتقدم بشكل طبيعي</strong> (The labor is progressing).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك!</strong> أي مشكلة في خطة الرعاية هترجع لواحدة من الـ 3 قواعد دول: لو الأم تعبت، أو الجنين اتخنق، أو الولادة وقفت ومبتتقدمش، هنا بنتدخل فوراً.
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- القسم الخامس -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">5. تقييم الأم (Mother Assessment)</div>
+
+    <p class="lec-subpoint">أول ما الأم تدخل غرفة الولادة، بنبدأ نجمع بيانات ونعمل فحص شامل متقسم لـ التاريخ المرضي (History)، الفحص العام (General)، الفحص الموضعي (Local)، ومتابعة التقدم على الـ Partogram:</p>
+
+    <h4 class="lec-term-heading">أولاً: التاريخ المرضي وتاريخ الولادة (History Taking)</h4>
+    <p class="lec-bullet">• <strong>1. اسأل عن تاريخ الولادات السابقة (Ask about her previous labor history):</strong> عشان تتوقع ولادتها الحالية هتمشي إزاي ولو كان في مشاكل قبل كده.</p>
+    <p class="lec-bullet">• <strong>2. مراجعة سجل متابعة الحمل (Review of antenatal record):</strong> عشان تشوف تحاليلها، فصيلة دمها، ضغطها، أو أي أمراض مزمنة كانت عندها.</p>
+    <p class="lec-bullet">• <strong>3. أخذ تاريخ الولادة الحالية (Taking the history of labor):</strong> وهنا بنحدد الست فعلاً في ولادة ولا لأ (Determine whether the woman is in labor or not) من خلال 3 حاجات:</p>
+    <p class="lec-bullet-nested"><strong>1- انقباضات الرحم (Uterine contraction):</strong> تسأل الطلق الحقيقي بدأ إمتى (when true contractions began)، بيجي كل قد إيه (how often they are coming)، وبيقعد قد إيه (how long they last).</p>
+    <p class="lec-bullet-nested"><strong>2- العلامة (Show):</strong> تسأل هل نزل عليها إفرازات مخاطية مدممة (blood stained mucous discharge) وتفحص ملابسها الداخلية (examine her underclothes).</p>
+    <p class="lec-bullet-nested"><strong>3- الأغشية / كيس المياه (Membranes):</strong> تسأل هل نزل عليها اندفاع مفاجئ للسوائل (gush of fluid). طب لو هي مش متأكدة ده بول ولا مياه الجنين؟ نستخدم ورقة النيترازين (nitrazine paper) ونشوف اللون (لأن السائل الأمنيوسي قلوي بيغير لون الورقة). ولو الأغشية انفجرت فعلاً، لازم تسجل وقت الانفجار (record the time of rupture) عشان نمنع العدوى.</p>
+    <p class="lec-bullet">• <strong>4. النوم والراحة والأكل (Sleep, rest and food):</strong> بتسألها حاجتين:</p>
+    <p class="lec-bullet-nested">- هل أخدت قسط كافي من الراحة والنوم (enough rest and sleep)؟</p>
+    <p class="lec-bullet-nested">- هل أكلت أي أكل خلال آخر 6 ساعات (food within 6 hours)؟ ولو آه، لازم يتسجل ويتاخد في الاعتبار (recorded and taken into consideration) تحسباً لو احتاجت تخدير كلي أو قيصرية.</p>
+    <p class="lec-bullet">• <strong>5. المثانة والأمعاء (Bladder & bowel):</strong> اسألها هل عملت بول أو براز (passed urine or stool) مؤخراً.</p>
+
+    <h4 class="lec-term-heading">ثانياً: الفحص العام (General Examination)</h4>
+    <p class="lec-subpoint">الحالة العامة للست بتوريك هي متكيفة ومتحملة الولادة إزاي (how she is coping with labor). بنفحص فيها:</p>
+    <p class="lec-bullet">• <strong>المظهر والبنية الجسمانية:</strong> نلاحظ الـ Build (البنية)، الـ limb (الأطراف)، وجود أي deformity (تشوهات)، والـ appearance (المظهر العام).</p>
+    <p class="lec-bullet">• <strong>العلامات الحيوية (Vital signs):</strong> لازم تتقاس بين الانقباضات (between contractions) وتتسجل. (بص كده: ليه بين الانقباضات مش أثناءها؟ لأن أثناء الانقباضة الألم بيرفع النبض والضغط بشكل مؤقت ومش بيعكس حالتها الحقيقية!).</p>
+    <p class="lec-bullet">• <strong>فحص التورم (Inspect any edema):</strong> تشوف لو في تورم في الرجلين أو الجسم.</p>
+    <p class="lec-bullet">• <strong>تحليل البول (Test urine for protein and sugar):</strong> عشان نستبعد تسمم الحمل (protein) أو سكر الحمل (sugar).</p>
+
+    <h4 class="lec-term-heading">ثالثاً: الفحص الموضعي (Local Examination)</h4>
+    <p class="lec-bullet">• <strong>1- فحص البطن (Abdominal examination):</strong></p>
+    <p class="lec-bullet-nested">- حس البطن (Palpate the abdomen) لتحديد وتسجيل: ارتفاع قاع الرحم (height of the fundus)، وضع الجنين الطولي أو العرضي (lie)، انثناء الجنين (attitude)، اتجاهه (position)، والجزء المتقدم (presentation).</p>
+    <p class="lec-bullet-nested">- ملاحظة وتسجيل تكرار (frequency)، مدة (duration)، وشدة (intensity) الانقباضات.</p>
+    <p class="lec-bullet-nested">- سماع وتسجيل نبض قلب الجنين (Fetal heart sound - FHS).</p>
+    <p class="lec-bullet">• <strong>2- الفحص المهبلي (Vaginal examination - PV):</strong></p>
+    <p class="lec-bullet-nested">- ملاحظة لون ورائحة السائل الأمنيوسي (color and odor of liquor amnii) ووجود عقي (meconium) أو دم (blood).</p>
+    <p class="lec-bullet-nested">- فحص منطقة الفرج للتأكد من عدم وجود تورم (Check vulva for edema) — وخلي بالك التورم هنا علامة على تسمم الحمل (indication of pre-eclampsia).</p>
+    <p class="lec-bullet-nested">- فحص المهبل (Palpate the vagina) وحالة عنق الرحم (condition of the cervix) من حيث الـ effacement والاتساع.</p>
+
+    <h4 class="lec-term-heading">رابعاً: البارتوجرام (Partogram)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Partogram:</strong> A <strong class="lec-keyword">sheet used to assess progress of labor</strong> in the <strong class="lec-keyword">1st and 2nd stage</strong>. Any deviation in its line provides an early warning of abnormal labor progress.
+    </div>
+    <p class="lec-subpoint">عبارة عن لوحة أو ورقة بيانية بنستخدمها عشان نقيم ونتابع تقدم الولادة في المرحلة الأولى والتانية، وأي انحراف في الخط بتاعها بينبهنا بدري إن في مشكلة في تقدم الولادة.</p>
+
+    <!-- =================================================================== -->
+    <!-- القسم السادس -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">6. التشخيص التمريضي (Nursing Diagnosis)</div>
+
+    <p class="lec-subpoint">بناءً على التقييم اللي عملناه، إيه المشاكل التمريضية اللي بتواجه الست في المرحلة الأولى؟ افهم كل تشخيص بالسبب بتاعه عشان متضطرش تحفظهم:</p>
+
+    <p class="lec-bullet">• <strong>1. Alteration in comfort: acute pain related to uterine contraction</strong> (تغير في الراحة وألم حاد بسبب انقباضات الرحم).</p>
+    <p class="lec-bullet">• <strong>2. Anxiety related to impending labor and delivery</strong> (قلق وتوتر بسبب قرب الولادة).</p>
+    <p class="lec-bullet">• <strong>3. Alteration in tissue perfusion: placental perfusion to the fetus decreases due to supine position</strong> (نقص التروية الدموية للمشيمة والجنين لو الست نامت على ظهرها لأن الرحم بيضغط على الأوعية الكبيرة).</p>
+    <p class="lec-bullet">• <strong>4. Fluid volume deficit related to decreased fluid intake</strong> (نقص السوائل بسبب قلة الشرب أثناء الولادة).</p>
+    <p class="lec-bullet">• <strong>5. Sleep pattern disturbance related to labor process</strong> (اضطراب النوم بسبب عملية الولادة والطلق).</p>
+    <p class="lec-bullet">• <strong>6. Knowledge deficit related to process of labor</strong> (نقص المعلومات عن مراحل الولادة وإزاي تتعامل معاها).</p>
+    <p class="lec-bullet">• <strong>7. Alteration in oral mucus related to mouth breathing</strong> (جفاف وتغير في غشاء الفم بسبب التنفس من الفم مع الطلق).</p>
+    <p class="lec-bullet">• <strong>8. Alteration in nutrition related to decreased oral intake</strong> (نقص التغذية بسبب قلة الأكل).</p>
+    <p class="lec-bullet">• <strong>9. Self care deficit related to immobility during labor</strong> (عدم القدرة على العناية بنفسها بسبب صعوبة الحركة أثناء الطلق).</p>
+    <p class="lec-bullet">• <strong>10. Ineffective individual coping related to lack of support system</strong> (ضعف القدرة على التكيف وتحمل الألم لو مفيش حد بيدعمها نفسياً).</p>
+
+    <!-- =================================================================== -->
+    <!-- القسم السابع -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">7. التخطيط والتنفيذ التمريضي (Planning and Implementation)</div>
+
+    <h4 class="lec-term-heading">1- التغذية والسوائل (Nutrition and Hydration)</h4>
+    <p class="lec-bullet">• <strong>كمية السوائل:</strong> أثناء الولادة، الست لازم تاخد <strong>75 ml of fluid per hour</strong> في صورة عصائر (juice)، شوربة (soups)، وبسكويت هضمي خفيف (digestive biscuits).</p>
+    <p class="lec-bullet">• <strong>مواصفات الأكل:</strong> لازم يكون مغذي (nutritious)، سهل الهضم (easily digestible)، وبكميات صغيرة (small in amount).</p>
+    <p class="lec-bullet">• <strong>الأكل الصلب (Solid food):</strong> ممنوع أثناء الولادة النشطة (avoided during active labor). ولو اتسمح بحاجة بسيطة، لازم تكون غنية بالكربوهيدرات (rich in carbohydrates) زي المربى (jam)، العسل (honey)، والسوائل المعلبة (canned fluid) لأنها بتدي طاقة سريعة.</p>
+    <p class="lec-bullet">• <strong>الممنوعات:</strong> الدهون والبروتينات ممنوعة (Fats and proteins are not allowed) لأنها صعبة الهضم (not easily digestible) وبتفضل في المعدة فترة طويلة، وده خطر لو احتاجت تخدير.</p>
+
+    <h4 class="lec-term-heading">2- الراحة والنوم والحركة (Rest, Sleep, and Ambulation)</h4>
+    <p class="lec-bullet">• <strong>أهمية الراحة:</strong> بتحافظ على الطاقة (reserve energy)، بتمنع الإجهاد والقلق (prevent exhaustion and anxiety)، وبتحافظ على التوازن النفسي (maintain mental equilibrium).</p>
+    <p class="lec-bullet">• <strong>إزاي الممرضة تساعدها تنام؟</strong> تفرغ المثانة (evacuate her bladder)، تقدم لها مشروب دافئ ومغذي (warm, nourishing drink)، وتوفر أوضة هادية بإضاءة خافتة وسرير مريح (quiet room with dim lighting and comfortable bed).</p>
+    <p class="lec-bullet">• <strong>المشي والحركة (Ambulation):</strong> المشي في المرحلة الأولى ليه 3 فوائد عظيمة: بيقلل الحاجة للمسكنات (decrease the need for analgesics)، بيقصر مدة الولادة (shorten labor)، وبيقلل حدوث اختناق الجنين (decrease the incidence of fetal distress). والست مسموح لها تمشي طول ما مفيش مانع طبي (if there is no contraindication).</p>
+
+    <h4 class="lec-term-heading">3- الراحة والمساعدة الجسدية (Comfort and Assistance)</h4>
+    <p class="lec-bullet">• توفير ملابس جافة ونظيفة (dry and clean clothes).</p>
+    <p class="lec-bullet">• إعطاء غسول للفم (mouth wash) لو فمها ناشف (بسبب التنفس من الفم).</p>
+    <p class="lec-bullet">• تدليك الظهر (Massage the back) لو اشتكت من ألم في الظهر.</p>
+    <p class="lec-bullet">• تخفيف الألم بتشجيع التنفس العميق أثناء الانقباضات (deep breathing during contractions) واستخدام المسكنات (analgesics).</p>
+    <p class="lec-bullet">• لو جالها شد عضلي في الرجلين (cramps of her legs) نعملها ثني القدم لأعلى (dorsiflexion).</p>
+    <p class="lec-bullet">• تغيير الفوطة الصحية باستمرار (Change the pad frequently) لو في إفرازات مهبلية زايدة.</p>
+
+    <h4 class="lec-term-heading">4- العناية بالمثانة (Care of the Bladder)</h4>
+    <p class="lec-bullet">• لازم نشجع الست تدخل الحمام وتفضي البول كل <strong>2-3 hours</strong> (عشان المثانة المليانة بتعوق نزول رأس الجنين وتمنع انقباضات الرحم الكويسة).</p>
+    <p class="lec-bullet">• لازم نحلل البول لوجود 3 حاجات: السكر (glucose)، البروتين (protein)، والأجسام الكيتونية (ketone bodies) (الكيتونات بتظهر لو الست دخلت في جفاف وإجهاد شديد).</p>
+
+    <h4 class="lec-term-heading">5- تحضير الست للولادة (Preparation of the woman for delivery)</h4>
+    <p class="lec-bullet">• <strong>1- الحقنة الشرجية (Enema):</strong> تتاخد بدري في بداية المرحلة الأولى (early in the first stage) عشان تفضي القولون وتوسع الحوض وتمنع التلوث وقت الولادة.</p>
+    <p class="lec-bullet">• <strong>2- الاستحمام (Bath or shower):</strong> للنظافة والاسترخاء.</p>
+    <p class="lec-bullet">• <strong>3- مسح وتطهير العجان (Perineal swabbing):</strong> بنعمله في 5 أوقات محددة: عند الدخول (on admission)، بعد كده كل 6 ساعات (every 6 hrs)، قبل وبعد الفحص المهبلي (before and after vaginal examination)، قبل الولادة (before delivery)، وقبل تركيب القسطرة البولية (before catheterization).</p>
+
+    <!-- =================================================================== -->
+    <!-- القسم الثامن -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">8. المتابعة المستمرة للأم والجنين (Continuous Monitoring)</div>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>علامات إجهاد/خطر الأم (Signs of Maternal Distress)</th>
+          <th>علامات إجهاد/اختناق الجنين (Signs of Fetal Distress)</th>
+        </tr>
+        <tr>
+          <td>
+            1. زيادة النبض عن 100 b/m<br>
+            2. ارتفاع الحرارة أكتر من 37.5°C<br>
+            3. انخفاض ضغط الدم (Decreased bl.p.)<br>
+            4. عرق وشحوب في الوجه (Sweating & pale face)<br>
+            5. علامات الجفاف (Signs of dehydration)<br>
+            6. قيء داكن اللون (Dark vomitus)<br>
+            7. ظهور أجسام كيتونية في البول (Ketone bodies in urine)<br>
+            8. عصبية وهياج (Irritability and restlessness)<br>
+            9. ملامح قلق وتوتر شديد (Anxious expression)
+          </td>
+          <td>
+            1. تغير نبض الجنين (FHR): يزيد عن 160 b/m أو يقل عن 120 b/m<br>
+            2. حركة الجنين المفرطة (Excessive fetal movement)<br>
+            3. تراكب عظام الجمجمة بشكل مفرط (Excessive molding)<br>
+            4. تكون ورم دموي مفرط بفروة الرأس (Excessive formation of caput succedaneum)<br>
+            5. نزول العقي في وضع الرأس (Passage of meconium in cephalic presentation)
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟ (جهاز الـ Cardiotocography - CTG):</strong> بنراقب نبض الجنين (FHR) وانقباضات الرحم (Uterine contraction) مع بعض بجهاز الـ Cardiotocography. الجهاز ده بيتحط على بطن الأم بحزامين: <strong>Tocodynamometer</strong> فوق قاع الرحم عشان يسجل الانقباضات (UC)، و <strong>Ultrasound Transducer</strong> عند ظهر الجنين عشان يلقط نبضه (FHR)، والاتنين بيطبعوا قراءتهم على شريط ورقي (<strong>2-Channel Recorder</strong>) عشان نطمن إن نبض الجنين مش بيقع مع الانقباضات.</p>
+
+    <!-- =================================================================== -->
+    <!-- القسم التاسع -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">9. التقييم النهائي للرعاية (Evaluation)</div>
+
+    <p class="lec-subpoint">في نهاية المرحلة الأولى، بنحكم إن رعايتنا نجحت لو اتحققت الـ 4 نقط دول:</p>
+    <p class="lec-bullet">• <strong>1. الست بتتقدم في الولادة بشكل طبيعي</strong> (The woman progresses normally).</p>
+    <p class="lec-bullet">• <strong>2. الست بتشعر براحة أكبر</strong> (She experiences increased comfort).</p>
+    <p class="lec-bullet">• <strong>3. نبض قلب الجنين يفضل في المعدل الطبيعي</strong> (The FHR remains within normal — من 120 لـ 160).</p>
+    <p class="lec-bullet">• <strong>4. مستوى السوائل والترطيب عند الست في المعدل الطبيعي</strong> (The woman’s hydration remains within normal).</p>
+
+    <!-- =================================================================== -->
+    <!-- القسم العاشر -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">10. مضاعفات المرحلة الأولى (Complications: Powers, Passenger, and Passage)</div>
+
+    <p class="lec-subpoint">المضاعفات في المرحلة الأولى بتتقسم تبع الـ 3 عوامل الأساسية للولادة (3 Ps):</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>العامل (Factor)</th>
+          <th>المضاعفات المحتملة (Complications)</th>
+          <th>المعنى والربط الفسيولوجي</th>
+        </tr>
+        <tr>
+          <td><strong>القوة (Powers)</strong></td>
+          <td>Hypotonic or hypertonic uterine action</td>
+          <td>يا إما انقباضات الرحم ضعيفة جداً ومتباعدة (hypotonic) فالولادة تقف، يا إما عنيفة ومستمرة بدون راحة (hypertonic) فتخنق الجنين أو ترهق الرحم.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>الجنين (Passenger)</strong></td>
+          <td>Big infant, malposition, and malpresentation</td>
+          <td>جنين حجمه كبير، أو وضعه وحش (malposition)، أو نازل بغير قمة الرأس زي المقعدة أو الكتف (malpresentation).</td>
+        </tr>
+        <tr>
+          <td><strong>قناة الولادة (Passage)</strong></td>
+          <td>CPD, contracted pelvis, and rigid cervix</td>
+          <td>عدم تناسب بين حجم رأس الجنين وحوض الأم (CPD - Cephalopelvic Disproportion)، أو حوض ضيق (contracted pelvis)، أو عنق رحم صلب مبيوسعش (rigid cervix).</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {
+        if (window.parent && window.parent !== window && window.parent.document) {
+          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+          if (parentTheme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+          }
+        }
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {
+        syncParentTheme();
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+          });
+        } catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+          (e.ctrlKey && ["u", "s", "c"].includes(key))
+        ) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PV Gynecological Examination & Pelvic Floor Muscle Assessment - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --done-bg: #f0fdf9;
+      --done-border: #99f6e4;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --done-bg: rgba(20, 184, 166, 0.09);
+      --done-border: rgba(20, 184, 166, 0.35);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.75;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    .labs-page-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .lab-container {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    body.standalone .lab-container {
+      background: var(--bg-card);
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lab-header-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .lab-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lab-badge {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.3px;
+    }
+
+    html[data-theme="dark"] .lab-badge {
+      background: linear-gradient(135deg, #094c63 0%, #1488a8 100%);
+    }
+
+    .lab-main-title {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    .lab-intro-box {
+      background: var(--primary-light);
+      border-right: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .lab-intro-box strong {
+      color: var(--primary-dark);
+    }
+
+    .chk-overview-card {
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chk-overview-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .chk-overview-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+    }
+
+    .chk-overview-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chk-counter-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 110, 140, 0.2);
+    }
+
+    .chk-reset-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chk-reset-btn:hover {
+      color: var(--keyword-color);
+      border-color: var(--keyword-color);
+      background: rgba(192, 57, 43, 0.06);
+    }
+
+    .chk-progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .chk-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 999px;
+      transition: width 0.35s var(--ease-smooth);
+    }
+
+    .chk-group {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chk-group-header {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chk-group-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .chk-group-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .chk-group-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .chk-group-bar {
+      height: 4px;
+      width: 100%;
+      background: var(--primary-light);
+    }
+
+    .chk-group-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.3s var(--ease-smooth);
+    }
+
+    .chk-steps-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chk-step {
+      border: 1.3px solid var(--border);
+      background: var(--bg-surface-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      transition: all 0.22s ease;
+    }
+
+    .chk-step:hover {
+      border-color: var(--primary);
+    }
+
+    .chk-step.is-done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+    }
+
+    .chk-step-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chk-checkbox {
+      position: relative;
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+      border: 2px solid var(--primary);
+      border-radius: 6px;
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chk-checkbox:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .chk-checkbox:checked::after {
+      content: "";
+      position: absolute;
+      right: 6px;
+      top: 2px;
+      width: 6px;
+      height: 11px;
+      border: solid #ffffff;
+      border-width: 0 2.4px 2.4px 0;
+      transform: rotate(42deg);
+    }
+
+    .chk-step-text {
+      flex: 1;
+      min-width: 0;
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .chk-step-text strong {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .chk-step.is-done .chk-step-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .chk-step.is-done .chk-step-text strong {
+      color: var(--text-muted);
+    }
+
+    .chk-step-note {
+      margin-top: 8px;
+      margin-right: 34px;
+      background: var(--trick-bg);
+      border: 1px solid var(--trick-border);
+      border-right: 4px solid var(--trick-accent);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .chk-step-note strong {
+      color: var(--trick-accent);
+    }
+
+    .ref-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ref-card-header {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .ref-table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.94rem;
+    }
+
+    .ref-table th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      padding: 11px 14px;
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .ref-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .ref-table tr:nth-child(even) td {
+      background: var(--bg-row-alt);
+    }
+
+    .ref-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .grade-pill {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .quick-check-list {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quick-check-item {
+      background: var(--trick-bg);
+      border: 1px solid var(--trick-border);
+      border-right: 4px solid var(--trick-accent);
+      border-radius: var(--radius-sm);
+      padding: 9px 13px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .quick-check-item strong {
+      color: var(--trick-accent);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lab-container {
+        padding: 18px 14px;
+      }
+      .lab-main-title {
+        font-size: 1.15rem;
+      }
+      .chk-group-title, .ref-card-header {
+        font-size: 1rem;
+      }
+      .chk-step-note {
+        margin-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="labs-page-wrapper" id="labs-wrapper">
+
+    <!-- ========================================================= -->
+    <!-- المعمل الخامس: PV Gynecological Examination               -->
+    <!-- ========================================================= -->
+    <article class="lab-container" data-lab-id="pr-5-pv-gynecological-exam-v1">
+      
+      <!-- عنوان المعمل -->
+      <header class="lab-header-banner">
+        <div class="lab-title-group">
+          <span class="lab-badge">المعمل 05</span>
+          <h1 class="lab-main-title">PV Gynecological Examination & Pelvic Floor Muscle Assessment</h1>
+        </div>
+      </header>
+
+      <!-- نبذة وهدف الفحص -->
+      <div class="lab-intro-box">
+        <strong>الهدف من الفحص:</strong> فحص الـ Pelvic organs عن طريق الـ Vagina، وبيشمل فحص الـ External genitalia وبعدين الـ Speculum examination عشان نشوف الـ Vagina والـ Cervix، وبعدها الـ Bimanual examination وتقييم قوة الـ Pelvic floor muscles، وأخيرًا الـ Rectovaginal examination؛ والهدف منه فحص الـ External genitalia، والكشف المبكر عن الـ Vaginal and uterine cancer، والـ Screening for STD.
+      </div>
+
+      <!-- شريط التقدم الخاص بالمعمل -->
+      <div class="chk-overview-card">
+        <div class="chk-overview-top">
+          <div class="chk-overview-title">نسبة إنجاز المعمل</div>
+          <div class="chk-overview-actions">
+            <span class="chk-counter-badge" data-lab-counter>0 / 0 مكتمل (0%)</span>
+            <button type="button" class="chk-reset-btn" data-lab-reset>إعادة ضبط المعمل</button>
+          </div>
+        </div>
+        <div class="chk-progress-track">
+          <div class="chk-progress-fill" data-lab-bar></div>
+        </div>
+      </div>
+
+      <!-- المجموعة الأولى: Pre-Examination Instructions & Preparation -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">1. Pre-Examination Instructions & Preparation</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 1.1:</strong> قبل ما الست تيجي للفحص المفروض نكون مديينها تعليمات تمشي عليها: تستحمى بالليل قبل ميعاد الفحص بس من غير ما تغسل منطقة الـ Vaginal area، وممنوع تحط أي حاجة جوا الـ Vagina زي الـ Creams العلاجية أو الـ Tampons أو تستخدم Female vaginal spray، وكمان ممنوع يحصل Sexual intercourse قبل الفحص بـ 24 ساعة.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 1.2:</strong> أول ما الست تيجي بعمل Introduce myself وأسلم عليها وأعمل Explain للـ Procedure عشان تطمن وتبقى متعاونة معايا، وبعد ما توافق بجهز الـ Light وأتأكد إنه شغال كويس وموجه ناحية الـ Genital area عشان الرؤية تبقى واضحة.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 1.3:</strong> بطلب منها تكشف المنطقة السفلية وأبدأ أغطيها بالـ Drape على شكل Diamond shape عشان أحافظ على الـ Privacy بتاعتها، وأحطها في الـ Dorsal recumbent position أو الـ Lithotomy position بأنها تحط كعبها (Heels) في الـ Stirrups وتبعد رجليها عن بعض مع ثني الركبة حاجة بسيطة — ولو مفيش Stirrups بخليها تحط رجليها على الأطراف الخارجية لنهاية السرير — وأظبط الـ Drape بحيث يغطي ركبها عشان الدقة والراحة.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 1.4:</strong> بعد ما جهزت الست في الوضع الصح لازم أحمي نفسي وأحميها من العدوى (Infection control)، فبروح أعمل Hand washing كويس جدًا بالماية والصابون وأنشف إيدي بفوطة نظيفة أو في الهواء، وبعدين ألبس New examination gloves أو High-level disinfected gloves في الإيدين الاتنين.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثانية: External Genital Examination (Inspection & Palpation) -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">2. External Genital Examination (Inspection & Palpation)</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 2.1:</strong> ببدأ دايمًا بالـ Inspection قبل ما ألمس؛ فببص على الـ Perineum والـ Labia والـ Clitoris والـ Mons pubis عشان أشوف كمية وتوزيع الشعر، وكمان بشوف لون الجلد، والـ Symmetry، ولو في أي Inflammation، أو Edema، أو Laceration، أو Lesions، أو Scars، أو مكان Episiotomy، أو Lice وNits.
+              </div>
+            </label>
+            <div class="chk-step-note">
+              <strong>ملاحظة:</strong> التوزيع الطبيعي للشعر بيبقى شكل Triangular والـ Base بتاعته لفوق، فلو لقيت شكل مختلف ده بيدل على Hormonal alterations.
+            </div>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 2.2:</strong> بستخدم صابعين من الـ Non-dominant hand وأعمل Separate للـ Labia majora عشان أشوف التفاصيل الداخلية بوضوح وأفحص الـ Labia minora والـ Clitoris والـ Urethral opening والـ Vaginal opening، وألاحظ لو في أي Asymmetry، أو Swelling، أو Tears، أو Defibulation، أو Sores، أو Ulcers، أو Warts، أو Malignant nodular lesions، أو Blood أو Foul-smelling discharge أو Urine أو Stool نازلين من فتحة الـ Vagina.
+              </div>
+            </label>
+            <div class="chk-step-note">
+              <strong>ملاحظة:</strong> الـ Clitoris لو فيها Inflammation بيبقى لونها Bright cherry red، والـ Syphilitic chancre بتطلع Serous fluid، والـ Warts بتدل على STD.
+            </div>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 2.3:</strong> بدخل على مرحلة الـ Palpation وبجس الـ Labia minora الأول عشان لو فيها Swelling أو Discharge أو Tenderness أو Ulcers أو Fistulas أو Nodules.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 2.4:</strong> بنقل على تقييم الغدد وببدأ بالـ Skene’s glands فوق عند فتحة البول؛ بخلي كف إيدي لفوق (Palm facing upward) وأدخل الـ Index finger جوا الـ Vagina وأضغط برفق لفوق ناحية الـ Urethra وأعمل Milk للغدة على كل ناحية وبعدين على الـ Urethra نفسها عشان أشوف لو هيطلع Blood أو Discharge أو لو الست هتحس بـ Tenderness.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 2.5:</strong> بنزل لتحت عند قاعدة كل Labia majora عشان أفحص الـ Bartholin’s glands؛ بدخل الـ Index finger عند الحافة السفلية لفتحة الـ Vagina، وبحط الـ Thumb من بره بحيث أعمل Palpation للناحيتين بين الصابعين، وأعمل لهم Milk عشان لو في Swelling أو Tenderness أو Foul-smelling discharge لأن ده مكان شائع للـ Venereal infection.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 2.6:</strong> وأنا لسه فاتح الـ Labia بطلب من الست تعمل Bearing down عشان يبين لي لو في أي Bulging في الـ Anterior أو الـ Posterior vaginal walls وأتأكد من سلامة الـ Muscle tone وأستبعد وجود Genital prolapse (زي سقوط الـ Bladder أو الـ Rectum)، وأبص بصة أخيرة على الـ Perineum لأي Cracks أو Scars.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 2.7:</strong> بقلع الـ Gloves بأنّي أقلبها لبره (Inside out) وأغسل إيدي كويس بالماية والصابون عشان أستعد للخطوة الجاية اللي هي فحص المنظار بـ Gloves نظيفة وأدوات معقمة.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الثالثة: Speculum Examination -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">3. Speculum Examination</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 3.1:</strong> بختار المقاس المناسب من الـ Cusco speculum عشان أعمل الـ Speculum examination بأمان من غير ما أسبب Trauma للـ Vaginal wall، وبعدين بحطه تحت Warm running water عشان أظبط حرارته قريبة من حرارة جسم الست فيقلل الـ Discomfort، وكمان الماية الدافية بتشتغل كـ Ideal lubricant.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 3.2:</strong> قبل ما أدخل الـ Speculum بطلب من الست تاخد Deep breath وتطلعه ببطء من بقها (Breathe out slowly) عشان تعمل Relaxation وما تشدش عضلات الـ Vagina، وفي نفس الوقت بدخل أول صابعين من الـ Non-dominant hand وأضغط لتحت على الـ Perineal body عشان أرخي العضلات أكتر وأطمن إن مفيش Masses تسد الطريق.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 3.3:</strong> بمسك الـ Speculum وهو مقفول بالإيد التانية بحيث تكون الـ Blades في وضع Vertical plane وبزاوية مائلة 45-degree angle لتحت ناحية السرير، وأول ما أبدأ أدخله للخلف (Posterior direction) بسحب الـ Index finger بتاعي عشان ما أضغطش على الـ Urethra لأن الضغط عليها بيوجع الست جدًا وممكن يعمل Tissue injury.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 3.4:</strong> وأنا بدخل الـ Speculum لجوا بلف الـ Blades بالتدريج لوضع Horizontal position بحيث يكون الـ Handle لتحت وباخد بالي إن الـ Labia ما تتنيش لجوا معايا لحد ما أوصل للآخر أو أحس بـ Resistance، وبعدين بفتح الـ Blades براحة لحد ما الـ Cervix يظهر قدامي بالكامل وأثبته بربط الـ Upper thumbscrew عشان أفحص براحتي.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 3.5:</strong> ببص الأول على الـ Vaginal walls أشوف لون الـ Mucosa (الطبيعي Pink وMoist وفيها Rugae) وأتأكد إن مفيش Inflammation أو Ulcers أو Sores وأشوف الـ Discharge، وبعدين بنقل نظري على الـ Cervix والـ Os أشوف اللون والـ Size والـ Shape والـ Position والـ Smoothness، ولو لقيت الـ Cervix بينزف بسهولة أو عليه Mucous باخد منه Specimen للتحليل.
+              </div>
+            </label>
+            <div class="chk-step-note">
+              <strong>ملاحظة:</strong> الـ Discharge الطبيعي Thin وClear أو Cloudy وOdorless، إنما لو كان Watery أو Bubbly أو Fishy smelling أو Cheesy white أو Gray يبقى Abnormal. ولو لقيت Bluish cervix ده علامة مبكرة للـ Pregnancy.
+            </div>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 3.6:</strong> لما أخلص التقييم بطلب من الست تاخد Deep breath تاني وأفك الـ Thumbscrew، وبعدين ألف الـ Speculum تاني للوضع الـ Vertical وأطلعه بنفس زاوية الـ 45 درجة عشان أبعته يتعقم.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الرابعة: Bimanual Examination & Pelvic Floor Muscle Assessment -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">4. Bimanual Examination & Pelvic Floor Muscle Assessment</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 4.1:</strong> بعد ما طلعت الـ Speculum ببدأ الـ Bimanual examination؛ ببل الـ Index والـ Middle fingers بتوع الـ Pelvic hand بماية نظيفة، وبفتح الـ Labia بصابعين الـ Abdominal hand، وأطلب من الست تاخد Deep breath وتعمل Relax، وأدخل أطراف الصابعين Downward and backward جوا الـ Vagina، وأول حاجة بحسها بإيدي هي تعرجات الـ Vagina (Rugae).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 4.2:</strong> قبل ما أوصل للـ Cervix بقيم قوة الـ Pelvic floor muscles؛ فبفتح الصابعين جوا الـ Vagina على شكل مقص (Scissor fashion) بالعرض وبالطول، وبطلب من الست تعصر صوابعي (Squeeze) وترفعهم وتثبت (Hold)، وبعدين تريح وتكرر التمرين عشان أديها Grade من 0 لـ 5.
+              </div>
+            </label>
+            <div class="chk-step-note">
+              <strong>ملاحظة:</strong> لو القوة ضعيفة من 0 لـ 2 بسيب الصابعين بعاد عن بعض عشان التقييم يبقى دقيق.
+            </div>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 4.3:</strong> بضغط لتحت لحد ما الـ Perineal muscles ترتاح وأدخل صوابعي للآخر لحد ما ألمس الـ Cervix، وألف كف إيدي لفوق (Palm upward) على الـ Anterior vaginal wall عشان أحس Length, size, shape, position, consistency بتوع الـ Cervix، وبعدين أحركه براحة يمين وشمال بين صوابعي عشان أشوف لو في Cervical motion tenderness.
+              </div>
+            </label>
+            <div class="chk-step-note">
+              <strong>ملاحظة:</strong> الطبيعي مفيش وجع، ولو في وجع شديد ده بيشير لـ Ectopic pregnancy أو Acute salpingitis.
+            </div>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 4.4:</strong> بخلي كف إيدي لفوق وأحط صوابع الـ Pelvic hand في الفراغ اللي ورا الـ Cervix عشان أحس الـ Body of the uterus، وفي نفس الوقت بحط الـ Abdominal hand مفرودة على البطن في النص بين الـ Umbilicus والـ Pubic bone عشان تثبت الأعضاء، وبزحلق إيدي اللي على البطن ناحية الـ Symphysis pubis وأنا بضغط لتحت ولقدام بينما إيدي اللي جوا بتزق لجوا ولفوق عشان أحصر الـ Uterus وأحدد: Size, Shape, Location, Consistency, Mobility, Tenderness.
+              </div>
+            </label>
+            <div class="chk-step-note">
+              <strong>ملاحظة:</strong> لو ما قدرتش أحس الـ Uterus خالص بالطريقة دي فده معناه إنه غالبًا Retroverted بدل الوضع الطبيعي (Anteverted anteflexed).
+            </div>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 4.5:</strong> بنقل على الجنبين عشان أفحص الـ Ovaries والـ Adnexa؛ بحط صوابع الـ Pelvic hand في الـ Lateral fornix، وبحرك الـ Abdominal hand على نفس الجنب بره الـ Uterus، وأضغط من فوق وأرفع من جوا وأقرب الإيدين من بعض ناحية الـ Symphysis pubis عشان أحدد الـ Size والـ Consistency والـ Mobility بتوع الـ Ovary وأتأكد لو في أي Masses في الـ Adnexa، وبعدين بكرر نفس الخطوة على الجنب التاني.
+              </div>
+            </label>
+            <div class="chk-step-note">
+              <strong>ملاحظة:</strong> الـ Ovary الطبيعي بيبقى صغير وOval وMoveable وحساس للضغط، إنما الـ Fallopian tube السليمة مش بتتحس ولو حسيتها تبقى Thickened وفيها مشكلة.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة الخامسة: Rectovaginal Examination -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">5. Rectovaginal Examination</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 5.1:</strong> بعد ما أخلص الـ Bimanual examination بعمل Explain للست إني هعمل Rectovaginal examination، وبلبس New examination أو High-level disinfected gloves في إيديا الاتنين عشان أمنع نقل أي عدوى.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 5.2:</strong> بطلب من الست تاخد Deep breath وتطلعه (Exhale) عشان جسمها يرتاح، وبعدين بدخل بالراحة الـ Middle finger بتاع الـ Pelvic hand في الـ Rectum والـ Index finger في الـ Vagina، وفي نفس الوقت بضغط بإيدي اللي على البطن (Abdominal hand) بقوة وعمق فوق الـ Pubic bone بينما الصابعين اللي جوا بيزقوا لقدام على الـ Cervix.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 5.3:</strong> الوضع ده بيخليني أحس السطح الخلفي للـ Uterus وأتأكد إنه Smooth، وكمان أفحص المسافة بين الـ Uterus والـ Vagina والـ Rectum عشان أتأكد إن مفيش أي Tenderness أو Masses أو Abscess أو Secretions غير طبيعية، ولما أخلص التقييم بطلب من الست تاخد Deep breath وأسحب الصابعين ببطء شديد عشان ما سببلهاش أي ألم أو انقباض مفاجئ.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- المجموعة السادسة: Post-Procedure Care, Follow-Up & Documentation -->
+      <section class="chk-group" data-group>
+        <div class="chk-group-header">
+          <h2 class="chk-group-title">6. Post-Procedure Care, Follow-Up & Documentation</h2>
+          <div class="chk-group-meta">
+            <span class="chk-group-pill" data-group-counter>0 / 0 (0%)</span>
+          </div>
+        </div>
+        <div class="chk-group-bar">
+          <div class="chk-group-bar-fill" data-group-bar></div>
+        </div>
+
+        <div class="chk-steps-list">
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 6.1:</strong> أول ما خلصت الفحص كله بقلع الـ Gloves بأنّي أقلبها لبره (Inside out)، وأعمل Hand washing بالماية والصابون (أو Antiseptic hand rub) وأنشف إيدي كويس، وأرجع كل الأدوات لمكانها أو للتعقيم.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 6.2:</strong> بساعد الست تنزل من على الـ Examination table وأطلب منها تلبس هدومها عشان تستعيد راحتها وخصوصيتها قبل ما أتكلم معاها في النتيجة.
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 6.3:</strong> لما تجهز بناقش معاها كل الـ Findings؛ لو الفحص طلع سليم بطمنها إن كل حاجة Normal and healthy، ولو لقيت أي Abnormalities بشرح لها هي إيه والمفروض تعمل إيه، وبوجهها حسب الـ Grade بتاع الـ Pelvic floor muscles (لو 4–5 تكمل تمارين منتظمة، لو 3 تاخد برنامج تمارين وميعاد Reassessment، ولو 0–2 تتحول لـ Further assessment عشان نعرف الـ Underlying cause).
+              </div>
+            </label>
+          </div>
+
+          <div class="chk-step">
+            <label class="chk-step-label">
+              <input type="checkbox" class="chk-checkbox" />
+              <div class="chk-step-text">
+                <strong>الخطوة 6.4:</strong> في الآخر خالص بعمل Documentation لكل الـ Findings اللي لقيتها في ملف الست عشان يفضل مرجع دقيق لمتابعة حالتها.
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- جدول تقييم عضلات قاع الحوض (0–5) -->
+      <section class="ref-card">
+        <div class="ref-card-header">Pelvic Floor Muscle Grading Scale (0–5) & Management</div>
+        <div class="ref-table-wrapper">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Grade</th>
+                <th>Contraction & Description</th>
+                <th>Nature of Contraction</th>
+                <th>Follow-Up Plan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="grade-pill">0</span></td>
+                <td>Nil (Nil)</td>
+                <td>مفيش أي انقباض خالص</td>
+                <td>Refer for further assessment</td>
+              </tr>
+              <tr>
+                <td><span class="grade-pill">1</span></td>
+                <td>Flicker at stretch (Very poor)</td>
+                <td>مجرد رعشة بسيطة (Flicker only)</td>
+                <td>Refer for further assessment</td>
+              </tr>
+              <tr>
+                <td><span class="grade-pill">2</span></td>
+                <td>Gravity neutral / Poor</td>
+                <td>عصرة ضعيفة من غير Hold ولا Lift</td>
+                <td>Refer for further assessment</td>
+              </tr>
+              <tr>
+                <td><span class="grade-pill">3</span></td>
+                <td>Anti-gravity (Fair)</td>
+                <td>عصرة متوسطة + Lift + Hold 3 sec × 3 (راحة 3 sec)</td>
+                <td>Exercise regime + Reassessment appointment</td>
+              </tr>
+              <tr>
+                <td><span class="grade-pill">4</span></td>
+                <td>Anti-gravity (Good)</td>
+                <td>عصرة كويسة + Lift + Hold 5 sec × 5 (راحة 5 sec)</td>
+                <td>Encourage regular exercises to maintain tone</td>
+              </tr>
+              <tr>
+                <td><span class="grade-pill">5</span></td>
+                <td>Normal (Very good)</td>
+                <td>عصرة قوية + Lift + Hold 10 sec × 10 (راحة 10 sec)</td>
+                <td>Encourage regular exercises to maintain tone</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- مراجعة سريعة لأهم العلامات الإكلينيكية -->
+      <section class="ref-card">
+        <div class="ref-card-header">Clinical Findings Quick Check</div>
+        <div class="quick-check-list">
+          <div class="quick-check-item">
+            توزيع الشعر الطبيعي بيبقى Triangular والـ Base لفوق، وأي تغيير بيدل على Hormonal alterations.
+          </div>
+          <div class="quick-check-item">
+            لون الـ Clitoris لو Bright cherry red ده Inflammation، والـ Syphilitic chancre بتبقى Small open ulcer draining serous fluid، والـ Warts بتدل على STD.
+          </div>
+          <div class="quick-check-item">
+            الـ Bluish cervix علامة مبكرة للـ Pregnancy، والوجع الشديد وقت تحريك الـ Cervix بيشير لـ Ectopic pregnancy أو Acute salpingitis.
+          </div>
+          <div class="quick-check-item">
+            عدم القدرة على جس الـ Uterus في الـ Bimanual exam معناه إنه غالبًا Retroverted، والـ Fallopian tube السليمة مش بتتحس خالص.
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+  </div>
+
+  <script>
+    (function () {
+      const pageWrapper = document.getElementById("labs-wrapper");
+      const labs = Array.from(document.querySelectorAll(".lab-container"));
+
+      function syncParentTheme() {
+        try {
+          if (window.parent && window.parent !== window && window.parent.document) {
+            const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+            if (parentTheme === "dark") {
+              document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+              document.documentElement.removeAttribute("data-theme");
+            }
+          }
+        } catch (e) {}
+      }
+
+      let lastSentHeight = 0;
+      function notifyHeight() {
+        syncParentTheme();
+        if (window.self === window.top) return;
+        const h = pageWrapper
+          ? Math.ceil(pageWrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: "lecture-height", height: h }, "*");
+        }
+      }
+
+      labs.forEach((lab, labIdx) => {
+        const labId = lab.dataset.labId || `lab-${labIdx + 1}`;
+        const storageKey = "switch-checklist-" + labId;
+        const checkboxes = Array.from(lab.querySelectorAll(".chk-checkbox"));
+        const groups = Array.from(lab.querySelectorAll("[data-group]"));
+        const labCounter = lab.querySelector("[data-lab-counter]");
+        const labBar = lab.querySelector("[data-lab-bar]");
+        const resetBtn = lab.querySelector("[data-lab-reset]");
+
+        checkboxes.forEach((box, idx) => {
+          if (!box.dataset.stepIndex) box.dataset.stepIndex = String(idx);
+        });
+
+        function loadState() {
+          try {
+            const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            checkboxes.forEach((box) => {
+              const checked = Boolean(saved[box.dataset.stepIndex]);
+              box.checked = checked;
+              box.closest(".chk-step")?.classList.toggle("is-done", checked);
+            });
+          } catch (e) {}
+        }
+
+        function saveState() {
+          try {
+            const state = {};
+            checkboxes.forEach((box) => {
+              state[box.dataset.stepIndex] = box.checked;
+            });
+            localStorage.setItem(storageKey, JSON.stringify(state));
+          } catch (e) {}
+        }
+
+        function updateProgress() {
+          const total = checkboxes.length;
+          const done = checkboxes.filter((b) => b.checked).length;
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+          if (labCounter) labCounter.textContent = `${done} / ${total} مكتمل (${pct}%)`;
+          if (labBar) labBar.style.width = `${pct}%`;
+
+          groups.forEach((group) => {
+            const gBoxes = Array.from(group.querySelectorAll(".chk-checkbox"));
+            const gTotal = gBoxes.length;
+            const gDone = gBoxes.filter((b) => b.checked).length;
+            const gPct = gTotal > 0 ? Math.round((gDone / gTotal) * 100) : 0;
+
+            const pill = group.querySelector("[data-group-counter]");
+            const bar = group.querySelector("[data-group-bar]");
+            if (pill) pill.textContent = `${gDone} / ${gTotal} (${gPct}%)`;
+            if (bar) bar.style.width = `${gPct}%`;
+          });
+
+          notifyHeight();
+        }
+
+        checkboxes.forEach((box) => {
+          box.addEventListener("change", () => {
+            box.closest(".chk-step")?.classList.toggle("is-done", box.checked);
+            saveState();
+            updateProgress();
+          });
+        });
+
+        resetBtn?.addEventListener("click", () => {
+          checkboxes.forEach((box) => {
+            box.checked = false;
+            box.closest(".chk-step")?.classList.remove("is-done");
+          });
+          saveState();
+          updateProgress();
+        });
+
+        loadState();
+        updateProgress();
+      });
+
+      syncParentTheme();
+      if (window.self === window.top) {
+        document.body.classList.add("standalone");
+      }
+
+      window.addEventListener("load", notifyHeight);
+      if (typeof ResizeObserver !== "undefined" && pageWrapper) {
+        new ResizeObserver(notifyHeight).observe(pageWrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ["data-theme"]
+          });
+        } catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    })();
+  </script>
+</body>
+</html>

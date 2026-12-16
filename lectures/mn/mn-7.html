@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المرحلة الثانية من الولادة (Second Stage of Labor) - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- =================================================================== -->
+    <!-- دليل الفهم العميق للمرحلة الثانية من الولادة (Second Stage of Labor) -->
+    <!-- =================================================================== -->
+
+    <!-- 1. تعريف المرحلة الثانية -->
+    <div class="lec-section-banner">أولاً | تعريف المرحلة الثانية من الولادة (Second Stage of Labor - Definition)</div>
+
+    <h4 class="lec-term-heading">1. المرحلة الثانية من الولادة (Second Stage of Labor) — مرحلة طرد الجنين</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Definition:</strong> The second stage of labor is the stage of <strong class="lec-keyword">expulsion of the fetus</strong>. It begins with <strong class="lec-keyword">complete dilatation of the cervix</strong> (10 cm) and ends when the <strong class="lec-keyword">infant is delivered</strong> completely.
+    </div>
+
+    <p class="lec-bullet">• أول ما بتدخل الست المرحلة دي، بننقلها فوراً لغرفة الولادة (<strong>Delivery room</strong>) ونجهزها للولادة (<strong>Prepared for delivery</strong>).</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> في المرحلة الأولى كان همنا كله إن عنق الرحم يفتح (<strong>Effacement &amp; Dilatation</strong>). أول ما فتح على الآخر (<strong>Complete dilatation</strong>)، خلاص الطريق بقى مفتوح قدام البيبي عشان يخرج؛ فالمهمة هنا اتحولت من "فتح الطريق" إلى "خروج الجنين بأمان" (<strong>Expulsion of the fetus</strong>).</p>
+
+    <!-- 2. المعايير والشروط اللي بتأكد دخول المرحلة الثانية -->
+    <div class="lec-section-banner">ثانياً | المعايير والشروط اللي بتأكد دخول المرحلة الثانية (Criteria of 2nd Stage)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ إزاي جسم الأم بيجهز نفسه عشان يطرد البيبي؟</strong> بص كدا على الـ 6 علامات الأساسية دي:</p>
+
+    <p class="lec-bullet">• <strong>1. انقباضات الرحم (Uterine contraction):</strong> بتبقى أقوى (<strong>Stronger</strong>)، وبتقعد وقت أطول (<strong>Last longer</strong>)، وبتيجي بمعدل أسرع وأكتر (<strong>More frequent</strong>)، وده بيتزامن مع الاتساع والمحو الكامل لعنق الرحم (<strong>Full cervical dilatation and effacement</strong>).</p>
+    <p class="lec-bullet">• <strong>2. انفجار كيس المياه (Rupture of membranes):</strong> المفروض إن الأغشية الجنينية (<strong>Membranes</strong>) تكون انفجرت على نهاية المرحلة الأولى. ليه؟ لأن وظيفتها في فتح عنق الرحم خلصت خلاص، ولو فضلت موجودة في المرحلة الثانية هتبقى مجرد عائق (<strong>Hindrance</strong>) بيأخر نزول البيبي.</p>
+    <p class="lec-bullet">• <strong>3. الحزق اللاإرادي (Involuntary bearing down):</strong> الست بتبدأ تدفع وتزق غصب عنها (<strong>Push involuntarily</strong>) مع كل انقباضة رحم. طب ده بيحصل ليه؟ أول ما رأس الجنين بتنزل وتضغط على عضلات قاع الحوض (<strong>Pelvic floor muscles</strong>)، بتبعت إشارة عصبية تخلي الأم تحزق لاإرادياً.</p>
+    <p class="lec-bullet">• <strong>4. بروز منطقة العجان (Bulging out of the Perineal body):</strong> بيحصل ترقيق في منطقة الـ <strong>Fourchette</strong> (الجزء الخلفي من فتحة المهبل)، وتبدأ منطقة العجان (<strong>Perineum</strong>) تقبّ وتبرز لبره، لأن رأس البيبي اللي بتتقدم بتوسع المهبل (<strong>Dilates the vagina</strong>) وممكن تجرح أو تمزق الغشاء المخاطي (<strong>Lacerate the mucosa</strong>).</p>
+    <p class="lec-bullet">• <strong>5. إزاحة عضلات قاع الحوض والمثانة والمستقيم (Displacement of the pelvic floor, bladder &amp; rectum):</strong> نزول الرأس بيزق عضلات قاع الحوض (<strong>Displacement of pelvic floor muscles</strong>) والمثانة والمستقيم من مكانهم عشان يوسع لنفسه مخرج.</p>
+    <p class="lec-bullet">• <strong>6. شد عضلي وتقلصات في الرجلين (Cramps in the legs):</strong> بتحصل بسبب ضغط الجزء المتقدم من الجنين اللي نزل الحوض (<strong>Descended presenting part</strong>) على الأعصاب العجزية (<strong>Sacral nerves</strong>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / تِركة امتحان:</strong> لو جالك سؤال في الامتحان: "ليه الست بتحس بـ <strong>Cramps</strong> في رجليها في المرحلة الثانية؟" أو "ليه بتحزق غصب عنها؟" — اربطها بالضغط الميكانيكي لرأس الجنين: ضغط على الـ <strong>Sacral nerves</strong> يعمل <strong>Cramps</strong>، وضغط على الـ <strong>Pelvic floor muscles</strong> يعمل <strong>Involuntary bearing down</strong>.
+    </div>
+
+    <!-- 3. الأعراض والعلامات الظاهرة على الأم -->
+    <div class="lec-section-banner">ثالثاً | الأعراض والعلامات الظاهرة على الأم (Signs &amp; Symptoms of 2nd Stage)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ لما تبص على الأم في المرحلة الثانية، هتشوف عليها العلامات دي بوضوح:</strong></p>
+
+    <p class="lec-bullet">• الانقباضات بتكون قوية ومتكررة جداً (<strong>Contractions become strong and more frequent</strong>).</p>
+    <p class="lec-bullet">• الأغشية الجنينية بتكون منفجرة (<strong>Membranes are ruptured</strong>).</p>
+    <p class="lec-bullet">• منطقة العجان بتبدأ تبرز لبره وفتحة الشرج بتبدأ توسع وتفتح (<strong>Perineum starts to bulge and the anal orifice starts to dilate</strong>).</p>
+    <p class="lec-bullet">• الأم بتبدأ تحزق لاإرادياً وبتحس برغبة شديدة إنها تدخل الحمام تعمل إخراج (<strong>Involuntary bearing down and feels the desire to defecate</strong>) — وده بسبب ضغط الرأس على المستقيم.</p>
+    <p class="lec-bullet">• نفسيتها بتكون متوترة وسريعة الانفعال ومش طايقة حد يلمسها، وممكن تعيط لو حد ضايقها أو قاطعها (<strong>Apprehensive, irritable, unwilling to be touched and may cry if disturbed</strong>).</p>
+    <p class="lec-bullet">• بتحس بالإحباط وإنها مش قادرة تتحمل وتدير الولادة لوحدها (<strong>Frustrated and unable to manage labor alone</strong>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">ملاحظة مهمة جداً (N.B):</strong> مع كل انقباضة وحزق، رأس البيبي بتتقدم لبره شوية وبعدين ترجع لورا تاني (<strong>Advances and then recedes</strong>) أول ما الرحم يرتخي/ينكمش (<strong>As the uterus retracted</strong>). الحركة دي اللي رايحة جاية مش فشل! دي بتعمل توسيع وتمدد تدريجي للمهبل وفتحته (<strong>Dilatation and wideness of vagina and its introitus</strong>) عشان الرأس تعدي من غير تمزق عنيف.
+    </div>
+
+    <!-- 4. آلية الولادة الطبيعية -->
+    <div class="lec-section-banner">رابعاً | آلية الولادة الطبيعية (Mechanism of Normal Labor)</div>
+
+    <h4 class="lec-term-heading">تعريف الآلية (Mechanism of Normal Labor)</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Definition:</strong> An <strong class="lec-keyword">orderly series of adaptive changes</strong> in the <strong class="lec-keyword">attitude and positions</strong> of the fetus as it passes through the <strong class="lec-keyword">irregular shaped pelvic cavity</strong>.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> تجويف الحوض مش ماسورة مستقيمة؛ مدخله واسع بالعرض ومخرجه واسع بالطول. فعشان البيبي يعدي منه، لازم يلف ويغير وضع رأسه وجسمه في خطوات مرتبة بنقسمها لجزئين: <strong>(a) ولادة الرأس (Delivery of the Head)</strong> و <strong>(b) ولادة الكتف (Delivery of the Shoulder)</strong>.</p>
+
+    <h4 class="lec-term-heading">أولاً: خطوات ولادة الرأس (a. Delivery of the Head)</h4>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th style="width: 28%;">الخطوة والترتيب</th>
+          <th>اللي بيحصل بالظبط (الفهم والآلية)</th>
+        </tr>
+        <tr>
+          <td><strong>1. النزول (Descent)</strong></td>
+          <td>نزول الجنين لتحت جوه الحوض. بيعتمد على 3 عوامل (<strong>Factors of descent</strong>):<br>• انقباض وتراجع عضلة الرحم (<strong>Uterine contraction &amp; retraction</strong>).<br>• القوة الإرادية لعضلات البطن والحجاب الحاجز (<strong>Voluntary: abdominal, diaphragm muscles</strong>).<br>• فرد جسم الجنين (<strong>Unfolding of fetus</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>2. الانغراس (Engagement)</strong></td>
+          <td>بيحصل لما أكبر قطر عرضي في رأس الجنين، وهو الـ <strong>Biparietal diameter</strong>، يعدي مستوى مدخل الحوض (<strong>Pass the plane of pelvic inlet</strong>).</td>
+        </tr>
+        <tr>
+          <td><strong>3. الانثناء الكامل (Flexion)</strong></td>
+          <td>الرأس بتتني دقنها على صدرها عشان تصغر حجمها. ده بيعتمد على نظرية الرافعة ذات الذراعين (<strong>Two-armed lever theory</strong>):<br>• <strong>الذراع القصير (Short lever):</strong> من مؤخرة الرأس (<strong>Occiput</strong>) لمفصل الرقبة (<strong>Atlanto-occipital joint</strong>).<br>• <strong>الذراع الطويل (Long lever):</strong> من الجبهة (<strong>Sinciput</strong>) لمفصل الرقبة (<strong>Atlanto-occipital joint</strong>).<br>لما الرأس بتلاقي مقاومة وهي نازلة، القوة اللي بتضغط على الذراع الطويل (<strong>Sinciput</strong>) بتكون أكبر، فبتزقه لفوق وتزود انثناء الرأس (<strong>Increased flexion</strong>).<br><strong>النتيجة (Effect of increased flexion):</strong> (1) الرأس بتدخل الحوض بأصغر قطر ليها وهو <strong>Suboccipito-bregmatic diameter (9.5 cm)</strong>. (2) مؤخرة الرأس (<strong>Occiput</strong>) بتقابل قاع الحوض الأول عشان تستعد للدوران الداخلي.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>4. الدوران الداخلي (Internal Rotation)</strong></td>
+          <td>مؤخرة الرأس بتلف لقدام ناحية عظمة العانة. <strong>أسبابه (Causes):</strong><br>1. نصفي عضلة قاع الحوض المايلين (<strong>Two sloping halves of levator ani</strong>) اللي اتجاههم لتحت ولقدام (<strong>Downwards, forwards</strong>) فبيوجهوا الرأس لقدام.<br>2. شكل الحوض (<strong>Shape of pelvis</strong>): المدخل (<strong>Inlet</strong>) واسع بالعرض (<strong>Wide transverse</strong>)، لكن المخرج (<strong>Outlet</strong>) واسع بالطول من قدام لورا (<strong>Wide anteroposterior diameter</strong>)، فلازم الرأس تلف عشان تيجي على قد المخرج.</td>
+        </tr>
+        <tr>
+          <td><strong>5. البسط أو الفرد (Extension)</strong></td>
+          <td>هنا الرأس بتخرج لبره! منطقة ما تحت مؤخرة الرأس (<strong>Sub-occipital region</strong>) بتتعشق وتثبت تحت عظمة العانة (<strong>Hinges under the symphysis pubis</strong>) كنقطة ارتكاز.<br>الرأس بيتأثر بقوتين (<strong>2 forces</strong>): قوة لتحت ولقدام من انقباضات الرحم (<strong>Downward &amp; forward</strong>)، وقوة لفوق ولقدام من عضلات قاع الحوض (<strong>Upward &amp; forward</strong>). محصلة القوتين دول بتخلي الرأس تتفرد وتخرج لفوق وقدام.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>6. استعادة الوضع (Restitution)</strong></td>
+          <td>أول ما الرأس تطلع بره، مؤخرة الرأس (<strong>Occiput</strong>) بتلف <strong>1/8 دايرة (1/8th a circle)</strong> في الاتجاه العكسي للدوران الداخلي (<strong>Opposite direction to internal rotation</strong>)، عشان تفك التواء الرقبة (<strong>Undo the twist of the neck</strong>) اللي حصل بسبب الدوران الداخلي.</td>
+        </tr>
+        <tr>
+          <td><strong>7. الدوران الخارجي (External Rotation)</strong></td>
+          <td>مؤخرة الرأس بتلف <strong>1/8 دايرة كمان</strong> في نفس اتجاه الـ <strong>Restitution</strong>. طب ليه بتلف تاني؟ ده مش من الرأس نفسها، ده انعكاس للدوران الداخلي للكتف الأمامي (<strong>Internal rotation of the anterior shoulder</strong>) اللي لف 1/8 دايرة جوه الحوض من القطر المايل (<strong>Oblique</strong>) للقطر الأمامي الخلفي (<strong>Anteroposterior diameter</strong>) عشان يستعد للخروج.</td>
+        </tr>
+      </table>
+    </div>
+
+    <h4 class="lec-term-heading">ثانياً: ولادة الكتف والجذع (b. Delivery of the Shoulder)</h4>
+
+    <p class="lec-bullet">• الكتف الأمامي (<strong>Anterior shoulder</strong>) بيكون تحت قوس العانة (<strong>Pubic arch</strong>)، فبيخرج الكتف الأمامي الأول.</p>
+    <p class="lec-bullet">• بعده عن طريق الانثناء الجانبي للعمود الفقري للجنين (<strong>Lateral flexion of fetal spine</strong>)، بيخرج الكتف الخلفي (<strong>Posterior shoulder</strong>).</p>
+    <p class="lec-bullet">• بقية الجذع (<strong>Trunk</strong>) بينثني جانبياً حوالين عظمة العانة (<strong>Undergoes lateral flexion around the symphysis</strong>) وبيتولد بسرعة.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من أرقام الـ Rotation!</strong><br>
+      • في الـ <strong>Restitution:</strong> الرأس بتلف <strong>1/8 دايرة</strong> عكس الـ <strong>Internal rotation</strong> عشان تفك التواء الرقبة.<br>
+      • في الـ <strong>External Rotation:</strong> الرأس بتلف <strong>1/8 دايرة تاني</strong> في نفس اتجاه الـ <strong>Restitution</strong> عشان الكتف الأمامي بيلف جوه للـ <strong>AP diameter</strong>.
+    </div>
+
+    <!-- 5. إدارة المرحلة الثانية وحماية العجان -->
+    <div class="lec-section-banner">خامساً | إدارة المرحلة الثانية وحماية العجان (Management of 2nd Stage)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ المهمة الأساسية للشخص اللي بيولّد (Attendant):</strong> حاجتين أساسيتين: منع العدوى والتلوث (<strong>Avoid sepsis</strong>) و التحكم في خروج الرأس لمنع تمزق العجان (<strong>Control delivery of head to avoid perineal tears</strong>).</p>
+
+    <h4 class="lec-term-heading">أولاً: ولادة الرأس وحماية العجان (Delivery of the Head &amp; Protection of Perineal Trauma)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بنحمي منطقة العجان من التمزق عن طريق 3 خطوات:</strong></p>
+
+    <p class="lec-bullet">• <strong>1. نحافظ على انثناء الرأس (Maintenance of flexion of the head):</strong> أول ما العجان يبدأ يبرز لحد ما يحصل التتويج (<strong>Crowning</strong>) — يعني أوسع حتة في الرأس تبان وتثبت ومترجعش تاني؛ وبنسند الرأس عشان نمنع الفرد السريع (<strong>Preventing rapid extension</strong>) ونتحكم في الـ <strong>Crowning</strong> ونريح العجان عشان الوش يطلع بأمان.</p>
+    <p class="lec-bullet">• <strong>2. نولّد الرأس ببطء ما بين انقباضات الرحم (Delivery of head slowly between uterine contractions):</strong> مش في عز الطلقة عشان منديش فرصة للاندفاع المفاجئ اللي يقطع الأنسجة.</p>
+    <p class="lec-bullet">• <strong>3. نعمل شق العجان (Episiotomy):</strong> عند الضرورة فقط (<strong>When necessary</strong>).</p>
+
+    <h4 class="lec-term-heading">ثانياً: بعد ولادة الرأس مباشرة (After Delivery of Head)</h4>
+
+    <p class="lec-bullet">• <strong>1.</strong> نمسح جفون عين البيبي بقطنة معقمة وجافة (<strong>The baby’s eyelids are swabbed by dry sterile cotton</strong>).</p>
+    <p class="lec-bullet">• <strong>2.</strong> نفحص بإصبعنا جوه (<strong>P.V</strong>) عشان نطمن مفيش أي لفة من الحبل السري حوالين رقبة البيبي (<strong>Any loop or cord coiled around the neck</strong>).</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟ (لو لقيت الحبل السري ملفوف حوالين الرقبة):</strong> قدامك حل من اتنين حسب شدته:</p>
+    <p class="lec-bullet">• <strong>لو اللّفة واسعة ومرنة:</strong> بنزحلقها ونعديها من فوق رأس البيبي (<strong>Slipping of the coil</strong>).</p>
+    <p class="lec-bullet">• <strong>لو اللّفة مشدودة وضيقّة (Tight):</strong> بنمسك الحبل السري بمشبكين جراحيين ونقطعه ما بينهم (<strong>Division of the cord in between 2 clamps</strong>) فوراً قبل ما نكمل ولادة الكتف.</p>
+
+    <!-- 6. الرعاية التمريضية للمرحلة الثانية -->
+    <div class="lec-section-banner">سادساً | الرعاية التمريضية للمرحلة الثانية (Nursing Management of 2nd Stage)</div>
+
+    <h4 class="lec-term-heading">أولاً: التقييم (Assessment)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ التقييم التمريضي بيشمل 3 حاجات أساسيين:</strong></p>
+    <p class="lec-bullet">• انقباضات الرحم (<strong>Uterine contraction</strong>).</p>
+    <p class="lec-bullet">• الحالة الجسدية والنفسية للأم (<strong>Maternal physical and emotional status</strong>).</p>
+    <p class="lec-bullet">• سلامة وحالة الجنين (<strong>Fetal well-being</strong>).</p>
+
+    <h4 class="lec-term-heading">ثانياً: التشخيص التمريضي (Nursing Diagnosis)</h4>
+    <p class="lec-bullet">• <strong>1.</strong> ألم مرتبط بنزول الجنين وتمدد المهبل والعجان (<strong>Pain related to descent of the fetus and stretching of vagina and perineum</strong>).</p>
+    <p class="lec-bullet">• <strong>2.</strong> إرهاق وتعب مرتبط بعدم القدرة على الراحة ومجهود الدفع (<strong>Fatigue related to inability to rest and pushing effort</strong>).</p>
+    <p class="lec-bullet">• <strong>3.</strong> قلق مرتبط بعدم معرفة نتيجة عملية الولادة (<strong>Anxiety related to unknown outcome of labor process</strong>).</p>
+    <p class="lec-bullet">• <strong>4.</strong> خطورة عالية للإصابة بالعدوى (<strong>High risk of infection</strong>).</p>
+
+    <!-- 7. النقل لغرفة الولادة والتجهيزات -->
+    <div class="lec-section-banner">سابعاً | النقل لغرفة الولادة والتجهيزات (Transfer to Delivery Room &amp; Preparation)</div>
+
+    <h4 class="lec-term-heading">أولاً: متى ننقل الأم لغرفة الولادة؟ (Transfer to Delivery Room)</h4>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th style="width: 24%;">حالة الأم</th>
+          <th style="width: 38%;">توقيت النقل لغرفة الولادة</th>
+          <th>ليه الفرق ده؟ (الفهم)</th>
+        </tr>
+        <tr>
+          <td><strong>البكرية<br>(Primigravida)</strong></td>
+          <td>لما عنق الرحم يفتح بالكامل (<strong>Fully dilated - 10 cm</strong>) والجزء المتقدم من الجنين يبان (<strong>Presenting part is seen</strong>).</td>
+          <td>لأن نزول الرأس عندها بياخد وقت أطول، فمفيش داعي ننقلها بدري قبل ما الرأس تبان.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>متعددة الولادات<br>(Multipara)</strong></td>
+          <td>لما عنق الرحم يوصل <strong>7 – 8 سم (3 – 4 fingers)</strong>.</td>
+          <td>لأن الولادة عندها بتتقدم بسرعة جداً وممكن تولد فجأة قبل ما تلحق توصل غرفة الولادة.</td>
+        </tr>
+      </table>
+    </div>
+
+    <h4 class="lec-term-heading">ثانياً: تجهيز غرفة الولادة (Preparation of the Delivery Room)</h4>
+    <p class="lec-bullet">• عربة الولادة وصينية أدوية الطوارئ لازم يكونوا جاهزين (<strong>Delivery trolley and emergency drug tray should be ready</strong>).</p>
+    <p class="lec-bullet">• الغرفة لازم تكون دافية كفاية (<strong>The room should be warm enough</strong>) عشان المولود ميبردش.</p>
+    <p class="lec-bullet">• كل أدوات العناية بالطفل تكون موجودة، وعربة الإنعاش تكون جاهزة للاستخدام في أي وقت (<strong>Resuscitation trolley ready for use at all time</strong>).</p>
+    <p class="lec-bullet">• ضمان أمان وسلامة الأم (<strong>Safety of woman should be ensured</strong>).</p>
+    <p class="lec-bullet">• الالتزام الصارم بالتعقيم التام (<strong>Strict aseptic technique should be maintained</strong>).</p>
+
+    <h4 class="lec-term-heading">ثالثاً: تجهيز الأم (Preparation of the Woman)</h4>
+    <p class="lec-bullet">• بنحط الست على ترابيزة الولادة ونحط رجليها في حاملات الرجلين (<strong>Put her legs in leg holders</strong>).</p>
+    <p class="lec-bullet">• بنلبّس الرجلين والفخذين أغطية معقمة (<strong>Sterile leggings</strong>)، وبنفرش فوط معقمة فوق البطن وتحت المقعدة بحيث نسيب بس منطقة الفرج والعجان مكشوفين (<strong>Leaving only the vulva and perineum exposed</strong>).</p>
+
+    <h4 class="lec-term-heading">رابعاً: أوضاع الأم أثناء الولادة (Posture of Woman in Labor)</h4>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th style="width: 34%;">الوضع (Position)</th>
+          <th>المميزات (Advantages)</th>
+        </tr>
+        <tr>
+          <td><strong>وضع الاستلقاء على الظهر / وضع الولادة<br>(Dorsal recumbent / Lithotomy position)</strong></td>
+          <td>1. بيساعد على استخدام المجهود الإرادي للدفع بشكل أفضل (<strong>Voluntary effort is better brought up</strong>).<br>2. مش محتاجين نغير وضع الست عشان نسمع نبض الجنين (<strong>Check FHS</strong>) أو ندير المرحلة الثالثة (<strong>Conduct 3rd stage</strong>).<br>3. تغطية الست بالتعقيم والحفاظ على الـ <strong>Aseptic techniques</strong> بيكون سهل جداً.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>وضع النوم على الجانب الأيسر<br>(Left lateral position)</strong></td>
+          <td>1. بيقلل احتمالية تمزق العجان (<strong>Decrease liability for perineal laceration</strong>).<br>2. بيسهّل التعامل مع الكتفين وإخراجهم (<strong>Easy manipulation of shoulders</strong>).</td>
+        </tr>
+      </table>
+    </div>
+
+    <h4 class="lec-term-heading">خامساً: تجهيز الشخص المولّد (Preparation of the Attendant)</h4>
+    <p class="lec-bullet">• يلبس غطاء الرأس والكمامة (<strong>Cap and mask</strong>)، يغسل ويعقم إيديه جراحياً (<strong>Wash and scrub hands</strong>)، ويلبس الجاون والجوانتي المعقمين (<strong>Sterile gown and gloves</strong>).</p>
+    <p class="lec-bullet">• <strong>توقيت التعقيم (Scrub up timing):</strong> في البكرية (<strong>Primigravida</strong>) بيبدأ يتعقم لما رأس الجنين تبان في الفرج أثناء الانقباضات (<strong>When the head is seen in the vulva during contractions</strong>). أما في متعددة الولادات (<strong>Multipara</strong>) فبيبدأ يتعقم قرب نهاية المرحلة الأولى (<strong>Towards the end of the 1st stage</strong>).</p>
+
+    <!-- 8. توفير الراحة وتوجيه الدفع الصحيح -->
+    <div class="lec-section-banner">ثامناً | توفير الراحة وتوجيه الدفع الصحيح (Promotion of Comfort &amp; Bearing Down)</div>
+
+    <h4 class="lec-term-heading">أولاً: توفير الراحة للأم (Promotion of Comfort)</h4>
+    <p class="lec-bullet">• نشجع الست ترتاح وترخي كل عضلاتها ما بين الانقباضات (<strong>Rest and let all muscles relax between contractions</strong>).</p>
+    <p class="lec-bullet">• نديها رشفات بسيطة من المية لترطيب وتخفيف جفاف الفم (<strong>Give a few sips of water to provide moisture and relieve dryness of mouth</strong>).</p>
+    <p class="lec-bullet">• نمسح وشها وإيديها بمية باردة (<strong>Sponge the face and hands with cool water</strong>).</p>
+    <p class="lec-bullet">• نعرفها أول بأول بتقدمها في الولادة عشان نطمنها (<strong>Keep the woman informed of her progress</strong>).</p>
+
+    <h4 class="lec-term-heading">ثانياً: تعليم وتوجيه الحزق والدفع (Bearing Down)</h4>
+    <p class="lec-bullet">• نسند ظهر الأم بمخدات زيادة عشان تاخد وضع نصف الجلوس (<strong>Semi-recumbent position</strong>).</p>
+    <p class="lec-bullet">• نشجعها تدفع أثناء الانقباضات بس، وترتاح تماماً ما بينها (<strong>Push during contractions, and relax between</strong>).</p>
+    <p class="lec-bullet">• <strong>الطريقة الصحيحة للحزق (How to bear down):</strong> تاخد نفس عميق (<strong>Takes a deep breath</strong>)، تحبسه جوه صدرها (<strong>Holds it</strong>)، تقفل شفايفها (<strong>Closes her lips</strong>)، وتضغط لتحت (<strong>Bears down</strong>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك! ممنوع الصريخ أثناء الحزق:</strong> لازم ننبه على الست إنها متصرخش أو تطلع أي صوت أثناء الدفع (<strong>Must not cry out or make any sound</strong>). ليه؟ لأن الصريخ بيفتح الحنجرة ويطلع الهوا اللي محبوس في الصدر، فمعظم قوة الدفع بتضيع في الفاضي (<strong>Much of the expulsive force will be wasted</strong>) والست بتتعب على مفيش.
+    </div>
+
+    <!-- 9. متابعة وملاحظة الأم عن قرب -->
+    <div class="lec-section-banner">تاسعاً | متابعة وملاحظة الأم عن قرب (Observation of the Mother)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ لازم نراقب حالة الأم بدقة عن طريق 3 حاجات:</strong></p>
+    <p class="lec-bullet">• قياس نبض الأم كل <strong>10 دقائق</strong> (<strong>Every 10 minutes</strong>).</p>
+    <p class="lec-bullet">• مراقبة قوة وتكرار انقباضات الرحم عن قرب (<strong>Strength and frequency of contraction closely watched</strong>).</p>
+    <p class="lec-bullet">• جسّ الرحم باليد ما بين الانقباضات للتأكد من ارتخائه (<strong>Uterus is palpated in between contractions for its relaxation</strong>) — عشان لو الرحم مبيرتاحش ده خطر على الأم والجنين.</p>
+
+    <!-- 10. التقييم النهائي -->
+    <div class="lec-section-banner">عاشراً | التقييم النهائي (Evaluation)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ في نهاية المرحلة الثانية، بنعرف إن رعايتنا نجحت لو اتحققت الـ 4 نتائج دول:</strong></p>
+    <p class="lec-bullet">• <strong>1.</strong> الست قادرة تدفع وتحزق بكفاءة (<strong>The woman is able to push effectively</strong>).</p>
+    <p class="lec-bullet">• <strong>2.</strong> الست حصلت على الدعم والراحة من فريق التمريض (<strong>She gains support and comfort from the nursing personnel</strong>).</p>
+    <p class="lec-bullet">• <strong>3.</strong> تم الحفاظ على حالتها الفسيولوجية والنفسية مستقرة (<strong>Her physiological and psychological status has been maintained</strong>).</p>
+    <p class="lec-bullet">• <strong>4.</strong> تم ولادة الطفل بسلام وبدون صعوبات (<strong>The infant is born without difficulty</strong>).</p>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
