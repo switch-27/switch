@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Educational Materials (Teaching Media) - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- 1. Introduction -->
+    <div class="lec-section-banner">أولاً | مقدمة: إيه فكرة الوسائل التعليمية أصلاً؟ (Introduction)</div>
+
+    <p class="lec-subpoint">تخيل إنك بتشرح لمريض أو لطالب تمريض فكرة معقدة زي طريقة عمل القلب أو خطوات حقن معينة بالكلام بس. الكلام لوحده ممكن يتنسي أو يتفهم غلط. هنا بتيجي أهمية الـ <strong>Instructional materials</strong> اللي بتدّي للمدرس في المجال الصحي (health professional educator) أدوات عشان يوصّل الرسالة التعليمية بـ 4 صفات مهمة: <strong class="lec-keyword">creatively</strong> (بإبداع)، <strong class="lec-keyword">clearly</strong> (بوضوح)، <strong class="lec-keyword">accurately</strong> (بدقة)، و <strong class="lec-keyword">in a timely manner</strong> (في الوقت المناسب).</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> معناه إن الوسائل دي مش مجرد ديكور في المحاضرة، دي بتعمل 3 حاجات عملية مع المدرس والمتعلم:</p>
+    <p class="lec-bullet">• <strong>بتثبّت المعلومة (<span class="lec-keyword">reinforce information</span>):</strong> يعني بعد ما تشرحها، الوسيلة بتأكدها في دماغ الطالب.</p>
+    <p class="lec-bullet">• <strong>بتوضح المفاهيم المجردة وتبسط الرسائل المعقدة (<span class="lec-keyword">clarify abstract concepts &amp; simplify complex messages</span>):</strong> الحاجة اللي مش ملموسة أو صعبة، الصورة أو المجسم بيخليها واضحة قدام عينك.</p>
+    <p class="lec-bullet">• <strong>بتساعد المتعلمين في الاكتساب والاحتفاظ:</strong> مش بس إنهم يكتسبوا المعرفة والمهارات (<span class="lec-keyword">acquiring knowledge and skills</span>)، لأ والأهم إنهم يحتفظوا باللي اتعلموه بشكل أكبر (<span class="lec-keyword">retaining more effectively what they learn</span>).</p>
+
+    <!-- 2. Definition of Instructional Materials -->
+    <div class="lec-section-banner">ثانياً | التعريف والكلمات المفتاحية (Definition of Instructional Materials)</div>
+
+    <p class="lec-subpoint">المحاضرة جابت تعريفين للـ <strong>Instructional materials</strong>، والاثنين بيلفوا حوالين فكرة واحدة لو فهمتها مش هتتلخبط في أي سؤال صح وغلط أو اختياري:</p>
+
+    <h4 class="lec-term-heading">1. التعريف الأول (Definition 1)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • "The instructional materials are <strong class="lec-keyword">tools or aids</strong> used to <strong class="lec-keyword">transmit information</strong> and <strong class="lec-keyword">complement</strong> the efforts of teacher."
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ المفتاح هنا:</strong> كلمة <strong class="lec-keyword">tools or aids</strong> (أدوات مساعدة) + <strong class="lec-keyword">transmit information</strong> (بتنقل المعلومة) + <strong class="lec-keyword">complement</strong> (بتكمّل مجهود المدرس).</p>
+
+    <h4 class="lec-term-heading">2. التعريف الثاني (Definition 2)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • "Instructional materials, also known as tools and aids, are mechanisms or objects to transmit information that are intended to <strong class="lec-keyword">supplement, rather than replace</strong>, the act of teaching and the role of the teacher."
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / تِركة امتحان:</strong> دي أشهر تركة في الامتحانات: الوسائل التعليمية <strong class="lec-keyword">supplement, rather than replace</strong> (بتكمّل وبتساعد المدرس، مش بتيجي مكانه ولا بتلغي دوره). لو جابلك في الامتحان إنها <em>"replace the role of the teacher"</em>، تبقى الإجابة غلط فوراً!
+    </div>
+
+    <!-- 3. Purposes of Media -->
+    <div class="lec-section-banner">ثالثاً | أهداف الوسائل التعليمية (Purposes of Media)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ ليه بنستخدم الوسائل التعليمية؟</strong> بص كدا على الـ 5 أهداف اللي بتحققهم الـ Media، هتلاقيهم متقسمين بين مساعدة المدرس ومساعدة الطالب:</p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Provides the educators with aids to creatively and clearly deliver information:</strong> بتدي للمدرس أدوات يوصّل بيها المعلومة بإبداع ووضوح.</p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Helps teacher reinforce information and clarify or simplify complex concepts or messages:</strong> بتساعد المدرس يثبّت المعلومة ويوضح أو يبسّط المفاهيم والرسائل المعقدة.</p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Stimulates interest and adds variety:</strong> بتكسر الملل! بتثير اهتمام الطالب وبتضيف تنوّع في الشرح بدل الكلام السردي المستمر.</p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Enhances retention of information/learning more effectively:</strong> بتقوّي تثبيت المعلومة في الذاكرة وبتخلي التعلم يثبت بكفاءة أعلى.</p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Improves learning effectiveness and satisfaction:</strong> بترفع كفاءة التعلم نفسه وكمان رضا الطالب واستمتاعه بالعملية التعليمية.</p>
+
+    <!-- 4. Components of Media -->
+    <div class="lec-section-banner">رابعاً | مكونات الوسيلة التعليمية (Components of Media)</div>
+
+    <p class="lec-subpoint">أي وسيلة تعليمية في الدنيا عاملة زي الهرم المكون من 3 طبقات متكاملة: <strong>Delivery system</strong> و <strong>Content</strong> و <strong>Presentation</strong>. تعال نفهم كل واحد فيهم:</p>
+
+    <h4 class="lec-term-heading">1. Delivery system — نظام التوصيل (الحامل للرسالة)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It is composed of <strong class="lec-keyword">software and hardware</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> الـ Delivery system هو الوسيلة المادية والبرمجية اللي هتشيل المعلومة وتوصّلها. والمثال اللي في المحاضرة واضح جداً: لما بتعرض محاضرة باستخدام شرائح <strong>PowerPoint slides</strong> (دي الـ <span class="lec-keyword">Software</span>) على جهاز <strong>Computer</strong> (ده الـ <span class="lec-keyword">Hardware</span>). يعني الجهاز + البرنامج الاتنين مع بعض اسمهم Delivery system.</p>
+
+    <h4 class="lec-term-heading">2. Content — المحتوى</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It includes the <strong class="lec-keyword">actual information</strong> that has to be communicated to the audience.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من المثال ده عشان مهم في الاستنتاج:</strong> المحاضرة بتقول إن الفيديوهات (<strong class="lec-keyword">Videos</strong>) وكمان الأدوات الحقيقية (<strong class="lec-keyword">real equipment</strong>) اللي بنستخدمها في الـ <em>demonstrations and return demonstrations</em> (الشرح العملي وإعادة التطبيق) بتكون فعّالة جداً في توصيل المحتوى المرتبط بالتعلم الحركي أو المهاري (<strong class="lec-keyword">psychomotor learning</strong>). يعني لو جالك سؤال عن وسيلة توصل محتوى psychomotor، دور على طول على videos أو real equipment!
+    </div>
+
+    <h4 class="lec-term-heading">3. Presentation — طريقة العرض</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It is the <strong class="lec-keyword">way in which the information is presented</strong>, which is highly significant in the selection and use of media.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> مش كفاية يكون عندك كمبيوتر (Delivery system) ومعلومة صح (Content)؛ الأسلوب والطريقة اللي المعلومة بتتعرض بيها (Presentation) بتفرق جداً في اختيارك للوسيلة واستخدامها صح.</p>
+
+    <!-- 5. Principles Guiding the Selection of Teaching Media -->
+    <div class="lec-section-banner">خامساً | مبادئ اختيار الوسيلة التعليمية (Principles Guiding the Selection of Teaching Media)</div>
+
+    <p class="lec-subpoint">بص كدا على الـ 12 مبدأ دول، بدل ما تحفظهم صم، هنقسمهم لـ 4 مجموعات في دماغك عشان لو جه أي موقف في الامتحان تعرف تستنتجه على طول:</p>
+
+    <h4 class="lec-term-heading">المجموعة الأولى: مبادئ تخص الطالب نفسه (Learner-Centered)</h4>
+    <p class="lec-bullet">• <strong>1. <span class="lec-keyword">Consider learners' readiness level</span>:</strong> تراعي مستوى استعداد الطالب النفسي والعقلي والبدني للتعلم.</p>
+    <p class="lec-bullet">• <strong>2. <span class="lec-keyword">Choose media content that reflects the learners' needs and interests</span>:</strong> المحتوى اللي جوه الوسيلة لازم يعكس احتياجات واهتمامات المتعلمين.</p>
+    <p class="lec-bullet">• <strong>3. <span class="lec-keyword">Select media relevant to the audience</span>:</strong> اختار وسيلة مناسبة ومتصلة بطبيعة الجمهور اللي قدامك.</p>
+    <p class="lec-bullet">• <strong>4. <span class="lec-keyword">Media should complement the developmental stages, educational levels, and sensory abilities of the learners</span>:</strong> الوسيلة لازم تكمّل وتناسب المرحلة العمرية/النمائية (developmental stages)، والمستوى التعليمي (educational levels)، والقدرات الحسية (sensory abilities — يعني لو حد نظره ضعيف أو سمعه ضعيف تراعي ده).</p>
+
+    <h4 class="lec-term-heading">المجموعة الثانية: مبادئ تخص أسلوب التعلم وتطبيق المعلومة</h4>
+    <p class="lec-bullet">• <strong>5. <span class="lec-keyword">Consider preferred styles of learning and teaching in the selection of media</span>:</strong> تراعي أنماط التعلم المفضلة عند الطلبة وأسلوب التدريس المفضل عند المدرس.</p>
+    <p class="lec-bullet">• <strong>6. <span class="lec-keyword">Provide opportunities to apply knowledge</span>:</strong> الوسيلة متبقاش للفرجة وبس، لازم تدي فرصة لتطبيق المعرفة.</p>
+    <p class="lec-bullet">• <strong>7. <span class="lec-keyword">Choose a variety to enhance the learner's attention</span>:</strong> نوّع في الوسائل عشان تجذب وتزوّد انتباه المتعلم ومايسرحش.</p>
+
+    <h4 class="lec-term-heading">المجموعة الثالثة: مبادئ تخص البيئة والتجربة التعليمية والمحتوى</h4>
+    <p class="lec-bullet">• <strong>8. <span class="lec-keyword">Provide a conducive environment for learning</span>:</strong> توفر بيئة مهيأة ومناسبة للتعلم (إضاءة، صوت، قعدة مريحة).</p>
+    <p class="lec-bullet">• <strong>9. <span class="lec-keyword">Media must support the planned learning experience</span>:</strong> الوسيلة لازم تخدم وتدعم التجربة التعليمية المتخططلها (مش وسيلة شاطحة بره الدرس).</p>
+    <p class="lec-bullet">• <strong>10. <span class="lec-keyword">Media information should be accurate, latest, unbiased, and appropriate</span>:</strong> المعلومات اللي جوه الوسيلة لازم تتحقق فيها 4 شروط: دقيقة (accurate)، حديثة (latest)، محايدة وغير متحيزة (unbiased)، ومناسبة (appropriate).</p>
+
+    <h4 class="lec-term-heading">المجموعة الرابعة: مبادئ تخص الإمكانيات والمدرس</h4>
+    <p class="lec-bullet">• <strong>11. <span class="lec-keyword">Media should match the available financial resources</span>:</strong> تناسب الميزانية والفلوس المتاحة (ماينفعش أطلب أجهزة بملايين والميزانية متسمحش).</p>
+    <p class="lec-bullet">• <strong>12. <span class="lec-keyword">Select media that is familiar to teachers</span>:</strong> اختار وسيلة المدرس بيعرف يشغلها ومألوفة ليه عشان ميحصلش عطلة قدام الطلبة.</p>
+
+    <!-- 6. Factors Affecting Choices of Instructional Materials -->
+    <div class="lec-section-banner">سادساً | العوامل المؤثرة في الاختيار (Factors Affecting Choices of Instructional Materials)</div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / تِركة امتحان:</strong> في الامتحان ممكن يسألك: إيه هما الـ 3 عوامل الرئيسية اللي بيحددوا اختيارك للوسيلة التعليمية؟ هما 3 بالظبط:
+    </div>
+
+    <p class="lec-bullet">• <strong>1. <span class="lec-keyword">Characteristics of the learner</span>:</strong> خصائص المتعلم (سنه، تعليمه، قدراته الحسية، مستواه في القراءة، استعداده).</p>
+    <p class="lec-bullet">• <strong>2. <span class="lec-keyword">Characteristics of the medium</span>:</strong> خصائص الوسيلة نفسها (تكلفتها، سهولة نقلها، بتوفر تفاعل ولا لأ، مناسبة لعدد كبير ولا صغير).</p>
+    <p class="lec-bullet">• <strong>3. <span class="lec-keyword">Characteristics of the task to be achieved</span>:</strong> طبيعة المهمة أو الهدف اللي عايز تحققه (هل بتعلّم معلومة نظرية Cognitive، ولا مهارة يدوية Psychomotor، ولا بتغيّر اتجاه وقيم Affective؟).</p>
+
+    <!-- 7. Types of Instructional Materials -->
+    <div class="lec-section-banner">سابعاً | أنواع الوسائل التعليمية (Types of Instructional Materials)</div>
+
+    <p class="lec-subpoint">الوسائل التعليمية بتتقسم لـ 3 أنواع كبار: <strong>Written materials</strong> (مواد مكتوبة)، <strong>Demonstration materials</strong> (مواد عرض وتوضيح عملي)، و <strong>Audiovisual materials</strong> (مواد سمعية وبصرية). تعال نفصص كل نوع بأمثلته ومميزاته وعيوبه عشان تعرف تستنتج أي سؤال.</p>
+
+    <h4 class="lec-term-heading">1. Written Materials — المواد المكتوبة</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ أمثلتها في التثقيف الصحي (health instruction):</strong> <span class="lec-keyword">Books</span> (الكتب)، <span class="lec-keyword">leaflets</span> (النشرات)، <span class="lec-keyword">pamphlets</span> (الكتيبات الصغيرة)، <span class="lec-keyword">brochures</span> (البروشورات)، <span class="lec-keyword">handouts</span> (الأوراق الموزعة)، و <span class="lec-keyword">instruction sheets</span> (أوراق التعليمات).</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ Advantages of written materials (المميزات — افهمها بالمنطق):</strong></p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">Availability of the information to the learner as a reference</span>:</strong> المعلومة بتفضل في إيد المتعلم كمرجع يقدر يرجعله في أي وقت لو نسي.</p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">Acceptability and familiarity to consumers</span>:</strong> الناس متعودة عليها ومقبولة ليهم ومش غريبة عليهم.</p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">Wide variety</span>:</strong> فيها تنوّع كبير جداً من كتاب كبير لورقة تعليمات صغيرة.</p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">Low cost</span>:</strong> تكلفتها قليلة ورخيصة مقارنة بالأجهزة والشاشات.</p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">Portability</span>:</strong> سهلة الحمل والتنقل (تحطها في جيبك أو شنطتك وتمشي).</p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">Ability to individualize for different audiences</span>:</strong> تقدر تفصّلها وتخصصها لكل فئة أو شخص حسب حالته.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ Disadvantages of written materials (العيوب — استنتجها من طبيعة الورق):</strong></p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">Abstractness</span>:</strong> ممكن تكون مجردة وجافة (كلام مكتوب مفيهوش حركة ولا واقع ملموس).</p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">They provide no feedback</span>:</strong> الورقة مش بترد عليك ولا بتقولك إنت فهمت صح ولا غلط!</p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">Proper reading level is essential to learning</span>:</strong> لو الشخص مبيعرفش يقرأ أو مستوى القراءة بتاعه ضعيف، مش هيتعلم منها حاجة.</p>
+
+    <h4 class="lec-term-heading">2. Demonstration Materials — مواد العرض والتوضيح</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ أمثلتها:</strong> يشمل النوع ده أنواع كتير من الـ <strong>non-print media</strong> (وسائل غير مطبوعة كنصوص كتابية طويلة)، زي: <span class="lec-keyword">models and equipment</span> (النماذج والمجسمات والأجهزة)، <span class="lec-keyword">displays</span> (المعروضات)، <span class="lec-keyword">posters</span> (البوسترات)، <span class="lec-keyword">diagrams</span> (الرسوم التخطيطية)، <span class="lec-keyword">illustration</span> (الرسوم التوضيحية)، <span class="lec-keyword">charts</span> (الخرائط واللوحات البيانية)، <span class="lec-keyword">bulletin boards</span> (لوحات الإعلانات/النشرات)، و <span class="lec-keyword">chalk or marker boards</span> (السبورة الطباشيرية أو سبورة الماركر).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">شرط مهم جداً في المحاضرة:</strong> مواد العرض دي لازم تنقل معلومات <strong class="lec-keyword">appropriate and accurate</strong> (مناسبة ودقيقة)، وتكون <strong class="lec-keyword">culturally appropriate</strong> (مناسبة لثقافة الناس وعاداتهم)، وفي مستوى القراءة المناسب للجمهور المستهدف (<strong class="lec-keyword">appropriate reading level for the target audience</strong>). وكمان الـ <em>Posters and bulletin boards</em> من أشهر الطرق المستخدمة في التثقيف الصحي وتقديم المعلومات الصحية.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ Advantages of demonstration materials (المميزات):</strong></p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">Brings the learner closer to reality through active engagement</span>:</strong> بتقرّب المتعلم من الواقع عشان بيتفاعل مع المجسم أو اللوحة بنفسه.</p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">Useful for cognitive reinforcement and psychomotor skill development</span>:</strong> ممتازة لتثبيت المعلومات (Cognitive) وتطوير المهارات اليدوية والعملية (Psychomotor).</p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">Effective use of imagery may impact the affective domain</span>:</strong> بص كدا على الكلمة دي! استخدام الصور المؤثرة ممكن يحرك مشاعر واتجاهات المتعلم (Affective domain).</p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">Many forms are relatively inexpensive</span>:</strong> كتير من أشكالها رخيص نسبياً (زي السبورة والبوسترات).</p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">Opportunity for repetition</span>:</strong> بتدي فرصة للتكرار وإعادة التوضيح أكتر من مرة.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ Disadvantages of demonstration materials (العيوب):</strong></p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">Content may be static, easily dated</span>:</strong> المحتوى بتاعها ممكن يكون ثابت/جامد (static) وبيقدم بسرعة مع تغيّر المعلومات (easily dated).</p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">Can be time-consuming to make</span>:</strong> تصميم وتجهيز المجسمات أو البوسترات واللوحات ممكن ياخد وقت طويل.</p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">Potential for overuse</span>:</strong> ممكن تتستخدم زيادة عن اللزوم فتفقد تأثيرها وتبقى مملة.</p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">Not suitable for simultaneous use with large audiences</span>:</strong> مش مناسبة إن عدد كبير من الناس يشوفوها في نفس الوقت (تخيل مجسم صغير في مدرج فيه 300 طالب!).</p>
+    <p class="lec-bullet">• <strong><span class="lec-keyword">Not suitable for visually impaired learners or for learners with poor abstraction abilities</span>:</strong> مش مناسبة للناس اللي عندهم ضعف بصر (visually impaired) أو اللي قدرتهم على التخيل والتجريد ضعيفة (poor abstraction abilities — لو الرسمة مش واضحة ليهم).</p>
+
+    <h4 class="lec-term-heading">3. Audio-Visual Materials — المواد السمعية والبصرية</h4>
+    <p class="lec-subpoint">النوع ده بيشغّل حاستين مع بعض: السمع والبصر (<span class="lec-keyword">stimulate the visual and auditory senses</span>)، وده بيزوّد قدرة المتعلم على الاحتفاظ بالمعلومة (<span class="lec-keyword">retain information</span>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك قبل ما تشغّل أي Audio-visual material!</strong> زي أي وسيلة تعليمية، لازم الأول تتفحصها وتعاينها قبل العرض (<strong class="lec-keyword">need to be previewed</strong>) لسببين: تتأكد من دقة المحتوى (<strong class="lec-keyword">accuracy of content</strong>) ومناسبتها للجمهور (<strong class="lec-keyword">audience appropriateness</strong>).
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ أشهر أمثلتها:</strong> <span class="lec-keyword">Slides</span> (الشرائح)، <span class="lec-keyword">overhead transparencies</span> (الشفافيات)، <span class="lec-keyword">audiotapes</span> (أشرطة الصوت)، <span class="lec-keyword">computer outputs</span> (مخرجات الكمبيوتر)، و <span class="lec-keyword">videos/DVDs</span> اللي بتتعرض على شاشة (projected onto a screen).</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ Advantages of audio-visual materials (المميزات):</strong></p>
+    <p class="lec-bullet">• <strong>1. <span class="lec-keyword">Helps to make learning process more effective and conceptual</span>:</strong> بتخلي عملية التعلم أكتر فاعلية وتساعد في بناء المفاهيم.</p>
+    <p class="lec-bullet">• <strong>2. <span class="lec-keyword">Helps to grab the attention of students</span>:</strong> بتخطف وتشد انتباه الطلبة.</p>
+    <p class="lec-bullet">• <strong>3. <span class="lec-keyword">Builds interest and motivation</span>:</strong> بتبني الاهتمام والدافعية عند الطالب.</p>
+    <p class="lec-bullet">• <strong>4. <span class="lec-keyword">Even better for over burden classrooms</span>:</strong> بص كدا على النقطة دي! ممتازة جداً للفصول المزدحمة أو اللي فيها ضغط وأعداد كبيرة (عكس المجسمات اللي متنفعش مع العدد الكبير).</p>
+    <p class="lec-bullet">• <strong>5. <span class="lec-keyword">Provides students a realistic approach and experience</span>:</strong> بتدّي الطلبة تجربة ومنهج واقعي قريب من الحقيقة.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ Disadvantages of audio-visual materials (العيوب):</strong></p>
+    <p class="lec-bullet">• <strong>1. <span class="lec-keyword">Technical problems may arise due to power cut and machine failure</span>:</strong> ممكن تحصل مشاكل تقنية زي انقطاع الكهربا أو عطل الجهاز.</p>
+    <p class="lec-bullet">• <strong>2. <span class="lec-keyword">Students distractions</span>:</strong> ممكن تشتت انتباه الطلبة لو متوظفتش صح.</p>
+    <p class="lec-bullet">• <strong>3. <span class="lec-keyword">In general, it is more expensive</span>:</strong> في العموم تكلفتها أعلى بكتير من الورق واللوحات.</p>
+    <p class="lec-bullet">• <strong>4. <span class="lec-keyword">Time-consuming and may need more space</span>:</strong> بتاخد وقت في التجهيز وممكن تحتاج مساحة أكبر للأجهزة والشاشات.</p>
+    <p class="lec-bullet">• <strong>5. <span class="lec-keyword">Inconvenience to carry faraway places</span>:</strong> صعبة ومش مريحة في التنقل لأماكن بعيدة (عكس الكتيبات اللي ليها Portability).</p>
+    <p class="lec-bullet">• <strong>6. <span class="lec-keyword">Lack of knowledge in operation of equipment</span>:</strong> لو المدرس مبيعرفش يشغّل الأجهزة، المحاضرة هتقف!</p>
+
+    <!-- 8. Comparison Table -->
+    <div class="lec-section-banner">ثامناً | خريطة الاستنتاج السريعة للامتحان — مقارنة الـ 3 أنواع</div>
+
+    <p class="lec-table-caption">الجدول ده بيلخصلك الفروق الجوهرية عشان لو جالك سيناريو في الامتحان تعرف تختار الوسيلة الصح أو تطلع العيب الصح من غير ما تحتار:</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>وجه المقارنة</th>
+          <th>Written Materials</th>
+          <th>Demonstration Materials</th>
+          <th>Audio-Visual Materials</th>
+        </tr>
+        <tr>
+          <td><strong>أشهر الأمثلة</strong></td>
+          <td>Books, leaflets, pamphlets, brochures, handouts, instruction sheets</td>
+          <td>Models &amp; equipment, displays, posters, diagrams, illustration, charts, bulletin boards, chalk/marker boards</td>
+          <td>Slides, overhead transparencies, audiotapes, computer outputs, videos/DVDs on screen</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>التأثير والمجالات</strong></td>
+          <td>معلومات مكتوبة (تعتمد على القراءة)</td>
+          <td>Cognitive reinforcement + Psychomotor skill + Imagery (Affective domain)</td>
+          <td>Visual + Auditory senses — تزيد retention وتوضح المفاهيم بشكل واقعي</td>
+        </tr>
+        <tr>
+          <td><strong>التكلفة وسهولة النقل</strong></td>
+          <td>Low cost + Portability (رخيصة وسهلة الحمل)</td>
+          <td>Relatively inexpensive (معظمها رخيص نسبياً لكن تجهيزه ياخد وقت)</td>
+          <td>More expensive + Inconvenience to carry faraway places + تحتاج مساحة</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>حجم الجمهور المناسب</strong></td>
+          <td>تُفصّل لكل فرد أو فئة (Individualize)</td>
+          <td>غير مناسبة لجمهور كبير في نفس الوقت (Not for large audiences)</td>
+          <td>ممتازة للفصول المزدحمة (Better for over burden classrooms)</td>
+        </tr>
+        <tr>
+          <td><strong>أهم تركة في العيوب</strong></td>
+          <td>Abstractness، مفيش Feedback، محتاجة Proper reading level</td>
+          <td>Static/easily dated، غير مناسبة لـ visually impaired أو poor abstraction</td>
+          <td>Power cut/machine failure، تشتت الطلبة، وعدم معرفة تشغيل الجهاز</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

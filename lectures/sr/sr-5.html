@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تصميم البحث العلمي في التمريض (Research Design) - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- القسم الأول: تعريف تصميم البحث -->
+    <div class="lec-section-banner">أولاً | تعريف تصميم البحث (Definition of Research Design)</div>
+
+    <h4 class="lec-term-heading">1. تصميم البحث العلمي في التمريض (Research Design)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Scientific Definition:</strong> It is the <strong class="lec-keyword">overall plan</strong> that the researcher sets for <strong class="lec-keyword">obtaining answers to the research questions</strong> and <strong class="lec-keyword">testing the research hypothesis</strong>.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> تخيل إنك هتبني عمارة؛ ينفع تنزل الموقع وتبني طوبة فوق طوبة من غير رسم هندسي؟ طبعاً لا! الـ <strong>Research design</strong> هو الرسم الهندسي أو الخريطة الكبيرة للبحث بتاعك: هيحددلك هتجمع البيانات إزاي، من مين، إمتى، وهل هتتدخل وتجرب علاج معين ولا هتتفرج وتوصف بس. ومن غير الخطة دي، إجاباتك مش هتبقى دقيقة ومش هتعرف تختبر الـ <strong>research hypothesis</strong> صح.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">بص كده على التقسيمة الكبيرة:</strong> تصميمات البحث العلمي بتتقسم على حسب 3 زوايا أو محاور أساسية:<br>
+      • <strong>على حسب التدخل (Intervention):</strong> ينقسم لـ <strong>Experimental</strong> أو <strong>Nonexperimental</strong>.<br>
+      • <strong>على حسب البعد الزمني (Time dimension):</strong> ينقسم لـ <strong>Cross-sectional</strong> أو <strong>Longitudinal</strong>.<br>
+      • <strong>على حسب الهدف من الدراسة (Study purpose):</strong> ينقسم لـ <strong>Survey</strong> أو <strong>Case study</strong> أو <strong>Methodological research</strong>.
+    </div>
+
+    <!-- القسم الثاني: تصنيف تصميم البحث حسب التدخل -->
+    <div class="lec-section-banner">ثانياً | تصنيف تصميم البحث حسب التدخل (Types According to Intervention)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ السؤال الجوهري هنا:</strong> هل الباحث هيتدخل ويعمل تغيير أو يدي علاج للمشاركين (<strong>Intervention</strong>)، ولا هيدرس الواقع زي ما هو من غير أي تدخل؟ على الأساس ده عندنا نوعين كبار:</p>
+
+    <h4 class="lec-term-heading">أ) التصميم غير التجريبي (Nonexperimental Design)</h4>
+    <p class="lec-subpoint">ده بنستخدمه لما الباحث ما بيتدخلش في المتغيرات ولا بيغير فيها حاجة. وبنلجأ للنوع ده في حالتين أساسيتين:</p>
+    <p class="lec-bullet">• <strong>1- المتغير المستقل غير قابل للتعديل أو التلاعب (The independent variable is non-manipulative):</strong> يعني حاجة ما ينفعش أخلاقياً أو عملياً تفرضها على الناس (زي التدخين، الجنس، العمر، أو التعرض لحادث).</p>
+    <p class="lec-bullet">• <strong>2- في الدراسات الوصفية (Descriptive studies):</strong> لما يكون هدفك بس توصف الوضع الحالي زي ما هو.</p>
+
+    <h4 class="lec-term-heading">أنواع البحث غير التجريبي (Types of Nonexperimental Research)</h4>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">1. البحث الوصفي (Descriptive Research):</strong></p>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Purpose:</strong> To <strong class="lec-keyword">observe, describe, and explore aspects of a situation</strong> as it naturally occurs in reality.
+    </div>
+    <p class="lec-bullet">• <strong>مثال من المحاضرة:</strong> دراسة أنشطة الحياة اليومية للأطفال ذوي الإعاقة الحركية في مدينة الإسماعيلية (<em>Daily living activities of physically disabled children in Ismailia city</em>). هنا الباحث ما اداش للأطفال علاج ولا دربهم، هو بس نزل شافهم ووصف بيعملوا أنشطتهم اليومية إزاي.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">2. الدراسات الارتباطية (Correlation Study / Ex Post Facto Research):</strong></p>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Purpose:</strong> To <strong class="lec-keyword">determine the relationships among variables</strong> — searching for the <strong class="lec-keyword">existence of the relationship between variables</strong>.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من مصطلح Ex post facto:</strong> الكلمة معناها <strong>"بعد وقوع الحدث"</strong>. يعني الحاجة حصلت خلاص، والباحث جاي يدور على ارتباطها بظروف أو سلوكيات تانية.<br>
+      <strong>مثال المحاضرة:</strong> دراسات سرطان الرئة (<strong>Lung cancer</strong>)؛ الباحث بيبدأ بعينة ناس جالهم المرض فعلاً وعينة تانية ما جالهمش المرض، وبعدين يدور على الفروقات بين المجموعتين في السوابق أو السلوكيات أو الظروف، زي عادات التدخين (<em>antecedents, behaviors or conditions such as smoking habits</em>).
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ اتجاهات الدراسات الارتباطية في الزمن:</strong></p>
+    <p class="lec-bullet">• <strong>أولاً: الدراسات الاسترجاعية (Retrospective Studies):</strong> بتدور على <strong class="lec-keyword">link between phenomena occurring in the present to other phenomena occurring in the past</strong> (الربط بين ظاهرة بتحصل دلوقتي في الحاضر، بظاهرة تانية حصلت في الماضي).<br>
+    <em>المثال:</em> العلاقة بين التعرض لأشعة إكس والتشوهات الخلقية في الأطفال (<em>Relation between exposing to X-ray and congenital anomaly in offspring</em>)؛ الباحث بيبدأ بأطفال عندهم تشوه خلقي النهاردة، ويرجع لورا بالزمن يسأل ويدرس هل الأم اتعرضت لأشعة X أثناء الحمل ولا لأ.</p>
+
+    <p class="lec-bullet">• <strong>ثانياً: الدراسات المستقبلية (Prospective Studies):</strong> عكس اللي فاتت تماماً! الباحث بيبدأ بفحص <strong class="lec-keyword">presumed cause</strong> (سبب مفترض موجود دلوقتي)، وبعدين <strong class="lec-keyword">goes forward in time to the presumed effect</strong> (يمشي لقدام في الزمن عشان يشوف النتيجة أو الأثر المفترض).<br>
+    <em>المثال:</em> تأثير تلوث الهواء في الطفولة المبكرة على مستوى الذكاء في مرحلة البلوغ (<em>The effect of air pollution during early childhood on the IQ level at adulthood stage</em>)؛ الباحث بيبدأ بأطفال عايشين حالياً في بيئة عالية التلوث، ويتابعهم لقدام في الزمن لحد ما يكبروا ويقيس لهم الـ IQ.</p>
+
+    <div class="lec-table-caption">مقارنة بين الدراسات الاسترجاعية والمستقبلية:</div>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>وجه المقارنة</th>
+          <th>Retrospective Studies (الاسترجاعية)</th>
+          <th>Prospective Studies (المستقبلية)</th>
+        </tr>
+        <tr>
+          <td><strong>نقطة البداية</strong></td>
+          <td>النتيجة / الظاهرة الحالية (Present)</td>
+          <td>السبب المفترض الحالي (Presumed cause)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>اتجاه الزمن</strong></td>
+          <td>نرجع لورا للماضي (Past)</td>
+          <td>نتحرك لقدام للمستقبل (Forward in time)</td>
+        </tr>
+        <tr>
+          <td><strong>مثال المحاضرة</strong></td>
+          <td>أطفال عندهم congenital anomaly ← نرجع نشوف تعرض الأم لـ X-ray في الحمل</td>
+          <td>أطفال في بيئة عالية الـ air pollution ← نتابعهم لحد البلوغ نقيس الـ IQ</td>
+        </tr>
+      </table>
+    </div>
+
+    <h4 class="lec-term-heading">مميزات وعيوب البحث غير التجريبي (Advantages &amp; Disadvantages)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ المميزات (Advantages):</strong></p>
+    <p class="lec-bullet">• <strong>1-</strong> وسيلة فعالة لجمع كمية كبيرة من البيانات عن مشكلة معينة (<span dir="ltr">Effective means of collecting large amount of data about a problem</span>).</p>
+    <p class="lec-bullet">• <strong>2-</strong> يقدر يكتشف عدد كبير من العلاقات المتبادلة في وقت قصير نسبياً (<span dir="ltr">Can discover a large number of interrelationships in a relatively short time</span>).</p>
+    <p class="lec-bullet">• <strong>3-</strong> واقعي جداً (<span dir="ltr">High in realism</span>) لأنك بتدرس الناس في بيئتهم الطبيعية مش في معمل مقفول.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ العيوب (Disadvantages):</strong></p>
+    <p class="lec-bullet">• قدرته ضعيفة على إثبات العلاقات السببية (<span dir="ltr">It has weak ability to reveal causal relationships</span>)؛ يعني يثبتلك إن فيه علاقة بين حاجتين، بس ما يقدرش يحلفلك إن الأولى هي اللي سببت التانية بشكل قاطع.</p>
+
+    <h4 class="lec-term-heading">ب) الدراسات التدخلية / التجريبية (Intervention / Experimental Study)</h4>
+    <p class="lec-subpoint">هنا بقى الباحث مش بيتفرج؛ ده بيتدخل ويعمل إجراء أو علاج جديد ويشوف نتيجته. والنوع ده بيتقسم لقسمين: <strong>1- Experimental studies</strong> و <strong>2- Quasi-experimental studies</strong>.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">1. الدراسات التجريبية الكلاسيكية (Experimental Studies):</strong></p>
+    <p class="lec-subpoint">عشان نسمي الدراسة <strong>Classical Experimental Design</strong>، لازم يتوفر فيها 3 شروط حديدية بالظبط:</p>
+    <p class="lec-bullet">• <strong>1- التلاعب / التدخل (Manipulation):</strong> الباحث بيعمل حاجة معينة (بيدي دواء، برنامج توعية، تمرين) لمجموعة من المشاركين (<span dir="ltr">the researcher does something to one group of subjects in the study</span>).</p>
+    <p class="lec-bullet">• <strong>2- الضبط (Control):</strong> الباحث بيدخّل مجموعة ضابطة أو أكتر عشان يقارنها بالمجموعة التجريبية (<span dir="ltr">introduces one or more control group(s) to compare with the experimental group</span>)، ودي المجموعة اللي ما بتاخدش التدخل الجديد.</p>
+    <p class="lec-bullet">• <strong>3- العشوائية (Randomization):</strong> الباحث بيوزع المشاركين عشوائياً بين المجموعة الضابطة والمجموعة التجريبية (<span dir="ltr">randomly assign subjects to the control and experimental group</span>). طب ليه العشوائية مهمة؟ عشان نضمن إن المجموعتين متكافئين من البداية ونمنع أي انحياز.</p>
+
+    <div class="lec-table-caption">أشكال التصميم التجريبي (Forms of Experimental Design):</div>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>الشكل (Design Form)</th>
+          <th>الخطوات اللي بتحصل للمجموعات</th>
+          <th>خلي بالك — امتى بنستخدمه / فكرته؟</th>
+        </tr>
+        <tr>
+          <td><strong>1. Before-After Design<br>(Pre-test Post-test)</strong></td>
+          <td>• <strong>Experimental group (عشوائية):</strong> Pre-test ← Treatment ← Post-test<br>• <strong>Control group (عشوائية):</strong> Pre-test ← (بدون علاج) ← Post-test</td>
+          <td>الشكل الكلاسيكي المشهور؛ بنقيس حالة المجموعتين قبل التدخل وبعده عشان نقارن مقدار التغير.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>2. Post-test Only Design</strong></td>
+          <td>• <strong>Experimental group (عشوائية):</strong> Treatment ← Post-test<br>• <strong>Control group (عشوائية):</strong> (بدون علاج) ← Post-test</td>
+          <td>مافيش Pre-test خالص! بنستخدمه لما يكون الاختبار القبلي نفسه ممكن يعمل مشكلة حساسية أو ينبه المشاركين (<span dir="ltr">Used where pre-test sensitisation may be a problem</span>).</td>
+        </tr>
+        <tr>
+          <td><strong>3. Solomon 4-Group Design</strong></td>
+          <td>• <strong>Experimental Group A:</strong> Pre-test ← Treatment ← Post-test<br>• <strong>Experimental Group B:</strong> Treatment ← Post-test<br>• <strong>Control Group A:</strong> Pre-test ← Post-test<br>• <strong>Control Group B:</strong> Post-test فقط</td>
+          <td>أقوى تصميم لأنه بيجمع الشكلين اللي فوق في 4 مجموعات؛ فبيقيس تأثير العلاج وفي نفس الوقت يتأكد هل الـ Pre-test أثر على النتيجة ولا لأ.</td>
+        </tr>
+      </table>
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ مميزات الدراسات التجريبية (Advantages):</strong></p>
+    <p class="lec-bullet">• <strong>1-</strong> ده التصميم الوحيد اللي يقدر يثبت السببية فعلياً (<span dir="ltr">It is the only type of design that can actually prove causation</span>).</p>
+    <p class="lec-bullet">• <strong>2-</strong> بفضل التوزيع العشوائي، الباحث بيلغي تأثير المتغيرات المربكة أو الدخيلة (<span dir="ltr">By randomization the researcher eliminates the effect of confusing variables</span>).</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ عيوب الدراسات التجريبية (Disadvantages):</strong></p>
+    <p class="lec-bullet">• <strong>1-</strong> متغيرات كتير ما ينفعش نتدخل فيها تجريبياً (<span dir="ltr">Many variables are not amenable to experimental manipulation</span>).</p>
+    <p class="lec-bullet">• <strong>2-</strong> واقعيتها قليلة لأنها بتشتغل في ظروف مصطنعة (<span dir="ltr">Low in reality, work in artificial situation</span>).</p>
+    <p class="lec-bullet">• <strong>3-</strong> مقيدة لما بتطبق على البشر لأسباب أخلاقية (<span dir="ltr">Restricted when used in studies involving human subjects for ethical reasons</span>).</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">2. الدراسات شبه التجريبية (Quasi-experimental Studies):</strong></p>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Characteristics:</strong> <strong class="lec-keyword">At least one character of experimental design is missing except the manipulation</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> يعني شرط الـ <strong>Manipulation</strong> (إن الباحث يعمل تدخل أو يطبق برنامج) لازم يفضل موجود، لكن ممكن ما نعرفش نعمل <strong>Randomization</strong> (توزيع عشوائي) أو ما يبقاش عندنا <strong>Control group</strong>. والميزة الجبارة هنا هي العملية، وإمكانية التطبيق، وقابلية التعميم (<strong>practicality, feasibility, and generalizability</strong>)، عشان كده هي منتشرة جداً في أبحاث التمريض.</p>
+
+    <!-- القسم الثالث: تصنيف تصميم البحث حسب البعد الزمني -->
+    <div class="lec-section-banner">ثالثاً | تصنيف تصميم البحث حسب البعد الزمني (Types According to Time Dimension)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ السؤال البسيط هنا:</strong> هنجمع البيانات في لقطة واحدة، ولا هنتابع الناس على مدار فترة زمنية؟</p>
+
+    <h4 class="lec-term-heading">أ) التصميم المقطعي (Cross-sectional Design)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Definition:</strong> Data about the phenomenon are <strong class="lec-keyword">collected at fixed one point in time</strong> (like a snapshot photograph).
+    </div>
+    <p class="lec-bullet">• <strong>التوضيح:</strong> عامل زي الصورة الفوتوغرافية اللي بتلقط وضع معين في لحظة واحدة.</p>
+    <p class="lec-bullet">• <strong>المميزات (Advantages):</strong> اقتصادي نسبياً (<span dir="ltr">Relatively economical</span>)، وسهل في الإدارة والتنفيذ (<span dir="ltr">Easy to manage</span>).</p>
+
+    <h4 class="lec-term-heading">ب) التصميم الطولي (Longitudinal Design)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Definition:</strong> Useful to <strong class="lec-keyword">study the dynamics of variables or phenomenon over time</strong>, where data are collected at <strong class="lec-keyword">more than one point of time</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ المميزات (Advantages):</strong></p>
+    <p class="lec-bullet">• <strong>1-</strong> بيقدر يوضح التغيرات عبر الزمن (<span dir="ltr">Able to demonstrate the changes over time</span>).</p>
+    <p class="lec-bullet">• <strong>2-</strong> نقدر نختبر من خلاله السببية (<span dir="ltr">Causality can be tested</span>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">أنواع التصميم الطولي (Types of Longitudinal Design) — خلي بالك جداً من الفرق بينهم:</strong><br>
+      • <strong>1- دراسات الاتجاه (Trend Studies):</strong> بندرس عينات مختلفة من نفس المجتمع العام على فترات زمنية متكررة (<span dir="ltr">samples from a general population studied over time; different samples selected at repeated intervals</span>).<br>
+      <em>المثال:</em> دراسة التغير في اتجاهات طالبات التمريض نحو المهنة (<em>Studying the change in attitude of student nurses about their profession</em>) — مثلاً تسأل طالبات سنة 2024، وبعدين سنة 2025 تسأل طالبات جداد في نفس الكلية.<br><br>
+      • <strong>2- دراسات المجموعات الثابتة (Panel Studies):</strong> هنا بقى بنجيب نفس الأشخاص بعينهم (<span dir="ltr">the same subjects are used to supply the data at two or more points in time</span>). ده بيخلي الباحث في وضع أحسن يفهم أنماط التغير وأسبابه (<span dir="ltr">patterns of change and reasons for the changes</span>).<br>
+      <em>المثال:</em> آليات التكيف لدى مرضى بتر الطرف العلوي (<em>Coping mechanisms of patients with upper limb amputation</em>) — بتابع نفس المرضى بعد شهر و6 شهور وسنة.<br><br>
+      • <strong>3- دراسات المتابعة (Follow-up Studies):</strong> بنستخدمها عشان نحدد التطور اللاحق لأفراد عندهم حالة خاصة أو خدوا تدخل معين (<span dir="ltr">subsequent development of the subjects with a special condition or who have received a special intervention</span>).<br>
+      <em>الأمثلة:</em> تقييم التطور الحركي للأطفال المبتسرين والطبيعيين (<em>Assess the motor development for premature and normal infants</em>)، أو تأثير برنامج إعادة تأهيل على تحسن حجم وقوة العضلات (<em>The effect of rehabilitation program on the improvement of muscles size and strength</em>).
+    </div>
+
+    <div class="lec-table-caption">مقارنة سريعة بين أنواع التصميم الطولي:</div>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>النوع</th>
+          <th>مين العينة؟</th>
+          <th>بنركز على إيه؟</th>
+          <th>مثال المحاضرة</th>
+        </tr>
+        <tr>
+          <td><strong>Trend studies</strong></td>
+          <td>عينات مختلفة من نفس المجتمع العام</td>
+          <td>تغير الظاهرة في المجتمع ككل</td>
+          <td>اتجاهات طالبات التمريض نحو المهنة</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Panel studies</strong></td>
+          <td>نفس الأشخاص بالظبط في كل مرة</td>
+          <td>أنماط التغير وأسبابه عند نفس الأفراد</td>
+          <td>التكيف لدى مرضى بتر الطرف العلوي</td>
+        </tr>
+        <tr>
+          <td><strong>Follow-up studies</strong></td>
+          <td>أفراد بحالة خاصة أو خدوا تدخل معين</td>
+          <td>التطور اللاحق بعد الحالة أو التدخل</td>
+          <td>التطور الحركي للمبتسرين / برنامج التأهيل</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- القسم الرابع: تصنيف تصميم البحث حسب الهدف -->
+    <div class="lec-section-banner">رابعاً | تصنيف تصميم البحث حسب الهدف (Types According to Purpose)</div>
+
+    <h4 class="lec-term-heading">أ) الدراسات المسحية (Survey)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Definition:</strong> Designed to collect data about the <strong class="lec-keyword">prevalence and distribution of variables within the population</strong> via questionnaires, telephone interviews, or mail.
+    </div>
+    <p class="lec-bullet">• <strong>المميزات (Advantages):</strong> 1- مرنة ونطاقها واسع (<span dir="ltr">flexible, and broadness of scope</span>)، 2- تقدر تركز على مجموعة واسعة من المواضيع (<span dir="ltr">focus on a wide range of topics</span>).</p>
+
+    <h4 class="lec-term-heading">ب) دراسة الحالة (Case Studies)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Definition:</strong> A <strong class="lec-keyword">deep investigation</strong> of <strong class="lec-keyword">a person, group, or institution</strong> where the researcher tries to analyze and understand the variables in great depth.
+    </div>
+
+    <!-- القسم الخامس: أنشطة وواجبات الطالب -->
+    <div class="lec-section-banner">خامساً | أنشطة وواجبات الطالب (Student Activities &amp; Duties)</div>
+    <p class="lec-bullet">• <strong>1-</strong> ابحث عن أبحاث تمريضية سابقة (ثلاثة على الأقل — <span dir="ltr">three at least</span>) وحدد نوع التصميم البحثي (<span dir="ltr">identify their design</span>) المستخدم في كل بحث.</p>
+    <p class="lec-bullet">• <strong>2-</strong> حدد التصميم البحثي لمشروع البحث الخاص بيك (<span dir="ltr">Determine the design of your research project</span>)، واذكر السبب والمبرر العلمي لاختيارك (<span dir="ltr">mention your rational</span>).</p>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العوامل المؤثرة في عملية التعليم والتعلم - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-intro-box {
+      background: var(--bg-surface-soft);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .lec-intro-title {
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <div class="lec-intro-box">
+      <div class="lec-intro-title">العوامل المؤثرة في عملية التعليم والتعلم (Factors Interfering with Learning-Teaching Process)</div>
+      <p>الفكرة كلها إن عملية الـ <strong>Teaching</strong> والـ <strong>Learning</strong> عاملين زي ترسين بيلفوا مع بعض؛ عشان الترسين يشتغلوا صح، في عوامل بتدخل في النص يا إما تسهّل التعليم أو تعطّله. لو فهمت منطق كل عامل وعلاقته بالمتعلم، هتقدر تستنتج إجابة أي سؤال من غير ما تحفظ القوائم صم.</p>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- أولاً: التعريف والأهمية والتصنيف -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">أولاً | التعريف والأهمية والتصنيف (Definition, Importance &amp; Classification)</div>
+
+    <h4 class="lec-term-heading">1. Definition of factors interfering with learning-teaching process</h4>
+    <div class="lec-def-box" dir="ltr">
+      • They are the factors which <strong class="lec-keyword">facilitate and/or impede learning</strong>; educating the learner.<br>
+      • They are the factors which <strong class="lec-keyword">determine suitable situation</strong> for learning; educating the learner.<br>
+      • They are the factors <strong class="lec-keyword">relating/affecting learning context</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> كلمة Interfering هنا مش معناها «عوامل سلبية وبس»، لأ! معناها عوامل متداخلة في الموقف التعليمي: ممكن تسهل التعلم (Facilitate) أو تعطّله (Impede)، وهي اللي بتحدد هل الموقف ده مناسب للتعلم ولا لأ.</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بص كدا على الرسمة اللي في المحاضرة (The factors are related to):</strong> العوامل دي كلها مربوطة بحاجة اسمها <strong>Context</strong> (السياق أو البيئة المحيطة)، وجوه الـ Context ده حاجتين أساسيتين: <strong>Learners</strong> (المتعلمين نفسهم) و <strong>Courses</strong> (المقررات أو المحتوى اللي بيتدرس). يعني أي عامل بيدخل في التعليم بيكون راجع يا للمتعلم يا للمنهج يا للسياق اللي بيجمعهم.</p>
+
+    <h4 class="lec-term-heading">2. Importance of factors interfering with learning-teaching process</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ خلي بالك! ليه أصلاً بندرس العوامل دي؟</strong> المحاضرة بتقول إنهم بيُستخدموا كـ <strong>Basis (أساس)</strong> لحاجتين، واحدة تخص المتعلم وواحدة تخص المدرس:</p>
+    <p class="lec-bullet">• <strong>Helping learners learn:</strong> مساعدة المتعلم إنه يتعلم بأحسن شكل ممكن لما نهيأله الظروف المناسبة.</p>
+    <p class="lec-bullet">• <strong>Helping teachers / nurse educators:</strong> مساعدة المدرس أو مربي التمريض في 3 حاجات عملية:</p>
+    <p class="lec-bullet" style="padding-right: 34px;">أ) <strong>Arrange teaching:</strong> ترتيب وتنظيم عملية التدريس (أبدأ بإيه وأأجل إيه).</p>
+    <p class="lec-bullet" style="padding-right: 34px;">ب) <strong>Using suitable learning strategies:</strong> اختيار استراتيجيات التدريس المناسبة للمتعلم ده تحديداً.</p>
+    <p class="lec-bullet" style="padding-right: 34px;">ج) <strong>Deciding &amp; implementing the educational program:</strong> تحديد وتنفيذ البرنامج التعليمي كله على أرض الواقع.</p>
+
+    <h4 class="lec-term-heading">3. Classification of factors interfering with learning-teaching process</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ التقسيم الرئيسي:</strong> العوامل دي بتتقسم لنوعين كبار: <strong>General factors</strong> (عوامل عامة) و <strong>Specific factors</strong> (عوامل خاصة).</p>
+
+    <!-- =================================================================== -->
+    <!-- ثانياً: العوامل العامة والخاصة -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">ثانياً | العوامل العامة والخاصة (General &amp; Specific Factors)</div>
+
+    <h4 class="lec-term-heading">4. Factors Interfering with Educating Learners: General</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> كلمة General يعني ظروف عامة في حياة الإنسان وخلفيته — موجودة سواء كان بيتعلم تمريض أو لأ، بس بتأثر غصب عننا على تعليمه. وعددهم <strong>8 عوامل</strong>:</p>
+    <p class="lec-bullet"><strong>1- Gender / Sex:</strong> النوع (ذكر أو أنثى) — ممكن يأثر في طريقة التفاعل أو احتياجات التعلم.</p>
+    <p class="lec-bullet"><strong>2- Socioeconomic:</strong> المستوى الاجتماعي والاقتصادي (الدخل، الموارد المتاحة، ظروف المعيشة).</p>
+    <p class="lec-bullet"><strong>3- Cultural attitudes:</strong> الاتجاهات والمعتقدات الثقافية للمتعلم ومجتمعه ناحية التعليم أو الصحة.</p>
+    <p class="lec-bullet"><strong>4- Literacy (Litracy):</strong> معرفة القراءة والكتابة ومستوى التعليم الأساسي.</p>
+    <p class="lec-bullet"><strong>5- Health values:</strong> القيم الصحية — يعني الصحة والتعليم الصحي بالنسبة له أولوية ولا لأ.</p>
+    <p class="lec-bullet"><strong>6- Developmental changes:</strong> التغيرات النمائية المرتبطة بالسن ومرحلة النمو (طفل غير مراهق غير بالغ غير مسن).</p>
+    <p class="lec-bullet"><strong>7- Health status:</strong> الحالة الصحية العامة للمتعلم (سليم ولا مريض، تعبان ولا مرتاح).</p>
+    <p class="lec-bullet"><strong>8- Environment:</strong> البيئة المحيطة بالمتعلم بشكل عام.</p>
+
+    <h4 class="lec-term-heading">5. Factors Interfering with Educating Learners: Specific</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بص كدا على الفرق!</strong> كلمة Specific يعني عوامل جوه عملية التعلم نفسها ومتفصلة على الموقف التعليمي ذاته. وعددهم <strong>7 عوامل</strong>:</p>
+    <p class="lec-bullet"><strong>1- Learning principles:</strong> مبادئ التعلم نفسها (زي إن التعلم عملية نشطة وفردية).</p>
+    <p class="lec-bullet"><strong>2- Learning theories:</strong> نظريات التعلم اللي بنبني عليها طريقة الشرح.</p>
+    <p class="lec-bullet"><strong>3- Learning needs:</strong> الاحتياجات التعليمية — المتعلم محتاج يعرف إيه بالظبط؟</p>
+    <p class="lec-bullet"><strong>4- Learning styles:</strong> أساليب التعلم المفضلة لكل شخص (سمعي، بصري، عملي...).</p>
+    <p class="lec-bullet"><strong>5- Readiness to Learn:</strong> الاستعداد للتعلم (وده هيتشرح بالتفصيل في القسم الجاي).</p>
+    <p class="lec-bullet"><strong>6- Barriers to Learn:</strong> عوائق التعلم (ودي برضه هنشرحها بالتفصيل بعد شوية).</p>
+    <p class="lec-bullet"><strong>7- Motivation to learn:</strong> الدافعية والرغبة الداخلية في التعلم.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك — إزاي تستنتج الفرق في سؤال MCQ؟</strong><br>
+      • لو الاختيار بيتكلم عن حاجة من خلفية الشخص وحياته اليومية (زي Gender, Socioeconomic, Literacy, Health values, Developmental changes, Cultural attitudes) &larr; ده <strong>General</strong>.<br>
+      • أما لو بيتكلم عن حاجة تبع علم التعليم ونفسية المتعلم جوه التعلم (أي حاجة أولها Learning... زي principles, theories, needs, styles ومعاهم Readiness, Barriers, Motivation) &larr; ده <strong>Specific</strong>.
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ثالثاً: الاستعداد للتعلم -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">ثالثاً | الاستعداد للتعلم (Readiness to Learn)</div>
+
+    <h4 class="lec-term-heading">6. Definition of readiness to learn</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong class="lec-keyword">willing to learn</strong>.<br>
+      • <strong class="lec-keyword">interest in learning</strong>.<br>
+      • <strong class="lec-keyword">ability to participate</strong> in the learning process.<br>
+      • individual's <strong class="lec-keyword">ability &amp; energy</strong> to learn.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> عشان أقول إن المتعلم «مستعد» يتعلم، مش كفاية يكون عنده قدرة عقلية أو جسدية (Ability &amp; Energy)، لازم كمان يكون عايز ومهتم (Willing &amp; Interest) وقادر يشارك (Participate) في العملية التعليمية. يعني استعداد نفسي + بدني + ذهني في نفس الوقت.</p>
+
+    <h4 class="lec-term-heading">7. Classification of readiness to learn</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ قاعدة PEEK للحفظ السريع:</strong> الاستعداد للتعلم بيتقسم لـ 4 أنواع تقدر تجمعهم في كلمة <strong>PEEK</strong> عشان ما تنساهمش أبداً: <strong>Physical</strong> (جسدي)، <strong>Emotional</strong> (عاطفي/نفسي)، <strong>Experiential</strong> (تجريبي/خبرات سابقة)، و <strong>Knowledge</strong> (معرفي).</p>
+
+    <h4 class="lec-term-heading">8. Readiness to Learn: Emotional</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الفكرة الأساسية للنوع ده:</strong> <strong>Willingness to put forth the effort to learn</strong> — يعني هل المتعلم عنده استعداد نفسي يبذل مجهود عشان يتعلم ولا لأ؟ وبيأثر فيه <strong>6 حاجات</strong>:</p>
+    <p class="lec-bullet"><strong>1- Anxiety level:</strong> مستوى القلق — القلق المعتدل ممكن يحفز، لكن القلق العالي جداً بيقفل الدماغ ويمنع التعلم.</p>
+    <p class="lec-bullet"><strong>2- Support system:</strong> نظام الدعم (أهل، أصدقاء، مدرسين) اللي بيشجع المتعلم ويدي له أمان.</p>
+    <p class="lec-bullet"><strong>3- Motivation:</strong> الدافعية الداخلية اللي بتخليه يتحرك ويتعلم.</p>
+    <p class="lec-bullet"><strong>4- Risk-taking behavior:</strong> سلوك المخاطرة — هل مستعد يجرب حاجة جديدة وممكن يغلط عادي ولا خايف يحاول؟</p>
+    <p class="lec-bullet"><strong>5- Frame of mind:</strong> الحالة الذهنية والمزاجية للمتعلم وقت التعلم (مبسوط، متضايق، مشتت...).</p>
+    <p class="lec-bullet"><strong>6- Developmental stage:</strong> المرحلة النمائية (كل مرحلة عمرية ونفسية ليها استعدادها العاطفي الخاص).</p>
+
+    <h4 class="lec-term-heading">9. Readiness to Learn: Physical</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> الفكرة الأساسية هنا هي <strong>Body abilities</strong> — يعني قدرة الجسم نفسه إنه يستوعب ويؤدي المهارة المطلوبة. وبيتحكم فيه <strong>4 حاجات</strong>:</p>
+    <p class="lec-bullet"><strong>1- Complexity of task:</strong> مدى تعقيد المهمة المطلوبة — هل جسمه وحركته تقدر على المهارة المعقدة دي؟</p>
+    <p class="lec-bullet"><strong>2- Environmental effect:</strong> تأثير البيئة المحيطة على الجسم (حر، برد، إضاءة، تهوية).</p>
+    <p class="lec-bullet"><strong>3- Health status:</strong> الحالة الصحية — هل جسمه سليم وقادر يبذل مجهود ولا مريض؟</p>
+    <p class="lec-bullet"><strong>4- Gender:</strong> النوع — أحياناً الفروق الجسدية أو احتياجات كل نوع بتأثر في الاستعداد البدني.</p>
+
+    <h4 class="lec-term-heading">10. Readiness to Learn: Experiential</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ خلي بالك! الكلمة المفتاحية هنا هي:</strong> <strong>Learner's past experiences with learning</strong> — يعني خبرات المتعلم السابقة مع التعلم والحياة شكلّت شخصيته إزاي؟ وبيشمل <strong>5 عناصر</strong>:</p>
+    <p class="lec-bullet"><strong>1- Level of aspiration:</strong> مستوى الطموح — الشخص اللي عنده طموح عالي استعداده للتعلم أعلى.</p>
+    <p class="lec-bullet"><strong>2- Past coping mechanisms:</strong> طرق التكيف السابقة — إزاي كان بيتعامل مع المواقف الصعبة أو الجديدة قبل كدا؟</p>
+    <p class="lec-bullet"><strong>3- Locus of control:</strong> مركز التحكم — هل شايف نفسه متحكم في نجاحه وتعلمه (Internal) ولا بيرمي كل حاجة على الظروف والحظ (External)؟</p>
+    <p class="lec-bullet"><strong>4- Orientation:</strong> التوجه أو الوجهة بتاعته (بيركز على الحاضر والمستقبل ولا متمسك بالماضي).</p>
+    <p class="lec-bullet"><strong>5- Cultural Background:</strong> الخلفية الثقافية اللي اتربى عليها المتعلم.</p>
+
+    <h4 class="lec-term-heading">11. Readiness to Learn: Knowledge</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ ده بقى الخاص بالعقل والمعلومات؛</strong> يعني دماغ المتعلم جاهزة معرفياً تستقبل المعلومة الجديدة ولا لأ؟ وبيتكون من <strong>4 عناصر</strong>:</p>
+    <p class="lec-bullet"><strong>1- Present knowledge base:</strong> قاعدة المعرفة الحالية — عنده خلفية ومعلومات أساسية أبني عليها المعلومة الجديدة ولا لأ؟</p>
+    <p class="lec-bullet"><strong>2- Cognitive ability:</strong> القدرة المعرفية والذهنية على الفهم والاستيعاب والتفكير.</p>
+    <p class="lec-bullet"><strong>3- Learning disabilities:</strong> صعوبات التعلم (لو عنده صعوبة في القراءة أو الفهم مثلاً، ده بيأثر على استعداده المعرفي).</p>
+    <p class="lec-bullet"><strong>4- Learning styles:</strong> أساليب التعلم المفضلة عنده في استقبال وفهم المعلومات.</p>
+
+    <div class="lec-table-caption">مقارنة سريعة بين أنواع الـ Readiness to Learn الأربعة:</div>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>النوع (Type)</th>
+          <th>المحور الأساسي (Core Focus)</th>
+          <th>العناصر التابعة ليه</th>
+        </tr>
+        <tr>
+          <td><strong>Emotional</strong></td>
+          <td>Willingness to put forth the effort to learn</td>
+          <td>1- Anxiety level<br>2- Support system<br>3- Motivation<br>4- Risk-taking behavior<br>5- Frame of mind<br>6- Developmental stage</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Physical</strong></td>
+          <td>Body abilities</td>
+          <td>1- Complexity of task<br>2- Environmental effect<br>3- Health status<br>4- Gender</td>
+        </tr>
+        <tr>
+          <td><strong>Experiential</strong></td>
+          <td>Learner's past experiences with learning</td>
+          <td>1- Level of aspiration<br>2- Past coping mechanisms<br>3- Locus of control<br>4- Orientation<br>5- Cultural Background</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Knowledge</strong></td>
+          <td>القدرة والمعلومات الحالية في عقل المتعلم</td>
+          <td>1- Present knowledge base<br>2- Cognitive ability<br>3- Learning disabilities<br>4- Learning styles</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من تريكات الامتحان المتشابهة هنا!</strong><br>
+      • <strong>Developmental changes</strong> تبع General Factors، إنما <strong>Developmental stage</strong> تبع Emotional Readiness.<br>
+      • <strong>Health status</strong> و <strong>Gender</strong> موجودين في General Factors وكمان في Physical Readiness.<br>
+      • <strong>Cultural attitudes</strong> تبع General Factors، بينما <strong>Cultural Background</strong> تبع Experiential Readiness.<br>
+      • <strong>Learning styles</strong> موجودة في Specific Factors وكمان في Knowledge Readiness.
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- رابعاً: عوائق التعلم -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">رابعاً | عوائق التعلم (Barriers to Learn)</div>
+
+    <h4 class="lec-term-heading">12. Definition of barriers to learn</h4>
+    <div class="lec-def-box" dir="ltr">
+      • The factors which are <strong class="lec-keyword">impeding learning</strong>.<br>
+      • The factors which are <strong class="lec-keyword">affecting negatively learning</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> لو فاكر أول تعريف في المحاضرة، قلنا إن العوامل المتداخلة بتسهّل أو تعطّل؛ هنا بقى الـ Barriers هي الجزء السلبي وبس: أي عامل بيعطّل (Impeding) أو بيأثر بالسلب (Affecting negatively) على التعلم.</p>
+
+    <h4 class="lec-term-heading">13. Classification of barriers to learn</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ أنواع العوائق الأربعة:</strong> العوائق بتتقسم لـ 4 أنواع: <strong>Internal</strong> (داخلية/نفسية)، <strong>External</strong> (خارجية/بيئية)، <strong>Physiological</strong> (فسيولوجية/جسدية)، و <strong>Sociocultural</strong> (اجتماعية وثقافية).</p>
+
+    <h4 class="lec-term-heading">14. Barrier to learn: Internal and External</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بص كدا على الفرق الواضح بين الاتنين:</strong></p>
+    <p class="lec-bullet">• <strong>Internal barriers (عوائق داخلية جوه نفسية وعقل المتعلم — 5 حاجات):</strong> Anxiety (القلق)، Fear (الخوف)، Anger (الغضب)، Depression (الاكتئاب)، و Inability to comprehend (عدم القدرة على الفهم والاستيعاب).</p>
+    <p class="lec-bullet">• <strong>External / Environmental barriers (عوائق خارجية من البيئة المحيطة — 3 حاجات):</strong> Interruption (المقاطعة المستمرة)، Lack of privacy (غياب الخصوصية)، و Multiple stimuli (كثرة المشتتات والمثيرات حواليه في نفس الوقت).</p>
+
+    <h4 class="lec-term-heading">15. Barrier to learn: Physiological and Sociocultural</h4>
+    <p class="lec-bullet">• <strong>Physiological barriers (عوائق جسدية/فسيولوجية في وظائف الجسم — 4 حاجات):</strong> Pain (الألم)، Fatigue (الإرهاق والتعب)، Sensory deprivation (الحرمان الحسي — ضعف سمع أو بصر مثلاً)، و Oxygen deprivation (نقص الأكسجين).</p>
+    <p class="lec-bullet">• <strong>Sociocultural barriers (عوائق اجتماعية وثقافية — 3 حاجات):</strong> Language (اختلاف اللغة أو صعوبتها)، Value system (نظام القيم والمعتقدات)، و Negative Educational Background (خلفية تعليمية سلبية أو تجارب تعليمية وحشة زمان).</p>
+
+    <div class="lec-table-caption">تجميعة أنواع العوائق الأربعة (Barriers to Learn):</div>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>نوع العائق (Barrier Type)</th>
+          <th>معناه بالعقل (للاستنتاج)</th>
+          <th>العناصر المذكورة في المحاضرة</th>
+        </tr>
+        <tr>
+          <td><strong>Internal</strong></td>
+          <td>مشاعر نفسية أو عدم قدرة ذهنية جوه المتعلم</td>
+          <td>1- Anxiety<br>2- Fear<br>3- Anger<br>4- Depression<br>5- Inability to comprehend</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>External (Environmental)</strong></td>
+          <td>ظروف المكان والمحيط الخارجي اللي بتشتت</td>
+          <td>1- Interruption<br>2- Lack of privacy<br>3- Multiple stimuli</td>
+        </tr>
+        <tr>
+          <td><strong>Physiological</strong></td>
+          <td>حالة أو نقص جسدي في وظائف وأعضاء الجسم</td>
+          <td>1- Pain<br>2- Fatigue<br>3- Sensory deprivation<br>4- Oxygen deprivation</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Sociocultural</strong></td>
+          <td>عوامل مرتبطة باللغة والقيم والتنشئة التعليمية</td>
+          <td>1- Language<br>2- Value system<br>3- Negative Educational Background</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">الخلاصة السريعة عشان تستنتج أي سؤال صح:</strong><br>
+      • أي شعور نفسي سلبي (قلق، خوف، غضب، اكتئاب) أو عدم فهم &larr; <strong>Internal Barrier</strong>.<br>
+      • أي دوشة أو مقاطعة أو مفيش خصوصية في الأوضة &larr; <strong>External (Environmental) Barrier</strong>.<br>
+      • أي وجع، تعب، مشكلة في الحواس أو نقص أكسجين &larr; <strong>Physiological Barrier</strong>.<br>
+      • لغة مختلفة، قيم مجتمعية، أو تجربة تعليمية سلبية من الماضي &larr; <strong>Sociocultural Barrier</strong>.
+    </div>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

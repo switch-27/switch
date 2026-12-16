@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teaching Process: Teaching Planning - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- القسم الأول: عملية التدريس -->
+    <div class="lec-section-banner">أولاً | عملية التدريس (Teaching Process) — المفهوم والخطوات والمكونات</div>
+
+    <h4 class="lec-term-heading">1. المقدمة (Introduction) — طبيعة عملية التدريس</h4>
+    <p class="lec-subpoint">التدريس مش مجرد واحد بيقف يشرح كلمتين ويمشي! المحاضرة بتبدأ بفكرة أساسية وهي إن التدريس عملية متحركة ومتجددة (<strong class="lec-keyword">dynamic</strong>)، ومعقدة (<strong class="lec-keyword">complex</strong>)، وليها أكتر من جانب ووجه (<strong class="lec-keyword">multi-faceted</strong>) بتشمل 3 حاجات مترابطة:</p>
+    <p class="lec-bullet">• التخطيط الدقيق (<strong>careful planning</strong>)</p>
+    <p class="lec-bullet">• التنفيذ (<strong>implementation</strong>)</p>
+    <p class="lec-bullet">• التقييم (<strong>evaluation</strong>)</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> لو انت كمدرس فهمت المكونات المختلفة للعملية دي، ده هيبقى الأساس اللي هيساعدك في حاجتين مهمين جدًا:</p>
+    <p class="lec-bullet">• تطوير خطة تدريس شاملة (<strong>developing a comprehensive teaching plan</strong>).</p>
+    <p class="lec-bullet">• إنك تبقى مدرس فعّال (<strong>effective educator</strong>) تقدر تساعد الطلبة يحققوا أهدافهم التعليمية (<strong>learning goals</strong>).</p>
+
+    <h4 class="lec-term-heading">2. تعريف عملية التدريس (Definition of Teaching Process)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Teaching Process:</strong> The teaching process is a <strong class="lec-keyword">well-defined set of steps</strong> that teachers follow to ensure that learners gain the necessary <strong class="lec-keyword">knowledge, skills, and abilities</strong>.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> ليه التعريف ركّز على كلمة <strong>well-defined set of steps</strong>؟ عشان يأكد إن التدريس مش عشوائي ولا ارتجال؛ لأ ده خطوات محددة ومرتبة المدرس بيمشي عليها عشان يضمن إن المتعلم يكتسب التلاتة مع بعض: المعرفة (<strong>knowledge</strong>) والمهارات (<strong>skills</strong>) والقدرات (<strong>abilities</strong>) اللازمة.
+    </div>
+
+    <h4 class="lec-term-heading">3. خطوات عملية التدريس (Steps of Teaching Process)</h4>
+    <p class="lec-subpoint">بص كدا على الترتيب المنطقي لأي مدرس بيدخل يشرح درس، هتلاقي العملية بتمشي في <strong>4 خطوات متسلسلة</strong>، كل خطوة بتسلم للي بعدها:</p>
+    <p class="lec-bullet">• <strong>1) التخطيط (Planning):</strong> هنا المدرس بيحدد أهداف وغايات الدرس (<strong>goals and objectives of the lesson</strong>)، وبيجهز خطة لمحتوى الدرس (<strong>lesson content</strong>)، وبيطوّر أو يختار استراتيجية التدريس المناسبة (<strong>appropriate teaching strategy</strong>).</p>
+    <p class="lec-bullet">• <strong>2) التقديم / التوصيل (Delivery):</strong> بعد ما خططت، بتبدأ تنفذ وتوصّل محتوى الدرس للطلبة باستخدام الوسائل التعليمية (<strong>instructional materials</strong>)، والعروض العملية (<strong>demonstrations</strong>)، والشرح (<strong>explanations</strong>)، وأي طرق تدريس تانية (<strong>other teaching methods</strong>).</p>
+    <p class="lec-bullet">• <strong>3) التقييم (Assessment):</strong> طب بعد ما شرحت، تتأكد إزاي إن الطلبة فهموا؟ بتقيّم فهمهم لمحتوى الدرس عن طريق أدوات مختلفة زي الاختبارات القصيرة (<strong>quizzes</strong>)، والامتحانات (<strong>tests</strong>)، والتكليفات (<strong>assignments</strong>)، أو المشاريع (<strong>projects</strong>).</p>
+    <p class="lec-bullet">• <strong>4) التغذية الراجعة (Feedback):</strong> آخر خطوة بعد التقييم إنك تدي الطالب تغذية راجعة بنّاءة (<strong>constructive feedback</strong>) بناءً على أدائه، بحيث تبرزله نقاط التحسين اللي محتاج يشتغل عليها (<strong>highlighting areas of improvement</strong>) وتقوّي وتعزّز عنده نقاط القوة (<strong>reinforcing areas of strength</strong>).</p>
+
+    <h4 class="lec-term-heading">4. مكونات عملية التدريس (Components of Teaching Process)</h4>
+    <p class="lec-subpoint">المكونات الأساسية اللي بتشكّل منظومة التدريس كلها عشان تطلع تجربة تعليمية ذات معنى (<strong>meaningful learning experience</strong>) هي 4 حاجات:</p>
+    <p class="lec-bullet">• <strong>تطوير المنهج (Curriculum Development):</strong> عملية تصميم المنهج الدراسي كله عشان يلبي احتياجات المتعلمين (<strong>meet the needs of learners</strong>). ده المستوى الكبير اللي بنحدد فيه هندرس إيه أصلاً.</p>
+    <p class="lec-bullet">• <strong>التصميم التعليمي (Instructional Design):</strong> عملية تصميم وتطوير المواد التعليمية (<strong>instructional materials</strong>) اللي تحقق أهداف التعلم الخاصة بالمنهج بشكل فعّال (<strong>effectively meet the learning objectives of the curriculum</strong>).</p>
+    <p class="lec-bullet">• <strong>التقديم التعليمي (Instructional Delivery):</strong> عملية عرض وتقديم المواد التعليمية دي للمتعلمين، زي المحاضرات (<strong>lectures</strong>)، أو العروض العملية (<strong>demonstrations</strong>)، أو المناقشات الجماعية (<strong>group discussions</strong>).</p>
+    <p class="lec-bullet">• <strong>التقييم (Assessment):</strong> عملية تقييم تقدم المتعلمين (<strong>evaluating the progress of learners</strong>) وتحديد مستوى تحقيقهم للأهداف التعليمية (<strong>determining their level of achievement of learning objectives</strong>).</p>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">تِركة امتحان مهمة جداً:</strong> خلي بالك تفرق بين <strong>Steps</strong> (الخطوات الـ 4 اللي المدرس بيمشي بيها بالترتيب جوه الدرس) وبين <strong>Components</strong> (المكونات الـ 4 لمنظومة التدريس). وكمان لو السؤال جاب سيرة تصميم المنهج لتلبية <strong>needs of learners</strong> ← يبقى <strong>Curriculum Development</strong>. أما لو قالك تصميم <strong>instructional materials</strong> عشان تحقق <strong>learning objectives</strong> ← يبقى <strong>Instructional Design</strong>.
+    </div>
+
+    <!-- القسم الثاني: التغذية الراجعة والاستراتيجيات والمشاركة والتكنولوجيا -->
+    <div class="lec-section-banner">ثانياً | التغذية الراجعة، الاستراتيجيات، مشاركة الطالب، والتكنولوجيا</div>
+
+    <h4 class="lec-term-heading">5. أهمية التغذية الراجعة في عملية التدريس (Importance of Feedback in Teaching Process)</h4>
+    <p class="lec-subpoint">التغذية الراجعة (<strong>Feedback</strong>) مكوّن حاسم (<strong class="lec-keyword">critical component</strong>) في عملية التدريس لأنها بتأثر بشكل مباشر على مخرجات تعلم الطالب (<strong>student learning outcomes</strong>) وبتسمح للمدرسين إنهم يحسّنوا ويطوّروا استراتيجياتهم التدريسية (<strong>refine their instructional strategies</strong>).</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده بيحصل إزاي وامتى؟</strong> لازم الـ Feedback يتقدم بشكل واضح وسريع/في وقته (<strong>clearly and promptly</strong>)، وشكله بيبقى إما تعليقات شفهية (<strong>verbal comments</strong>) أو ملاحظات مكتوبة (<strong>written notes</strong>). وبكده بيحقق فايدة مزدوجة للطرفين:</p>
+    <p class="lec-bullet">• <strong>للطالب:</strong> بيساعده يتعرّف على نقاط قوته ونقاط ضعفه (<strong>recognize their strengths and weaknesses</strong>).</p>
+    <p class="lec-bullet">• <strong>للمدرس:</strong> بيرشده يعرف فين الحتت اللي محتاج يعمل فيها تعديلات ضرورية (<strong>guiding teachers on where to make necessary adjustments</strong>) في طريقة تدريسه.</p>
+
+    <h4 class="lec-term-heading">6. استراتيجيات التدريس المختلفة وتطبيقاتها (Different Teaching Strategies and Their Applications)</h4>
+    <p class="lec-subpoint">إحنا بنستخدم استراتيجيات تدريس مختلفة لسببين أساسيين: تحقيق أهداف تعلم مختلفة (<strong>achieve different learning objectives</strong>)، ومراعاة أنماط التعلم المختلفة عند الطلبة (<strong>accommodate different learning styles</strong>). ودول الـ 4 استراتيجيات اللي ذكرتهم المحاضرة:</p>
+    <p class="lec-bullet">• <strong>التدريس بأسلوب المحاضرة (Lecture-style teaching):</strong> الطريقة دي فيها المدرس بيقدم المعلومات للطلبة بطريقة منظمة ومرتبة (<strong>structured and organized way</strong>) — هنا العبء الأكبر في عرض المعلومة على المدرس.</p>
+    <p class="lec-bullet">• <strong>تقنيات التعلم النشط (Active learning techniques):</strong> التقنيات دي بتعتمد على إشراك الطلبة وجعلهم جزء فاعل ونشط في عملية التعلم (<strong>engaging students and making them an active part of the learning process</strong>). ومن أمثلتها: المناقشات الجماعية (<strong>group discussions</strong>)، والتعلم القائم على حل المشكلات (<strong>problem-based learning</strong>)، والتعلم التجريبي (<strong>experiential learning</strong>).</p>
+    <p class="lec-bullet">• <strong>التعلم التعاوني (Cooperative learning):</strong> ده بيعتمد على إن الطلبة يشتغلوا مع بعض في مجموعات صغيرة (<strong>working together in small groups</strong>) عشان يحققوا هدف مشترك (<strong>achieve a common goal</strong>).</p>
+    <p class="lec-bullet">• <strong>الفصل المقلوب (Flipped classroom):</strong> في الطريقة دي بنعكس الآية: الطالب بياخد المحتوى يتعلمه بره الفصل (<strong>outside the classroom</strong>) زي فيديوهات أو قراءة في البيت، ولما يجي وقت الفصل الدراسي (<strong>classroom time</strong>) بنستغله في التفاعل مع المحتوى وتطبيقه في مواقف عملية (<strong>engage with the content and apply it in practical situations</strong>).</p>
+
+    <h4 class="lec-term-heading">7. أهمية مشاركة الطالب في عملية التدريس (Importance of Student Engagement in Teaching Process)</h4>
+    <p class="lec-subpoint">مشاركة الطالب وتفاعله (<strong>Student engagement</strong>) حاجة حاسمة جداً للتعلم الفعّال (<strong class="lec-keyword">crucial for effective learning</strong>). ليه؟ عشان بتزود 3 حاجات:</p>
+    <p class="lec-bullet">• المشاركة (<strong>Participation</strong>).</p>
+    <p class="lec-bullet">• الاحتفاظ بالمعلومات وتذكرها (<strong>Retention of information</strong>) — يعني المعلومة تلزق وماتتنساش.</p>
+    <p class="lec-bullet">• تنمية الفضول والتفكير النقدي (<strong>Development of curiosity and critical thinking</strong>).</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب المدرس يشجع الـ Student engagement ده إزاي؟</strong> عن طريق 3 حاجات عملية:</p>
+    <p class="lec-bullet">• استخدام أمثلة من الحياة الواقعية (<strong>using real-life examples</strong>).</p>
+    <p class="lec-bullet">• طرح أسئلة مفتوحة (<strong>posing open-ended questions</strong>) تخلي الطالب يفكر مش يجاوب بأه أو لأ.</p>
+    <p class="lec-bullet">• إعطاء الطلبة فرص لتطبيق معرفتهم (<strong>giving students opportunities to apply their knowledge</strong>).</p>
+
+    <h4 class="lec-term-heading">8. دور التكنولوجيا في عملية التدريس (Role of Technology in Teaching Process)</h4>
+    <p class="lec-subpoint">التكنولوجيا بتلعب دور كبير (<strong class="lec-keyword">significant role</strong>) في التدريس الحديث للأسباب دي:</p>
+    <p class="lec-bullet">• تقديم طرق جديدة لإشراك الطلبة من خلال محتوى الوسائط المتعددة (<strong>multimedia content</strong>)، وده بيدعم أنماط التعلم المتنوعة (<strong>supports diverse learning styles</strong>).</p>
+    <p class="lec-bullet">• تسمح للمعلمين بتفصيل أو تخصيص التعليم حسب احتياج كل طالب (<strong>personalize instruction</strong>).</p>
+    <p class="lec-bullet">• تقديم تغذية راجعة موجهة ومحددة (<strong>provide targeted feedback</strong>).</p>
+    <p class="lec-bullet">• متابعة وتقييم تقدم الطالب بكفاءة عالية (<strong>efficiently track and assess student progress</strong>).</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ أمثلة التكنولوجيا جوه الفصل الدراسي (فرّق بين وظيفة كل واحدة):</strong></p>
+    <p class="lec-bullet">• <strong>السبورات الذكية (Smartboards):</strong> بتسمح بالتدريس التفاعلي والوسائل البصرية (<strong>interactive instruction and visual aids</strong>).</p>
+    <p class="lec-bullet">• <strong>مؤتمرات الفيديو (Videoconferencing):</strong> بتربط المدرسين أو الطلبة من أماكن بعيدة (<strong>connect teachers or students from remote locations</strong>).</p>
+    <p class="lec-bullet">• <strong>البرامج والتطبيقات التعليمية (Educational software and applications):</strong> بتوفر فرص تعلم تفاعلية (<strong>interactive learning opportunities</strong>).</p>
+    <p class="lec-bullet">• <strong>المنصات الإلكترونية (Online platforms):</strong> بتستخدم للتعلم التعاوني وتبادل الأفكار (<strong>collaborative learning and exchanging ideas</strong>).</p>
+
+    <!-- القسم الثالث: خطة التدريس وتصميمها -->
+    <div class="lec-section-banner">ثالثاً | خطة التدريس (Teaching Plan) — التعريف، الأهمية، المكونات، والتصميم</div>
+
+    <h4 class="lec-term-heading">9. تعريف خطة التدريس (Definition of Teaching Plan)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Teaching Plan:</strong> A teaching plan is a <strong class="lec-keyword">blueprint</strong> that outlines the <strong class="lec-keyword">objectives, teaching methods, instructional materials, and evaluation strategies</strong> that will be used to accomplish specific learning objectives.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> كلمة <strong>blueprint</strong> معناها الرسم الهندسي أو الخريطة المبدئية اللي بتمشي عليها! يعني خطة التدريس هي الخريطة اللي بتوضحلك 4 حاجات: الأهداف (<strong>objectives</strong>)، طرق التدريس (<strong>teaching methods</strong>)، الوسائل التعليمية (<strong>instructional materials</strong>)، واستراتيجيات التقييم (<strong>evaluation strategies</strong>) عشان توصل لتحقيق أهداف تعلم محددة. وتطوير خطة تدريس فعّالة أمر أساسي لتحقيق مخرجات تعلم ناجحة (<strong>successful learning outcomes</strong>).</p>
+
+    <h4 class="lec-term-heading">10. أهمية وضع خطة تدريس (Importance of Developing a Teaching Plan)</h4>
+    <p class="lec-subpoint">ليه بنعمل Teaching Plan قبل ما نشرح؟ عشان 4 فوائد أساسية:</p>
+    <p class="lec-bullet">• دعم تحقيق مخرجات التعلم (<strong>Supporting the achievement of learning outcomes</strong>).</p>
+    <p class="lec-bullet">• ضمان إن المدرسين عندهم أهداف واضحة وإنهم مستعدين كويس (<strong>clear objectives and are well-prepared</strong>).</p>
+    <p class="lec-bullet">• إنشاء خطة ثابتة ومنظمة للتعليم (<strong>consistent and organized plan for instruction</strong>).</p>
+    <p class="lec-bullet">• مساعدة المدرسين في تحديد ومعالجة التحديات المحتملة (<strong>identify and address potential challenges</strong>) في عملية التدريس والتعلم قبل ما تحصل وتبوظ الحصة.</p>
+
+    <h4 class="lec-term-heading">11. مكونات خطة التدريس (Components of a Teaching Plan)</h4>
+    <p class="lec-subpoint">أي خطة تدريس فعّالة لازم تحتوي على <strong>5 مكونات أساسية</strong> (ركز فيهم عشان متخلطش بينهم وبين مكونات عملية التدريس فوق):</p>
+    <p class="lec-bullet">• <strong>أهداف التعلم (Learning Objectives):</strong> أهداف محددة بوضوح بتوضح الطالب هيقدر يعمل إيه بنهاية الدرس أو الكورس (<strong>what students will be able to do by the end of the lesson or course</strong>).</p>
+    <p class="lec-bullet">• <strong>طريقة التدريس (Method of Instruction):</strong> استراتيجية تدريس محددة ومنظمة هتستخدم لتسهيل عملية التعلم، زي المحاضرات (<strong>lectures</strong>)، أو المناقشات الجماعية (<strong>group discussions</strong>)، أو الأنشطة (<strong>activities</strong>).</p>
+    <p class="lec-bullet">• <strong>تقييم التعلم (Assessment of Learning):</strong> طريقة لتقييم تعلم الطالب، زي الـ <strong>quizzes</strong> والـ <strong>tests</strong> والـ <strong>projects</strong> والـ <strong>presentations</strong>، بشرط إنها تتوافق مع أهداف التعلم (<strong>aligns with the learning objectives</strong>).</p>
+    <p class="lec-bullet">• <strong>المواد التعليمية (Teaching Materials):</strong> المواد اللي هتدعم عملية التدريس، زي الكتب الدراسية (<strong>textbooks</strong>)، الفيديوهات (<strong>videos</strong>)، البرامج التفاعلية (<strong>interactive software</strong>)، عروض الباوربوينت (<strong>PowerPoint presentations</strong>)، أو المطبوعات/الملخصات (<strong>handouts</strong>).</p>
+    <p class="lec-bullet">• <strong>الجدول الزمني (Timeline):</strong> جدول بيوضح مواعيد الدرس أو الكورس، بما في ذلك ميعاد انتهاء كل نشاط أو تكليف (<strong>when each activity or assignment should be completed</strong>).</p>
+
+    <h4 class="lec-term-heading">12. تصميم خطة تدريس شاملة (Designing a Comprehensive Teaching Plan)</h4>
+    <p class="lec-subpoint">عشان تصمم <strong>Comprehensive Teaching Plan</strong> صح، بتمشي على <strong>5 خطوات متتالية بالترتيب ده</strong>:</p>
+    <p class="lec-bullet">• <strong>الخطوة (1) تحديد أهداف التعلم (Identifying the Learning Objectives):</strong> دي الخطوة الأولى الحاسمة (<strong class="lec-keyword">crucial first step</strong>) لأنها بتحدد الاتجاه الواضح للكورس (<strong>clear direction for the course</strong>). وعشان الأهداف دي تكون صح لازم تكون: واضحة وقابلة للقياس وقابلة للتحقيق (<strong>clear, measurable, and attainable</strong>)، وقابلة للتنفيذ في الإطار الزمني المتاح (<strong>feasible within the given timeframe</strong>)، ومتوافقة مع الأهداف العامة الأوسع للكورس (<strong>align with the broader course goals</strong>).</p>
+    <p class="lec-bullet">• <strong>الخطوة (2) تطوير التصميم التعليمي (Developing the Instructional Design):</strong> عشان تطوّر الـ Instructional Design، المدرس لازم أولاً يحدد أهداف التعلم بوضوح، وبعدها على طول بيختار أنسب حاجتين يحققوا الأهداف دي وهما: استراتيجيات التدريس (<strong>teaching strategies</strong>) والمواد التعليمية (<strong>instructional materials</strong>) اللازمة.</p>
+    <p class="lec-bullet">• <strong>الخطوة (3) مواءمة طرق التقييم (Aligning the Assessment Methods):</strong> بنخطط لطرق التقييم <strong>بعد</strong> ما نختار استراتيجيات التدريس والمواد التعليمية (<strong>after choosing teaching strategies and materials</strong>) لتقييم مخرجات تعلم الطلبة (<strong>evaluate student learning outcomes</strong>) وتنظيم أنشطة الكورس (<strong>structure course activities</strong>). وأهم شرط إن طرق التقييم لازم تتوافق مع أهداف التعلم (<strong>align with the learning objectives</strong>).</p>
+    <p class="lec-bullet">• <strong>الخطوة (4) تخطيط الجدول الزمني (Planning the Timeline):</strong> وضع جدول تفصيلي (<strong>detailed schedule</strong>) للدرس أو الكورس بيوضح مواعيد وتواريخ 3 حاجات: الأنشطة المختلفة (<strong>Activities</strong>)، والتكليفات (<strong>Assignments</strong>)، وعناصر التقييم (<strong>Evaluation elements</strong>).</p>
+    <p class="lec-bullet">• <strong>الخطوة (5) التقييم والتحسين المستمر (Evaluation and Continuous Improvement):</strong> دي المرحلة الأخيرة (<strong class="lec-keyword">final stage</strong>)، وبتحصل عن طريق جمع التغذية الراجعة من الطرفين: الطلبة والمدرسين (<strong>gathering feedback from both students and instructors</strong>) عشان نقيّم فاعلية خطة التدريس (<strong>evaluate the teaching plan's effectiveness</strong>) ونحدد مجالات واستراتيجيات التحسين المستمر (<strong>identifying areas and strategies for continuous improvement</strong>).</p>
+
+    <!-- القسم الرابع: جدول المقارنة السريعة -->
+    <div class="lec-section-banner">رابعاً | خريطة المقارنة السريعة للاستنتاج في الامتحان</div>
+    <p class="lec-table-caption">الجدول ده بيلخصلك الفروق اللي ممكن تتلخبط فيها في أسئلة الاختيار من متعدد بين الخطوات والمكونات وخطة التدريس:</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المفهوم (Concept)</th>
+          <th>العناصر الخاصة به</th>
+          <th>مفتاح الاستنتاج في السؤال</th>
+        </tr>
+        <tr>
+          <td><strong>Steps of Teaching Process (4)</strong></td>
+          <td>Planning &larr; Delivery &larr; Assessment &larr; Feedback</td>
+          <td>ترتيب زمني لأفعال المدرس: يخطط ثم يشرح ثم يقيّم ثم يدي Feedback</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Components of Teaching Process (4)</strong></td>
+          <td>Curriculum Development, Instructional Design, Instructional Delivery, Assessment</td>
+          <td>منظومة التدريس الكبيرة (تبدأ بتصميم المنهج لاحتياجات المتعلم ثم المواد ثم العرض ثم التقييم)</td>
+        </tr>
+        <tr>
+          <td><strong>Components of a Teaching Plan (5)</strong></td>
+          <td>Learning Objectives, Method of Instruction, Assessment of Learning, Teaching Materials, Timeline</td>
+          <td>مكونات الورقة/الخطة (Blueprint) اللي بتشمل الجدول الزمني والمواد وطريقة التقييم</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Designing Comprehensive Plan (5)</strong></td>
+          <td>1. Identifying Objectives &larr; 2. Instructional Design &larr; 3. Aligning Assessment &larr; 4. Timeline &larr; 5. Evaluation &amp; Improvement</td>
+          <td>خطوات بناء الخطة: التقييم بيتخطط بعد اختيار الاستراتيجيات والمواد، وآخر مرحلة بتجمع Feedback من الطلبة والمدرسين معاً</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

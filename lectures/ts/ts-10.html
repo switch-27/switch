@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Environment - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- 1. Introduction -->
+    <div class="lec-section-banner">1. Introduction (المقدمة)</div>
+
+    <div class="lec-def-box" dir="ltr">
+      • "A <strong class="lec-keyword">learning environment</strong> is more than a <strong class="lec-keyword">physical location</strong> at which a student learns. It also includes the various <strong class="lec-keyword">contexts and cultures</strong> that influence how a learner encounters new information."
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> أول ما تبدأ المحاضرة لازم تكسر فكرة غلط عند ناس كتير، وهي إن بيئة التعلم معناها المدرج أو القاعة وبس! بيئة التعلم مش مجرد حيطة وسبورة وكراسي؛ دي بتشمل كمان <strong>السياقات المختلفة (contexts)</strong> و<strong>الثقافات (cultures)</strong> اللي بتأثر على طريقة استقبال الطالب للمعلومة الجديدة.</p>
+    <p class="lec-bullet">• تخيل نفس الشرح بيتقال في أوضة مريحة وجو نفسي مشجع وتقبل ثقافي، ونفس الشرح بيتقال في مكان متوتر أو ضد ثقافة المتعلم — أكيد الاستيعاب هيختلف تماماً.</p>
+
+    <!-- 2. Environment & Learning Environment -->
+    <div class="lec-section-banner">2. Environment &amp; Learning Environment (التعريفات الأساسية)</div>
+
+    <h4 class="lec-term-heading">1. Environment — البيئة (بشكل عام)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • The term <strong class="lec-keyword">environment</strong> denotes the <strong class="lec-keyword">totality of the surroundings and conditions</strong> in which something or someone lives or functions.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> كلمة Environment لوحدها (بشكل عام) معناها مجموع كل المحيط والظروف (<strong>totality of the surroundings and conditions</strong>) اللي الشخص أو الشيء بيعيش فيها أو بيؤدي وظيفته جواها.</p>
+
+    <h4 class="lec-term-heading">2. Learning Environment — بيئة التعلم</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It refers to the ways in which an <strong class="lec-keyword">instructor organizes a class</strong> or <strong class="lec-keyword">presents the educational material</strong>.
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / تِركة امتحان:</strong> بص كدا على الفرق الدقيق ده لو جالك في سؤال الاختيارات: لما نسأل عن <strong>Environment</strong> عموماً، المفتاح هو <em>totality of surroundings and conditions</em>. لكن لما نسأل عن <strong>Learning Environment</strong> بالتحديد، المفتاح هنا هو دور المحاضر (Instructor) في حاجتين: <strong>تنظيم القاعة/الفصل (organizes a class)</strong> و<strong>طريقة عرض المادة العلمية (presents the educational material)</strong>.
+    </div>
+
+    <!-- 3. Components of Learning Environment -->
+    <div class="lec-section-banner">3. Components of Learning Environment (مكونات بيئة التعلم)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ التقسيمة الأساسية في المحاضرة:</strong> بيئة التعلم بتتكون من <strong>3 أعمدة رئيسية</strong> بتشتغل مع بعضها، مش عمود واحد بس:</p>
+    <p class="lec-bullet">• <strong>1. Physical Environment (البيئة المادية / المكانية):</strong> كل حاجة ملموسة في القاعة من مساحة وكراسي وإضاءة وصوت وحرارة وأجهزة وريحة.</p>
+    <p class="lec-bullet">• <strong>2. Psychosocial Environment (البيئة النفسية والاجتماعية):</strong> الجو النفسي والعلاقات والثقافة والمشاعر جوه عملية التعلم.</p>
+    <p class="lec-bullet">• <strong>3. Related Variables (المتغيرات المرتبطة):</strong> عوامل تانية مرتبطة بالتوقيت والطاقة الذهنية للمتعلمين زي <em>Day’s time and mental energy</em>.</p>
+
+    <!-- 4. Physical Environment -->
+    <div class="lec-section-banner">4. Physical Environment (البيئة المادية — 9 عناصر أساسية)</div>
+
+    <p class="lec-subpoint">علشان نوصل في الآخر لـ <strong>Optimal learning environment / Comfortable environment</strong> (بيئة تعلم مثالية ومريحة)، المحاضرة بتحدد 9 عناصر أساسية جوه الـ Physical Environment:</p>
+
+    <h4 class="lec-term-heading">أولاً: Adequate Space — المساحة الكافية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • To <strong class="lec-keyword">accommodate the number of participants</strong> in the group.<br>
+      • To allow for <strong class="lec-keyword">free movement</strong> in the room.
+    </div>
+    <p class="lec-bullet">• <strong>استيعاب العدد:</strong> المكان لازم يكون واسع كفاية عشان يستوعب عدد المشاركين في المجموعة من غير تكدس.</p>
+    <p class="lec-bullet">• <strong>حرية الحركة:</strong> لازم يسمح بحرية الحركة جوه القاعة (سواء للمحاضر وهو بيتحرك بين الطلبة، أو للطلبة في الأنشطة).</p>
+
+    <h4 class="lec-term-heading">ثانياً: Safety Features — عوامل الأمان</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong class="lec-keyword">Hand rails</strong>, <strong class="lec-keyword">Non-skid flooring</strong> for clients using <strong class="lec-keyword">wheelchairs, crutches or walkers</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الشرح:</strong> لازم القاعة والممرات يكون فيها درابزين/مساند يد (Hand rails) وأرضيات مانعة للانزلاق (Non-skid flooring).</p>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / تِركة امتحان:</strong> العنصر ده مهم جداً بالذات مع المرضى أو المتعلمين اللي بيستخدموا <strong>كراسي متحركة (wheelchairs)</strong> أو <strong>عكازات (crutches)</strong> أو <strong>مشايات (walkers)</strong>. لو شفت في السؤال أي حاجة تخص الوقاية من الوقوع أو ذوي الإعاقة الحركية، يبقى الإجابة فوراً <strong>Safety features</strong>.
+    </div>
+
+    <h4 class="lec-term-heading">ثالثاً: Chairs — الكراسي</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Adequate number of comfortable chairs that are <strong class="lec-keyword">appropriate to the particular age group</strong> of students.<br>
+      • Chairs are checked for <strong class="lec-keyword">comfort, safety and proper functioning</strong>.<br>
+      • If the participants are expected to <strong class="lec-keyword">take notes</strong> or need working space, <strong class="lec-keyword">desks or tables</strong> must be accessible.
+    </div>
+    <p class="lec-bullet">• <strong>مناسبة للعمر:</strong> عدد كافي من الكراسي المريحة، ولازم تكون مناسبة للفئة العمرية للطلبة (كرسي الطفل غير كرسي الشاب غير كرسي كبير السن).</p>
+    <p class="lec-bullet">• <strong>الفحص المسبق:</strong> لازم نتأكد قبل المحاضرة إن الكراسي مريحة وآمنة وشغالة كويس (مفيش كرسي مكسور أو بيلقلق).</p>
+    <p class="lec-bullet">• <strong>توفير مكاتب/ترابيزات:</strong> لو متوقع إن المشاركين هيكتبوا ملاحظات (take notes) أو محتاجين مساحة يشتغلوا عليها، لازم نوفرلهم مكاتب أو ترابيزات يقدروا يوصلولها بسهولة.</p>
+
+    <h4 class="lec-term-heading">رابعاً: Appropriateness for Activities — ملاءمة الترتيب للنشاط</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong class="lec-keyword">Circle or semicircle</strong>: facilitates <strong class="lec-keyword">group participation and discussion</strong> (eye contact &amp; communication facilitated).<br>
+      • <strong class="lec-keyword">Rows facing the teacher</strong>: suggests a <strong class="lec-keyword">lecture format</strong> where <strong class="lec-keyword">little input</strong> from participants is expected.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ القاعدة الذهبية في الامتحانات:</strong> ترتيب الكراسي بيعكس نوع النشاط اللي هتعمله!</p>
+    <p class="lec-bullet">• <strong>شكل دايرة (Circle) أو نص دايرة (Semicircle):</strong> لو هدف الجلسة مشاركة جماعية ونقاش، عشان يسهل التواصل البصري (eye contact) والتواصل بين الجميع.</p>
+    <p class="lec-bullet">• <strong>صفوف وشها للمدرس (Rows facing the teacher):</strong> ده بيوحي بنظام المحاضرة التقليدية (lecture format) لما يكون متوقع مشاركة قليلة من الحضور (little input).</p>
+
+    <h4 class="lec-term-heading">خامساً: Lighting — الإضاءة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Adequate lighting <strong class="lec-keyword">without glare or bright spots</strong> produced by the sun or outside light source.<br>
+      • Using of <strong class="lec-keyword">shades, blinds and dimmer switches</strong> to control unwanted light.<br>
+      • Adequate lighting is essential if activities require participants to <strong class="lec-keyword">read small print</strong>.
+    </div>
+    <p class="lec-bullet">• <strong>بدون وهج:</strong> إضاءة كافية بس من غير وهج (glare) أو بقع ضوء ساطعة مزعجة جاية من الشمس أو مصدر خارجي.</p>
+    <p class="lec-bullet">• <strong>التحكم في الضوء:</strong> نستخدم ستائر (shades/blinds) ومفاتيح تحكم في شدة الإضاءة (dimmer switches) عشان نتحكم في الضوء الزيادة (خصوصاً لو بنشغل بروجيكتور).</p>
+    <p class="lec-bullet">• <strong>قراءة الخط الصغير:</strong> الإضاءة الكافية ضرورية جداً لو الأنشطة بتتطلب إن المشاركين يقروا خط صغير (small print) زي نشرات الأدوية أو كتيبات.</p>
+
+    <h4 class="lec-term-heading">سادساً: Audio-visuals — الأجهزة السمعية والبصرية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Audiovisual equipment must be <strong class="lec-keyword">tested prior to use</strong>.<br>
+      • <strong class="lec-keyword">Available batteries</strong>.<br>
+      • Educational materials must be <strong class="lec-keyword">updated and replaced</strong> when appropriate.
+    </div>
+    <p class="lec-bullet">• <strong>اختبار الأجهزة مسبقاً:</strong> لازم نختبر الأجهزة السمعية والبصرية قبل ما نبدأ الجلسة (عشان منتعطلش في نص الشرح).</p>
+    <p class="lec-bullet">• <strong>بطاريات احتياطية:</strong> نتأكد إن في بطاريات متوفرة (للميكروفون أو الريموت أو الليزر).</p>
+    <p class="lec-bullet">• <strong>تحديث المواد:</strong> المواد التعليمية لازم تكون محدّثة (updated) وتُستبدل لما يلزم الأمر (لو قديمة أو بايظة).</p>
+
+    <h4 class="lec-term-heading">سابعاً: Noise and Temperature — الضوضاء ودرجة الحرارة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Noise level and room temperature should be <strong class="lec-keyword">assessed in advance</strong>.<br>
+      • In warm and humid weather, teaching may be scheduled for <strong class="lec-keyword">mornings and evenings</strong>.<br>
+      • Children and adults may be <strong class="lec-keyword">more alert in cool temperature</strong>; <strong class="lec-keyword">older adults may be less comfortable</strong> in cool environment.<br>
+      • Orient participants to <strong class="lec-keyword">entrances, exits, location of rest rooms</strong>, and other key areas.
+    </div>
+    <p class="lec-bullet">• <strong>التقييم المسبق:</strong> لازم نقيّم مستوى الضوضاء ودرجة حرارة القاعة مسبقاً (in advance) قبل ما الناس تيجي.</p>
+    <p class="lec-bullet">• <strong>توقيت الجو الحار:</strong> في الجو الحار والرطب، يفضل نجدول التدريس في أوقات مريحة أكتر زي الصبح بدري (mornings) أو بالليل (evenings).</p>
+    <p class="lec-bullet">• <strong>تعريف المكان:</strong> مهم جداً نعرّف المشاركين مكان المداخل (entrances) والمخارج (exits) ودورات المياه (rest rooms) والأماكن الأساسية التانية في المبنى.</p>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / تِركة امتحان:</strong> الأطفال والبالغين بيكونوا أكتر يقظة وانتباهاً في الجو البارد/المنعش (<strong>cool temperature → more alert</strong>). لكن <strong>كبار السن (Older adults)</strong> ممكن ميكونوش مرتاحين في الجو البارد (<strong>less comfortable</strong>)، فلو عندك مرضى كبار في السن، لازم تراعي تدفئة القاعة مقارنة بقاعة شباب أو أطفال.
+    </div>
+
+    <h4 class="lec-term-heading">ثامناً: Room Designation — تجهيز وتهيئة القاعة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Hanging <strong class="lec-keyword">colorful pictures and wall posters</strong> to create a <strong class="lec-keyword">cheerful atmosphere</strong>.<br>
+      • <strong class="lec-keyword">Clean area</strong>, <strong class="lec-keyword">empty waste baskets</strong>, and <strong class="lec-keyword">arranged furniture without clutter</strong>.
+    </div>
+    <p class="lec-bullet">• <strong>جو مبهج:</strong> نخلي أماكن التدريس المخصصة جذابة ومبهجة عن طريق تعليق صور ملونة وبوسترات حائط.</p>
+    <p class="lec-bullet">• <strong>النظافة والنظام:</strong> المكان يكون نضيف، سلال المهملات فاضية، والأثاث مترتب ومنظم من غير كركبة أو فوضى (without clutter).</p>
+
+    <h4 class="lec-term-heading">تاسعاً: Pleasant Odor — الرائحة الطيبة</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong class="lec-keyword">Pleasant odor</strong> can have positive effect upon the learning environment.<br>
+      • <strong class="lec-keyword">Air wicks and sprays</strong> can <strong class="lec-keyword">neutralize unpleasant odors</strong>.
+    </div>
+    <p class="lec-bullet">• الريحة الحلوة ليها تأثير إيجابي على بيئة التعلم وتركيز الناس.</p>
+    <p class="lec-bullet">• نقدر نستخدم معطرات الجو والبخاخات (Air wicks and sprays) عشان نعادل ونشيل أي روائح كريهة (خصوصاً في بيئة المستشفيات أو العيادات).</p>
+
+    <p class="lec-table-caption">جدول ملخص عناصر البيئة المادية (Physical Environment):</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>العنصر (Physical Element)</th>
+          <th>أهم فكرة / مفتاح الاستنتاج في الامتحان</th>
+        </tr>
+        <tr>
+          <td><strong>Adequate space</strong></td>
+          <td>استيعاب عدد المجموعة + حرية الحركة (free movement).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Safety features</strong></td>
+          <td>Hand rails + Non-skid flooring لمستخدمي الكراسي المتحركة والعكازات والمشايات.</td>
+        </tr>
+        <tr>
+          <td><strong>Chairs</strong></td>
+          <td>عدد كافي + مريحة ومناسبة للعمر + فحصها للأمان + ترابيزات لو في كتابة ملاحظات.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Appropriateness for activities</strong></td>
+          <td>Circle/Semicircle = نقاش ومشاركة + تواصل بصري | Rows = محاضرة تقليدية بمشاركة قليلة.</td>
+        </tr>
+        <tr>
+          <td><strong>Lighting</strong></td>
+          <td>من غير glare أو بقع ضوء شمس + shades/blinds/dimmers + ضرورية لقراءة الخط الصغير.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Audio-visuals</strong></td>
+          <td>اختبار الأجهزة مسبقاً + بطاريات متاحة + تحديث واستبدال المواد التعليمية.</td>
+        </tr>
+        <tr>
+          <td><strong>Noise &amp; temperature</strong></td>
+          <td>تقييم مسبق + صباح/مساء في الحر + cool للأطفال والبالغين (لكن غير مريح لكبار السن) + تعريف المداخل والمخارج والحمامات.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Room designation</strong></td>
+          <td>صور ملونة وبوسترات + نظافة + سلات مهملات فارغة + أثاث منظم بلا فوضى.</td>
+        </tr>
+        <tr>
+          <td><strong>Pleasant odor</strong></td>
+          <td>تأثير إيجابي + استخدام Air wicks و sprays لمعادلة الروائح الكريهة.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 5. Psychosocial Environment -->
+    <div class="lec-section-banner">5. Psychosocial Environment (البيئة النفسية والاجتماعية)</div>
+
+    <div class="lec-def-box" dir="ltr">
+      • The term <strong class="lec-keyword">psychosocial</strong> refers to the close connection between psychosocial aspects of our experiences (e.g. our <strong class="lec-keyword">thoughts, emotions, and behavior</strong>) and our wider social experience (e.g. our <strong class="lec-keyword">relationships, tradition and culture</strong>). <strong class="lec-keyword">Learners and teachers</strong> are psychologically affected by the surrounding social conditions that may <strong class="lec-keyword">disrupt or enhance</strong> the quality and effectiveness of learning.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> كلمة Psychosocial مقسومة نصين:</p>
+    <p class="lec-bullet">• <strong>Psycho (نفسي):</strong> أفكارنا، مشاعرنا، وسلوكنا (<em>thoughts, emotions, behavior</em>).</p>
+    <p class="lec-bullet">• <strong>Social (اجتماعي):</strong> علاقاتنا، تقاليدنا، وثقافتنا (<em>relationships, tradition, culture</em>).</p>
+    <p class="lec-bullet">• <strong>التأثير المزدوج:</strong> المتعلمين والمدرسين الاتنين (مش الطالب لوحده!) بيتأثروا نفسياً بالظروف الاجتماعية المحيطة بيهم، والظروف دي يا إما <strong>تُعطل (disrupt)</strong> أو <strong>تُحسّن وتُعزز (enhance)</strong> جودة وفاعلية التعلم.</p>
+
+    <!-- 6. Related Variables: Day’s Time and Mental Energy -->
+    <div class="lec-section-banner">6. Related Variables: Day’s Time and Mental Energy (توقيت اليوم والطاقة الذهنية)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الفكرة الأساسية:</strong> مش كل ساعات اليوم زي بعضها في قدرة المخ على الاستيعاب!</p>
+    <p class="lec-bullet">• <strong>اختلاف البشر:</strong> في ناس بتشتغل أحسن الصبح (<em>morning persons</em>)، وناس تانية تركيزها بيكون أحلى بعد الظهر (<em>afternoon</em>).</p>
+    <p class="lec-bullet">• <strong>موجات الطاقة:</strong> مستوى الطاقة عند الإنسان بيطلع وينزل (<em>Energy level ebb and flow</em>) — يعني مش خط مستقيم ثابت طول اليوم.</p>
+    <p class="lec-bullet">• <strong>الحل العملي للمحاضر:</strong> التخطيط الجيد للأوقات (<em>planning time frames</em>) والتنويع بين طرق التدريس والعرض المختلفة (<em>mixed different teaching and presentation techniques</em>) بيرفع مستوى التعلم لأقصى درجة.</p>
+
+    <p class="lec-table-caption">خريطة الطاقة الذهنية على مدار اليوم (تحفظها بالفهم):</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>الفترة الزمنية (Time of Day)</th>
+          <th>مستوى الطاقة والاستيعاب</th>
+          <th>أفضل أسلوب تدريس تستخدمه</th>
+        </tr>
+        <tr>
+          <td><strong>Early morning session</strong><br>(الجلسة الصباحية الباكرة)</td>
+          <td>الناس لسه بتفوق ومحتاجة تنشيط.</td>
+          <td>استخدم تمرين تنشيط (<strong>wake up exercise</strong>)، واطلب من الحضور يقفوا ويعرّفوا نفسهم (<strong>stand and introduce themselves</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>10:00 A.M. to Noon</strong><br>(من 10 صباحاً للظهر)</td>
+          <td><strong>Peak learning time:</strong> ده وقت الذروة، والطاقة الذهنية في أعلى مستوياتها (<em>energies are the highest</em>).</td>
+          <td>تحط فيه أصعب وأهم محتوى نظري محتاج تركيز عالي.</td>
+        </tr>
+        <tr>
+          <td><strong>Afternoon session (1:00 P.M. to 2:00 P.M.)</strong><br>(من 1 لـ 2 بعد الظهر)</td>
+          <td>بداية الهبوط بعد الغدا أو نص اليوم.</td>
+          <td>استخدم النقاش أو تمارين تفاعلية (<strong>Discussion or other exercise</strong>) عشان الناس متنامش.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Mid-afternoon</strong><br>(منتصف بعد الظهر)</td>
+          <td>مستوى الطاقة ممكن يكون كافي ومناسب (<em>adequate</em>)، خصوصاً لو كان فيه استراحة (<em>break</em>) قبل الجلسة.</td>
+          <td>اعمل <strong>break</strong> قصير قبل السيشن عشان تشحن طاقتهم تاني.</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك (Remember!) — قاعدة نهاية اليوم:</strong><br>
+      • الطاقة الذهنية بتبدأ تضعف وتقل (<strong>begin to flag</strong>) بعد جلسات اليوم الكامل (<em>all day sessions</em>).<br>
+      • الأفضل دايماً إنك تنهي الجلسة قبل ما طاقة الكل تخلص تماماً (<strong>before everyone runs out of steam</strong>).<br>
+      • الاستمرار لفترة أطول من اللازم (<strong>continuing too long</strong>) ممكن يأثر سلباً حتى على المحتوى اللي اتفهم في أول اليوم (<strong>reflect negatively on the content received earlier in the day</strong>).
+    </div>
+
+    <!-- 7. خلاصة الاستنتاج السريع للامتحان -->
+    <div class="lec-section-banner">7. خلاصة الاستنتاج السريع للامتحان</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ روابط سريعة لأسئلة السيناريوهات:</strong></p>
+    <p class="lec-bullet">• <strong>طريقة تنظيم المعلم للفصل أو عرض المادة:</strong> <em>Learning environment</em> (أما لو قال <em>totality of surroundings and conditions</em> = <em>Environment</em>).</p>
+    <p class="lec-bullet">• <strong>ترتيب الكراسي في دايرة أو نص دايرة:</strong> <em>Group participation &amp; discussion / Eye contact</em> | صفوف وشها للمدرس = <em>Lecture format / Little input</em>.</p>
+    <p class="lec-bullet">• <strong>مسنّين (Older adults) في أوضة باردة (cool):</strong> غير مريح ليهم (<em>less comfortable</em>) عكس الأطفال والبالغين اللي بيكونوا أكثر يقظة (<em>more alert</em>).</p>
+    <p class="lec-bullet">• <strong>أعلى وقت تركيز في اليوم:</strong> <em>10 A.M. to Noon (Peak learning time)</em> | الجلسة الصباحية الباكرة = <em>Wake up exercise &amp; stand/introduce themselves</em> | من 1 لـ 2 ظهراً = <em>Discussion or other exercise</em>.</p>
+    <p class="lec-bullet">• <strong>إطالة المحاضرة في آخر اليوم رغم إرهاق الطلبة:</strong> تؤثر سلباً على المحتوى اللي استقبلوه بدري في نفس اليوم (<em>reflect negatively on content received earlier</em>).</p>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

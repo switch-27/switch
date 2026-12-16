@@ -9,42 +9,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script>
     (function () {
-      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
       } catch (e) {}
     })();
     (function () {
-    document.addEventListener("contextmenu", function (e) {
-      e.preventDefault();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      const key = e.key.toLowerCase();
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
-        (e.ctrlKey && ["u", "s", "c"].includes(key))
-      ) {
+      document.addEventListener("contextmenu", function (e) {
         e.preventDefault();
-      }
-    });
-  })();
-(function () {
-    document.addEventListener("contextmenu", function (e) {
-      e.preventDefault();
-    });
+      });
 
-    document.addEventListener("keydown", function (e) {
-      const key = e.key.toLowerCase();
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
-        (e.ctrlKey && ["u", "s", "c"].includes(key))
-      ) {
-        e.preventDefault();
-      }
-    });
-  })();
-</script>
+      document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+          (e.ctrlKey && ["u", "s", "c"].includes(key))
+        ) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
   <style>
     :root {
       --bg-main: #eef5f9;
@@ -105,7 +92,6 @@
       transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
     }
 
-    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
     body.standalone {
       max-width: 900px;
       margin: 28px auto;
@@ -127,7 +113,6 @@
       gap: 12px;
     }
 
-    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
     .lec-section-banner {
       background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
       color: #ffffff;
@@ -245,179 +230,343 @@
     }
 
     @media (max-width: 600px) {
-      body.standalone .lecture-wrapper {padding: 20px 16px;
-      }
-      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
-      }
-      .lec-term-heading {font-size: 1.02rem;
-      }
+      body.standalone .lecture-wrapper { padding: 20px 16px; }
+      .lec-section-banner { font-size: 1.02rem; padding: 12px 14px; }
+      .lec-term-heading { font-size: 1.02rem; }
     }
   </style>
 </head>
 <body>
   <div class="lecture-wrapper">
 
-<!-- =================================================================== -->
-    <!-- أولاً: فكرة الـ Educational Spiral ومعناها -->
+    <!-- مقدمة المحاضرة -->
+    <div class="lec-section-banner">Educational Spiral &amp; Educational Objectives</div>
+    <p class="lec-subpoint">
+      المحاضرة دي بتشرحلك العمود الفقري لأي عملية تعليمية ناجحة: إزاي التعليم بيمشي في دايرة متصلة اسمها <strong class="lec-keyword">Educational Spiral</strong>، وإزاي بنصيغ أهداف تعليمية واضحة ومضبوطة اسمها <strong class="lec-keyword">Educational Objectives</strong> بحيث نقدر نعلّم الطالب صح ونقيّمه بعدل. لو فهمت العلاقة بين كل خطوة والتانية، هتعرف تستنتج إجابة أي سؤال في الامتحان حتى لو جه بصيغة جديدة.
+    </p>
+
     <!-- =================================================================== -->
-    <div class="lec-section-banner">أولاً | فكرة الـ Educational Spiral ومعناها (Meaning of Educational Spiral)</div>
+    <!-- القسم الأول: Educational Spiral -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">1. Educational Spiral — الدايرة اللي بتشغّل التعليم كله</div>
 
-    <p class="lec-subpoint">بص يا سيدي، عشان نفهم يعني إيه <strong>Educational Spiral</strong>، تخيل معايا عملية التعليم والتعلم مش خط مستقيم بيبدأ وينتهي، لأ.. دي دائرة حلزونية مستمرة (<strong>Continuous Spiral</strong>) بتلف وتطلع لفوق كل مرة بمستوى أعلى!</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> كلمة Spiral معناها حلزون أو دايرة مستمرة ما بتقفش. الفكرة الأساسية هنا إنك عشان تعلّم الناس، الموضوع مش ماشي في خط مستقيم يبدأ وينتهي وخلاص، لأ؛ ده ماشي جوه دايرة ليها عناصر مترابطة ببعضها وبتأثر في بعضها.</p>
 
-    <h4 class="lec-term-heading">المصطلح الرسمي (Educational Spiral) — الحلزون التعليمي</h4>
+    <h4 class="lec-term-heading">Meaning &amp; Description of Educational Spiral — معنى ووصف الدايرة التعليمية</h4>
+
     <div class="lec-def-box" dir="ltr">
-      • <strong>Educational Spiral</strong> is a systematic approach that illustrates the <strong style="color:var(--keyword-color)">interactive and continuous relationship</strong> between all components of the educational process, where each step leads to the next and feeds back into developing the starting point again (<strong style="color:var(--keyword-color)">Dynamic &amp; Continuous</strong>).
+      • <strong>Meaning of Educational Spiral:</strong> To educate people, this should be going within certain circle which its elements are <strong class="lec-keyword">interrelated</strong> and <strong class="lec-keyword">affecting each other</strong>.<br><br>
+      • <strong>Description of Educational Spiral:</strong> Their elements are interrelated, affecting each other, and implemented <strong class="lec-keyword">based on / in the light of each other</strong>. (يعني كل عنصر بيتبني على العنصر اللي قبله وبيخدم على اللي بعده).<br>
+      • So, when any <strong class="lec-keyword">defect found in one element</strong> we should <strong class="lec-keyword">research / investigate the goodness of the other</strong>.
     </div>
-
-    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ طب ده معناه إيه في الواقع؟</strong></p>
-    <p class="lec-bullet">• <strong>1. التعلم مش عشوائي:</strong> إحنا بنبدأ بتحديد إحنا عايزين نوصل لإيه (الأهداف)، وبعدين نخطط إزاي نوصله، وبعدين نقيس هل وصلنا فعلاً ولا لأ.</p>
-    <p class="lec-bullet">• <strong>2. التغذية الراجعة (Feedback) هي سر الحلزون:</strong> نتيجة التقييم في الآخر مش مجرد درجة وخلاص، دي بترجع تاني لنقطة البداية عشان نعدل ونطور الأهداف وطرق التدريس في الدورة اللي بعدها، وهكذا في حركة ديناميكية مستمرة (Dynamic &amp; Continuous).</p>
-
-    <!-- =================================================================== -->
-    <!-- ثانياً: عناصر الـ Educational Spiral -->
-    <!-- =================================================================== -->
-    <div class="lec-section-banner">ثانياً | عناصر الـ Educational Spiral (Elements of Educational Spiral)</div>
-
-    <p class="lec-subpoint">الحلزون التعليمي بيتكون من <strong>4 محطات أساسية</strong> بيلفوا ورا بعض بالترتيب، وأي خلل في محطة بيأثر على الباقي:</p>
-
-    <p class="lec-bullet">• <strong>1. تحديد الأهداف التعليمية (Defining Educational Objectives):</strong> دي نقطة البداية والبوصلة. بنحدد فيها الطالب المفروض يطلع من المحاضرة أو الكورس قادر يعمل إيه بالظبط (معارف، مهارات، سلوكيات).</p>
-    <p class="lec-bullet">• <strong>2. تخطيط وتنفيذ البرنامج التعليمي (Planning &amp; Implementing the Educational Program):</strong> هنا بنترجم الأهداف لواقع: بنختار المحتوى العلمي (Curriculum)، وطرق التدريس المناسبة (Teaching Methods)، والوسائل التعليمية (Instructional Materials) اللي هتوصلنا للهدف.</p>
-    <p class="lec-bullet">• <strong>3. التقييم (Evaluation / Assessment):</strong> دي لحظة الحقيقة! بنقيس فيها مدى تحقق الأهداف اللي حطيناها في الخطوة الأولى، وبنشوف مستوى تقدم الطلاب وهل فعلاً اكتسبوا المطلوب ولا لأ.</p>
-    <p class="lec-bullet">• <strong>4. التغذية الراجعة والتطوير (Feedback &amp; Revision):</strong> نتائج التقييم بترجع تاني لأول خطوة (الأهداف والتخطيط) عشان نصلح نقاط الضعف، نحدث الأهداف، ونحسن طرق التدريس في الدورة الجاية.</p>
 
     <div class="lec-exam-trick">
-      <strong style="color:var(--trick-accent)">خلي بالك / الربط بين المكونات:</strong> في العملية التعليمية ككل، فيه <strong>4 أركان</strong> بتخدم على الحلزون ده:
-      <br>• <strong>Curriculum Development:</strong> تصميم المنهج حسب احتياجات المتعلم.
-      <br>• <strong>Instructional Design:</strong> تصميم المواد التعليمية.
-      <br>• <strong>Instructional Delivery:</strong> تقديم الشرح والمحاضرات والمناقشات.
-      <br>• <strong>Assessment:</strong> تقييم مدى تحقيق الأهداف.
+      <strong class="lec-trick-title">خلي بالك / تِركة امتحان مضمونة:</strong> لو لقيت في السؤال إن في مشكلة أو خلل في عنصر واحد (مثلاً الطلبة كلهم سقطوا في الـ Evaluation)، الصح مش إنك تلوم الطلبة أو الامتحان بس، لأ — لازم تراجع وتفحص باقي العناصر (هل الـ Needs اتحددت صح؟ هل الـ Educational Objectives كانت واضحة؟ هل الـ Learning strategies كانت مناسبة؟). كلهم سلسلة واحدة.
     </div>
 
-    <!-- =================================================================== -->
-    <!-- ثالثاً: تعريف الأهداف التعليمية -->
-    <!-- =================================================================== -->
-    <div class="lec-section-banner">ثالثاً | تعريف الأهداف التعليمية (Definition of Educational Objectives)</div>
+    <h4 class="lec-term-heading">Elements of Educational Spiral — عناصر الدايرة التعليمية الأربعة</h4>
+    <p class="lec-subpoint">الدايرة بتتكون من 4 عناصر متصلة ببعض بأسهم رايحة وجاية، وكل عنصر بيسلّم للتاني:</p>
 
-    <h4 class="lec-term-heading">1. Educational Objective — الهدف التعليمي</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">أولاً: Needs (الاحتياجات)</strong> — قبل ما تشرح أي حاجة، لازم تسأل نفسك: الناس دي محتاجة تتعلم إيه؟ والاحتياجات دي بتتقسم 3 أنواع:</p>
+    <p class="lec-bullet">• <strong>Individual needs:</strong> احتياجات فردية، زي: <span dir="ltr">student, patient, pregnant women</span> (طالب، مريض، ست حامل).</p>
+    <p class="lec-bullet">• <strong>Group needs:</strong> احتياجات مجموعة، زي: <span dir="ltr">family, mother class</span> (أسرة كاملة، أو مجموعة أمهات في فصل تثقيفي).</p>
+    <p class="lec-bullet">• <strong>Community needs:</strong> احتياجات مجتمع كامل، زي: <span dir="ltr">educating community on COVID-19</span> (توعية المجتمع عن كورونا).</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">ثانياً: Educational Objectives (الأهداف التعليمية)</strong> — بعد ما عرفت الناس محتاجة إيه، بتحول الاحتياج ده لهدف واضح ومكتوب:</p>
     <div class="lec-def-box" dir="ltr">
-      • <strong>Educational Objective</strong> is a <strong style="color:var(--keyword-color)">clear statement</strong> that describes the <strong style="color:var(--keyword-color)">expected change in learner's behavior</strong> or the <strong style="color:var(--keyword-color)">intended learner outcome</strong> that the student should be able to <strong style="color:var(--keyword-color)">demonstrate / perform</strong> successfully after completing a specific learning experience (lecture, clinical training, or full course).
+      • <strong>Definition of Educational Objectives:</strong> It is a <strong class="lec-keyword">statement</strong> clarifying what the learners should be <strong class="lec-keyword">able to do</strong> after certain period of time which they <strong class="lec-keyword">couldn't do beforehand</strong>.
     </div>
+    <p class="lec-subpoint">بص كدا على التعريف ده: لازم يكون جملة مكتوبة (<strong class="lec-keyword">statement</strong>) بتوضح الحاجة اللي المتعلم هيقدر يعملها بعد فترة معينة (مثلاً نهاية المحاضرة أو الكورس)، واللي مكانش بيعرف يعملها قبل كدا. يعني التعليم لازم يعمل تغيير حقيقي في قدرة المتعلم.</p>
 
-    <p class="lec-subpoint"><strong style="color:var(--primary-dark)">▪ طب ده معناه إيه؟</strong></p>
-    <p class="lec-bullet">• يعني الهدف التعليمي مش بيوصف المدرس هيعمل إيه في المحاضرة (مش بنقول: المدرس هيشرح كذا)، لأ! الهدف بيوصف <strong>الطالب نفسه</strong> هيعرف يعمل إيه بعد ما المحاضرة تخلص، ولازم يكون حاجة نقدر نشوفها ونقيسها بعنينا.</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">ثالثاً: Learning strategies (استراتيجيات التعلم)</strong> — حددت الهدف؟ دلوقتي هتوصّله للمتعلم إزاي؟ الـ Learning strategies بتتكون من حاجتين أساسيتين:</p>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Teaching strategies:</strong> They include <strong class="lec-keyword">method &amp; media</strong> using by teacher to facilitate learning.<br>
+      • <strong>Learning activities:</strong> They indicate to whether the learners <strong class="lec-keyword">passive or active</strong> in their learning, and what they should do.
+    </div>
+    <p class="lec-bullet">• <strong>Teaching strategies:</strong> دي الأدوات والطرق اللي المدرس بيستخدمها — زي المحاضرة، المناقشة، الداتا شو، الموديلز — عشان يسهّل التعلم.</p>
+    <p class="lec-bullet">• <strong>Learning activities:</strong> دي بتوضح دور الطالب نفسه: هل هو قاعد سلبي بيسمع بس (<strong class="lec-keyword">passive</strong>) ولا مشارك وبيشتغل بإيده (<strong class="lec-keyword">active</strong>)، والمفروض يعمل إيه بالظبط.</p>
 
-    <!-- =================================================================== -->
-    <!-- رابعاً: مجالات الأهداف التعليمية -->
-    <!-- =================================================================== -->
-    <div class="lec-section-banner">رابعاً | مجالات الأهداف التعليمية (Domains of Educational Objectives - KSA)</div>
-
-    <p class="lec-subpoint">الإنسان عشان يتعلم صح ويتغير سلوكه بشكل متكامل، لازم نشتغل على <strong>3 جوانب</strong> في شخصيته (بنسميهم 3 Domains أو اختصاراً <strong>KSA</strong>):</p>
-
-    <p class="lec-bullet">• <strong>1. المجال المعرفي (Cognitive Domain - Knowledge / Head):</strong> ده خاص بالعقل، التفكير، المعلومات، الفهم، التحليل، وحل المشكلات. <em>(مثال: إن الطالب يشرح آلية عمل دواء معين أو يحلل حالة مريض).</em></p>
-    <p class="lec-bullet">• <strong>2. المجال الوجداني / العاطفي (Affective Domain - Attitudes &amp; Values / Heart):</strong> ده خاص بالمشاعر، القيم، الاتجاهات، الأخلاقيات، الاهتمام، والتعاطف مع المريض. <em>(مثال: إن الطالب يظهر احترام وتقدير لخصوصية المريض أو يلتزم بأخلاقيات المهنة).</em></p>
-    <p class="lec-bullet">• <strong>3. المجال المهاري / النفسحركي (Psychomotor Domain - Skills / Hands):</strong> ده خاص بالمهارات اليدوية والحركية والتنسيق بين العقل والعضلات. <em>(مثال: إن الطالب يقيس ضغط الدم بدقة أو يركب كانيولا بطريقة معقمة).</em></p>
-
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">رابعاً: Evaluation (التقييم)</strong></p>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Definition of Evaluation:</strong> A <strong class="lec-keyword">Continuous processes</strong> based upon <strong class="lec-keyword">criteria cooperatively developed</strong> concerned with measurement of: (1) the <strong class="lec-keyword">performance of learner/teacher</strong>, and (2) the <strong class="lec-keyword">effectiveness of teaching</strong> and the <strong class="lec-keyword">quality of the program</strong>.
+    </div>
     <div class="lec-exam-trick">
-      <strong style="color:var(--trick-accent)">خلي بالك من التركة دي!</strong> التعليم الفعال (<strong>Effective Teaching</strong>) مش بيركز على المعلومات وبس، ده بيساعد الطالب إنه: يكتسب المعرفة ويحتفظ بيها ويستخدمها (<strong>Cognitive</strong>)، ويطور عادات واتجاهات إيجابية للتعلم مدى الحياة (<strong>Affective</strong>)، ويتقن المهارات ويطبقها بثقة (<strong>Psychomotor</strong>).
+      <strong class="lec-trick-title">خلي بالك:</strong> التقييم مش مجرد امتحان في آخر السنة وخلاص! ده عملية مستمرة (<strong class="lec-keyword">Continuous processes</strong>) مبنية على معايير متفق عليها بشكل تعاوني (<strong class="lec-keyword">criteria cooperatively developed</strong>)، ومش بيقيس الطالب لوحده؛ ده بيقيس 3 حاجات: أداء المتعلم والمدرس (<strong class="lec-keyword">performance of learner/teacher</strong>)، وكفاءة التدريس (<strong class="lec-keyword">effectiveness of teaching</strong>)، وجودة البرنامج كله (<strong class="lec-keyword">quality of the program</strong>).
+    </div>
+
+    <div class="lec-table-caption">ملخص عناصر الـ Educational Spiral الأربعة:</div>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>Element</th>
+          <th>دوره في الدايرة باختصار</th>
+          <th>أهم الكلمات المفتاحية</th>
+        </tr>
+        <tr>
+          <td><strong>1. Needs</strong></td>
+          <td>بداية الدايرة: بنحدد احتياج الفرد أو المجموعة أو المجتمع</td>
+          <td dir="ltr">Individual / Group / Community needs</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>2. Educational Objectives</strong></td>
+          <td>جملة بتحدد المتعلم هيقدر يعمل إيه بعد فترة معينة</td>
+          <td dir="ltr">Statement, able to do, couldn't do beforehand</td>
+        </tr>
+        <tr>
+          <td><strong>3. Learning strategies</strong></td>
+          <td>الطريقة والوسيلة (Teaching strategies) + دور الطالب (Learning activities)</td>
+          <td dir="ltr">Method &amp; media, passive or active</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>4. Evaluation</strong></td>
+          <td>قياس مستمر لأداء الطالب والمدرس وفعالية التدريس وجودة البرنامج</td>
+          <td dir="ltr">Continuous processes, criteria cooperatively developed</td>
+        </tr>
+      </table>
     </div>
 
     <!-- =================================================================== -->
-    <!-- خامساً: تصنيف بلوم للمهارات المعرفية -->
+    <!-- القسم الثاني: Domains of Educational Objectives -->
     <!-- =================================================================== -->
-    <div class="lec-section-banner">خامساً | تصنيف بلوم للمهارات المعرفية (Bloom’s Taxonomy: Description of the Skills)</div>
+    <div class="lec-section-banner">2. Domains of Educational Objectives — مجالات التعلم التلاتة</div>
 
-    <p class="lec-subpoint">العالم <strong>Benjamin Bloom</strong> قسم المجال المعرفي (Cognitive Domain) لـ <strong>6 مستويات متدرجة</strong> من الأسهل للأصعب (هرم بلوم)، بحيث مينفعش توصل لقمة الهرم غير لما تعدي على القاعدة الأول (من تحت لفوق):</p>
-
-    <p class="lec-bullet">• <strong>1. التذكر (Remembering / Knowledge):</strong> أبسط مستوى. قدرة الطالب على استرجاع المعلومات والحقائق والتعريفات زي ما حفظها بالظبط من غير تغيير. <em>(مثال: تفتكر تعريف مصطلح معين أو تعدد خطوات إجراء).</em></p>
-    <p class="lec-bullet">• <strong>2. الفهم (Understanding / Comprehension):</strong> هنا الطالب مش مجرد حافظ، لأ ده فاهم المعنى ويقدر يعبر عنه بأسلوبه، يفسره، يلخصه، أو يدي أمثلة عليه. <em>(مثال: تشرح الفرق بين نوعين من الأدوية بكلامك الخاص).</em></p>
-    <p class="lec-bullet">• <strong>3. التطبيق (Applying / Application):</strong> قدرة الطالب إنه ياخد القواعد والمعلومات اللي فهمها ويطبقها في مواقف جديدة أو حالات عملية حقيقية. <em>(مثال: تحسب جرعة دواء لمريض بناءً على وزنه باستخدام القانون اللي اتعلمته).</em></p>
-    <p class="lec-bullet">• <strong>4. التحليل (Analyzing / Analysis):</strong> تفكيك المعلومة أو المشكلة المعقدة لعناصرها الأساسية عشان نفهم العلاقة بين الأجزاء ونفرق بين السبب والنتيجة أو الحقيقة والرأي. <em>(مثال: تبص على أعراض وتحاليل مريض وتفصصها عشان تربط كل عرض بالسبب بتاعه).</em></p>
-    <p class="lec-bullet">• <strong>5. التقييم (Evaluating / Evaluation):</strong> إصدار حكم نقدي (Judgment) مبني على معايير وأدلة علمية واضحة، وتحديد إيه الأصح أو الأنسب ولماذا. <em>(مثال: تقيم خطة رعاية تمريضية وتحدد هل هي فعالة ولا محتاجة تعديل بناءً على حالة المريض).</em></p>
-    <p class="lec-bullet">• <strong>6. الابتكار / التركيب (Creating / Synthesis):</strong> أعلى قمة في الهرم! تجميع عناصر وأفكار مختلفة مع بعض لإنتاج حاجة جديدة ومبتكرة (خطة، تصميم، حل جديد). <em>(مثال: تصمم خطة رعاية متكاملة أو برنامج تثقيف صحي جديد لمجموعة مرضى).</em></p>
-
-    <div class="lec-exam-trick">
-      <strong style="color:var(--trick-accent)">خلي بالك في الامتحان!</strong> المستويات التلاتة الأولى (<strong>Remembering, Understanding, Applying</strong>) بنسميهم مهارات التفكير الدنيا (<strong>Lower-Order Thinking Skills - LOTS</strong>). أما التلاتة اللي فوق (<strong>Analyzing, Evaluating, Creating</strong>) فدول مهارات التفكير العليا (<strong>Higher-Order Thinking Skills - HOTS</strong>).
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Domains of Educational Objectives:</strong> They indicate to <strong class="lec-keyword">fields of learning</strong>. There are <strong class="lec-keyword">3 domains</strong>:<br>
+      1. <strong>Cognitive domain:</strong> It concerns with educating <strong class="lec-keyword">knowledge, theory, ..</strong><br>
+      2. <strong>Psychomotor domain:</strong> It concerns with educating <strong class="lec-keyword">manual skills</strong> as i.m injection, measuring vital signs.<br>
+      3. <strong>Affective domain:</strong> It concerns with educating <strong class="lec-keyword">values, attitude, ..</strong>
     </div>
 
-    <!-- =================================================================== -->
-    <!-- سادساً: الأفعال السلوكية في تصنيف بلوم -->
-    <!-- =================================================================== -->
-    <div class="lec-section-banner">سادساً | الأفعال السلوكية في تصنيف بلوم (Bloom’s Taxonomy: Action Verbs Used)</div>
+    <p class="lec-subpoint">أي هدف تعليمي في الدنيا لازم يقع تحت مجال من التلاتة دول، وده بيحددلك إنت بتعلم الطالب "معلومة" ولا "شغل إيد" ولا "أخلاق واتجاه":</p>
+    <p class="lec-bullet">• <strong>Cognitive domain (المجال المعرفي):</strong> كل ما يخص العقل، الفهم، الحفظ، التحليل، والمعلومات النظرية.</p>
+    <p class="lec-bullet">• <strong>Psychomotor domain (المجال المهاري / الحركي):</strong> كل مهارة يدوية أو عملية بتتعمل بالإيد والجسم (زي الحقن العضلي وقياس العلامات الحيوية).</p>
+    <p class="lec-bullet">• <strong>Affective domain (المجال الوجداني):</strong> القيم، السلوكيات، المشاعر، والاتجاهات النفسية والأخلاقية.</p>
 
-    <p class="lec-subpoint">عشان نكتب هدف تعليمي صح، لازم نستخدم أفعال سلوكية قابلة للقياس (<strong>Measurable Action Verbs</strong>). الجدول ده بيجمع أهم الأفعال لكل مستوى عشان لو جالك هدف في الامتحان تعرف هو تبع أي مستوى من الفعل بتاعه:</p>
+    <!-- =================================================================== -->
+    <!-- القسم الثالث: Bloom's Taxonomy -->
+    <!-- =================================================================== -->
+    <div class="lec-section-banner">3. Bloom's Taxonomy — مستويات المجال المعرفي (Cognitive Domain)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> بلوم قسّم المجال المعرفي (<strong class="lec-keyword">Cognitive Domain</strong>) إلى 6 مستويات (<strong class="lec-keyword">skill levels</strong>) بتبدأ من أبسط حاجة (إنك تفتكر المعلومة) وتطلع بالتدريج لأصعب وأعلى حاجة (إنك تقيّم وتاخد قرار مبني على دليل). بص كدا على الترتيب من تحت لفوق:</p>
 
     <div class="lec-table-wrap">
-      <table class="lec-table"><tr>  <th>المستوى (Level)</th>  <th>وصف سريع (Focus)</th>  <th>أهم الأفعال المستخدمة (Action Verbs)</th></tr><tr>  <td><strong>1. Remembering (التذكر)</strong></td>  <td>استرجاع المعلومات المحفوظة</td>  <td dir="ltr" style="text-align:left; font-family:'Segoe UI', Tahoma, sans-serif;">Define, List, Name, Recall, Identify, State, Label, Mention, Recognize, Match</td></tr><tr class="lec-tr-alt">  <td><strong>2. Understanding (الفهم)</strong></td>  <td>تفسير وشرح المعنى</td>  <td dir="ltr" style="text-align:left; font-family:'Segoe UI', Tahoma, sans-serif;">Explain, Describe, Summarize, Discuss, Classify, Interpret, Paraphrase, Distinguish</td></tr><tr>  <td><strong>3. Applying (التطبيق)</strong></td>  <td>استخدام المعلومة عملياً</td>  <td dir="ltr" style="text-align:left; font-family:'Segoe UI', Tahoma, sans-serif;">Apply, Demonstrate, Calculate, Perform, Use, Solve, Implement, Illustrate, Practice</td></tr><tr class="lec-tr-alt">  <td><strong>4. Analyzing (التحليل)</strong></td>  <td>تفكيك ومقارنة الأجزاء</td>  <td dir="ltr" style="text-align:left; font-family:'Segoe UI', Tahoma, sans-serif;">Analyze, Compare, Contrast, Differentiate, Categorize, Examine, Relate, Break down</td></tr><tr>  <td><strong>5. Evaluating (التقييم)</strong></td>  <td>إصدار حكم ونقد بناءً على معايير</td>  <td dir="ltr" style="text-align:left; font-family:'Segoe UI', Tahoma, sans-serif;">Evaluate, Assess, Judge, Critique, Justify, Defend, Select, Prioritize, Recommend</td></tr><tr class="lec-tr-alt">  <td><strong>6. Creating (الابتكار)</strong></td>  <td>بناء وتصميم شيء جديد</td>  <td dir="ltr" style="text-align:left; font-family:'Segoe UI', Tahoma, sans-serif;">Create, Design, Develop, Formulate, Plan, Construct, Propose, Synthesize, Organize</td></tr>
+      <table class="lec-table">
+        <tr>
+          <th>Level (المستوى)</th>
+          <th>Description of the skills (وصف المهارة)</th>
+          <th>Action verbs used (الأفعال المستخدمة)</th>
+        </tr>
+        <tr>
+          <td><strong>1. Knowledge</strong><br>(المعرفة / التذكر)</td>
+          <td dir="ltr">
+            • Description &amp; recall of information<br>
+            • Knowledge of dates, events, places<br>
+            • Knowledge of major ideas<br>
+            • Mastery of subject matters
+          </td>
+          <td dir="ltr">Define, List, Label, Name, Mention, State, Identify, Repeat, Examine, Describe, Quote, Tabulate, Tell</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>2. Comprehension</strong><br>(الفهم)</td>
+          <td dir="ltr">
+            • Understanding information<br>
+            • Grasping meaning<br>
+            • Translating knowledge into new context<br>
+            • Interpreting facts, comparing, contrasting<br>
+            • Ordering, grouping, inferring causes<br>
+            • Predicting consequences
+          </td>
+          <td dir="ltr">Explain, Discuss, Illustrate, Paraphrase, Interpret, Describe, Differentiate, Compare, Distinguish, Estimate, Predict, Summarize, Contrast</td>
+        </tr>
+        <tr>
+          <td><strong>3. Application</strong><br>(التطبيق)</td>
+          <td dir="ltr">
+            • Using information<br>
+            • Using methods, concepts, theories in new situations<br>
+            • Solving problems using required skills or knowledge
+          </td>
+          <td dir="ltr">Apply, Demonstrate, Use, Solve, Examine, Classify, Discover, Calculate, Construct, Experiment, Relate, Modify, Compute</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>4. Analysis</strong><br>(التحليل)</td>
+          <td dir="ltr">
+            • Seeing parts<br>
+            • Organization of parts<br>
+            • Recognition of hidden meanings<br>
+            • Identification of components
+          </td>
+          <td dir="ltr">Analyze, Divide, Separate, Categorize, Classify, Arrange, Order, Connect, Infer, Select, Compare, Explain, Contrast</td>
+        </tr>
+        <tr>
+          <td><strong>5. Synthesis</strong><br>(التركيب / الابتكار)</td>
+          <td dir="ltr">
+            • Using old idea to create new ones<br>
+            • Generalizing from given facts<br>
+            • Relating knowledge from several areas<br>
+            • Predicting, drawing conclusion
+          </td>
+          <td dir="ltr">Combine, Integrate, Plan, Design, Create, Prepare, Compose, Generalize, Modify, Develop, Formulate, Hypothesize, Invent</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>6. Evaluation</strong><br>(التقييم)</td>
+          <td dir="ltr">
+            • Comparing &amp; discriminating between ideas<br>
+            • Assessing values of theories, presentations<br>
+            • Making choices based on reasoned argument<br>
+            • Verifying values of evidence<br>
+            • Recognizing subjectivity
+          </td>
+          <td dir="ltr">Decide, Test, Measure, Judge, Grade, Critique, Conclude, Assess, Select, Predict, Rank, Summarize, Discriminate</td>
+        </tr>
       </table>
     </div>
 
     <div class="lec-exam-trick">
-      <strong style="color:var(--trick-accent)">تحذير هام جداً! أفعال ممنوعة (Forbidden / Non-measurable Verbs):</strong> إياك تستخدم أفعال عايمة جوه دماغ الطالب ومش بنعرف نقيسها بعنينا، زي: <strong>Know</strong> (يعرف), <strong>Understand</strong> (يفهم), <strong>Learn</strong> (يتعلم), <strong>Appreciate</strong> (يقدر), <strong>Be aware of</strong> (يكون واعياً بـ). دي أفعال غلط في صياغة الأهداف السلوكية لأنك متقدرش تدخل جوه مخ الطالب تشوفه "فهم" إزاي إلا لما يعمل فعل ظاهر زي <strong>Explain</strong> أو <strong>List</strong>.
+      <strong class="lec-trick-title">خلي بالك في أسئلة بلوم:</strong> في أفعال متكررة في أكتر من مستوى! زي <strong class="lec-keyword">Describe</strong> (في Knowledge و Comprehension)، و <strong class="lec-keyword">Explain / Compare / Contrast</strong> (في Comprehension و Analysis)، و <strong class="lec-keyword">Classify</strong> (في Application و Analysis)، و <strong class="lec-keyword">Predict / Summarize</strong> (في مستويات متعددة).<br>
+      <strong>طب أفرّق إزاي في الامتحان؟</strong> بص على السياق ووصف المهارة!<br>
+      • لو الطالب مجرد بيعيد تسميع معلومة أو بيفهم معناها ده <strong>Knowledge / Comprehension</strong>.<br>
+      • لو بيطبق قانون أو بيحل مسألة في موقف جديد ده <strong>Application</strong>.<br>
+      • لو بيفصّص الحاجة لأجزائها ويكتشف معاني مخفية ده <strong>Analysis</strong>.<br>
+      • لو بيجمع أفكار قديمة عشان يطلع حاجة جديدة ده <strong>Synthesis</strong>.<br>
+      • ولو بيحكم على قيمة دليل أو يختار بناءً على حجة منطقية ده <strong>Evaluation</strong>.
     </div>
 
     <!-- =================================================================== -->
-    <!-- سابعاً: عناصر صياغة الهدف التعليمي (ABCD) -->
+    <!-- القسم الرابع: Elements & Characteristics of Educational Objectives -->
     <!-- =================================================================== -->
-    <div class="lec-section-banner">سابعاً | عناصر صياغة الهدف التعليمي (Elements of Educational Objectives - ABCD)</div>
+    <div class="lec-section-banner">4. Elements &amp; Characteristics of Educational Objectives</div>
 
-    <p class="lec-subpoint">عشان تكتب جملة هدف تعليمي مثالية ومتكاملة الأركان، لازم تحتوي على <strong>4 عناصر أساسية</strong> متجمعة في كلمة <strong>ABCD</strong>:</p>
+    <h4 class="lec-term-heading">Elements of Educational Objectives — أركان الهدف التعليمي الأربعة</h4>
+    <p class="lec-subpoint">عشان تكتب هدف تعليمي سليم، المحاضرة بتقولك إن في 4 عناصر (<strong class="lec-keyword">There are 4 elements</strong>):</p>
 
-    <p class="lec-bullet">• <strong>1. A - Audience (الجمهور / المتعلم) [مين البطل؟]:</strong> مين اللي هيقوم بالسلوك؟ <em>(مثال: The nursing student / The learner).</em></p>
-    <p class="lec-bullet">• <strong>2. B - Behavior (السلوك / الفعل) [هيعمل إيه؟]:</strong> إيه الحاجة المحددة القابلة للقياس والملاحظة اللي الطالب هيعملها؟ وبتتتكون من (Action Verb + Content).</p>
-    <p class="lec-bullet">• <strong>3. C - Condition (الشرط / الظروف) [إمتى وإزاي؟]:</strong> تحت أي ظروف أو باستخدام أي أدوات أو مصادر الطالب هيؤدي السلوك ده؟ <em>(مثال: Given a stethoscope / After attending the lecture / Without using notes).</em></p>
-    <p class="lec-bullet">• <strong>4. D - Degree (درجة الإتقان / المعيار) [بأي مستوى؟]:</strong> إيه مستوى الدقة أو السرعة أو الجودة المطلوب عشان نقول إن الطالب نجح في تحقيق الهدف؟ <em>(مثال: accurately / within 5 minutes / with 100% accuracy / at least 4 out of 5).</em></p>
-
-    <h4 class="lec-term-heading">مثال تطبيقي متكامل (ABCD Model)</h4>
     <div class="lec-def-box" dir="ltr">
-      • <strong style="color:var(--keyword-color)">After attending the lecture</strong> (Condition), <strong style="color:var(--keyword-color)">the nursing student</strong> (Audience) will be able to <strong style="color:var(--keyword-color)">measure blood pressure</strong> (Behavior) <strong style="color:var(--keyword-color)">accurately within 3 minutes</strong> (Degree).
+      1. <strong>Act:</strong> The <strong class="lec-keyword">action verb</strong> that specifies the required performance (e.g., List, Measure — taken from Bloom's Taxonomy).<br>
+      2. <strong>Content:</strong> Indicates to <strong class="lec-keyword">what the student should do</strong> (e.g., signs &amp; symptoms, vital signs).<br>
+      3. <strong>Criteria:</strong> Indicates to <strong class="lec-keyword">character of performance</strong> that student should achieve (e.g., five, common).<br>
+      4. <strong>Condition:</strong> Indicates to <strong class="lec-keyword">circumstances</strong> should be existed (e.g., diabetes mellitus).
     </div>
 
+    <p class="lec-bullet">• <strong>Act:</strong> الفعل السلوكي اللي بيحدد الأداء المطلوب من الطالب يعمله (زي List أو Measure — وده اللي بنجيبه من أفعال Bloom's Taxonomy).</p>
+    <p class="lec-bullet">• <strong>Content:</strong> الموضوع أو المحتوى اللي الطالب هيعمل عليه الفعل (زي signs &amp; symptoms أو vital signs).</p>
+    <p class="lec-bullet">• <strong>Criteria:</strong> معيار أو صفة الأداء المطلوب من الطالب يحققه (زي five أو common).</p>
+    <p class="lec-bullet">• <strong>Condition:</strong> الظروف أو السياق اللي هيتم فيه الأداء (زي diabetes mellitus).</p>
+
+    <h4 class="lec-term-heading">Characteristics of Educational Objectives — خصائص الهدف الجيد السبعة</h4>
+    <p class="lec-subpoint">مش أي جملة تتكتب تبقى هدف تعليمي صح! المحاضرة حددت 7 خصائص أساسية لازم تتوافر في أي هدف تعليمي:</p>
+
+    <p class="lec-bullet">• <strong>1. Observable (قابل للملاحظة):</strong> تقدر تشوف الطالب وهو بيعمله أو تسمعه وهو بيقوله (زي List أو Measure، عكس أفعال غامضة زي "يفهم").</p>
+    <p class="lec-bullet">• <strong>2. Measurable (قابل للقياس):</strong> تقدر تقيس الطالب حقق قد إيه منه (مثلاً لما تحدد <span dir="ltr">five signs</span>).</p>
+    <p class="lec-bullet">• <strong>3. Unequivocal (غير غامض / مالوش معنيين):</strong> كل اللي يقرأ الهدف يفهم نفس المعنى بالظبط.</p>
+    <p class="lec-bullet">• <strong>4. Logical (منطقي):</strong> متسق مع العقل ومع باقي أهداف البرنامج.</p>
+    <p class="lec-bullet">• <strong>5. Relevant (مرتبط بالاحتياجات):</strong> له علاقة مباشرة بالـ Needs بتاعة المتعلم والمنهج.</p>
+    <p class="lec-bullet">• <strong>6. Achievable (قابل للتحقيق):</strong> واقعي وممكن الطالب يعمله في الوقت والإمكانيات المتاحة.</p>
+    <p class="lec-bullet">• <strong>7. Clear &amp; Concise (واضح ومختصر):</strong> جملة مباشرة من غير لف ودوران أو حشو زيادة.</p>
+
     <!-- =================================================================== -->
-    <!-- ثامناً: خصائص الهدف التعليمي الجيد (SMART) -->
+    <!-- القسم الخامس: Training on Educational Objectives -->
     <!-- =================================================================== -->
-    <div class="lec-section-banner">ثامناً | خصائص الهدف التعليمي الجيد (Characteristics of Educational Objectives - SMART)</div>
+    <div class="lec-section-banner">5. Training on Educational Objectives — التدريب العملي</div>
 
-    <p class="lec-subpoint">أي هدف تعليمي ناجح لازم تتوفر فيه مواصفات <strong>SMART</strong>، بالإضافة لشوية خصائص تربوية مهمة:</p>
+    <p class="lec-subpoint">بص كدا على التدريب العملي في المحاضرة: المحاضرة بتاخدك خطوة بخطوة عشان تشوف إزاي بنطوّر صياغة الهدف التعليمي من صياغة عامة لصياغة دقيقة جداً، وإزاي بنطلّع الـ Domain والـ 4 Elements من كل مثال.</p>
 
-    <p class="lec-bullet">• <strong>1. Specific (محدد وواضح):</strong> يركز على مهارة أو معلومة واحدة محددة مش كلام عام ومطاط، ومكتوب بلغة واضحة ملهاش أكتر من معنى.</p>
-    <p class="lec-bullet">• <strong>2. Measurable (قابل للقياس):</strong> يستخدم فعل سلوكي نقدر نلاحظه ونقيسه بالاختبار أو الملاحظة العملية.</p>
-    <p class="lec-bullet">• <strong>3. Achievable / Attainable (قابل للتحقيق):</strong> منطقي ومناسب لمستوى الطلاب وقدراتهم والوقت المتاح، لا هو مستحيل ولا تافه.</p>
-    <p class="lec-bullet">• <strong>4. Relevant / Realistic (مرتبط بالمنهج وواقعي):</strong> بيخدم أهداف الكورس الأساسية واحتياجات الطالب المهنية في الواقع.</p>
-    <p class="lec-bullet">• <strong>5. Time-bound (محدد بوقت):</strong> مرتبط بإطار زمني واضح (بنهاية المحاضرة، بنهاية التدريب العملي، بنهاية الترم).</p>
-    <p class="lec-bullet">• <strong>6. Learner-centered (متمركز حول الطالب):</strong> يوصف أداء المتعلم نفسه مش أداء المحاضر، ويكون منطقي ومتسق (Logical &amp; Consistent).</p>
-
-    <!-- =================================================================== -->
-    <!-- تاسعاً: تدريب عملي على الأهداف التعليمية -->
-    <!-- =================================================================== -->
-    <div class="lec-section-banner">تاسعاً | تدريب عملي على الأهداف التعليمية (Training on Educational Objectives)</div>
-
-    <p class="lec-subpoint">يلا نطبق الفهم ده على أسئلة وأمثلة زي اللي بتيجي في الامتحان عشان تثبت المعلومة في دماغك:</p>
-
-    <h4 class="lec-term-heading">التدريب الأول: اكتشف الغلط وصلحه (Critique &amp; Rewrite)</h4>
-
-    <p class="lec-bullet">• <strong>هدف خاطئ 1:</strong> <span dir="ltr">"To teach the students how to administer insulin injection."</span></p>
-    <div class="lec-exam-trick">
-      <strong style="color:var(--trick-accent)">الغلط فين؟</strong> الهدف ده متمركز حوالين المدرس (To teach)، مش الطالب!
-      <br><strong style="color:var(--primary-dark)">التصحيح:</strong> <span dir="ltr">"By the end of the clinical lab, the student will be able to administer subcutaneous insulin injection safely and accurately."</span>
-    </div>
-
-    <p class="lec-bullet">• <strong>هدف خاطئ 2:</strong> <span dir="ltr">"The student will understand the signs of hypoglycemia."</span></p>
-    <div class="lec-exam-trick">
-      <strong style="color:var(--trick-accent)">الغلط فين؟</strong> كلمة (Understand) فعل غير قابل للقياس!
-      <br><strong style="color:var(--primary-dark)">التصحيح:</strong> <span dir="ltr">"The student will be able to list at least 5 clinical signs of hypoglycemia accurately."</span>
-    </div>
-
-    <h4 class="lec-term-heading">التدريب الثاني: حدد المجال (Domain) ومستوى بلوم (Bloom's Level)</h4>
+    <h4 class="lec-term-heading">أولاً: أمثلة المجال المعرفي (Cognitive Domain) — تدرّج صياغة الهدف</h4>
+    <p class="lec-subpoint">لاحظ التطور في الجمل التلاتة دول تحت عبارة: <strong dir="ltr">"At the end of nursing course, the student nurse will be able to:"</strong></p>
 
     <div class="lec-table-wrap">
-      <table class="lec-table"><tr>  <th>الهدف التعليمي (Objective)</th>  <th>المجال (Domain)</th>  <th>مستوى بلوم والسبب (Bloom's Level)</th></tr><tr>  <td dir="ltr" style="text-align:left; font-family:'Segoe UI', Tahoma, sans-serif;">1. "The student will differentiate between arterial and venous ulcers."</td>  <td><strong>Cognitive Domain</strong></td>  <td><strong>Analyzing</strong> (لأن فيه تفريق ومقارنة بين حاجتين)</td></tr><tr class="lec-tr-alt">  <td dir="ltr" style="text-align:left; font-family:'Segoe UI', Tahoma, sans-serif;">2. "The student will perform hand washing according to WHO guidelines."</td>  <td><strong>Psychomotor Domain</strong></td>  <td>— (لأنها مهارة يدوية حركية)</td></tr><tr>  <td dir="ltr" style="text-align:left; font-family:'Segoe UI', Tahoma, sans-serif;">3. "The student will demonstrate empathy when dealing with anxious patients."</td>  <td><strong>Affective Domain</strong></td>  <td>— (لأنها مشاعر واتجاهات وقيم مهنية)</td></tr><tr class="lec-tr-alt">  <td dir="ltr" style="text-align:left; font-family:'Segoe UI', Tahoma, sans-serif;">4. "The student will design a nursing care plan for a diabetic patient."</td>  <td><strong>Cognitive Domain</strong></td>  <td><strong>Creating</strong> (لأنه بيبني ويصمم خطة جديدة)</td></tr>
+      <table class="lec-table">
+        <tr>
+          <th>المثال (Objective)</th>
+          <th>Domain</th>
+          <th>Act</th>
+          <th>Content</th>
+          <th>Criteria</th>
+          <th>Condition</th>
+        </tr>
+        <tr>
+          <td dir="ltr"><strong>1) List signs &amp; symptoms of diabetes mellitus.</strong></td>
+          <td dir="ltr">Cognitive domain</td>
+          <td dir="ltr">List</td>
+          <td dir="ltr">signs &amp; symptoms</td>
+          <td dir="ltr">diabetes mellitus</td>
+          <td>—</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td dir="ltr"><strong>2) List common signs &amp; symptoms of diabetes mellitus.</strong></td>
+          <td dir="ltr">Cognitive domain</td>
+          <td dir="ltr">List</td>
+          <td dir="ltr">signs &amp; symptoms</td>
+          <td dir="ltr">common</td>
+          <td dir="ltr">diabetes mellitus</td>
+        </tr>
+        <tr>
+          <td dir="ltr"><strong>3) List five common signs &amp; symptoms of diabetes mellitus.</strong></td>
+          <td dir="ltr">Cognitive domain</td>
+          <td dir="ltr">List</td>
+          <td dir="ltr">common signs &amp; symptoms</td>
+          <td dir="ltr">five</td>
+          <td dir="ltr">diabetes mellitus</td>
+        </tr>
       </table>
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> في المثال الأول الهدف كان عام شوية. في المثال التاني ضفنا كلمة <strong class="lec-keyword">common</strong> فحددت صفة الأعراض (Criteria) وبقى <strong class="lec-keyword">diabetes mellitus</strong> هو الـ Condition. وفي المثال التالت — وده الأدق — حددنا رقم <strong class="lec-keyword">five</strong> كـ Criteria واضحة جداً، وبقت <strong class="lec-keyword">common signs &amp; symptoms</strong> هي الـ Content. كدا الهدف بقى Measurable بنسبة 100%!</p>
+
+    <h4 class="lec-term-heading">ثانياً: أمثلة التدريب على المهارات (Bachelor nursing program / nursing course)</h4>
+    <p class="lec-subpoint">في المحاضرة برضه في مجموعة أمثلة تطبيقية تحت عبارة: <strong dir="ltr">"At the end of Bachelor nursing program, the student nurse will be able to:"</strong></p>
+
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Measure</strong> vital signs for cardiac patient.<br>
+      • <strong>Measure</strong> intake &amp; output for renal failure patients.<br>
+      • <strong>Apply</strong> surgical wound dressing following aseptic technique.<br>
+      • <strong>Calculate</strong> intake &amp; output for renal failure patients.
+    </div>
+
+    <div class="lec-table-caption">التحليل التفصيلي لمثال: "At the end of nursing course, the student nurse will be able to: Measure vital signs for cardiac patient."</div>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>Element / Domain</th>
+          <th>التحليل في المثال</th>
+        </tr>
+        <tr>
+          <td dir="ltr"><strong>Domain</strong></td>
+          <td dir="ltr">Psychomotor domain</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td dir="ltr"><strong>Act</strong></td>
+          <td dir="ltr">Measure</td>
+        </tr>
+        <tr>
+          <td dir="ltr"><strong>Content</strong></td>
+          <td dir="ltr">vital signs</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td dir="ltr"><strong>Criteria</strong></td>
+          <td dir="ltr">cardiac patient</td>
+        </tr>
+        <tr>
+          <td dir="ltr"><strong>Condition</strong></td>
+          <td>----------- (غير مذكور في الجملة)</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من الفرق بين Measure و Calculate:</strong> الأفعال زي <strong class="lec-keyword">Measure vital signs</strong> و <strong class="lec-keyword">Apply surgical wound dressing</strong> دي مهارات يدوية وعملية فتبع الـ <strong class="lec-keyword">Psychomotor domain</strong>. أما فعل <strong class="lec-keyword">Calculate</strong> فده موجود في جدول بلوم تحت مستوى <strong class="lec-keyword">Application</strong> في الـ <strong class="lec-keyword">Cognitive domain</strong> لأنه عملية حسابية ذهنية.
     </div>
 
   </div>
   <script>
     function syncParentTheme() {
-      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      try {
+        if (window.parent && window.parent !== window && window.parent.document) {
+          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+          if (parentTheme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+          }
+        }
       } catch (e) {}
     }
 
@@ -428,48 +577,29 @@
     } else {
       let lastSentHeight = 0;
       const wrapper = document.querySelector('.lecture-wrapper');
-      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      function notifyHeight() {
+        syncParentTheme();
+        const h = wrapper ? Math.ceil(wrapper.getBoundingClientRect().height) + 24 : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
       }
       window.addEventListener('load', notifyHeight);
-      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
       }
-      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+          });
+        } catch (e) {}
       }
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);
     }
-    (function () {
-    document.addEventListener("contextmenu", function (e) {
-      e.preventDefault();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      const key = e.key.toLowerCase();
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
-        (e.ctrlKey && ["u", "s", "c"].includes(key))
-      ) {
-        e.preventDefault();
-      }
-    });
-  })();
-(function () {
-    document.addEventListener("contextmenu", function (e) {
-      e.preventDefault();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      const key = e.key.toLowerCase();
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
-        (e.ctrlKey && ["u", "s", "c"].includes(key))
-      ) {
-        e.preventDefault();
-      }
-    });
-  })();
-</script>
+  </script>
 </body>
 </html>

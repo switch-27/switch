@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أدوات جمع البيانات في البحث العلمي - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- =================================================================== -->
+    <!-- المحاضرة: أدوات جمع البيانات في البحث العلمي (Tools of Data Collection) -->
+    <!-- =================================================================== -->
+
+    <!-- القسم الأول -->
+    <div class="lec-section-banner">أولاً | أدوات جمع البيانات (Tools of Data Collection)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بص كدا على الفكرة الأساسية:</strong> بعد ما بتختار طريقة جمع البيانات (Technique)، لازم يكون في إيدك الأداة (Tool / Instrument) اللي هتنزل بيها أرض الواقع وتلم بيها المعلومة من العينة. المحاضرة بتجمعلك أهم الأدوات دي وهي:</p>
+    <p class="lec-bullet">• <strong>الاستبيان (Questionnaire)</strong></p>
+    <p class="lec-bullet">• <strong>قائمة المراجعة / الفحص (Checklist)</strong></p>
+    <p class="lec-bullet">• <strong>التسجيل الصوتي (Tape record)</strong></p>
+    <p class="lec-bullet">• <strong>المقاييس المتدرجة (Scales)</strong></p>
+    <p class="lec-bullet">• <strong>الأجهزة القياسية:</strong> زي الميكروسكوب (Microscopes) والترمومتر (Thermometer) وغيرها.</p>
+    <p class="lec-bullet">• <strong>العين وبقية الحواس (Eyes and other senses)</strong></p>
+
+    <!-- القسم الثاني -->
+    <div class="lec-section-banner">ثانياً | الاستبيان وتصميمه (Questionnaire Design)</div>
+
+    <h4 class="lec-term-heading">1. تعريف الاستبيان (Questionnaire Definition)</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      • A <strong class="lec-keyword">systematic compilation of questions</strong> that are administered to a <strong class="lec-keyword">sampling of population</strong> from which <strong class="lec-keyword">information is desired</strong>.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> إن الاستبيان مش شوية أسئلة عشوائية، لأ ده نظام مرتب، ونطاق استخدامه واسع جداً (Its scope is very vast) وبيستخدم في دراسة مشاكل كتير ومختلفة (wide range of problems). وبنجمع بيه البيانات بطريقتين:</p>
+    <p class="lec-bullet">• <strong>استبيان ورقي بالقلم:</strong> (Paper-pencil-questionnaires).</p>
+    <p class="lec-bullet">• <strong>استبيان إلكتروني على النت:</strong> (Web based questionnaire).</p>
+
+    <h4 class="lec-term-heading">2. أنواع أو أشكال الاستبيان (Types or Forms of Questionnaire)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بص كدا على الفرق الجوهري بين Structured Vs. Non-structured Questionnaire:</strong></p>
+    <p class="lec-bullet">• <strong>الاستبيان المُهيكل (Structured questionnaire):</strong> بيحتوي على أسئلة محددة، واضحة، ومباشرة (<strong class="lec-keyword">definite, concrete and directed questions</strong>) يعني المبحوث ملوش مجال يلف ويدور، السؤال واضح وموجه.</p>
+    <p class="lec-bullet">• <strong>الاستبيان غير المُهيكل (Non-structured questionnaire):</strong> ممكن يتكون من أسئلة أو عبارات غير مكتملة جزئياً (<strong class="lec-keyword">partially completed questions or statements</strong>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> الاستبيان غير المُهيكل (Non-structured) غالباً بيستخدم كـ <strong>دليل للمقابلة (interview guide)</strong> اللي بتكون غير موجهة (nondirective) عشان تسيب المبحوث يتكلم بحرية.
+    </div>
+
+    <!-- القسم الثالث -->
+    <div class="lec-section-banner">ثالثاً | خطوات بناء الاستبيان (Developing a Questionnaire)</div>
+
+    <h4 class="lec-term-heading">أولاً: مقدمة الاستبيان (Introduction of the questionnaire)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ أوعى ترمي الأسئلة في وش المشارك من غير تمهيد!</strong> المقدمة لازم تغطي 4 حاجات أساسية:</p>
+    <p class="lec-bullet">• <strong>توضح عنوان أو موضوع المسح:</strong> (provide the title or subject of the survey).</p>
+    <p class="lec-bullet">• <strong>تشرح الهدف من الدراسة:</strong> (explain the purpose of the survey).</p>
+    <p class="lec-bullet">• <strong>تطلب تعاون المشارك:</strong> (request the respondent's co-operation).</p>
+    <p class="lec-bullet">• <strong>تبلغ المشارك بمسائل السرية:</strong> (confidentiality issues)، وحالة المشاركة هل هي تطوعية ولا إجبارية (status of the survey: voluntary or mandatory)، وأي اتفاقيات لمشاركة البيانات مع منظمات تانية (any existing data-sharing agreements with other organizations).</p>
+
+    <h4 class="lec-term-heading">ثانياً: صياغة الأسئلة (Developing questions — Instructions)</h4>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">تِركة امتحان (القواعد الذهبية لصياغة الأسئلة):</strong> لو مخدتش بالك من القواعد دي في صياغة الأسئلة، البحث كله هيبوظ، ولو جالك سؤال في الامتحان يختبرك إيه الغلط في سؤال معين هتطلعه من هنا!
+    </div>
+
+    <p class="lec-bullet">• <strong>خلّي الأسئلة قصيرة، بسيطة، وفي صميم الموضوع:</strong> (<strong class="lec-keyword">short, simple and to the point</strong>) وابعد عن أي كلمات ملهاش لازمة (avoid all unnecessary words).</p>
+    <p class="lec-bullet">• <strong>استخدم كلمات وعبارات غير غامضة ومألوفة للمبحوث:</strong> (<strong class="lec-keyword">unambiguous and familiar to the respondent</strong>).</p>
+    <p class="lec-bullet">• <strong>ماتستخدمش كلمات ومصطلحات معقدة:</strong> (Don’t use Complex words and terminology) لأن المريض مش دكتور.</p>
+    <p class="lec-bullet">• <strong>تجنب الأسئلة الغامضة أوي أو العايمة:</strong> (Avoid too vague questions).</p>
+    <p class="lec-bullet">• <strong>تجنب الأسئلة المزدوجة (Avoid Double questions):</strong> يعني تسأل عن حاجتين في سؤال واحد! المثال في المحاضرة: <em>«Does your company provide training for new employees and retraining for existing staff?»</em> — طب لو الشركة بتدرب الجداد ومبتدربش القدام، الموظف يختار آه ولا لأ؟ عشان كدا ده سؤال غلط.</p>
+    <p class="lec-bullet">• <strong>اسأل فقط أسئلة يقدر المبحوث يجاوب عليها وتجنب الأسئلة الافتراضية:</strong> (Only ask questions that the respondent can answer / Hypothetical questions).</p>
+    <p class="lec-bullet">• <strong>تجنب الأسئلة الموجهة (Avoid leading questions):</strong> اللي بتوحي أو بتزق المبحوث لإجابة معينة؛ المثال في المحاضرة: <em>«Do you agree that Colgate toothpaste is the best toothpaste?»</em> — هنا إنت بتجره يقول آه.</p>
+    <p class="lec-bullet">• <strong>انتبه للكلمات الحساسة:</strong> اللي غالباً بتتعلق بـ: العرق، الدين، السياسة، الجنس، والفلوس (words usually connected with race, religion, politics, sex, money).</p>
+
+    <!-- القسم الرابع -->
+    <div class="lec-section-banner">رابعاً | أنواع الأسئلة واختبار الاستبيان (Types of Questions &amp; Testing)</div>
+
+    <p class="lec-table-caption">مقارنة بين الأسئلة المغلقة والمفتوحة في الاستبيان:</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>وجه المقارنة</th>
+          <th>الأسئلة المغلقة (Closed questions)</th>
+          <th>الأسئلة المفتوحة (Open questions)</th>
+        </tr>
+        <tr>
+          <td><strong>الفكرة</strong></td>
+          <td>بتسأل السؤال وتديله اختيارات جاهزة وهو يختار الإجابة المناسبة.</td>
+          <td>بتسيبله مساحة فاضية يكتب فيها رأيه بحرية من غير اختيارات.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>الاستخدام / المكان</strong></td>
+          <td>مفيدة جداً في جمع المعلومات الواقعية (<strong class="lec-keyword">factual information</strong>).</td>
+          <td>بتتحط في نهاية الأقسام الرئيسية (major sections) أو في نهاية الاستبيان.</td>
+        </tr>
+        <tr>
+          <td><strong>أمثلة المحاضرة</strong></td>
+          <td>• Yes/No: Did you watch TV last night?<br>• اختيار واحد (Tick one box): Car / Coach / Motor bike / Train.<br>• أكتر من اختيار (Tick as many as you like + Other reason, please specify).</td>
+          <td>What are the essential skills a manager should possess?</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>الصعوبة / المشكلة</strong></td>
+          <td>لو سمحت للمبحوث يختار أكتر من إجابة في القائمة، ده بيخلي التحليل صعب (makes analysis difficult).</td>
+          <td>المشكلة الرئيسية إن الإجابات الكتير المختلفة لازم تتلخص وتتكود (summarized and possibly coded).</td>
+        </tr>
+      </table>
+    </div>
+
+    <h4 class="lec-term-heading">اختبار الاستبيان (Questionnaire testing)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب إحنا ليه بنختبر الاستبيان قبل ما ننزله على العينة الكبيرة؟</strong> الاختبار ده بيساعدنا في 4 حاجات:</p>
+    <p class="lec-bullet">• <strong>اكتشاف الصياغة الضعيفة أو الترتيب الغلط للأسئلة:</strong> (discover poor wording or ordering of questions).</p>
+    <p class="lec-bullet">• <strong>تحديد الأخطاء في شكل وتصميم الاستبيان والتعليمات:</strong> (identify errors in the questionnaire layout and instructions).</p>
+    <p class="lec-bullet">• <strong>تحديد المشاكل الناتجة عن عدم قدرة أو عدم رغبة المبحوث في الإجابة:</strong> (problems caused by the respondent's inability or unwillingness to answer).</p>
+    <p class="lec-bullet">• <strong>اقتراح فئات إجابات إضافية مكنتش واخد بالك منها:</strong> (suggest additional response categories).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من مصطلح الـ Pilot Study هنا:</strong> عشان نحسن الاستبيان (refine the questionnaire) مهم نعمل دراسة استكشافية (<strong class="lec-keyword">pilot study</strong>). ودا عبارة عن تجربة على نطاق صغير (<strong class="lec-keyword">small-scale trial</strong>) قبل الدراسة الرئيسية بتختبر كل الأسئلة.
+    </div>
+
+    <p class="lec-table-caption">مميزات وعيوب الاستبيان (Advantages and Disadvantages of Questionnaire):</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المميزات (Advantages)</th>
+          <th>العيوب (Disadvantages)</th>
+        </tr>
+        <tr>
+          <td>
+            • ممكن يستخدم كأداة مستقلة أو كأساس للمقابلة أو المسح التليفوني (telephone survey).<br>
+            • سهل يتبعت بالبريد أو الإيميل أو الفاكس (posted, e-mailed or faxed).<br>
+            • بيغطي عدد كبير من الناس أو المنظمات.<br>
+            • تغطية جغرافية واسعة (Wide geographic coverage).<br>
+            • رخيص نسبياً (Relatively cheap).<br>
+            • بيتجنب إحراج المبحوث (Avoids embarrassment on the part of the respondent).
+          </td>
+          <td>
+            • مشاكل في التصميم (Design problems).<br>
+            • الأسئلة لازم تكون بسيطة نسبياً.<br>
+            • معدل استجابة منخفض (Low response rate) مع إن الحوافز (inducements) ممكن تساعد.<br>
+            • بيحتاج ميعاد نهائي للرد (return deadline).<br>
+            • بيفترض إن مفيش مشاكل أمية (Assumes no literacy problems) يعني المبحوث بيعرف يقرا ويكتب.<br>
+            • مستحيل تدي مساعدة للمبحوث لو احتاجها.<br>
+            • مشاكل الاستبيانات الناقصة (incomplete questionnaires).
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- القسم الخامس -->
+    <div class="lec-section-banner">خامساً | قائمة الرصد / الفحص (Checklist)</div>
+
+    <h4 class="lec-term-heading">1. تعريف الـ Checklist</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      • A <strong class="lec-keyword">list of behaviors, characteristics, or other entities</strong> that the researcher is looking for. The researcher or participant simply checks whether each item on the list is <strong class="lec-keyword">observed, present or true</strong> or vice versa (<strong class="lec-keyword">Yes or No</strong>).
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> الـ Checklist فيها بنود كتير على موضوع واحد، وكلهم ليهم نفس صيغة الرد (same response format: Yes or No) عشان الملاحظ يسجل وجود أو غياب الصفة (<strong class="lec-keyword">presence or absence of trait</strong>). وبتكون مفيدة في تقييم المهارات (skills)، السلوك (behaviour)، الحالات (conditions)، الشخصية (personality)، والأعراض أو المظاهر (manifestations).</p>
+
+    <p class="lec-table-caption">المثال العملي في المحاضرة: تقييم أداء طالب التمريض أثناء الغيار الجراحي (Evaluate student’s performance during surgical dressing):</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>Sr. No</th>
+          <th>Behaviors (السلوكيات المطلوبة في الغيار الجراحي)</th>
+          <th>Yes</th>
+          <th>No</th>
+          <th>Remarks</th>
+        </tr>
+        <tr>
+          <td><strong>1.</strong></td>
+          <td>Explains procedure (يشرح الإجراء للمريض)</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>2.</strong></td>
+          <td>Arrange equipment for convenient use (يرتب الأدوات)</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>3.</strong></td>
+          <td>Prepares patient (يجهز المريض)</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>4.</strong></td>
+          <td>Washes hands (يغسل إيده)</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>5.</strong></td>
+          <td>Maintains aseptic techniques (يحافظ على التعقيم)</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>6.</strong></td>
+          <td>Removes dressing (يشيل الغيار القديم)</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>7.</strong></td>
+          <td>Observes condition of wound (يلاحظ حالة الجرح)</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>8.</strong></td>
+          <td>Cleans wound (ينضف الجرح)</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>9.</strong></td>
+          <td>Applies dressing (يحط الغيار الجديد)</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>10.</strong></td>
+          <td>Makes patient comfortable (يريّح المريض)</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>11.</strong></td>
+          <td>Complete charting (يكمل التسجيل في التذكرة)</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+      </table>
+    </div>
+
+    <h4 class="lec-term-heading">2. إرشادات بناء واستخدام الـ Checklist (Hints on Constructing and using a Check List)</h4>
+    <p class="lec-bullet">• <strong>تنظيم البنود:</strong> قائمة البنود ممكن تكون متصلة أو متقسمة لمجموعات من البنود المرتبطة ببعض (continued or divided into groups of related items).</p>
+    <p class="lec-bullet">• <strong>تحكيم وتقييم البنود:</strong> بتتصاغ بناءً على حكم الخبراء (judgement of experts) وبعدين كل بند بيتقيم بناءً على عدد الردود الإيجابية والسلبية (favourable and unfavourable responses).</p>
+    <p class="lec-bullet">• <strong>وضوح المصطلحات:</strong> المصطلحات المستخدمة في البنود لازم تكون متعرفة بوضوح (clearly defined).</p>
+    <p class="lec-bullet">• <strong>مسح الأدبيات:</strong> بيتعمل مسح مكثف للأدبيات (intensive survey of the literature) لتحديد نوع القائمة المناسبة للبحث.</p>
+    <p class="lec-bullet">• <strong>ترتيب البنود:</strong> البنود بتترتب بحيث تكون مميّزة في جودتها (discriminative in quality) عشان تضمن الحصول على المعلومات والتفاصيل المطلوبة.</p>
+    <p class="lec-bullet">• <strong>الاكتمال والشمول:</strong> لازم تتصف بالاكتمال والشمول (completeness and comprehensiveness)، وهنا الـ pilot study بيساعد جداً.</p>
+
+    <p class="lec-table-caption">مميزات وعيوب الـ Checklist (Advantages and Disadvantages):</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المميزات (Advantages)</th>
+          <th>العيوب (Disadvantages)</th>
+        </tr>
+        <tr>
+          <td>
+            • بتسمح بالمقارنة بين الأفراد (Allow inter-individual comparisons).<br>
+            • طريقة بسيطة لتسجيل الملاحظة (Simple method to record observation).<br>
+            • مفيدة في تقييم الأنشطة التعليمية (evaluating learning activities).<br>
+            • بتقلل فرص الخطأ في الملاحظة (Decreases the chances of error in observation).
+          </td>
+          <td>
+            • <strong class="lec-keyword">مبتبينش جودة الأداء (Does not indicate quality of performance)</strong>، يعني الطالب غسل إيده (Yes) بس غسلها كويس ولا كروتها؟ دي مبتبانش، فعشان كدا فايدتها محدودة.<br>
+            • محتوى محدود بس من الأداء السريري الكلي هو اللي بيتقيم.<br>
+            • بتقيم بس وجود أو غياب (presence or absence) الصفة أو السلوك أو معيار الأداء.
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- القسم السادس -->
+    <div class="lec-section-banner">سادساً | المقاييس المتدرجة (Scales)</div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> الباحثين غالباً بيستخدموا مقاييس جاهزة وموجودة مسبقاً بشرط تكون صادقة وثابتة (<strong class="lec-keyword">pre-existing scales that are valid and reliable</strong>) بدل ما يألفوا مقياس من الصفر. والـ Scales عادةً بتقيس درجات شيء معين وبتطلع درجة رقمية (measures degrees of something and produces a numeric score).
+    </div>
+
+    <h4 class="lec-term-heading">أنواع المقاييس (Scales: Types)</h4>
+    <p class="lec-bullet">• <strong>1. مقاييس الاتجاهات (Attitude Scales):</strong> ودي تحتها نوعين: <strong>Likert Scale</strong> و <strong>Semantic Differential Scale</strong>.</p>
+    <p class="lec-bullet">• <strong>2. المقياس التناظري البصري:</strong> (Visual Analogue Scale - VAS).</p>
+    <p class="lec-bullet">• <strong>3. مقياس التقييم الرقمي:</strong> (Numeric Rating Scale - NRS).</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ أسئلة الاتجاهات (Attitude questions):</strong> دي أسئلة بتتسأل عشان نعرف آراء أو اتجاهات المبحوثين تجاه موقف معين (respondents’ opinions or attitudes to a given situation). ومن أشكالها كمان أسئلة الترتيب (ranking) زي إنك تطلب من الموظف يرتب أحسن 3 مميزات في شغله بالترتيب من 1 لـ 3 (عمل متنوع، مرتب كويس، فرص ترقية، ظروف عمل، مسؤولية كبيرة، زملاء ودودين) — بس خلي بالك: الترتيب ده بيعمل مشاكل في التحليل الإحصائي (can cause analysis problems).</p>
+
+    <h4 class="lec-term-heading">أولاً: مقياس ليكرت (Likert Scale)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ فكرته:</strong> بيدي للمبحوث مجموعة من عبارات الاتجاه (battery of attitude statements) والمبحوث بيحدد هو موافق ولا معترض بقد إيه على كل عبارة. مثال المحاضرة: <em>«Brain storming is the best method for teaching: Strongly agree [ ] Agree [ ] Disagree [ ] Strongly disagree [ ]»</em>.</p>
+    <p class="lec-bullet">• <strong>استخداماته (Uses):</strong> 1) قياس اتجاهات وقيم ومشاعر الناس تجاه مفاهيم محددة (مواقف، أشخاص، أماكن، برامج، ممارسات، سياسات). 2) تحويل الصفات الكيفية لقياسات كمية رقمية (Quantified measurement of qualitative attributes). 3) تقييم آراء المبحوثين حول مفهوم مجرد معين (abstract concept).</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>مميزات Likert Scale (Advantages)</th>
+          <th>عيوب Likert Scale (Disadvantages)</th>
+        </tr>
+        <tr>
+          <td>
+            • سهل في البناء والتصميم (Easy to construct).<br>
+            • أداة أكثر ثباتاً وصدقاً لقياس المتغيرات النفسية والاجتماعية (More reliable and valid tool to measure psychosocial variables).<br>
+            • سهل في التطبيق (Easy to administer).<br>
+            • بياخد وقت أقل في التصميم والتطبيق (Less time consuming).
+          </td>
+          <td>
+            • المبحوث ممكن يحس إنه مجبر يجاوب على بنود متحضرة مسبقاً (forced to answer pre-planned items).<br>
+            • مشاعر المبحوث ممكن متتقاسش بالكامل (may not be fully assessed).<br>
+            • التعامل السطحي أو المستهتر من المبحوث ممكن يضلل النتيجة (Casual approach may mislead).
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <h4 class="lec-term-heading">ثانياً: مقياس التمايز الدلالي (Semantic Differential Scale)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> بيحاول يقيس قد إيه الاتجاه ده قوي عند المبحوث (how strongly an attitude is held). بيدي للمبحوث صفتين عكس بعض على طرفي المقياس (<strong class="lec-keyword">double-ended terms / bipolar adjectives</strong>) ويطلب منه يحط دايرة على الرقم اللي بيعبر عن مكانه بينهم. مثال المحاضرة: <em>Work is: Difficult  1  2  3  4  5  6  7  Easy  /  Useless  1  2  3  4  5  6  7  Useful</em>.</p>
+    <p class="lec-bullet">• <strong>استخداماته (Uses):</strong> استبيانات رضا المرضى (Patient Satisfaction Survey)، رضا العملاء (Customer Satisfaction Survey)، أبحاث التسويق (Marketing Survey)، قياسات الشخصية (Personality Measurements)، وعلم النفس الإكلينيكي (Clinical psychology).</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>مميزات Semantic Differential Scale</th>
+          <th>عيوب Semantic Differential Scale</th>
+        </tr>
+        <tr>
+          <td>
+            • سهل في البناء (Easy to construct).<br>
+            • مرن جداً (Highly flexible).<br>
+            • مفيد في تقييم مفاهيم متنوعة زي شخص، مكان، موقف، فكرة مجردة، أو قضية جدلية (controversial issue).
+          </td>
+          <td>
+            • صعب تختار المفاهيم المناسبة للدراسة، وبياخد وقت عشان تلاقي الصفات المتضادة (Time consuming to find bipolar adjectives).<br>
+            • <strong class="lec-keyword">تأثير الهالة (the halo effect)</strong> — يعني انطباع المبحوث العام يأثر على تقييمه لكل الصفات.
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <h4 class="lec-term-heading">ثالثاً: المقياس التناظري البصري (Visual Analogue Scale - VAS)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ فكرته واستخدامه:</strong> ده بيستخدم لقياس شدة أحاسيس ومشاعر معينة (<strong class="lec-keyword">intensity of certain sensations and feelings</strong>) زي الألم (pain)، عدم الارتياح (discomfort)، القلق (anxiety)، اليقظة (alertness)، وشدة الأعراض السريرية (severity of clinical symptoms). بص كدا على شكله في السلايد: خط أفقي أوله 0 (No pain / No worry) وآخره 10 أو 100 (Worst pain ever / So scared, I want to run away) أو وجوه تعبيرية ملونة من 0 لـ 10 (Mild 1-3, Moderate 4-6, Very Severe 7-9, Worst Pain Possible 10).</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>مميزات VAS (Advantages)</th>
+          <th>عيوب VAS (Disadvantages)</th>
+        </tr>
+        <tr>
+          <td>
+            • أداة صادقة وثابتة (Reliable and Valid tool) لقياس شدة الأحاسيس والمشاعر.<br>
+            • بيسمح بتقييم ظاهرة ذاتية جداً (highly subjective phenomenon) زي الألم.<br>
+            • مفيد جداً في دراسة التغيرات في الظاهرة مع الوقت (studying changes in the phenomenon) مثلاً ألم المريض قبل وبعد المسكن.
+          </td>
+          <td>
+            • <strong class="lec-keyword">مينفعش نستخدمه لمقارنة النتائج بين مجموعة أفراد في نفس الوقت</strong> (Cannot be used to compare results across group of individuals at same time) — لأن درجة 5 عند مريض حساسية ألمه عالية غير 5 عند مريض تاني.
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <h4 class="lec-term-heading">رابعاً: مقياس التقييم الرقمي (Numeric Rating Scale - NRS)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ فكرته:</strong> هنا المريض بيقيّم الألم على مقياس من 0 لـ 10. المقياس مطبوع أفقياً بنقط رقمية (numerical points) من الأقل للأعلى، ومثبّت من الطرفين بأقصى حالتين (anchored by two extremes) عشان المبحوث يقيّم المفهوم أو الحالة.</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>مميزات NRS (Advantages)</th>
+          <th>عيوب NRS (Disadvantages)</th>
+        </tr>
+        <tr>
+          <td>
+            • سهل في الصنع والتطبيق (Easy to make and administer).<br>
+            • سهل في حساب الدرجات (Easy to score).<br>
+            • بياخد وقت أقل (Less time-consuming).
+          </td>
+          <td>
+            • صعب أو خطر إنك تثبّت تقييم رقمي عن جوانب كتير ومعقدة في الفرد (Difficult or dangerous to fix-up rating about many aspects of an individual).
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- القسم السابع -->
+    <div class="lec-section-banner">سابعاً | التسجيل بالفيديو (Video / Recording)</div>
+
+    <div class="lec-def-box" dir="ltr">
+      • Video/tapes are <strong class="lec-keyword">mechanical devices</strong> used to <strong class="lec-keyword">capture complex behaviors</strong> that might <strong class="lec-keyword">elude notice by on-spot observers</strong>.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> الفيديو/الأشرطة هي أجهزة ميكانيكية بتستخدم عشان تلقط السلوكيات المعقدة اللي ممكن تفلت من ملاحظة المراقب المباشر في اللحظة نفسها.</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>مميزات Video / Recording</th>
+          <th>عيوب Video / Recording</th>
+        </tr>
+        <tr>
+          <td>
+            • بيلقط حتى أدق وحدات السلوك زي تعبيرات الوجه اللحظية الدقيقة (micro-momentary facial expressions).<br>
+            • بيدي إمكانية مراجعة والتأكد من دقة المرمّزين أو مهارات التسجيل عند الملاحظين (checking accuracy of coders / recording skills).<br>
+            • مفيد كدليل تدريبي (training guide).
+          </td>
+          <td>
+            • مشاكل تقنية في الإضاءة وعدسة الكاميرا وغيرها (Technical problems with lighting, camera lens etc.).<br>
+            • زاوية الكاميرا ممكن تدي صورة مشوهة أو من جانب واحد للحدث (lop-sided view).<br>
+            • المشاركين ممكن يكونوا متوترين وحاسين إنهم مراقبين قدام الكاميرا (more self-conscious in front of camera).
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- القسم الثامن -->
+    <div class="lec-section-banner">ثامناً | جودة الأدوات ومعايير تقييم الأدوات الكمية (Quality of Tools)</div>
+
+    <h4 class="lec-term-heading">أداة جمع البيانات المثالية (Ideal Data Collection Procedure)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • The ideal procedure is one that captures a construct in a way that is <strong class="lec-keyword">relevant, credible, accurate, truthful and sensitive</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ معناه بالعربي:</strong> هي الأداة اللي بتلقط المفهوم أو البناء بطريقة تكون: ذات صلة، ذات مصداقية، دقيقة، صادقة، وحساسة.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">تِركة امتحان (معايير تقييم الأدوات الكمية):</strong> خلي بالك الأربعة معايير دول أساسيين جداً في أي امتحان تمريض ولازم تفرق بين تعريف كل واحد فيهم بدقة!
+    </div>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المعيار (Criterion)</th>
+          <th>التعريف والمعنى (ركز على الكلمات المفتاحية)</th>
+        </tr>
+        <tr>
+          <td><strong>1. الثبات (Reliability)</strong></td>
+          <td>الاتساق والدقة بتاعة أداة القياس (<strong class="lec-keyword">Consistency and accuracy of the measuring instrument</strong>) — يعني لو قست بيها نفس الحاجة مرتين في نفس الظروف تديك نفس النتيجة.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>2. الصدق (Validity)</strong></td>
+          <td>الدرجة اللي الأداة بتقيس بيها فعلاً الحاجة اللي المفروض تقيسها (<strong class="lec-keyword">degree to which an instrument measures what it intends to measure</strong>) — يعني ميزان الحرارة يقيس حرارة مش ضغط!</td>
+        </tr>
+        <tr>
+          <td><strong>3. الحساسية والنوعية (Sensitivity &amp; Specificity)</strong></td>
+          <td>الحساسية (Sensitivity) معناها قدرة الأداة على التمييز بين خصائص الأفراد أو الظواهر (<strong class="lec-keyword">ability to distinguish characteristics of individuals or phenomena</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>4. الكفاءة (Efficiency)</strong></td>
+          <td>مدى كفاءة الأداة من حيث الوقت والجهد والتكلفة مقارنة بالمعلومات اللي بتجمعها.</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

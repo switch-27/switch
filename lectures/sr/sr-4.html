@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulating the Research Problem, Purpose, and Hypothesis - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+          (e.ctrlKey && ["u", "s", "c"].includes(key))
+        ) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-intro-box {
+      background: var(--bg-surface-soft);
+      border: 1.5px solid var(--border);
+      border-right: 5px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-sub-bullet {
+      padding-right: 36px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper { padding: 20px 16px; }
+      .lec-section-banner { font-size: 1.02rem; padding: 12px 14px; }
+      .lec-term-heading { font-size: 1.02rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- المقدمة -->
+    <div class="lec-section-banner">Formulating the Research Problem, Purpose, and Hypothesis</div>
+    <div class="lec-intro-box">
+      عشان تعمل بحث علمي صح في التمريض، أول وأهم خطوة هي إنك تحط إيدك على <strong>المشكلة البحثية (Research Problem)</strong>، وبعدها تحدد <strong>الهدف من الدراسة (Research Purpose)</strong>، وفي الآخر تصيغ <strong>الفرضية (Research Hypothesis)</strong> اللي هتختبرها. يلا نفهم كل خطوة بتفاصيلها عشان تقدر تستنتج إجابة أي سؤال يجيلك!
+    </div>
+
+    <!-- 1. تعريف المشكلة البحثية -->
+    <div class="lec-section-banner">1. تعريف المشكلة البحثية (Definition of the Research Problem)</div>
+
+    <h4 class="lec-term-heading">Research Problem — المشكلة البحثية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Research Problem:</strong> It is a situation in need for <strong class="lec-keyword">solution</strong>, <strong class="lec-keyword">improvement</strong>, and or <strong class="lec-keyword">alteration</strong>.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> يعني ببساطة: ده موقف أو ظاهرة قدامك في الواقع فيها خلل أو حاجة ناقصة، ومحتاجة إما حل (solution)، أو تحسين وتطوير (improvement)، أو تغيير وتعديل (alteration).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من شروط المشكلة:</strong> مش أي مشكلة وخلاص ينفع نعمل عليها بحث تمريضي! لازم المشكلة تتوفر فيها <strong>4 حاجات</strong>:
+      <p class="lec-bullet">• <strong>(1) مهمة لمهنة التمريض:</strong> (Significant to nursing).</p>
+      <p class="lec-bullet">• <strong>(2) عملية وليها تطبيق في الواقع:</strong> مش كلام نظري وخلاص (Practical in nature).</p>
+      <p class="lec-bullet">• <strong>(3) قابلة للتنفيذ:</strong> بالإمكانيات المتاحة (Feasible).</p>
+      <p class="lec-bullet">• <strong>(4) تضيف للمعرفة التمريضية:</strong> النتائج بتاعتها تضيف للمعرفة التمريضية (The findings add to the knowledge of nursing).</p>
+    </div>
+
+    <!-- 2. مصادر المشكلة البحثية -->
+    <div class="lec-section-banner">2. مصادر المشكلة البحثية (Sources of the Research Problem)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> يعني الباحث بيجيب فكرة المشكلة البحثية منين؟ في <strong>8 مصادر أساسية</strong> تقدر تطلع منهم مشكلة بحثية:</p>
+
+    <p class="lec-bullet">• <strong>1. Nursing practice (الممارسة التمريضية):</strong> ودي بتيجي من حاجتين: الملاحظة الإكلينيكية أثناء شغلك مع المرضى (Clinical observation)، ومن ملف أو تذكرة المريض (Patient’s chart).</p>
+    <p class="lec-bullet">• <strong>2. Researcher and peer interaction (التفاعل بين الباحث وزملائه):</strong> زي مناقشة الأفكار مع زمايلك والباحثين التانيين (Discussing ideas with others)، أو حضور مؤتمرات التمريض (Nursing conferences)، أو اجتماعات المنظمات والجمعيات المهنية (Professional organizational meeting).</p>
+    <p class="lec-bullet">• <strong>3. Literature review (مراجعة الأدبيات والدراسات السابقة):</strong> إنك تقرأ بانتظام في المجلات العلمية المتخصصة في أبحاث التمريض (Regular reading the journals of nursing research) عشان تشوف إيه اللي اتدرس وإيه الفجوات اللي لسه محتاجة بحث.</p>
+    <p class="lec-bullet">• <strong>4. Theory (النظرية):</strong> إنك تعمل بحث عشان تختبر مدى قابلية تطبيق نظرية معينة في وحدة المستشفى أو أي بيئة تمريضية تانية (Test the applicability of the theory to the hospital unit or other nursing environments).</p>
+    <p class="lec-bullet">• <strong>5. Refining and expanding previous studies (تنقيح وتوسيع الدراسات السابقة):</strong> يعني تاخد دراسة قديمة اتعملت قبل كدا، تحسّنها أو توسّع نطاقها على عينة أكبر أو متغيرات جديدة.</p>
+    <p class="lec-bullet">• <strong>6. Replication of studies (تكرار الدراسات):</strong> تعيد نفس الدراسة في مكان تاني أو وقت تاني عشان تتأكد هل النتائج لسه ثابتة ولا اتغيرت.</p>
+    <p class="lec-bullet">• <strong>7. Personal conceptual framework (الإطار المفاهيمي الشخصي):</strong> وده تعريفه مهم جداً! معناه نظرة داخلية أو طريقة الشخص الفريدة في تنظيم معرفته ومعتقداته (Inner perspective, a person’s unique way of organizing knowledge and beliefs).</p>
+    <p class="lec-bullet">• <strong>8. Requests For Proposals - RFPs (طلبات تقديم المقترحات البحثية):</strong> دي إعلانات بتنشرها الهيئات الحكومية وبعض الشركات (Published by government agencies and some companies) بتطلب فيها أبحاث في مواضيع معينة وبتموّلها.</p>
+
+    <h4 class="lec-term-heading">Personal Conceptual Framework — الإطار المفاهيمي الشخصي</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Personal Conceptual Framework:</strong> It is an <strong class="lec-keyword">inner perspective</strong>, a person’s <strong class="lec-keyword">unique way of organizing knowledge and beliefs</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> يعني خبرتك الشخصية وفهمك الخاص للأمور وطريقتك في ربط المعلومات والمعتقدات ببعض، وده لوحده ممكن يخلّيك تلاحظ مشكلة بحثية محدش غيرك خد باله منها.</p>
+
+    <!-- 3. تطوير موضوع البحث ونصائح اختياره -->
+    <div class="lec-section-banner">3. تطوير موضوع البحث ونصائح اختياره (Developing the Research Topic & Tips)</div>
+
+    <h4 class="lec-term-heading">Research Topic — موضوع البحث</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Research Topic:</strong> A topic is <strong class="lec-keyword">what the essay or research paper is about</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> الموضوع هو الفكرة العامة أو العنوان الكبير اللي الورقة البحثية كلها بتدور حواليه. الموضوع الكبير (Major topic) بنقدر نقسمه لأجزاء أو مكونات أصغر (Components or smaller pieces)؛ فمثلاً موضوع التخلص من النفايات النووية (Nuclear waste disposal) ممكن يتقسم لجوانب طبية (Medical)، واقتصادية (Economic)، وبيئية (Environmental).</p>
+
+    <h4 class="lec-term-heading">Tips for Developing a Research Topic — 6 نصائح عشان تطور موضوع بحثك</h4>
+    <p class="lec-bullet">• <strong>1. Brainstorm (العصف الذهني):</strong> تطلع كل الأفكار اللي في دماغك وتربطها ببعض زي الخريطة الذهنية (Concept map) — زي مثال خريطة التغير المناخي (Climate change) اللي بتربط أسبابه (الأنشطة البشرية والطبيعية)، وأدلته (ذوبان الجليد وارتفاع منسوب البحار)، وطرق إدارته (تغيير سلوك المستهلك، البحث العلمي، والقوانين والضرائب).</p>
+    <p class="lec-bullet">• <strong>2. Share (المشاركة):</strong> تناقش أفكار موضوعك مع زمايلك في الدراسة (Classmates)، صحابك (Friends)، الدكاترة أو المشرفين (Instructors)، أو أمين المكتبة (Librarian).</p>
+    <p class="lec-bullet">• <strong>3. Browse (التصفح والبحث المبدئي):</strong> تدور في مراجع المكتبة (Library’s references) أو موقع المكتبات الإلكتروني (Libraries website) عن الموضوع.</p>
+    <p class="lec-bullet">• <strong>4. Understand expectations (فهم المطلوب منك):</strong> اقرأ التكليف أو المطلوب منك (Assignment) كويس جداً عشان تقرر أنسب موضوع يحققه.</p>
+    <p class="lec-bullet">• <strong>5. Keep it interesting (خليه ممتع ليك):</strong> اختار موضوع يشد اهتمامك (Interests you)؛ لأن أسهل المواضيع في الشغل هي اللي بتلاقيها مثيرة وبتخليك متحمس تتعلم أكتر (Keep you motivated to learn more).</p>
+    <p class="lec-bullet">• <strong>6. Formulate a question (صياغة سؤال):</strong> اكتب قايمة بكل الأسئلة اللي نفسك تلاقي إجابة ليها، وبعدين اختار أحسن سؤال فيهم (Choose the best question).</p>
+
+    <!-- 4. تضييق نطاق الموضوع -->
+    <div class="lec-section-banner">4. تضييق نطاق الموضوع (Narrowing the Topic)</div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بص كدا على الفكرة دي:</strong> لو سبت الموضوع عام وواسع أوي مش هتعرف تدرسه ولا تخلصه! عشان كدا بنحطله حدود (Limits / Limiters) باستخدام <strong>3 حاجات رئيسية</strong>: المنطقة الجغرافية (Geographic region)، الإطار الزمني (Time frame)، والفئة السكانية أو المستهدفة (Population group).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">بص كدا على الأمثلة دي (بتيجي كتير في الامتحان):</strong>
+      <p class="lec-bullet">• <strong>المثال الأول:</strong></p>
+      <p class="lec-sub-bullet">- <strong>Broad topic (موضوع واسع):</strong> Media violence (العنف في الإعلام).</p>
+      <p class="lec-sub-bullet">- <strong>Narrower topic but still too broad (أضيق شوية بس لسه واسع):</strong> Does media violence make children more violent?</p>
+      <p class="lec-sub-bullet">- <strong>Narrow topic (موضوع محدد وتمام):</strong> Does watching cartoons make children more violent? (هنا حددنا نوع الإعلام بالـ cartoons والفئة بـ children).</p>
+      <p class="lec-bullet" style="margin-top: 8px;">• <strong>المثال الثاني:</strong></p>
+      <p class="lec-sub-bullet">- <strong>Broad topic:</strong> Stress (التوتر).</p>
+      <p class="lec-sub-bullet">- <strong>Narrower topic but still too broad:</strong> Is exercise a successful way to reduce stress?</p>
+      <p class="lec-sub-bullet">- <strong>Narrow topic:</strong> Is exercise successful as a means of reducing stress in the workplace? (هنا ضيقناها وحطينا المكان: workplace).</p>
+    </div>
+
+    <!-- 5. معايير تقييم المشكلة البحثية -->
+    <div class="lec-section-banner">5. معايير تقييم المشكلة البحثية (Criteria for Evaluating Research Problem)</div>
+
+    <p class="lec-subpoint">قبل ما تبدأ في البحث، لازم تسأل نفسك: هل المشكلة دي تستاهل وتنفع تتدرس؟ بنقيمها بـ <strong>4 معايير أساسية</strong>:</p>
+
+    <p class="lec-bullet">• <strong>1. Significance of the problem (أهمية المشكلة):</strong> هل المشكلة دي مهمة للمرضى (Patients) أو الممرضين (Nurses) أو المجتمع (Society)؟ ومين هيستفيد من المعرفة اللي هتطلع من البحث (Who will knowledge benefit)؟</p>
+    <p class="lec-bullet">• <strong>2. Personal interest (الاهتمام الشخصي):</strong> هل انت كباحث مهتم فعلاً بالموضوع وعندك شغف تشتغل عليه؟</p>
+    <p class="lec-bullet">• <strong>3. Testability of the problem (قابلية المشكلة للاختبار والقياس):</strong> هل نقدر نعرّف المتغيرات ونقيسها (Can the variables be defined and measured)؟</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من التِركة دي:</strong> إيه المشاكل اللي مش قابلة للقياس (NOT measurable)؟ <strong>المشاكل الأخلاقية والمعنوية (Moral or ethical problems)</strong> — دي مينفعش تتقاس بالبحث العلمي!
+    </div>
+
+    <p class="lec-bullet">• <strong>4. Feasibility of the study (جدوى وإمكانية تنفيذ الدراسة):</strong> يعني هل تقدر تنفذها على أرض الواقع ولا لأ؟ ودي بتتشاف من خلال <strong>7 عناصر</strong>:</p>
+    <p class="lec-sub-bullet">+ <strong>Time and timing:</strong> الوقت والتوقيت المناسب.</p>
+    <p class="lec-sub-bullet">+ <strong>Availability of the subjects:</strong> توفر العينة أو المشاركين.</p>
+    <p class="lec-sub-bullet">+ <strong>Cooperation of others:</strong> تعاون الآخرين زي إدارة المستشفى أو الفريق الطبي.</p>
+    <p class="lec-sub-bullet">+ <strong>Facilities and equipment:</strong> التسهيلات والأجهزة والمعدات.</p>
+    <p class="lec-sub-bullet">+ <strong>Money:</strong> التمويل والميزانية.</p>
+    <p class="lec-sub-bullet">+ <strong>Experience of the researcher:</strong> خبرة الباحث نفسه.</p>
+    <p class="lec-sub-bullet">+ <strong>Ethical considerations:</strong> الاعتبارات الأخلاقية.</p>
+
+    <!-- 6. صياغة عبارة المشكلة البحثية -->
+    <div class="lec-section-banner">6. صياغة عبارة المشكلة البحثية (Statement of the Research Problem)</div>
+
+    <p class="lec-subpoint">عبارة المشكلة البحثية لازم تكون واضحة وتحدد <strong>4 عناصر أساسية</strong>: (1) مجال الاهتمام (Area of concern)، (2) المتغيرات الأساسية في الدراسة (Key variables in the study)، (3) طبيعة الفئة المستهدفة اللي بتتدرس (Nature of the population being studied)، (4) مكان الدراسة (Study setting).</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب بنكتبها إزاي؟</strong> ليها طريقتين (Formats) — بص كدا على الفرق بينهم:</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>الصيغة (Format)</th>
+          <th>معناها ودورها (Meaning)</th>
+          <th>المثال من المحاضرة (Example)</th>
+        </tr>
+        <tr>
+          <td><strong>a) Declarative form</strong><br>(الصيغة الخبرية / التقريرية)</td>
+          <td>بتعرف هدف الدراسة عن طريق التصريح بنية الباحث في دراسة ظاهرة أو حدث معين (Declaring the intention to investigate a particular event or phenomenon).</td>
+          <td dir="ltr" style="text-align: left;">"The relationship between the number of hours that baccalaureate nursing student have studied and their anxiety levels before the midterm examination."</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>b) Interrogative form</strong><br>(الصيغة الاستفهامية / سؤال)</td>
+          <td>بتوضح وجود فجوة معرفية محتاجة إجابة (Identify a gap in knowledge) في صورة سؤال.</td>
+          <td dir="ltr" style="text-align: left;">"Is there a relationship between the number of hours that baccalaureate nursing student have studied and their anxiety levels before the midterm examination?"</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 7. صياغة هدف البحث -->
+    <div class="lec-section-banner">7. صياغة هدف البحث (Formulating the Research Purpose)</div>
+
+    <h4 class="lec-term-heading">Research Purpose — هدف البحث</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Research Purpose:</strong> It is a <strong class="lec-keyword">clear, concise statement</strong> of <strong class="lec-keyword">specific goal</strong> of the study.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> ده جملة واضحة ومختصرة بتقول انت عايز توصل لإيه بالظبط من الدراسة دي. الهدف ممكن يكون إنه يحدد (Identify)، أو يوصف (Describe)، أو يفسر (Explain)، أو يتنبأ بحل لموقف معين (Predict a solution to a situation).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> جملة الهدف (Purpose statement) بتتضمن: المتغيرات (Variables)، الفئة المستهدفة (Population)، وغالباً مكان الدراسة (Setting)، وكمان دايماً بتعكس نوع الدراسة (Type of study) من الفعل اللي بتستخدمه (زي assess, compare, describe).
+      <p class="lec-bullet" style="margin-top: 6px;">• <strong>مثال من المحاضرة:</strong> <span dir="ltr">"The aim of the study is to assess quality of life among elderly with osteoporosis."</span></p>
+      <p class="lec-sub-bullet">بص كدا على المثال: الفعل <strong>"assess"</strong> بيعكس إن الدراسة وصفية، المتغير هو <strong>"quality of life"</strong>، والفئة المستهدفة هي <strong>"elderly with osteoporosis"</strong>.</p>
+    </div>
+
+    <!-- 8. صياغة الفرضية البحثية ومصادرها -->
+    <div class="lec-section-banner">8. صياغة الفرضية البحثية ومصادرها (Research Hypothesis & Sources)</div>
+
+    <h4 class="lec-term-heading">Research Hypothesis — الفرضية البحثية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Research Hypothesis:</strong> It is a <strong class="lec-keyword">tentative prediction</strong> of the relationship between <strong class="lec-keyword">two or more variables</strong>.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> الفرضية هي توقع مبدئي أو تخمين علمي مؤقت (Tentative prediction) للعلاقة بين متغيرين أو أكتر، لسه هنختبره بالبيانات عشان نشوف صح ولا غلط.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">بص كدا على المثال ده:</strong>
+      <p class="lec-bullet">• <strong>عنوان الدراسة (Study):</strong> <span dir="ltr">The relationship between sleep deprivation and test performance.</span></p>
+      <p class="lec-bullet">• <strong>الفرضية (Hypothesis):</strong> <span dir="ltr">"Sleep deprived people will perform worse on a test than individuals who are not sleep deprived."</span></p>
+      <p class="lec-sub-bullet">لاحظ إننا هنا توقعنا نتيجة العلاقة قبل ما نعمل التجربة!</p>
+    </div>
+
+    <h4 class="lec-term-heading">Sources of Hypothesis — مصادر الفرضية (4 مصادر)</h4>
+    <p class="lec-bullet">• <strong>1. Real life experiences:</strong> تجارب الحياة الواقعية.</p>
+    <p class="lec-bullet">• <strong>2. Clinical setting:</strong> البيئة الإكلينيكية وشغلك في المستشفى.</p>
+    <p class="lec-bullet">• <strong>3. Literature review:</strong> مراجعة الدراسات والأدبيات السابقة.</p>
+    <p class="lec-bullet">• <strong>4. Replication of the studies to test same hypothesis:</strong> تكرار الدراسات لاختبار نفس الفرضية.</p>
+
+    <h4 class="lec-term-heading">Statement of Research Hypothesis — شروط كتابة الفرضية</h4>
+    <p class="lec-subpoint">خلي بالك من الـ <strong>4 شروط دول</strong> في صياغة الفرضية: لازم تكون <strong>واضحة (Clear)</strong>، <strong>مختصرة (Concise)</strong>، <strong>خبرية/تقريرية (Declarative)</strong>، و<strong>مكتوبة في زمن المضارع (Written in the present tense)</strong>.</p>
+    <p class="lec-bullet">• <strong>أمثلة من المحاضرة:</strong></p>
+    <p class="lec-sub-bullet" dir="ltr" style="text-align: left;">• Oxygen inhalation by nasal catheter affect oral temperature measurement.</p>
+    <p class="lec-sub-bullet" dir="ltr" style="text-align: left;">• Chocolate may cause pimples.</p>
+    <p class="lec-sub-bullet" dir="ltr" style="text-align: left;">• Salt in soil may affect plant growth.</p>
+    <p class="lec-sub-bullet" dir="ltr" style="text-align: left;">• Ultra violet light may cause skin cancer.</p>
+
+    <!-- 9. أنواع الفرضيات البحثية -->
+    <div class="lec-section-banner">9. أنواع الفرضيات البحثية (Types of Research Hypothesis)</div>
+
+    <p class="lec-subpoint">الجدول ده بيلخصلك الـ <strong>7 أنواع</strong> للفرضيات البحثية مع الفهم بتاع كل نوع وإزاي تفرق بينهم في أي سؤال امتحان:</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>النوع (Type)</th>
+          <th>المعنى والقاعدة (Rule & Meaning)</th>
+          <th>المثال (Example)</th>
+        </tr>
+        <tr>
+          <td><strong>1. Simple hypothesis</strong><br>(الفرضية البسيطة)</td>
+          <td>بتوصف العلاقة بين متغيرين اتنين بس (Two variables): واحد مستقل وواحد تابع.</td>
+          <td dir="ltr" style="text-align: left;">"Plant growth may be affected by the color of the light."</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>2. Complex hypothesis</strong><br>(الفرضية المركبة)</td>
+          <td>بتوصف العلاقة بين 3 متغيرات أو أكتر (Three or more variables).</td>
+          <td dir="ltr" style="text-align: left;">"Plant growth may be affected by the color of the light and temperature."</td>
+        </tr>
+        <tr>
+          <td><strong>3. Non-directional</strong><br>(غير موجهة)</td>
+          <td>بتقول إن فيه علاقة موجودة فعلاً، بس مش بتحدد نوعها ولا اتجاهها (Does not predict the nature of this relation — لا بتقول بتزيد ولا بتقل).</td>
+          <td dir="ltr" style="text-align: left;">"Depression after labor are related to level of stressor environment."</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>4. Directional</strong><br>(موجهة)</td>
+          <td>بتحدد طبيعة واتجاه العلاقة: طردية/إيجابية أو عكسية/سلبية (Positive or negative — بتلاقي كلمات زي increase, decrease, worse, better).</td>
+          <td dir="ltr" style="text-align: left;">"There is increase in heart rate during high hormones."</td>
+        </tr>
+        <tr>
+          <td><strong>5. Associative</strong><br>(ارتباطية)</td>
+          <td>بتوصف العلاقة بين متغيرات بتحصل أو بتتواجد مع بعض في الواقع (Occur or exist together in the real world) من غير ما واحد يكون سبب مباشر للتاني.</td>
+          <td dir="ltr" style="text-align: left;">"Degree of atherosclerosis changed with level of blood sugar..."</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>6. Causal</strong><br>(سببية)</td>
+          <td>بتوصف علاقة سبب ونتيجة مباشرة (Cause and effect interaction) — يعني متغير بيسبب التاني.</td>
+          <td dir="ltr" style="text-align: left;">"Listening to music reduce pain."</td>
+        </tr>
+        <tr>
+          <td><strong>7. Null hypothesis</strong><br>(الفرضية الصفرية)</td>
+          <td>بتنفي وجود أي علاقة أو فرق بين المتغيرات (No relation / no significant difference — بتلاقي كلمات زي not, no).</td>
+          <td dir="ltr" style="text-align: left;">• "Oxygen inhalation by nasal catheter not affect oral temperature measurement."<br>• "There is no significant difference in the anxiety level of children of High IQ and those of low IQ."</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 10. أنشطة الطالب -->
+    <div class="lec-section-banner">10. أنشطة الطالب (Student Activities)</div>
+
+    <p class="lec-subpoint">عشان تثبت الفهم ده عملياً، مطلوب منك نشاطين في آخر المحاضرة:</p>
+    <p class="lec-bullet">• <strong>1.</strong> تطلع عبارة المشكلة (Statement)، والهدف (Purpose)، والفرضيات (Hypotheses) من عدة دراسات سابقة وتوصف مكونات كل واحدة فيهم.</p>
+    <p class="lec-bullet">• <strong>2.</strong> تصيغ بنفسك عبارة المشكلة البحثية، والهدف، والفرضيات لبحثك الخاص (Formulate your research statement, purpose, and hypotheses).</p>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {
+        if (window.parent && window.parent !== window && window.parent.document) {
+          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+          if (parentTheme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+          }
+        }
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {
+        syncParentTheme();
+        const h = wrapper ? Math.ceil(wrapper.getBoundingClientRect().height) + 24 : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+          });
+        } catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+          (e.ctrlKey && ["u", "s", "c"].includes(key))
+        ) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

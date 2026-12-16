@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تصميم العينات البحثية (Sampling Designs) - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- مقدمة المحاضرة -->
+    <div class="lec-section-banner">مقدمة | تصميم العينات البحثية (Sampling Designs)</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ دليل الفهم العميق واستنتاج الإجابات — كل مصطلحات المحاضرة بالتفصيل:</strong></p>
+    <p class="lec-subpoint">بص كدا على الفكرة الأساسية اللي قامت عليها المحاضرة دي كلها: في البحث العلمي، الباحث غالباً ما بيقدرش يلاحظ أو يفحص كل فرد موجود في المجتمع اللي بيدرسه. عشان كدا، بيجمع بيانات من جزء صغير من الأفراد اسمه العينة (Sample)، ويستخدم الملاحظات والنتائج اللي طلع بيها عشان يطلع باستنتاجات وتعميمات عن المجتمع كله.</p>
+    <div class="lec-def-box" dir="ltr">
+      • Researchers usually cannot make direct observations of every individual in the population; instead, they collect data from a <strong class="lec-keyword">Sample</strong> and use those observations to <strong class="lec-keyword">make inferences about the entire population</strong>.
+    </div>
+
+    <!-- القسم الأول -->
+    <div class="lec-section-banner">أولاً | المفاهيم الأساسية للعينات (Basic Sampling Concepts)</div>
+    <p class="lec-subpoint">عشان تفهم أي سؤال في الباب ده، لازم تفرق كويس بين 6 مفاهيم أساسية. خلي بالك من الكلمات المتلونة بالأحمر في كل تعريف عشان دي مفاتيح الامتحان:</p>
+
+    <h4 class="lec-term-heading">1. المجتمع البحثي (Populations)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Used in research to refer to <strong class="lec-keyword">a specific group of people</strong>. A research population means the <strong class="lec-keyword">entire group</strong> to which research results will be applied.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> يعني لو بتعمل بحث عن مرضى السكر في مصر، فكل مرضى السكر في مصر هما الـ Population بتاعك، لأن نتائجك في الآخر عايز تطبقها عليهم.</p>
+
+    <h4 class="lec-term-heading">2. سحب العينة (Sampling)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It is a <strong class="lec-keyword">method of selecting a certain number of units</strong> from the <strong class="lec-keyword">total population</strong>.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> الـ Sampling هي "العملية" أو "الطريقة" نفسها اللي بنسحب بيها الناس، مش الناس نفسهم.
+    </div>
+
+    <h4 class="lec-term-heading">3. العينة (Sample)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Consists of a <strong class="lec-keyword">subset of the entities</strong> that make up the population.
+    </div>
+
+    <h4 class="lec-term-heading">4. العشوائية (Randomization)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • A method of <strong class="lec-keyword">controlling possible extraneous variables</strong> by assigning subjects (individuals, treatments, etc.) to a group or condition so that each subject has an <strong class="lec-keyword">equal probability</strong> of being assigned to any given condition.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> ليه بنعمل Randomization؟ عشان نمنع إن فيه عوامل خارجية (extraneous variables) تبوّظ النتيجة، ولما كل واحد ياخد نفس الفرصة بالظبط، المجموعات بتبقى متكافئة.</p>
+
+    <h4 class="lec-term-heading">5. التمثيل (Representative)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Refers to how well the sample <strong class="lec-keyword">reflects the "truth" for the whole population</strong> in the study. The sampling technique must aim to ensure that the opinions and characteristics of the population are reflected in the sample.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ التسلسل الهرمي من المجتمع للعينة (إزاي بنوصل للناس في دراستنا؟):</strong></p>
+    <p class="lec-bullet">• <strong>1. المجتمع النظري (The Theoretical Population):</strong> السؤال هنا: مين اللي عايز تعمم عليهم النتائج؟ (<em>Who do you want to generalize to?</em>).</p>
+    <p class="lec-bullet">• <strong>2. مجتمع الدراسة / المتاح (The Study Population):</strong> السؤال هنا: إيه المجتمع اللي تقدر توصل له فعلياً؟ (<em>What population can you get access to?</em>).</p>
+    <p class="lec-bullet">• <strong>3. إطار العينة (The Sampling Frame):</strong> السؤال هنا: إزاي هتقدر توصل لهم؟ (<em>How can you get access to them?</em>) — وده بيكون الكشف أو القائمة اللي فيها أسماؤهم.</p>
+    <p class="lec-bullet">• <strong>4. العينة (The Sample):</strong> السؤال هنا: مين اللي هيدخل دراستك فعلاً؟ (<em>Who is in your study?</em>).</p>
+
+    <h4 class="lec-term-heading">6. الصلاحية الخارجية (External Validity)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • The degree to which the conclusions in your study would hold for <strong class="lec-keyword">other persons in other places and at other times</strong>. External validity is related to <strong class="lec-keyword">generalizing</strong>, and to improve it, you must draw a <strong class="lec-keyword">representative sample</strong>.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / تِركة امتحان:</strong> العملية ماشية في اتجاهين: أول خطوة تسحب العينة من المجتمع (<strong>1. draw sample</strong>)، وتاني خطوة بعد ما تخلص بحثك تعمم النتيجة وترجعها تاني للمجتمع (<strong>2. generalize back</strong>). لو العينة مش ممثلة، التعميم هيبقى غلط والـ External Validity هتبقى ضعيفة!
+    </div>
+
+    <!-- القسم الثاني -->
+    <div class="lec-section-banner">ثانياً | الغرض من سحب العينة (Purpose of Sampling)</div>
+    <p class="lec-subpoint">ليه ما ندرسش المجتمع كله وخلاص؟ المحاضرة حددت 3 أسباب واضحة جداً:</p>
+    <p class="lec-bullet">• <strong>1. توفير الوقت والمال والجهد (Save time, money and energy):</strong> بدل ما تلف على مليون مريض، بتدرس 200 مريض يمثلوهم وده بيوفر موارد ضخمة.</p>
+    <p class="lec-bullet">• <strong>2. زيادة كفاءة البحث (Increase the efficiency of the research):</strong> التركيز على عدد محدود بيخلي جمع البيانات وتحليلها أدق وأسرع وأعلى جودة.</p>
+    <p class="lec-bullet">• <strong>3. جعل بعض الأبحاث المستحيلة أكثر إمكانية (Make some impossible researches more possible):</strong> فيه أبحاث يستحيل نظرياً وعملياً تطبيقها على كل البشر أو كل المرضى، فالعينة بتخلي البحث قابل للتنفيذ.</p>
+
+    <!-- القسم الثالث -->
+    <div class="lec-section-banner">ثالثاً | العينات الاحتمالية / العشوائية (Probability Sampling)</div>
+
+    <h4 class="lec-term-heading">التعريف والعلامة المميزة وإطار العينة (Hallmark &amp; Sampling Frame)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • The <strong class="lec-keyword">hallmark</strong> of probability sampling is the <strong class="lec-keyword">random selection</strong> of elements from the population, meaning each element has an <strong class="lec-keyword">equal, independent chance</strong> of being selected.<br/>
+      • Every probability sample strategy begins with a <strong class="lec-keyword">Sampling Frame</strong>: <strong class="lec-keyword">a list of all elements in the population of interest</strong> (names, phone numbers, addresses), which <strong class="lec-keyword">operationally defines</strong> the <strong class="lec-keyword">target population</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> يعني اختيار الشخص (أ) ما يأثرش نهائياً على فرصة اختيار الشخص (ب)، والكل قدام الاختيار سواسية، ومفيش تدخل من مزاج الباحث. وكل استراتيجيات الـ Probability sample بتبدأ بإطار العينة (Sampling Frame) اللي بيحدد إجرائياً المجتمع المستهدف اللي هنسحب منه وهنعمم عليه البيانات.</p>
+
+    <h4 class="lec-term-heading">1. العينة العشوائية البسيطة (Simple Random Sampling)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Sampling is done in a <strong class="lec-keyword">single stage</strong> with each element selected <strong class="lec-keyword">independently</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الطريقة (Procedure):</strong> بنجيب قائمة العملاء/المرضى (List of Clients)، ونستخدم جدول الأرقام العشوائية (table of random numbers)، أو مولد أرقام عشوائية بالكمبيوتر (computer random number generator)، أو أداة ميكانيكية (mechanical device) عشان نختار العينة الفرعية العشوائية (Random Subsample).</p>
+
+    <h4 class="lec-term-heading">2. العينة العشوائية الطبقية (Stratified Random Sampling)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • The population is first divided into <strong class="lec-keyword">two or more strata or subgroups</strong>. A stratum is a <strong class="lec-keyword">mutually exclusive segment</strong> of a population based on one or more characteristics such as <strong class="lec-keyword">age, sex, or race</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الخطوات:</strong> بنقسم قائمة المرضى/العملاء لطبقات (مثلاً في الرسم التوضيحي بالمحاضرة: Caucasians، African-American، Hispanic-American). بعدين عينة كل طبقة بتتسحب عشوائياً (randomly selected) بنسبتها (n/N). كل مجموعة بتتسحب لوحدها وفي الآخر بنجمع النتائج مع بعض (والشخص ما ينفعش يكون في طبقتين في نفس الوقت).</p>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من المثال والملاحظة المهمة (N.B) في الـ Stratified Sampling:</strong><br/>
+      • <strong>المثال:</strong> لو بنحاول نعرف إيه برنامج التليفزيون المفضل على مستوى الدولة، أكيد معظم الأطفال (children) هيفضلوا برامج مختلفة عن البالغين (adults).<br/>
+      • <strong>القاعدة الذهبية (N.B):</strong> لو الأطفال بيمثلوا 20% من المجتمع، لازم نتأكد إن الأطفال بيمثلوا 20% من إجمالي العينة، ونسحبهم عشوائياً من جوا طبقتهم.<br/>
+      • <strong>الهدف والميزة:</strong> الهدف من الـ Stratified sampling هو الوصول لـ درجة أكبر من التمثيل (<strong>greater degree of representativeness</strong>). وكمان بيسمح لنا نستخدم حجم عينة أصغر (<strong>smaller sample size</strong>) عشان نحقق نفس درجة التمثيل!
+    </div>
+
+    <h4 class="lec-term-heading">3. العينة العنقودية (Cluster Sampling)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Referred to as a <strong class="lec-keyword">multistage sample</strong>; it is more <strong class="lec-keyword">economical and practical</strong> than other types of probability sampling, especially when the population is <strong class="lec-keyword">large and widely dispersed</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ بص كدا على المثال:</strong> لو مهتم تعمل مقابلات مع المدرسين عن رأيهم في برنامج جديد اتطبق، كل المدارس الابتدائية في مصر بتُعتبر عناقيد (clusters). بنختار عينة من 20 مدرسة باستخدام الـ simple أو systematic random sampling، فكل مدرسة اتاختارت بقت عنقود (cluster)، وبعدين بنعمل مقابلة مع كل المدرسين اللي جوا العنقود المختار ده.</p>
+
+    <h4 class="lec-term-heading">4. العينة المنتظمة (Systemic / Systematic Sampling)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Involves the <strong class="lec-keyword">selection of every kth case</strong> from some list or group, such as selecting every 10th person from a patient list.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده بيتحسب إزاي؟ بص كدا على المسألتين من المحاضرة:</strong></p>
+    <p class="lec-bullet">• <strong>المثال الأول:</strong> لو الباحث عايز عينة حجمها 150 من مجتمع حجمه 30,000، يبقى فترة السحب (sampling interval) هي: <strong>K = 30,000 / 150 = 200</strong> (يعني هناخد كل شخص رقم 200 في القائمة).</p>
+    <p class="lec-bullet">• <strong>المثال التاني (من الرسم التوضيحي):</strong> عندنا مجتمع N = 100 وعايزين عينة n = 20. نقسم N/n = 100/20 = 5. نختار رقم عشوائي بين 1 و 5: مثلاً طلع رقم 4. نبدأ برقم #4 وناخد كل خامس وحدة بعده (4، 9، 14، 19، 24... لحد 99).</p>
+
+    <h4 class="lec-term-heading">مميزات العينات الاحتمالية (Advantages of Probability Sampling)</h4>
+    <p class="lec-bullet">• <strong>1. الطريقة الوحيدة للتمثيل:</strong> هي الطريقة الوحيدة (<strong>The only method</strong>) للحصول على عينات ممثلة للمجتمع (<strong>representative samples</strong>).</p>
+    <p class="lec-bullet">• <strong>2. تجنب التحيز:</strong> تجنب عالي للتحيز الواعي أو اللاواعي (<strong>High avoidance of conscious or unconscious biases</strong>).</p>
+
+    <!-- القسم الرابع -->
+    <div class="lec-section-banner">رابعاً | العينات غير الاحتمالية (Nonprobability Sampling)</div>
+    <div class="lec-def-box" dir="ltr">
+      • Selection of subjects from a population using a <strong class="lec-keyword">non-random procedure</strong>. Elements are chosen based on <strong class="lec-keyword">availability</strong> (e.g., volunteers) or due to the influence of the <strong class="lec-keyword">researcher's personal judgment</strong>.
+    </div>
+
+    <h4 class="lec-term-heading">1. العينة الملائمة / الصدفة (Convenience Sampling)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Also called <strong class="lec-keyword">accidental sampling</strong>; relies on using the <strong class="lec-keyword">most conveniently available people</strong> as study participants. It is the <strong class="lec-keyword">weakest form of sampling</strong> with a <strong class="lec-keyword">high risk of bias</strong>.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك جداً من المعلومتين دول:</strong> إنها أضعف شكل من أشكال العينات (<strong>weakest form of sampling</strong>)، وفيها خطر تحيز عالي جداً (<strong>high risk of bias</strong>). ومثالها: توزيع استبيانات على أول 100 مريض بتشخيص معين يدخلوا العيادة.
+    </div>
+
+    <h4 class="lec-term-heading">2. عينة الحصص (Quota Sampling)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • The sample is selected <strong class="lec-keyword">nonrandomly according to some fixed quota</strong>. The researcher identifies population <strong class="lec-keyword">strata</strong> and determines the proportions needed from each segment to ensure representation.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه والفرق بينها وبين الـ Stratified إيه؟</strong> الاثنين بيقسموا المجتمع لطبقات وبنسب محددة! بس الـ Stratified بتسحب من جوا كل طبقة "عشوائياً" (Probability)، أما الـ Quota بتسحب من جوا كل طبقة "غير عشوائي / بالمتاح" (Nonprobability) لحد ما تقفل الحصة بتاعتها.</p>
+
+    <h4 class="lec-term-heading">3. عينة كرة الثلج (Snowball Sampling)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • The researcher identifies someone who meets the study criteria and asks them to <strong class="lec-keyword">recommend others who they may know</strong> who also meet the criteria. Useful for <strong class="lec-keyword">inaccessible or hard to find</strong> populations.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ امتى بنستخدمها؟</strong> رغم إنها نادراً ما توصل لعينات ممثلة، أحياناً بتكون أفضل طريقة متاحة لما بنوصل لمجتمعات يصعب الوصول إليها أو العثور عليها. <strong>المثال:</strong> المشردين (homeless people) — مفيش قوائم ليهم، فلو لقيت واحد أو اتنين، هما عارفين كويس فين الباقيين في منطقتهم وإزاي تلاقيهم.</p>
+
+    <h4 class="lec-term-heading">4. العينة القصدية / الهادفة (Purposive Sampling)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Also called <strong class="lec-keyword">judgmental sampling</strong>; based on the belief that the researcher's knowledge about the population can be used to <strong class="lec-keyword">handpick the cases</strong>. Used in <strong class="lec-keyword">small, in-depth studies</strong>.
+    </div>
+
+    <!-- القسم الخامس -->
+    <div class="lec-section-banner">خامساً | حجم العينة (Sample Size)</div>
+    <div class="lec-def-box" dir="ltr">
+      • Researchers are generally advised to use the <strong class="lec-keyword">largest sample possible</strong>; the larger the sample, the more likely it is to represent the population, whereas smaller samples tend to produce less accurate estimates.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب حجم العينة بيعتمد على إيه؟ (4 عوامل أساسية):</strong></p>
+    <p class="lec-bullet">• <strong>1. نوع تصميم البحث المستخدم:</strong> (Type of research design being used).</p>
+    <p class="lec-bullet">• <strong>2. مستوى الثقة المرغوب في النتائج:</strong> (Desired level of confidence in the results).</p>
+    <p class="lec-bullet">• <strong>3. مقدار الدقة المطلوبة:</strong> (Amount of accuracy wanted).</p>
+    <p class="lec-bullet">• <strong>4. توزيع الصفات/الخصائص اللي بتتقاس في المجتمع:</strong> (Distribution of attributes being measured in the population).</p>
+
+    <!-- القسم السادس -->
+    <div class="lec-section-banner">سادساً | التحيز والخطأ في سحب العينة (Bias and Error in Sampling)</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ خطأ العينة (Sampling Error) ليه سببين أساسيين:</strong></p>
+    <p class="lec-bullet">• <strong>1. الصدفة:</strong> (Chance).</p>
+    <p class="lec-bullet">• <strong>2. تحيز العينة:</strong> (Sampling bias).</p>
+
+    <h4 class="lec-term-heading">تعريف تحيز العينة (Sampling Bias)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • A <strong class="lec-keyword">tendency to favor the selection of units that have particular characteristics</strong>, often resulting from a <strong class="lec-keyword">poor sampling plan</strong>.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من أبرز مثال:</strong> تحيز عدم الاستجابة (<strong>bias of non-response</strong>)، وده بيحصل لما لسبب ما، بعض الوحدات في المجتمع ما بيكونش ليها أي فرصة للظهور في العينة أصلاً.
+    </div>
+
+    <!-- القسم السابع -->
+    <div class="lec-section-banner">سابعاً | خريطة الاستنتاج السريع للامتحان (مقارنة الأنواع)</div>
+    <p class="lec-table-caption">الجدول ده بيلخصلك كلمة السر لكل نوع عشان أول ما تشوف الوصف في أي سؤال تعرف تستنتج الإجابة فوراً:</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>نوع العينة</th>
+          <th>التصنيف</th>
+          <th>كلمة السر / امتى نختارها في السؤال؟</th>
+        </tr>
+        <tr>
+          <td><strong>Simple Random</strong></td>
+          <td>Probability</td>
+          <td>مرحلة واحدة (single stage) + جدول أرقام عشوائية أو كمبيوتر</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Stratified Random</strong></td>
+          <td>Probability</td>
+          <td>تقسيم لطبقات متجانسة (strata: عمر، جنس، عرق) + سحب عشوائي بنفس النسبة</td>
+        </tr>
+        <tr>
+          <td><strong>Cluster Sampling</strong></td>
+          <td>Probability</td>
+          <td>متعددة المراحل (multistage) + مجتمع كبير ومنتشر جغرافياً (مدارس، مناطق)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Systemic (Systematic)</strong></td>
+          <td>Probability</td>
+          <td>اختيار كل حالة رقم k (معادلة K = N / n)</td>
+        </tr>
+        <tr>
+          <td><strong>Convenience (Accidental)</strong></td>
+          <td>Nonprobability</td>
+          <td>أضعف نوع + تحيز عالي + المتاحين صدفة (أول 100 مريض)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Quota Sampling</strong></td>
+          <td>Nonprobability</td>
+          <td>شرائح ونسب ثابتة (fixed quota) بس الاختيار غير عشوائي</td>
+        </tr>
+        <tr>
+          <td><strong>Snowball Sampling</strong></td>
+          <td>Nonprobability</td>
+          <td>واحد يرشح التاني + مجتمعات يصعب الوصول لها (hard to find / homeless)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Purposive (Judgmental)</strong></td>
+          <td>Nonprobability</td>
+          <td>انتقاء يدوي بحكم الباحث (handpick) + دراسات صغيرة متعمقة (in-depth)</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

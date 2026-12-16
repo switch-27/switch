@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Factors Contributing to Effective Teaching Strategies - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- ==================== القسم الأول: المقدمة ==================== -->
+    <div class="lec-section-banner">1. Introduction — الفكرة الكبيرة للمحاضرة</div>
+
+    <p class="lec-subpoint">
+      المحاضرة دي بتجاوب على سؤال واحد مهم جداً لأي مدرس أو ممرض بيشرح: إزاي أختار أنسب استراتيجية تدريس؟ خلي بالك إن كلمة <strong class="lec-keyword">Teaching strategies</strong> هنا بتنقسم لـ 3 أركان أساسية: <strong class="lec-keyword">Methods</strong> (طرق التدريس)، و<strong class="lec-keyword">Media</strong> (الوسائل التعليمية)، و<strong class="lec-keyword">Learning activities</strong> (الأنشطة التعليمية).
+    </p>
+
+    <p class="lec-subpoint">
+      <strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> مفيش طريقة واحدة أو وسيلة واحدة تنفع في كل المواقف! المدرس الشاطر هو اللي بيدرس العوامل المحيطة بيه الأول عشان ياخد <strong class="lec-keyword">informed decisions</strong> (قرارات مبنية على وعي وفهم) لاختيار أنسب طريقة ووسيلة ونشاط جوه القاعة أو المعمل.
+    </p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك — القاعدة الذهبية في المقدمة:</strong> لازم المدرس يكون <strong class="lec-keyword">flexible and adaptable</strong> (مرن وقادر يتكيف مع الموقف)، لأن الطريقة اللي تنجح مع طالب معين أو في موقف تعليمي معين ممكن متنجحش مع طالب تاني أو في موقف تاني.
+    </div>
+
+    <!-- ==================== القسم الثاني: العوامل المؤثرة في طرق التدريس ==================== -->
+    <div class="lec-section-banner">2. Factors Affecting Teaching Methods Selection — العوامل اللي بتحدد طريقة التدريس</div>
+
+    <p class="lec-subpoint">
+      لما تيجي تختار <strong class="lec-keyword">teaching method</strong> (زي محاضرة أو مناقشة أو عرض عملي)، المعايير كتيرة ومتشعبة (<strong class="lec-keyword">manifold</strong>)، لكن أهم 4 عوامل رئيسية لازم تحطهم قدام عينك هما:
+    </p>
+    <p class="lec-bullet">• <strong>1. Human factor</strong> (العامل البشري)</p>
+    <p class="lec-bullet">• <strong>2. Objectives of teaching</strong> (أهداف التدريس)</p>
+    <p class="lec-bullet">• <strong>3. Subject area</strong> (طبيعة المادة العلمية)</p>
+    <p class="lec-bullet">• <strong>4. Time and material factor</strong> (الوقت والإمكانيات المادية)</p>
+
+    <h4 class="lec-term-heading">أولاً: Human Factors — العوامل البشرية</h4>
+    <p class="lec-subpoint">
+      العامل البشري بيشمل 3 أطراف متداخلين: <strong class="lec-keyword">The teacher</strong> (المدرس)، و<strong class="lec-keyword">The students</strong> (الطلبة)، و<strong class="lec-keyword">The environment from which they come</strong> (البيئة اللي جايين منها). بص كدا على كل واحد فيهم:
+    </p>
+
+    <p class="lec-bullet">• <strong>The teacher (المدرس):</strong> في 3 حاجات في المدرس ليهم الأهمية الأولى (<strong class="lec-keyword">primary importance</strong>) في اختيار الطريقة: <strong class="lec-keyword">knowledge</strong> (معرفته العلمية)، و<strong class="lec-keyword">teaching experience</strong> (خبرته في التدريس)، و<strong class="lec-keyword">personality</strong> (شخصيته).</p>
+    <p class="lec-subpoint">
+      <strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> المدرس لازم يكون عنده رسالة واضحة ومهمة يوصلها (<strong class="lec-keyword">clear and significant message to convey</strong>)، وكمان شخصيته تكون مقبولة للطلبة عشان يقدر يبني معاهم <strong class="lec-keyword">effective communication links</strong> (روابط تواصل فعالة).
+    </p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك — تِركة امتحان مهمة جداً:</strong> لو الشروط دي اتحققت، الطريقة المختارة كويس والمستخدمة صح هتنشط عملية التعلم (<strong class="lec-keyword">stimulate the process of learning</strong>). طب لو متحققتش؟ الطريقة هتفشل وتتحول من وسيلة لغاية في حد ذاتها — <strong class="lec-keyword">the method may be a failure and become an end in itself</strong> (يعني المدرس كأنه بيشرح عشان يخلص الطريقة وخلاص، مش عشان الطالب يتعلم!).
+    </div>
+
+    <p class="lec-bullet">• <strong>The students (الطلبة):</strong> أي طريقة تدريس بتختارها لازم تراعي 3 حاجات في الطلبة:</p>
+    <p class="lec-bullet" style="padding-right: 34px;">1. <strong class="lec-keyword">The intellectual level of the students</strong> (المستوى العقلي والفكري للطلبة).</p>
+    <p class="lec-bullet" style="padding-right: 34px;">2. <strong class="lec-keyword">The age and practical experience of the students</strong> (السن والخبرة العملية بتاعتهم).</p>
+    <p class="lec-bullet" style="padding-right: 34px;">3. <strong class="lec-keyword">The social and cultural environment</strong> (البيئة الاجتماعية والثقافية اللي جايين منها).</p>
+    <p class="lec-subpoint">
+      بص كدا على المثالين اللي في المحاضرة عشان تفهم الربط: لو بتشرح لطلبة من خلفية ريفية (<strong class="lec-keyword">rural background</strong>)، الأمثلة الملموسة من حياتهم اليومية (<strong class="lec-keyword">concrete examples of applications in day-to-day life</strong>) هتتقدر وتتقبل جداً. ولو بتشرح في مدارس إمكانيات المعمل فيها ضعيفة (<strong class="lec-keyword">laboratory facilities are poor</strong>)، يبقى تستخدم محاضرات مدعومة بوسائل بصرية (<strong class="lec-keyword">lectures supported by visual aids</strong>) عشان تخلي التجارب كأنها حية قدامهم.
+    </p>
+
+    <p class="lec-bullet">• <strong>The environment (البيئة):</strong> بشكل عام، تقدر تستخدم أي طريقة تشاركية (<strong class="lec-keyword">participative method</strong>) في أي بيئة، بس بشرط 3 حاجات: تدخلها بالتدريج (<strong class="lec-keyword">instilled gradually</strong>)، وتكون فاهم البيئة دي مسبقاً (<strong class="lec-keyword">prior knowledge of the environment</strong>)، وتعدّل الطريقة عشان تناسبها (<strong class="lec-keyword">accordingly modified</strong>). يعني لو بيئة متعودة على التلقين، متنفعش تدخل عليهم فجأة بطريقة تشاركية معقدة من غير تمهيد وتعديل!</p>
+
+    <h4 class="lec-term-heading">ثانياً: Objectives of Teaching — أهداف التدريس</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Objectives of teaching</strong> are defined as the changes desired to be brought about in <strong class="lec-keyword">knowledge, skills, and attitudes</strong>. Accordingly, a teaching method is selected based on its ability to <strong class="lec-keyword">impart new knowledge</strong>, <strong class="lec-keyword">influence attitudes</strong>, and <strong class="lec-keyword">develop practical skills</strong>.
+    </div>
+    <p class="lec-subpoint">
+      <strong class="lec-subpoint-label">▪ شرح المثلث الذهبي:</strong> بص كدا على مثلث العلاقات في المحاضرة: الأهداف (<strong class="lec-keyword">OBJECTIVES</strong>) والطرق (<strong class="lec-keyword">METHODS</strong>) والتقييم (<strong class="lec-keyword">EVALUATION</strong>) التلاتة رايح جاي لبعض بأسهم مزدوجة. ده معناه إنك لو عايز تقيم مهارة عملية، لازم هدفك يكون مهاري وطريقتك عملية (زي العرض العملي)، مينفعش هدف مهاري تشرحه بمحاضرة نظرية وتقيمه بامتحان تحريري!
+    </p>
+
+    <h4 class="lec-term-heading">ثالثاً: Subject Area — طبيعة المادة العلمية</h4>
+    <p class="lec-subpoint">
+      كل مادة ليها طبيعتها وخصائصها الخاصة (زي الفيزياء والكيمياء والرياضيات). كمثال، مادة زي الكيمياء الفيزيائية (<strong class="lec-keyword">physical chemistry</strong>) بتعتمد بشكل كبير على الرياضيات، فبتتشرح بمزيج من المحاضرات المدعومة بوسائل سمعية وبصرية (<strong class="lec-keyword">lectures using audio-visual aids</strong>) مع تمارين حسابية (<strong class="lec-keyword">numerical exercises</strong>) عشان المفاهيم تثبت.
+    </p>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> المدرس لازم يعرف <strong class="lec-keyword">when to use which method and how</strong> (إمتى يستخدم أنهي طريقة وإزاي). وكمان افتكر إن نفس الموضوع ممكن يتشرح بطرق مختلفة من مدرسين مختلفين (<strong class="lec-keyword">a particular topic could be taught in different ways using different methods by different teachers</strong>) — يعني الاختيار مش قفل على طريقة واحدة.
+    </div>
+
+    <h4 class="lec-term-heading">رابعاً: Time and Material Factors — الوقت والإمكانيات المادية</h4>
+    <p class="lec-subpoint">
+      قرار اختيار الطريقة بيتأثر بالوقت والموارد المالية (<strong class="lec-keyword">time, financial resources, and other factors</strong>)، لأن وقت التحضير (<strong class="lec-keyword">preparation time</strong>) بيختلف من طريقة للتانية.
+    </p>
+    <p class="lec-subpoint">
+      <strong class="lec-subpoint-label">▪ طب ده معناه إيه على أرض الواقع؟</strong> في بعض المدارس في المدن الصغيرة (<strong class="lec-keyword">small townships</strong>)، التجهيزات ممكن تكون عائق يحدّك (<strong class="lec-keyword">limiting factor</strong>). فلازم تتوقع مسبقاً وتراجع: عدد القاعات المتاحة (<strong class="lec-keyword">number of rooms available</strong>)، وتوافر الوسائل السمعية والبصرية (<strong class="lec-keyword">accessibility of audio-visual aids</strong>)، وتجهيزات المعامل (<strong class="lec-keyword">laboratory facilities</strong>)، وتختار الطريقة اللي تتوافق مع الاحتياجات والإمكانيات الفعلية.
+    </p>
+
+    <!-- ==================== القسم الثالث: العوامل المؤثرة في اختيار الوسيلة ==================== -->
+    <div class="lec-section-banner">3. Factors Affecting Media Selection — العوامل اللي بتحدد اختيار الوسيلة التعليمية</div>
+
+    <p class="lec-subpoint">
+      بعد ما اخترنا الطريقة، نيجي لاختيار الوسيلة التعليمية (<strong class="lec-keyword">Media</strong>). العوامل اللي بتحكم اختيار الوسيلة متقسمة تحت 5 مجموعات رئيسية:
+    </p>
+    <p class="lec-bullet">• <strong>1. Task factors</strong> (عوامل متعلقة بالمهمة والمحتوى)</p>
+    <p class="lec-bullet">• <strong>2. Learner factors</strong> (عوامل متعلقة بالمتعلم نفسه)</p>
+    <p class="lec-bullet">• <strong>3. Physical attributes</strong> (الخصائص الفيزيائية للوسيلة نفسها)</p>
+    <p class="lec-bullet">• <strong>4. Instructional (management) factors</strong> (عوامل إدارية وتنظيمية للتدريس)</p>
+    <p class="lec-bullet">• <strong>5. Economic factors</strong> (العوامل الاقتصادية)</p>
+
+    <h4 class="lec-term-heading">المجموعة الأولى: Task Factors — عوامل المهمة والمحتوى</h4>
+    <p class="lec-bullet">• <strong>1) Objectives of the content (أهداف المحتوى):</strong> هنا بنقرر بين وسيلة بتعرض رسالة ثابتة (<strong class="lec-keyword">fixed message</strong>) زي فيديو مسجل أو كتاب مطبوع، وبين وسيلة سهلة على المدرس والطالب إنهم يعدّلوا تسلسل المحتوى بتاعها (<strong class="lec-keyword">easy to modify the content sequence of the message</strong>) زي شرائح عرض أو سبورة تفاعلية.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">2) Content variables — فرق جوهري في الامتحان (Informational vs. Instructional Media):</strong><br>
+      • <strong>Informational media (وسائل إخبارية/معلوماتية):</strong> بتنشر المعلومات في اتجاه واحد بس — <strong class="lec-keyword">unidirectional media</strong> (المرسل يبعت والمستقبل يسمع أو يقرا من غير تفاعل، زي بروشور أو إذاعة).<br>
+      • <strong>Instructional media (وسائل تعليمية):</strong> التدريس الحقيقي بيتطلب تواصل في اتجاهين — <strong class="lec-keyword">two-way communication between the transmitter and the receiver</strong> (فيه أخذ ورد وتفاعل بين المدرس والطالب).
+    </div>
+
+    <p class="lec-bullet">• <strong>3) Learning outcomes (نواتج التعلم):</strong></p>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Learning outcomes</strong> refer to <strong class="lec-keyword">the knowledge, skills, and attitudes students gain from a course</strong>.
+    </div>
+    <p class="lec-subpoint">
+      <strong class="lec-subpoint-label">▪ طب ده معناه إيه عملياً؟</strong> لما تصنف نواتج التعلم (<strong class="lec-keyword">categories of learning outcomes</strong>)، لازم تمشي في 3 خطوات بالترتيب: (1) تخطط الحدث التعليمي (<strong class="lec-keyword">planning the instructional event</strong>) اللي هيدرّس كل ناتج، (2) تحدد نوع المثيرات المطلوبة (<strong class="lec-keyword">type of stimuli necessary</strong>) لتقديم الحدث ده، (3) تختار الوسيلة القادرة على تقديم المثيرات دي (<strong class="lec-keyword">media capable of presenting the stimuli</strong>).
+    </p>
+
+    <p class="lec-bullet">• <strong>4) Learner capability (قدرة المتعلم):</strong></p>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Learner capability</strong> refers to <strong class="lec-keyword">the innate potential of the learner to complete the task</strong>.
+    </div>
+
+    <h4 class="lec-term-heading">المجموعة الثانية: Learner Factors — عوامل المتعلم</h4>
+    <p class="lec-bullet">• <strong>1) Group size (حجم المجموعة):</strong> اختار وسيلة تناسب حجم المجموعة اللي عندك. طب لو ده صعب ومش متاح غير وسيلة معينة؟ اعمل العكس: <strong class="lec-keyword">modify the group size to suit the media</strong> (عدّل حجم المجموعة عشان يناسب الوسيلة — يعني لو عندك نموذج تشريحي صغير، قسم الدفعة لمجموعات صغيرة!).</p>
+    <p class="lec-bullet">• <strong>2) Student interest (اهتمام الطالب):</strong> المدة اللي الطالب بيفضل مركز فيها في مهمة تعليمية واحدة بتعتمد على <strong class="lec-keyword">interest and aptitude towards the learning task</strong> (اهتمامه وميله واستعداده تجاه المهمة دي). كل ما الاهتمام يزيد، التركيز يطول.</p>
+    <p class="lec-bullet">• <strong>3) Age (السن):</strong> الأطفال الصغيرين (<strong class="lec-keyword">Young children</strong>) نادراً ما يركزوا في أسلوب عرض واحد أكتر من <strong class="lec-keyword">a few minutes</strong> (دقائق معدودة)، إنما الكبار (<strong class="lec-keyword">adults</strong>) يقدروا يركزوا <strong class="lec-keyword">for hours</strong> (لساعات). يعني في سؤال الامتحان، لو الفئة أطفال، لازم تنوّع الوسائل بسرعة.</p>
+    <p class="lec-bullet">• <strong>4) Individual differences (الفروق الفردية):</strong> الطلبة بيختلفوا في 3 حاجات قدام الوسيلة: تفضيلهم للتعلم بالملاحظة أو الاستماع (<strong class="lec-keyword">observation or listening</strong>)، وإدراكهم للرسالة نفسها (<strong class="lec-keyword">perception of a given message</strong>)، وفهمهم للرموز والأعراف المستخدمة في الوسائل المختلفة (<strong class="lec-keyword">understanding of the conventions used by various media</strong>) (زي قراءة خريطة أو رسم بياني).</p>
+    <p class="lec-bullet">• <strong>5) Physical disabilities of the learner (الإعاقات الجسدية/الحسية للمتعلم):</strong> لازم تاخد في اعتبارك حالات زي: ضعف البصر (<strong class="lec-keyword">poor vision</strong>)، ضعف السمع (<strong class="lec-keyword">hearing</strong>)، صعوبة القراءة (<strong class="lec-keyword">dyslexia</strong>)، وعمى الألوان (<strong class="lec-keyword">color blindness</strong>) وغيرها. وبص كدا على مظلة الإعاقات (<strong class="lec-keyword">Disabilities umbrella</strong>) المرسومة في المحاضرة: بتضم تحتها: <strong class="lec-keyword">Visual, Hearing, Learning, Autism, Physical, Emotional, Cognitive, و Speech or Language</strong>. فلو طالب عنده عمى ألوان مينفعش تعتمد على خريطة ألوان فقط، ولو عنده ضعف سمع مينفعش تعتمد على ملف صوتي لوحده.</p>
+
+    <h4 class="lec-term-heading">المجموعة الثالثة: Physical Attributes — الخصائص الفيزيائية للوسيلة</h4>
+    <p class="lec-table-caption">الجدول ده مهم جداً في أسئلة الاستنتاج لأنه بيربط نوع الوسيلة بالوظيفة الفيزيائية بتاعتها:</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>نوع الوسيلة (Media Type)</th>
+          <th>الوظيفة والاستخدام الأساسي في المحاضرة</th>
+          <th>إزاي تستنتجها في السؤال؟</th>
+        </tr>
+        <tr>
+          <td><strong>Visual Media</strong></td>
+          <td>help students to acquire concrete concepts</td>
+          <td>لما الهدف تحويل فكرة مجردة لصورة ملموسة ومفهومة.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Audio Media</strong></td>
+          <td>for teaching affective objectives and to present appropriate stimulus</td>
+          <td>لما الهدف يلمس المشاعر والاتجاهات (affective) أو محتاج مثير صوتي.</td>
+        </tr>
+        <tr>
+          <td><strong>Motion and color pictures</strong></td>
+          <td>for getting clarity of concepts</td>
+          <td>لما تحتاج توضح حركة أو خطوات أو تفاصيل ملونة عشان المفهوم يوضح.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Real (Realia / أشياء حقيقية)</strong></td>
+          <td>help for small groups</td>
+          <td>لما تشرح على أداة أو حالة حقيقية؛ مابتنفعش غير مع مجموعات صغيرة.</td>
+        </tr>
+      </table>
+    </div>
+
+    <h4 class="lec-term-heading">المجموعة الرابعة: Instructional (Management) Factors — العوامل الإدارية والتنظيمية للتدريس</h4>
+    <p class="lec-bullet">• <strong>1) Instructional strategy (الاستراتيجية التدريسية):</strong> خليط الوسائل المناسب (<strong class="lec-keyword">appropriate media mix</strong>) بيتحدد من خلال استراتيجية التصميم التعليمي (<strong class="lec-keyword">instructional design strategy</strong>).</p>
+    <p class="lec-bullet">• <strong>2) Degree of teacher control (درجة تحكم المدرس):</strong> الوسيلة التعليمية بتكون تحت تحكم المدرس، بس درجة التحكم دي بتتفاوت من <strong class="lec-keyword">almost absolute</strong> (تحكم شبه مطلق، زي الرسومات والوسائل اللي المدرس بيحضرها على السبورة بنفسه — يمسح ويعدل ويوقف براحته) إلى <strong class="lec-keyword">none</strong> (مفيش تحكم خالص، زي البث التعليمي المباشر — <strong class="lec-keyword">educational broadcasts</strong> اللي شغال بوقته ومابتقدرش توقفه أو تعدله).</p>
+    <p class="lec-bullet">• <strong>3) Teaching-learning styles (أساليب التدريس والتعلم / الألفة بالوسيلة):</strong> خلي بالك من النقطة الخطيرة دي: هل الوسيلة جديدة وغريبة (<strong class="lec-keyword">new and strange</strong>) على الناس اللي بتقدم وبتدير الكورس؟ هل المدرسين مألوفين معاها (<strong class="lec-keyword">familiar with the medium</strong>)؟ ولا خايفين من أنظمة الإدارة والتشغيل بتاعتها (<strong class="lec-keyword">afraid of getting administration systems</strong>)؟ لو المدرس خايف من التكنولوجيا أو مش متدرب عليها، هيقاومها أو يستخدمها غلط.</p>
+    <p class="lec-bullet">• <strong>4) Instructional events (الأحداث التعليمية):</strong> الأحداث التعليمية اللي بتكوّن الدرس لازم تتخطط <strong class="lec-keyword">BEFORE the selection of media</strong> (قبل ما تختار الوسيلة، مش العكس!).</p>
+    <div class="lec-def-box" dir="ltr">
+      • <strong>Informing the learner of the objectives:</strong> Gives learners a <strong class="lec-keyword">clear indication of what they will be expected to learn</strong>, and helps them in <strong class="lec-keyword">maintaining their orientation to the learning task and the expected outcome</strong>.
+    </div>
+
+    <h4 class="lec-term-heading">المجموعة الخامسة: Economic Factors — العوامل الاقتصادية</h4>
+    <p class="lec-subpoint">مهما كانت الوسيلة مبهرة، لازم تبص على الـ 5 نقط دول قبل ما تشتريها أو تستخدمها:</p>
+    <p class="lec-bullet">• <strong>1. Cost-effectiveness</strong> (الجدوى مقابل التكلفة: هل العائد يستاهل الفلوس؟)</p>
+    <p class="lec-bullet">• <strong>2. Availability</strong> (التوافر: هل موجودة فعلاً ولا هتعطلنا؟)</p>
+    <p class="lec-bullet">• <strong>3. Time</strong> (الوقت: وقت تحضيرها وتشغيلها متاح؟)</p>
+    <p class="lec-bullet">• <strong>4. Resources</strong> (الموارد المتاحة في المكان)</p>
+    <p class="lec-bullet">• <strong>5. Practicality</strong> (العملية: هل سهلة وعملية في التنفيذ الفعلي؟)</p>
+
+    <!-- ==================== القسم الرابع: العوامل المؤثرة في الأنشطة التعليمية ==================== -->
+    <div class="lec-section-banner">4. Factors Affecting Learning Activities Selection — العوامل اللي بتحدد اختيار الأنشطة التعليمية</div>
+
+    <p class="lec-subpoint">
+      الركن التالت في الاستراتيجية هو الأنشطة اللي الطالب هيعملها بإيده (<strong class="lec-keyword">Learning activities</strong>). عشان تختار نشاط صح، لازم يعدي الأول على 4 معايير أساسية (<strong class="lec-keyword">Primary criteria</strong>):
+    </p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">المعايير الأربعة الأساسية لاختيار الأنشطة (لازم كلهم يتحققوا):</strong><br>
+      1. <strong>Goal relevance:</strong> كل نشاط يكون أساسي (<strong class="lec-keyword">essential</strong>) أو على الأقل مرتبط ومفيد مباشرةً عشان الطلبة يحققوا <strong class="lec-keyword">the unit's learning goals</strong> (أهداف الوحدة التعليمية).<br>
+      2. <strong>Difficulty level:</strong> النشاط يكون في المدى الأمثل للصعوبة (<strong class="lec-keyword">optimal range of difficulty</strong>) — يعني تحدي كفاية إنه يوسع التعلم (<strong class="lec-keyword">challenging enough to extend learning</strong>)، بس مش صعب لدرجة تخلي أغلب الطلبة <strong class="lec-keyword">confused or frustrated</strong> (متلخبطين أو محبطين).<br>
+      3. <strong>Feasibility:</strong> النشاط يكون قابل للتنفيذ فعلاً (<strong class="lec-keyword">feasible for implementation</strong>) في حدود القيود اللي شغال فيها: <strong class="lec-keyword">space and equipment, time, types of students</strong> (المكان والأجهزة، الوقت، ونوعية الطلبة).<br>
+      4. <strong>Cost-effectiveness:</strong> الفوايد التعليمية اللي هتطلع من النشاط تبرر تكلفته المتوقعة في الوقت والمجهود (<strong class="lec-keyword">anticipated costs in time and trouble</strong> — سواء ليك كمدرس أو لطلبتك).
+    </div>
+
+    <h4 class="lec-term-heading">Secondary Criteria for Selecting Learning Activities — المعايير الثانوية</h4>
+    <p class="lec-subpoint">
+      <strong class="lec-subpoint-label">▪ لو قدامك كذا نشاط وكلهم نجحوا في الـ 4 معايير الأساسية، تفاضل بينهم إزاي؟</strong> تطبق الـ 7 معايير ثانوية دول:
+    </p>
+    <p class="lec-bullet">• <strong>1. Interesting or enjoyable:</strong> إن الطلبة غالباً هيلاقوا النشاط ممتع أو شيق (<strong class="lec-keyword">interesting or enjoyable</strong>).</p>
+    <p class="lec-bullet">• <strong>2. Interaction &amp; reflective discourse:</strong> إن النشاط يدي فرص للتفاعل والنقاش التأملي (<strong class="lec-keyword">interaction and reflective discourse</strong>)، مش مجرد قعدة فردية صامتة في الديسك (<strong class="lec-keyword">solitary seatwork</strong>).</p>
+    <p class="lec-bullet">• <strong>3. Writing = compose prose:</strong> لو النشاط فيه كتابة، الطلبة يألفوا ويكتبوا تعبير ونثر مترابط (<strong class="lec-keyword">compose prose</strong>)، مش مجرد يملوا فراغات (<strong class="lec-keyword">fill in the blanks</strong>).</p>
+    <p class="lec-bullet">• <strong>4. Discourse = higher-order thinking:</strong> لو النشاط فيه نقاش، الطلبة يمارسوا تفكير نقدي أو إبداعي، بحث، حل مشكلات، أو اتخاذ قرار (<strong class="lec-keyword">critical or creative thinking, inquiry, problem-solving, or decision-making</strong>)، مش مجرد يرددوا ويسمّعوا حقائق وتعريفات (<strong class="lec-keyword">regurgitate facts and definitions</strong>).</p>
+    <p class="lec-bullet">• <strong>5. Application of important ideas:</strong> إن النشاط يركز على تطبيق الأفكار المهمة (<strong class="lec-keyword">application of important ideas</strong>)، مش تفاصيل هامشية أو معلومات شيقة لكنها تافهة في النهاية (<strong class="lec-keyword">incidental details or interesting but ultimately trivial information</strong>).</p>
+    <p class="lec-bullet">• <strong>6. Variety &amp; motivation:</strong> كمجموعة أنشطة، تقدم تنوع (<strong class="lec-keyword">variety</strong>) وتجذب دافعية الطلبة (<strong class="lec-keyword">appeal to student motivation</strong>) بالقدر المتفق مع أهداف المنهج (<strong class="lec-keyword">curriculum goals</strong>).</p>
+    <p class="lec-bullet">• <strong>7. Ties to current events &amp; local/family examples:</strong> كمجموعة أنشطة، تربط الموضوع كتير بالأحداث الجارية أو بأمثلة وتطبيقات محلية وعائلية (<strong class="lec-keyword">ties to current events or local and family examples or applications</strong>).</p>
+
+    <!-- ==================== القسم الخامس: خريطة الاستنتاج السريعة ==================== -->
+    <div class="lec-section-banner">5. خريطة الاستنتاج السريعة للامتحان — متتلخبطش بين التلاتة!</div>
+
+    <p class="lec-table-caption">بص كدا على الجدول ده قبل الامتحان عشان تفرق بسرعة بين عوامل الـ Methods والـ Media والـ Learning Activities لو السؤال جه يقارن بينهم:</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المحور</th>
+          <th>العوامل الرئيسية</th>
+          <th>أهم كلمة مفتاحية للاستنتاج</th>
+        </tr>
+        <tr>
+          <td><strong>Teaching Methods Selection</strong></td>
+          <td>1. Human factor (Teacher, Students, Environment)<br>2. Objectives of teaching<br>3. Subject area<br>4. Time &amp; material factor</td>
+          <td>لو السؤال عن: شخصية المدرس، خلفية الطلبة الريفية/الثقافية، إدخال طريقة تشاركية تدريجياً، أو معمل ضعيف.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Media Selection</strong></td>
+          <td>1. Task factors<br>2. Learner factors<br>3. Physical attributes<br>4. Instructional (management) factors<br>5. Economic factors</td>
+          <td>لو السؤال عن: تواصل اتجاه واحد vs اتجاهين، حجم المجموعة، سن الطفل vs البالغ، عمى ألوان، تحكم المدرس (سبورة vs بث)، أو ترتيب التخطيط قبل اختيار الوسيلة.</td>
+        </tr>
+        <tr>
+          <td><strong>Learning Activities Selection</strong></td>
+          <td><strong>أساسية (4):</strong> Goal relevance, Difficulty level, Feasibility, Cost-effectiveness<br><strong>ثانوية (7):</strong> المتعة، التفاعل، كتابة نثر، تفكير نقدي، تطبيق أفكار مهمة، التنوع، الربط بالواقع.</td>
+          <td>لو السؤال عن: نشاط يفرّق بين "ملء فراغات" و"كتابة نثر"، أو "تسميع حقائق" و"حل مشكلات"، أو صعوبة متوازنة لا تسبب إحباط.</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

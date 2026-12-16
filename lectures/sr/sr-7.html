@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Collection Techniques - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- مقدمة المحاضرة -->
+    <div class="lec-section-banner">مقدمة | أساليب جمع البيانات في البحث العلمي التمريضي (Data Collection Techniques)</div>
+
+    <p class="lec-subpoint">بعد ما حددت مشكلة البحث وصممت الـ <strong class="lec-keyword">Research Design</strong> واخترت العينة (<strong class="lec-keyword">Sample</strong>)، بتيجي اللحظة الحاسمة: إزاي هتجمع البيانات (<strong class="lec-keyword">Data collection</strong>) من أرض الواقع؟ اختيار الأسلوب الصح هو اللي بيحدد هل نتايج بحثك هتبقى دقيقة وموثوقة ولا مليانة أخطاء وتحيز (<strong class="lec-keyword">Bias</strong>).</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ تقسيمة المحاضرة:</strong> المحاضرة متقسمة لجزئين كبار:</p>
+    <p class="lec-bullet">• <strong>الجزء الأول (A):</strong> بيتكلم عن 5 أساليب رئيسية لجمع البيانات (<strong class="lec-keyword">Data collection techniques</strong>).</p>
+    <p class="lec-bullet">• <strong>الجزء التاني (B):</strong> بيتكلم عن التحيز في جمع البيانات (<strong class="lec-keyword">Bias in data collection</strong>) وإزاي نمنعه.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الأساليب الخمسة لجمع البيانات:</strong></p>
+    <p class="lec-bullet">1. <strong>Using available information</strong> (استخدام المعلومات المتاحة مسبقاً)</p>
+    <p class="lec-bullet">2. <strong>Observation</strong> (الملاحظة)</p>
+    <p class="lec-bullet">3. <strong>Interviewing</strong> (المقابلة الشخصية)</p>
+    <p class="lec-bullet">4. <strong>Administrating Written questionnaire</strong> (تطبيق الاستبيان المكتوب)</p>
+    <p class="lec-bullet">5. <strong>Biophysiologic / Physiologic measures</strong> (القياسات الفسيولوجية والحيوية)</p>
+
+    <!-- الجزء الأول (A) -->
+    <div class="lec-section-banner">الجزء الأول (A) | الأساليب الخمسة لجمع البيانات (Data Collection Techniques)</div>
+
+    <!-- 1. Using Available Information -->
+    <h4 class="lec-term-heading">1. Using Available Information — استخدام المعلومات المتاحة</h4>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الفكرة الأساسية:</strong> بدل ما تنزل تجمع بيانات من الصفر وتاخد وقت ومجهود، في بيانات أصلاً متسجلة وجاهزة في المستشفيات أو السجلات الحكومية، تقدر تستخدمها كـ مصدر لبحثك. ودي بتشمل تلات حاجات أساسية:</p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Health information system data:</strong> بيانات نظام المعلومات الصحية (زي ملفات المرضى وسجلات المستشفيات).</p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Census data:</strong> بيانات التعداد السكاني والإحصاءات القومية.</p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Reports:</strong> التقارير الرسمية والطبية السابقة.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك — خطوة مهمة قبل ما تبدأ تجمع البيانات دي!</strong><br>
+      <strong class="lec-keyword">Before collecting the data</strong> من المصادر المتاحة، الباحث لازم يصمم أداة (<strong class="lec-keyword">Instrument</strong>) زي <strong class="lec-keyword">Checklist</strong> (قائمة فحص) أو <strong class="lec-keyword">Compilation sheet</strong> (ورقة تجميع بيانات).<br>
+      <strong>ليه بنعمل كده؟</strong> عشان ده بيوفر الوقت (<strong class="lec-keyword">Save time</strong>) وبيقلل الأخطاء (<strong class="lec-keyword">Reduce error</strong>). وكمان مهم جداً وأنت بتصمم الأداة دي إنك تفحص شكل وتنسيق المستندات الأصلية (<strong class="lec-keyword">Inspect the layout of the source documents</strong>) اللي هتسحب منها البيانات عشان تنقلها صح من غير لخبطة.
+    </div>
+
+    <p class="lec-table-caption">Advantage &amp; Disadvantage of Using Available Information:</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المميزات (Advantages)</th>
+          <th>العيوب (Disadvantages)</th>
+        </tr>
+        <tr>
+          <td>• <strong class="lec-keyword">Inexpensive:</strong> غير مكلفة تماماً لأن البيانات موجودة وجاهزة بالفعل مش لسه هتصرف على جمعها.</td>
+          <td>• <strong class="lec-keyword">Information may not be complete:</strong> المعلومات ممكن تبقى ناقصة ومش متسجلة بالكامل.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>• <strong class="lec-keyword">Permits examination of the trends over the past:</strong> بتسمحلك تشوف التغيرات والاتجاهات عبر الماضي (مثلاً تشوف معدل مرض معين على مدار 10 سنين فاتوا).</td>
+          <td>• <strong class="lec-keyword">Source of information sometimes are out of date:</strong> المصادر أحياناً بتكون قديمة ومش محدثة.</td>
+        </tr>
+        <tr>
+          <td>—</td>
+          <td>• <strong class="lec-keyword">Methods of recording the data vary from one health facility to another:</strong> طرق تسجيل البيانات بتختلف من مستشفى للتانية (كل مكان ليه نظام غير التاني).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>—</td>
+          <td>• <strong class="lec-keyword">Data are not always easily accessible:</strong> مش دايماً سهل توصل للبيانات دي بسبب الروتين أو السرية.</td>
+        </tr>
+        <tr>
+          <td>—</td>
+          <td>• <strong class="lec-keyword">Possible error or bias:</strong> عشان كده الباحث لازم يفحص المصدر ده كويس (<strong class="lec-keyword">Check such source</strong>) للتأكد إن مفيش أخطاء أو تحيز في التسجيل.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 2. Observation -->
+    <h4 class="lec-term-heading">2. Observation — الملاحظة</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      <strong>Definition of Observation:</strong> It is a technique that involves <strong class="lec-keyword">systematically selecting, watching, and recording</strong> behavior and characteristics of living beings, objects, or phenomena.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> يعني الملاحظة في البحث العلمي مش مجرد "بصّة عشوائية"، لأ! دي عملية منظمة (<strong class="lec-keyword">Systematically</strong>) بتختار فيها حاجة معينة، تراقبها بعينك، وتسجل سلوك وخصائص الكائنات الحية أو الأشياء أو الظواهر اللي بتحصل قدامك.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ Ways of Observation (طرق الملاحظة) — في طريقتين للملاحظة حسب دور الباحث في الموقف:</strong></p>
+    <p class="lec-bullet">1. <strong class="lec-keyword">Participant observation (الملاحظة بالمشاركة):</strong> هنا <span dir="ltr"><strong>the observer takes place in the situation</strong></span> — يعني الملاحظ بينزل ويعيش جوا الموقف نفسه مع الناس اللي بيراقبهم (مثلاً ممرضة تشتغل مع فريق التمريض في القسم وهي بتراقب التزامهم بغسل الأيدي).</p>
+    <p class="lec-bullet">2. <strong class="lec-keyword">Nonparticipant observation (الملاحظة بدون مشاركة):</strong> هنا <span dir="ltr"><strong>the observer watches the situation</strong></span> — يعني الملاحظ بيتفرج ويسجل من بره الموقف من غير ما يشارك فيه أو يتفاعل معاهم.</p>
+
+    <p class="lec-table-caption">Advantage &amp; Disadvantage of Observation Technique:</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المميزات (Advantages)</th>
+          <th>العيوب (Disadvantages)</th>
+        </tr>
+        <tr>
+          <td>• <strong class="lec-keyword">Used in collecting data especially on sensitive topics as alcohol or drug use:</strong> ممتازة في المواضيع الحساسة زي تعاطي الكحول أو المخدرات (لأن لو سألت الشخص مباشرة ممكن ينكر أو يكذب، لكن بالملاحظة هتشوف الحقيقة).</td>
+          <td>• <strong class="lec-keyword">Time consuming:</strong> بتاخد وقت طويل جداً في المراقبة.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>• <strong class="lec-keyword">The information collected are highly accurate:</strong> المعلومات اللي بتتجمع دقيقة جداً لأنك شايفها بنفسك مش معتمد على كلام حد.</td>
+          <td>• <strong class="lec-keyword">Difficult to use in large scale studies:</strong> صعب تطبقها لو العينة كبيرة جداً.</td>
+        </tr>
+        <tr>
+          <td>• <strong class="lec-keyword">Give more details related information:</strong> بتدي تفاصيل ومعلومات إضافية مرتبطة بالموقف مكنتش هتبان في الأسئلة.</td>
+          <td>• <strong class="lec-keyword">Ethical issues may arise:</strong> ممكن تسبب مشاكل أخلاقية (خصوصية الناس).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>—</td>
+          <td>• <strong class="lec-keyword">Observer bias may occur:</strong> ممكن يحصل تحيز من الملاحظ نفسه.</td>
+        </tr>
+        <tr>
+          <td>—</td>
+          <td>• <strong class="lec-keyword">Presence of data collector may influence the situation observed:</strong> وجود الشخص اللي بيراقب ممكن يغير تصرفات الناس اللي بيتراقبوا (يمثلوا إنهم مثاليين قدامه).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>—</td>
+          <td>• <strong class="lec-keyword">Training of research assistants is required:</strong> لازم تدرب مساعدي البحث كويس عشان يعرفوا يلاحظوا ويسجلوا صح.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 3. Interviewing -->
+    <h4 class="lec-term-heading">3. Interviewing — المقابلة الشخصية</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      <strong>Definition of Interviewing:</strong> This technique involves <strong class="lec-keyword">oral questioning</strong> of respondent, either <strong class="lec-keyword">individually or group</strong>.
+    </div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> هنا الأسئلة بتتقال شفهي (<strong class="lec-keyword">Oral questioning</strong>) يا إما لشخص واحد لوحده (<strong class="lec-keyword">Individually</strong>) أو لمجموعة مع بعض (<strong class="lec-keyword">Group</strong>). والإجابات بتتسجل أثناء المقابلة (<strong class="lec-keyword">During interview</strong>) أو بعدها فوراً (<strong class="lec-keyword">Immediately after the interview</strong>) عشان الباحث مينساش الكلام.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ Types of Interview (أنواع المقابلات) — بص كدا على الفرق بين التلات أنواع، كل نوع ليه درجة مرونة مختلفة:</strong></p>
+    <p class="lec-bullet">1. <strong class="lec-keyword">Structured Interview (المقابلة المهيكلة / المقيدة):</strong> دي مبنية على جدول أسئلة مصاغ بدقة وعناية (<strong class="lec-keyword">Carefully worded interview schedule</strong>)، وغالباً بتطلب إجابات قصيرة ومحددة (<strong class="lec-keyword">Short answers</strong>). بتكون مفيدة جداً لما يكون عندك أسئلة كتير ومش مثيرة للجدل أو مش محتاجة تفكير عميق (<strong class="lec-keyword">Not particularly contentious or thought provoking</strong>). <strong>عيبها الوحيد:</strong> إن المشارك ممكن يتضايق (<strong class="lec-keyword">Respondent may become irritated</strong>) لأنه مضطر يدي إجابات مختصرة وبسيطة زيادة عن اللزوم (<strong class="lec-keyword">Over-simplified answers</strong>) ومش قادر يشرح وجهة نظره.</p>
+    <p class="lec-bullet">2. <strong class="lec-keyword">Semi-structured Interview (المقابلة شبه المهيكلة):</strong> هنا المقابلة مركزة على أسئلة معينة محددة مسبقاً (<strong class="lec-keyword">Focused by asking certain questions</strong>)، بس في نفس الوقت بتسيب مساحة للمشارك إنه يعبر عن نفسه باستفاضة ويشرح براحته (<strong class="lec-keyword">Scope for the respondent to express him or herself at length</strong>). يعني جمعت بين التنظيم والمرونة.</p>
+    <p class="lec-bullet">3. <strong class="lec-keyword">Unstructured Interview (المقابلة غير المهيكلة):</strong> ودي بتتسمى برضه <strong class="lec-keyword">In-depth interview</strong> (المقابلة المتعمقة). المحاور بيبدأ بسؤال عام (<strong class="lec-keyword">General question</strong>)، وبعدين يشجع المشارك يتكلم بحرية تامة (<strong class="lec-keyword">Talk freely</strong>)، وبعد كده يوجه دفة المقابلة حسب الكلام اللي بيطلع.</p>
+
+    <p class="lec-table-caption">Advantage &amp; Disadvantage of Interviewing:</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المميزات (Advantages)</th>
+          <th>العيوب (Disadvantages)</th>
+        </tr>
+        <tr>
+          <td>• <strong class="lec-keyword">Suitable for illiterates:</strong> مناسبة جداً للناس اللي مبيعرفوش يقروا ويكتبوا (الأميين) لأن الأسئلة شفهية.</td>
+          <td>• <strong class="lec-keyword">Presence of interviewer can influence the responses:</strong> وجود المحاور قدام المشارك ممكن يأثر على إجابته (يتكسف أو يجاوب اللي يرضي الباحث).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>• <strong class="lec-keyword">Permit clarification:</strong> لو المشارك مفهمش السؤال، الباحث يقدر يوضحله فوراً.</td>
+          <td>• <strong class="lec-keyword">Reports of event may be less complete:</strong> حكي المشارك للأحداث ممكن يكون مش كامل (نسي تفاصيل أو خجل يقولها).</td>
+        </tr>
+        <tr>
+          <td>• <strong class="lec-keyword">High response rate:</strong> معدل الاستجابة عالي (نادراً ما حد يسيبك ويمشي في نص المقابلة).</td>
+          <td>• <strong class="lec-keyword">Analysis of open-ended question is difficult and time consuming:</strong> تحليل الأسئلة المفتوحة (اللي فيها كلام كتير وحكي) صعب جداً وبياخد وقت طويل.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>• <strong class="lec-keyword">Can tape answers:</strong> تقدر تسجل الإجابات صوتياً (<strong class="lec-keyword">Tape answers</strong>) وترجع لها براحتك.</td>
+          <td>—</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 4. Administrating Written Questionnaire -->
+    <h4 class="lec-term-heading">4. Administrating Written Questionnaire — الاستبيان المكتوب</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      <strong>Definition of Written Questionnaire:</strong> A written questionnaire is a data collection tool in which <strong class="lec-keyword">written questions</strong> are answered by the respondents <strong class="lec-keyword">in written form</strong>.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب بنوزع الاستبيان ده إزاي على الناس؟ عندنا 3 طرق لتطبيقه (Administered by):</strong></p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Mail:</strong> عن طريق البريد.</p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Gathering the respondents at one place:</strong> تجمع المشاركين في مكان واحد وتوزع عليهم الورق (زي طلبة في مدرج).</p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Hand delivering questionnaires:</strong> تسلم الاستبيان باليد لكل مشارك.</p>
+
+    <p class="lec-table-caption">Advantage &amp; Disadvantage of Written Questionnaire:</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المميزات (Advantages)</th>
+          <th>العيوب (Disadvantages)</th>
+        </tr>
+        <tr>
+          <td>• <strong class="lec-keyword">Less expensive:</strong> أقل تكلفة بكتير (ورق وطباعة بس، مش محتاج باحثين يقعدوا مع كل واحد).</td>
+          <td>• <strong class="lec-keyword">Cannot be used with illiterate:</strong> مستحيل تستخدمه مع شخص أمي مبيعرفش يقرأ ويكتب.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>• <strong class="lec-keyword">More honest responses:</strong> الإجابات بتبقى أكثر صراحة وأمانة لأن مفيش حد واقف فوق راسه، فمش هيتكسف يكتب الحقيقة.</td>
+          <td>• <strong class="lec-keyword">Low rate of responses:</strong> معدل الاستجابة قليل (ناس كتير بتكسل تملى الورق أو ترجعه).</td>
+        </tr>
+        <tr>
+          <td>—</td>
+          <td>• <strong class="lec-keyword">Questions may need clarification:</strong> لو في سؤال مش واضح للمشارك، مفيش حد جنبه يوضحهوله.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 5. Physiologic / Biophysiologic Measures -->
+    <h4 class="lec-term-heading">5. Physiologic / Biophysiologic Measures — القياسات الفسيولوجية</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      <strong>Definition of Physiologic Measures:</strong> These methods used to <strong class="lec-keyword">evaluate clinical outcomes</strong> as <strong class="lec-keyword">biophysiologic status</strong> of patients.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ Types of Measures (أنواع القياسات الفسيولوجية) — بص كدا على التقسيمة السهلة دي عشان متتلغبطش فيهم أبداً:</strong></p>
+    <p class="lec-bullet">1. <strong class="lec-keyword">In vivo (جوا أو على الجسم الحي):</strong> يعني قياس بيتعمل <strong class="lec-keyword">in or on living organisms</strong> — والمريض حي قدامك، زي: <strong class="lec-keyword">Body temperature</strong> (حرارة الجسم)، <strong class="lec-keyword">Blood Pressure - BP</strong> (ضغط الدم)، <strong class="lec-keyword">Heart Rate - HR</strong> (معدل ضربات القلب)، <strong class="lec-keyword">Oxygen Saturation</strong> (نسبة تشبع الأكسجين).</p>
+    <p class="lec-bullet">2. <strong class="lec-keyword">In vitro (بره الجسم الحي — في المعمل):</strong> يعني قياس بيتعمل <strong class="lec-keyword">outside living organisms</strong> — بناخد عينة ونحللها بره، زي: <strong class="lec-keyword">Serum lab values</strong> (تحاليل مصل الدم في المعمل).</p>
+
+    <p class="lec-table-caption">Advantages &amp; Disadvantages of Physiologic Measures:</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المميزات (Advantages)</th>
+          <th>العيوب (Disadvantages)</th>
+        </tr>
+        <tr>
+          <td>• <strong class="lec-keyword">Accurate &amp; precise:</strong> دقيقة ومضبوطة جداً بالأرقام.</td>
+          <td>• <strong class="lec-keyword">Measuring tool might affect the variable:</strong> أداة القياس نفسها ممكن تأثر على المتغير اللي بتقيسه! (مثال مهم: <strong class="lec-keyword">Arterial line might block artery &amp; alter pressure</strong> — القسطرة الشريانية ممكن تسد الشريان وتغير قراءة الضغط).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>• <strong class="lec-keyword">Objective:</strong> موضوعية تماماً (النتايج مش بتتأثر برأي الباحث أو مزاجه).</td>
+          <td>• <strong class="lec-keyword">Require artifact interference:</strong> بتتأثر بالتداخلات والتشويش (<strong class="lec-keyword">Artifact interference</strong>) اللي ممكن يغير القراءة.</td>
+        </tr>
+        <tr>
+          <td>• <strong class="lec-keyword">Valid measures of targeted variables:</strong> صادقة في قياس المتغير المطلوب (مثال: <strong class="lec-keyword">Thermometer always measures temperature</strong> — الترمومتر دايماً بيقيس الحرارة مش حاجة تانية).</td>
+          <td>• <strong class="lec-keyword">There is possibility for Injury:</strong> في احتمالية لحدوث إصابة أو ضرر للمريض أثناء استخدام الأداة.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>• <strong class="lec-keyword">Available equipment in most healthcare settings:</strong> الأجهزة دي متوفرة أصلاً في معظم المستشفيات والعيادات.</td>
+          <td>—</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 6. Combining Different Data Collection Techniques -->
+    <h4 class="lec-term-heading">6. Combining Different Data Collection Techniques — الجمع بين أكثر من أسلوب</h4>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ليه الباحث مبيكتفيش بأسلوب واحد بس؟</strong> <span dir="ltr"><strong>Combining different data collection techniques can maximize the quality of data collected and reduce the chance of bias.</strong></span></p>
+    <p class="lec-subpoint">وعلشان كده، الباحث غالباً بيستخدم خليط بين <strong class="lec-keyword">Flexible techniques</strong> (أساليب مرنة زي المقابلة غير المهيكلة) و <strong class="lec-keyword">Less flexible techniques</strong> (أساليب أقل مرونة وأكثر انضباطاً زي الاستبيان أو القياس الفسيولوجي)، فميزة كل أسلوب تغطي عيب التاني!</p>
+
+    <!-- الجزء الثاني (B) -->
+    <div class="lec-section-banner">الجزء الثاني (B) | مصادر التحيز المحتملة وكيفية منعها (Possible Sources of Bias in Data Collection)</div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك — تِركة امتحان مهمة جداً:</strong> الجزء التاني (B) في المحاضرة مهم جداً في أسئلة الامتحانات: إيه الحاجات اللي ممكن تبوظ دقة البيانات وتعمل تحيز (<strong class="lec-keyword">Bias</strong>)، وإزاي نمنع كل واحدة فيهم؟ عندنا <strong>3 مصادر رئيسية للتحيز</strong>.
+    </div>
+
+    <!-- أ. Defective Instruments -->
+    <h4 class="lec-term-heading">أ. Defective Instruments / Tools — الأدوات المعيبة</h4>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الأداة نفسها هي اللي فيها مشكلة، وده بيحصل في حالتين:</strong></p>
+    <p class="lec-bullet">• استبيانات فيها أسئلة مفتوحة من غير إرشادات إزاي تتسأل (<strong class="lec-keyword">Questionnaires with open-ended questions without guidelines on how to ask</strong>).</p>
+    <p class="lec-bullet">• أسئلة غير واضحة أو غامضة (<strong class="lec-keyword">Unclear questions</strong>).</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">إزاي نمنع التحيز ده؟ (Prevention):</strong><br>
+      <span dir="ltr"><strong>Bias in Questionnaires can be prevented by Pretesting</strong></span> (نعمل اختبار مسبق للاستبيان على عينة صغيرة قبل الدراسة الأساسية عشان نكتشف أي سؤال غامض ونصلحه).
+    </div>
+
+    <!-- ب. Observer Bias -->
+    <h4 class="lec-term-heading">ب. Observer Bias — تحيز الملاحظ</h4>
+
+    <div class="lec-def-box" dir="ltr">
+      <strong>Meaning:</strong> There is a risk that the <strong class="lec-keyword">data collector</strong> will see or hear only things in which he is interested or <strong class="lec-keyword">miss information that is critical</strong> to the research.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> فيه خطر إن جامع البيانات (<strong class="lec-keyword">Data collector</strong>) يشوف أو يسمع الحاجات اللي هو مهتم بيها بس، أو يفوت معلومات حاسمة ومهمة للبحث.</p>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ إزاي نمنع الـ Observer bias؟ بـ 4 طرق:</strong></p>
+    <p class="lec-bullet">1. <strong class="lec-keyword">Structured the observation:</strong> تنظيم وهيكلة الملاحظة بقائمة محددة.</p>
+    <p class="lec-bullet">2. <strong class="lec-keyword">Preparing guidelines for loosely structured interview:</strong> إعداد إرشادات واضحة للمقابلات المرنة/غير المقيدة.</p>
+    <p class="lec-bullet">3. <strong class="lec-keyword">Training in using the tool:</strong> تدريب جامعي البيانات كويس على استخدام الأداة.</p>
+    <p class="lec-bullet">4. <strong class="lec-keyword">Work in pairs and discuss the data immediately after collecting it:</strong> العمل في أزواج (اتنين يراقبوا سوا) ومناقشة البيانات فوراً بعد جمعها لمقارنة الملاحظات.</p>
+
+    <!-- ج. Interviewer Bias -->
+    <h4 class="lec-term-heading">ج. Interviewer Bias — تحيز المحاور</h4>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ ده بيحصل بسبب تلات حاجات:</strong></p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Effect of the interviewer on the information:</strong> تأثير شخصية المحاور أو طريقة كلامه على المعلومات اللي بيقولها المشارك.</p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Mistrust:</strong> عدم وجود ثقة بين المشارك والمحاور (فيخبي الحقيقة).</p>
+    <p class="lec-bullet">• <strong class="lec-keyword">Asking questions that give misleading answers or guide to interviewer expectation:</strong> طرح أسئلة موحية بتدي إجابات مضللة أو بتوجه المشارك ناحية التوقعات اللي المحاور عايز يسمعها.</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">إزاي نمنع الـ Interviewer bias؟ (Prevention):</strong><br>
+      1. <strong class="lec-keyword">Adequately introduce the purpose of the study:</strong> تشرح هدف الدراسة للمشارك بشكل كافي ومطمئن.<br>
+      2. <strong class="lec-keyword">Assure information confidentiality:</strong> تأكد للمشارك سرية معلوماته التامة عشان يثق فيك ويتكلم بصراحة.
+    </div>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

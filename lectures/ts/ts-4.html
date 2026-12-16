@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>طرق التدريس في تعليم التمريض (Teaching Methods) - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- 1. المقدمة -->
+    <div class="lec-section-banner">1. المقدمة (Introduction): القاعدة الذهبية في طرق التدريس</div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ القاعدة الأساسية:</strong> أول قاعدة لازم تثبتها في دماغك قبل ما تدخل في أي تفاصيل هي إن مفيش طريقة تدريس واحدة مثالية (<strong class="lec-keyword">No one perfect method</strong>) تنفع لكل المتعلمين في كل الأماكن والمواقف (<strong class="lec-keyword">for teaching all learners in all settings</strong>).</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> معناه برضه إن مفيش طريقة واحدة نقدر نقول عليها إنها دايماً الأقوى في تغيير السلوك في أي مجال من مجالات التعلم التلاتة: المجال المعرفي (<strong class="lec-keyword">Cognitive</strong>)، أو الوجداني/السلوكي (<strong class="lec-keyword">Affective</strong>)، أو المهاري الحركي (<strong class="lec-keyword">Psychomotor</strong>).</p>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك — السر في الدمج مش في الطريقة الواحدة!</strong> أياً كانت الطريقة اللي هتختارها، الناس بتتعلم أحسن بكتير لما الطريقة دي تُستخدم بالتكامل مع طريقة تانية (<strong class="lec-keyword">in conjunction with another method</strong>) أو مع وسيلة تعليمية أو أكتر (<strong class="lec-keyword">one or more instructional materials</strong>) تساعد وتدعم أسلوب التدريس. يعني لو جالك سؤال بيقولك إن المحاضرة لوحدها كافية لكل المجالات، الإجابة فوراً غلط!
+    </div>
+
+    <!-- 2. تعريف طريقة التدريس -->
+    <div class="lec-section-banner">2. تعريف طريقة التدريس (Definition of Teaching Method)</div>
+    <h4 class="lec-term-heading">التعريف الأساسي (Teaching Method)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • A <strong class="lec-keyword">teaching method</strong> is the way information is taught and brings the learner into <strong class="lec-keyword">contact</strong> with what is to be learned.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> ببساطة، هي الطريقة أو الأسلوب اللي بتوصل بيها المعلومة، وهي اللي بتعمل حلقة الوصل (<strong class="lec-keyword">contact</strong>) بين الطالب وبين المادة أو المهارة اللي المفروض يتعلمها.</p>
+
+    <!-- 3. طرق التدريس الشائعة -->
+    <div class="lec-section-banner">3. طرق التدريس الشائعة في تعليم التمريض (Common Teaching Methods in Nursing Education)</div>
+    <p class="lec-subpoint">بص كدا على القائمة الكاملة لطرق التدريس المشهورة في التمريض — عددهم <strong>16 طريقة</strong>، والمحاضرة ركزت بالشرح والتفصيل على <strong>5 طرق أساسية</strong> منهم (مكتوبين بالأحمر):</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>طرق التدريس (1 - 8)</th>
+          <th>طرق التدريس (9 - 16)</th>
+        </tr>
+        <tr>
+          <td><strong class="lec-keyword">1. Lecture (المحاضرة)</strong></td>
+          <td>9. Project (المشروع)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong class="lec-keyword">2. Demonstration and re-demonstration (العرض وإعادة العرض)</strong></td>
+          <td><strong class="lec-keyword">10. Field trips (الرحلات الميدانية)</strong></td>
+        </tr>
+        <tr>
+          <td><strong class="lec-keyword">3. Group discussion (المناقشة الجماعية)</strong></td>
+          <td>11. Simulations (المحاكاة)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>4. Symposium (الندوة العلمية)</td>
+          <td>12. Exhibitions (المعارض)</td>
+        </tr>
+        <tr>
+          <td>5. Panel discussion (حلقة النقاش)</td>
+          <td>13. Microteaching (التدريس المصغر)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>6. Seminar (السيمنار)</td>
+          <td>14. Self-directed learning / programmed instruction (التعلم الذاتي / التعليم المبرمج)</td>
+        </tr>
+        <tr>
+          <td>7. Scientific workshop (ورشة العمل العلمية)</td>
+          <td>15. Computer-assisted learning (التعلم بمساعدة الكمبيوتر)</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong class="lec-keyword">8. Role-play (لعب الأدوار)</strong></td>
+          <td>16. One-to-one instruction (التعليم الفردي واحد لواحد)</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 4. المحاضرة -->
+    <div class="lec-section-banner">4. المحاضرة (Lecture)</div>
+    <h4 class="lec-term-heading">تعريف المحاضرة (Definition of Lecture)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • <strong class="lec-keyword">Lecture</strong> is a teaching method that is <strong class="lec-keyword">highly structured</strong> and the information is presented to a <strong class="lec-keyword">group of learners</strong>.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من الكلمتين دول:</strong> <strong class="lec-keyword">highly structured</strong> (يعني منظمة ومترتبة جداً ومخطط لها بدقة) وإن المعلومة بتتقدم لمجموعة من المتعلمين (<strong class="lec-keyword">group of learners</strong>) مرة واحدة.
+    </div>
+
+    <h4 class="lec-term-heading">أنواع المحاضرات (Types of Lectures)</h4>
+    <p class="lec-subpoint">بص كدا على التلات أنواع، هتلاقيهم متدرجين من الأكتر رسمية وتقليدية إلى الأكتر تفاعلاً ومشاركة:</p>
+    <p class="lec-bullet">• <strong>1. Formal lecture (المحاضرة الرسمية):</strong> بتتسمى برضه <strong class="lec-keyword">oral essay</strong> (المقال الشفوي)، وبتتقدم بطريقة منظمة جداً في مكان رسمي (well-organized manner in a formal setting). طب خلي بالك من التعديل المهم عليها: في نسخة معدلة منها اسمها <strong class="lec-keyword">lecture recitation</strong> — هنا المحاضر بيشرح المحاضرة الرسمية، وفي النص بيطلب من الطالب يعمل عرض سريع (brief presentation). <strong>مثال المحاضرة:</strong> دكتور بيشرح محاضرة عن سرطان الثدي (breast cancer)، فيخطط إن الطلبة يقدموا عرض لحالة (case presentation) في نص المحاضرة.</p>
+    <p class="lec-bullet">• <strong>2. Expository lecture (المحاضرة التوضيحية/التفسيرية):</strong> أقل تعقيداً ورسمية من الـ Formal lecture (<strong class="lec-keyword">less elaborate</strong>)، وهنا الطلبة بيتشجعوا يسألوا أسئلة (<strong class="lec-keyword">encouraged to ask questions</strong>).</p>
+    <p class="lec-bullet">• <strong>3. Proactive lecture (المحاضرة الاستباقية/التفاعلية):</strong> هنا المدرس بيدمج مع الشرح طرق تدريس تانية عشان يشجع تفكير الطلبة عن طريق طرح الأسئلة (<strong class="lec-keyword">encourage students' thinking by questioning</strong>). من الطرق اللي بتندمج جوه النوع ده: <strong class="lec-keyword">lecture cum discussion</strong> (محاضرة مع مناقشة) و<strong class="lec-keyword">lecture cum practice</strong> (محاضرة مع تطبيق عملي — وأمثلتها: دمج الـ simulations أو الـ computer أو الـ video integration).</p>
+
+    <h4 class="lec-term-heading">مميزات المحاضرة (Advantages of Lecture)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ عشان تستنتج المميزات من غير ما تحفظ:</strong> افتكر إن المحاضرة أداة لنقل الكلام لناس كتير في وقت قليل:</p>
+    <p class="lec-bullet">• طريقة فعالة جداً للتعلم المعرفي (<strong class="lec-keyword">effective approach to cognitive learning</strong>) — يعني ممتازة في شرح المعلومات والنظريات.</p>
+    <p class="lec-bullet">• اقتصادية وموفرة للتكلفة في نقل كمية كبيرة من المعلومات (<strong class="lec-keyword">cost-effective for transmitting a large amount of information</strong>).</p>
+    <p class="lec-bullet">• بتستوعب عدد كبير من الناس في مكان واحد (<strong class="lec-keyword">large number of people can be accommodated in one setting</strong>).</p>
+    <p class="lec-bullet">• بتوفر معرفة أساسية (<strong class="lec-keyword">foundational knowledge</strong>) بتمهد وتسبق الـ <strong class="lec-keyword">group discussion</strong> (المناقشة الجماعية).</p>
+    <p class="lec-bullet">• ممكن نستخدم معاها ورق مطبوع ووسائل سمعية وبصرية (<strong class="lec-keyword">handouts and audiovisual aids</strong>) لتحسين التعلم.</p>
+    <p class="lec-bullet">• بتخلق أقل قدر من التهديد أو التوتر للطلبة (<strong class="lec-keyword">minimal threat to students</strong>) — ليه؟ لأن الطالب قاعد بيسمع ومش مطلوب منه يقوم يمثل أو يطبق قدام الناس فجأة.</p>
+    <p class="lec-bullet">• المدرس بيقدر يوصل لكل الطلبة بالتساوي رغم اختلافاتهم الثقافية (<strong class="lec-keyword">reach all students equally in spite of cultural diversities</strong>).</p>
+
+    <h4 class="lec-term-heading">عيوب المحاضرة (Disadvantages of Lecture)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> طالما هي كلام من طرف واحد لعدد كبير، يبقى عيوبها هي عكس المميزات دي بالظبط:</p>
+    <p class="lec-bullet">• غير فعالة في تدريس المجال الوجداني والمهاري (<strong class="lec-keyword">ineffective to teach affective and psychomotor domains</strong>) — مستحيل تتعلم تركب كانيولا أو تغير اتجاهاتك بمجرد السمع!</p>
+    <p class="lec-bullet">• بتدي تحفيز ومشاركة محدودة جداً للمتعلمين (<strong class="lec-keyword">limited stimulation and involvement of learners</strong>).</p>
+    <p class="lec-bullet">• متمحورة حوالين المدرس (<strong class="lec-keyword">instructor oriented</strong>) مش حوالين الطالب.</p>
+    <p class="lec-bullet">• مبتراعيش الفروق الفردية وأنماط التعلم (<strong class="lec-keyword">does not address individual differences and learning styles</strong>).</p>
+    <p class="lec-bullet">• المعلومة بتتقدم بنفس الشكل للكل بغض النظر عن قدراتهم واحتياجاتهم التعليمية (<strong class="lec-keyword">irrespective of their abilities and learning needs</strong>).</p>
+    <p class="lec-bullet">• بتسبب الملل (<strong class="lec-keyword">creates boredom</strong>).</p>
+
+    <!-- 5. العرض وإعادة العرض -->
+    <div class="lec-section-banner">5. العرض وإعادة العرض (Demonstration and Return Demonstration)</div>
+    <h4 class="lec-term-heading">الهدف الأساسي من الطريقة دي (Core Concept)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It is a learning strategy commonly used to promote <strong class="lec-keyword">psychomotor skills</strong>. It is aimed to develop motor abilities and capabilities to perform <strong class="lec-keyword">nursing procedures</strong>.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> أول ما تشوف في السؤال <strong class="lec-keyword">psychomotor skills</strong> أو <strong class="lec-keyword">nursing procedures</strong> (مهارات يدوية وإجراءات تمريضية)، دماغك تروح فوراً على Demonstration and Return Demonstration. دي معمولة للمجموعات الصغيرة أو الأفراد (<strong class="lec-keyword">individuals or small groups</strong>)، ولو العدد كبير بنستخدم <strong class="lec-keyword">video presentation</strong> للعرض.
+    </div>
+
+    <h4 class="lec-term-heading">أولاً: العرض العملي بواسطة المدرس (Demonstration)</h4>
+    <p class="lec-subpoint">المدرس هنا هو اللي بيوري الطالب المهارة بتتعمل إزاي (<strong class="lec-keyword">carried out by the teacher</strong>)، ولازم يعمل الـ 4 حاجات دول:</p>
+    <p class="lec-bullet">• يبلغ المتعلمين بغرض الإجراء (<strong class="lec-keyword">purpose of the procedure</strong>)، الخطوات (<strong class="lec-keyword">steps involved</strong>)، الأدوات المطلوبة (<strong class="lec-keyword">equipment required</strong>)، والأفعال المتوقعة منهم (<strong class="lec-keyword">actions expected of them</strong>).</p>
+    <p class="lec-bullet">• يعرض الإجراء مع شرح السبب العلمي لكل خطوة (<strong class="lec-keyword">rationale for each step</strong>) — عشان الطالب يفهم هو بيعمل كدا ليه مش يقلد وخلاص.</p>
+    <p class="lec-bullet">• يستخدم نفس الأدوات اللي هتستخدم في المستشفى/الكلينيكال (<strong class="lec-keyword">same equipment used in the clinical setting</strong>) عشان الطالب ميتصدمش لما ينزل التدريب العملي.</p>
+    <p class="lec-bullet">• ممكن يستخدم قائمة مراجعة مطبوعة (<strong class="lec-keyword">handout check-list</strong>) تساعد الطلبة يتابعوا الخطوات.</p>
+
+    <h4 class="lec-term-heading">ثانياً: إعادة العرض بواسطة الطالب (Re-demonstration / Return Demonstration)</h4>
+    <p class="lec-subpoint">هنا الدور بيتعكس: المتعلم هو اللي بيعمل المهارة تحت إشراف المدرس (<strong class="lec-keyword">done by the learner under supervision of the teacher</strong>). خلي بالك من الشروط دي عشان بتتكرر في الأسئلة:</p>
+    <p class="lec-bullet">• لازم نسمح للمتعلم يمسك الأدوات ويجربها (<strong class="lec-keyword">manipulate the equipment</strong>) قبل ما يبدأ إعادة العرض.</p>
+    <p class="lec-bullet">• إعادة العرض لازم تتخطط في أقرب وقت ممكن بعد عرض المدرس (<strong class="lec-keyword">as close as possible to the teacher's demonstration</strong>) عشان الخطوات متتنساش.</p>
+    <p class="lec-bullet">• المتعلمين محتاجين طمأنة لتقليل التوتر والقلق (<strong class="lec-keyword">reassurance to reduce their anxiety</strong>).</p>
+    <p class="lec-bullet">• ممكن توجيههم وتدريبهم باستخدام checklist (<strong class="lec-keyword">coached using a checklist</strong>).</p>
+    <p class="lec-bullet">• نمنع المقاطعات بعدم طرح أسئلة أثناء تنفيذ الإجراء (<strong class="lec-keyword">not asking questions during the procedure</strong>) — خلي بالك! لو المدرس سأل الطالب وهو شغال هيشتته، الأسئلة بتكون بعد ما يخلص.</p>
+    <p class="lec-bullet">• المتعلمين محتاجين ممارسة (<strong class="lec-keyword">practice</strong>) عشان يوصلوا لدرجة الكفاءة (<strong class="lec-keyword">competent</strong>).</p>
+    <p class="lec-bullet">• بيفضلوا تحت الإشراف لحد ما يقدروا ينفذوا كل خطوات الإجراء بدقة (<strong class="lec-keyword">perform all steps accurately</strong>).</p>
+
+    <h4 class="lec-term-heading">مميزات وعيوب العرض وإعادة العرض (Advantages & Disadvantages)</h4>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المميزات (Advantages)</th>
+          <th>العيوب (Disadvantages)</th>
+        </tr>
+        <tr>
+          <td>1. فعال جداً في المجال المهاري (<strong class="lec-keyword">psychomotor domain</strong>).</td>
+          <td>1. يحتاج وقت طويل جداً (<strong class="lec-keyword">plenty of time</strong>) للتدريس والتعلم.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>2. يشرك المتعلم بنشاط وينشط 3 حواس: البصر والسمع واللمس (<strong class="lec-keyword">visual, auditory, and tactile senses</strong>).</td>
+          <td>2. عدد المتعلمين لازم يكون صغير كفاية (<strong class="lec-keyword">small enough</strong>) للإشراف الدقيق والتطبيق.</td>
+        </tr>
+        <tr>
+          <td>3. التكرار والتعزيز (<strong class="lec-keyword">repeated practice and reinforcement</strong>) بيزود الثقة والكفاءة (<strong class="lec-keyword">confidence and competence</strong>).</td>
+          <td>3. الأدوات ممكن تكون غالية جداً (<strong class="lec-keyword">very expensive</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>4. يوفر فرصة للتعلم وتحقيق الهدف (<strong class="lec-keyword">achieve the goal</strong>).</td>
+          <td>4. يحتاج مكان وأدوات (<strong class="lec-keyword">space and equipment</strong>) للتدريب.</td>
+        </tr>
+        <tr>
+          <td>—</td>
+          <td>5. تقييم المهارة يتطلب نسبة 1:1 بين المدرس والطالب (<strong class="lec-keyword">1:1 teacher-students ratio</strong>).</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 6. المناقشة الجماعية -->
+    <div class="lec-section-banner">6. المناقشة الجماعية (Group Discussion)</div>
+    <h4 class="lec-term-heading">تعريف وفكرة المناقشة الجماعية</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Students or learners meet together to share <strong class="lec-keyword">information, feelings, and opinions</strong> with one another and with the teacher. It is effective to teach <strong class="lec-keyword">affective and cognitive domains</strong>.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من الفرق ده:</strong> المحاضرة كانت <strong class="lec-keyword">Cognitive</strong> بس، والعرض العملي كان <strong class="lec-keyword">Psychomotor</strong>، أما المناقشة الجماعية فبتجمع بين <strong class="lec-keyword">Affective + Cognitive</strong> لأن فيها معلومات وكمان مشاعر وآراء!
+    </div>
+
+    <h4 class="lec-term-heading">شروط وقواعد نجاح المناقشة الجماعية</h4>
+    <p class="lec-bullet">• <strong>حجم المجموعة:</strong> ممكن يتفاوت لكن بتكون فعالة أكتر لما تكون صغيرة نسبياً (<strong class="lec-keyword">relatively small</strong>) لأن ده بيسمح لعدد أكبر بالمشاركة الفعالة (<strong class="lec-keyword">active participation</strong>).</p>
+    <p class="lec-bullet">• <strong>تحديد الأهداف مسبقاً:</strong> المدرس لازم يحدد الأهداف من بدري (<strong class="lec-keyword">ahead of time</strong>) عشان توجه التفاعل وتخلي النقاش مركز.</p>
+    <p class="lec-bullet">• <strong>دور المدرس:</strong> دوره هنا مُيسّر / مُسهّل للنقاش (<strong class="lec-keyword">facilitator</strong>) يحافظ على تركيز المناقشة، ولازم يكون متمكن علمياً (<strong class="lec-keyword">knowledgeable</strong>) ويستخدم الأسئلة بمهارة (<strong class="lec-keyword">skillful use of questions</strong>).</p>
+    <p class="lec-bullet">• <strong>كفاءة المجموعة والثقة:</strong> المجموعة لازم تقدر تفسر المعلومات بدقة (<strong class="lec-keyword">interpret information accurately</strong>)، وتحافظ على الثقة المتبادلة (<strong class="lec-keyword">group's trust</strong>) والراحة في التعبير عن الرأي.</p>
+    <p class="lec-bullet">• <strong>قدوة الاحترام والتسامح:</strong> المدرس لازم يكون قدوة في الاحترام والتسامح (<strong class="lec-keyword">respect and tolerance</strong>) تجاه الجميع.</p>
+
+    <h4 class="lec-term-heading">مميزات وعيوب (قيود) المناقشة الجماعية</h4>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المميزات (Advantages)</th>
+          <th>العيوب / القيود (Limitations)</th>
+        </tr>
+        <tr>
+          <td>1. تحسن التعلم في المجالين الوجداني والمعرفي (<strong class="lec-keyword">affective and cognitive</strong>).</td>
+          <td>1. ممكن شخص أو أكتر يسيطر على وقت النقاش كله (<strong class="lec-keyword">dominate</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>2. تتمحور حول المتعلم والموضوع معاً (<strong class="lec-keyword">learner centred and subject-oriented</strong>).</td>
+          <td>2. سهل جداً النقاش يحيد أو يخرج بره الموضوع (<strong class="lec-keyword">diverted from the topic</strong>).</td>
+        </tr>
+        <tr>
+          <td>3. تحفز الطلبة على التفكير في القضايا والمشكلات (<strong class="lec-keyword">think about issues and problems</strong>).</td>
+          <td>3. المتعلمين الخجولين (<strong class="lec-keyword">shy learners</strong>) ممكن ميشاركوش كويس.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>4. تشجع الأعضاء على مشاركة آرائهم وخبراتهم فتخلي التعلم أنشط (<strong class="lec-keyword">more active</strong>).</td>
+          <td>4. تتطلب تعامل حذر مع الخجولين والمسيطرين (<strong class="lec-keyword">careful handling of shy and dominant learners</strong>).</td>
+        </tr>
+        <tr>
+          <td>5. تعزز الدعم الإيجابي من الزملاء (<strong class="lec-keyword">positive peer support</strong>).</td>
+          <td>5. بتاخد وقت أطول (<strong class="lec-keyword">more time consuming</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>6. تعزز وتدعم التعلم السابق (<strong class="lec-keyword">reinforces previous learning</strong>).</td>
+          <td>6. تتطلب وجود المدرس في كل الجلسات (<strong class="lec-keyword">teachers' presence at all sessions</strong>) كمُيسّر ومصدر للمعلومات.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 7. لعب الأدوار -->
+    <div class="lec-section-banner">7. لعب الأدوار (Role-Play)</div>
+    <h4 class="lec-term-heading">تعريف لعب الأدوار (Definition of Role-Play)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It is one of the teaching methods that use a <strong class="lec-keyword">dramatic approach</strong>. Learners are encouraged to enact behaviors that illustrate expected actions of persons involved in defined situations.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> ده أسلوب تمثيلي درامي (<strong class="lec-keyword">dramatic approach</strong>) بيخلي الطلبة يتقمصوا مواقف حقيقية. المدرس بيحدد السيناريو (<strong class="lec-keyword">scenario</strong>) ويوزع الأدوار (<strong class="lec-keyword">character roles</strong>).</p>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> السيناريو غالباً غير مكتوب مسبقاً وعفوي (<strong class="lec-keyword">unscripted and spontaneous interplay</strong>)، بس أحياناً ممكن يكون مكتوب ومُتدرّب عليه (<strong class="lec-keyword">scripted and rehearsed</strong>). والتركيز كله على <strong>تصرفات الشخصيات مش على موهبة التمثيل</strong> (<strong class="lec-keyword">actions of the characters, NOT on acting ability</strong>). الممثل بيلعب الدور، والجمهور (<strong class="lec-keyword">audience</strong>) بيراقب التفاعل ويحلل ديناميكيات الموقف.
+    </div>
+
+    <h4 class="lec-term-heading">أهداف لعب الأدوار (Purposes of Role-Playing)</h4>
+    <p class="lec-subpoint">لعب الأدوار بيستخدم لتحقيق 8 أهداف مهمة:</p>
+    <p class="lec-bullet">• 1. إشراك الطلبة في التعلم النشط (<strong class="lec-keyword">Involve students in active learning</strong>)</p>
+    <p class="lec-bullet">• 2. تغيير الاتجاهات والمواقف (<strong class="lec-keyword">Change attitudes</strong>)</p>
+    <p class="lec-bullet">• 3. خلق طرق للتواصل والارتباط مع المتعلمين الآخرين (<strong class="lec-keyword">Create ways to relate to other learners</strong>)</p>
+    <p class="lec-bullet">• 4. تعزيز التفكير النقدي (<strong class="lec-keyword">Enhance critical thinking</strong>)</p>
+    <p class="lec-bullet">• 5. تحقيق الأهداف التعليمية (<strong class="lec-keyword">Achieve learning objectives</strong>)</p>
+    <p class="lec-bullet">• 6. المساعدة في اتخاذ القرار (<strong class="lec-keyword">Aid in decision making</strong>)</p>
+    <p class="lec-bullet">• 7. حل النزاعات والصراعات (<strong class="lec-keyword">Resolve conflict</strong>)</p>
+    <p class="lec-bullet">• 8. تشجيع تركيب وتقييم المعلومات (<strong class="lec-keyword">Encourage synthesis and evaluation of information</strong>)</p>
+
+    <h4 class="lec-term-heading">مراحل لعب الأدوار (Stages of Role Play)</h4>
+    <p class="lec-subpoint">بص كدا على الترتيب المنطقي للمراحل التلاتة (مهم جداً في الترتيب والاستنتاج):</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المرحلة (Stage)</th>
+          <th>اللي بيحصل فيها بالضبط</th>
+        </tr>
+        <tr>
+          <td><strong>1. Briefing (التهيئة / الإحاطة)</strong></td>
+          <td>تجهيز المسرح/الموقف وشرح الأهداف (<strong class="lec-keyword">Setting the stage and explaining the objectives</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>2. Running (التنفيذ / التشغيل)</strong></td>
+          <td>تمثيل وتنفيذ لعب الأدوار فعلياً (<strong class="lec-keyword">Acting out the role-play</strong>).</td>
+        </tr>
+        <tr>
+          <td><strong>3. Debriefing (التحليل / ما بعد التنفيذ)</strong></td>
+          <td>المناقشة والتحليل والتقييم (<strong class="lec-keyword">Discussion, analysis, and evaluation</strong>).</td>
+        </tr>
+      </table>
+    </div>
+
+    <h4 class="lec-term-heading">مميزات وعيوب لعب الأدوار (Advantages & Disadvantages)</h4>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المميزات (Advantages)</th>
+          <th>العيوب (Disadvantages)</th>
+        </tr>
+        <tr>
+          <td>1. يتيح فرصة لاستكشاف المشاعر والاتجاهات (<strong class="lec-keyword">feelings and attitudes</strong>).</td>
+          <td>1. مقتصر على المجموعات الصغيرة (<strong class="lec-keyword">limited to small groups</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>2. يردم الفجوة بين الفهم والشعور (<strong class="lec-keyword">bridging the gap between understanding and feeling</strong>).</td>
+          <td>2. بعض المشاركين بيميلوا للمبالغة في أدوارهم (<strong class="lec-keyword">exaggerate their assigned roles</strong>).</td>
+        </tr>
+        <tr>
+          <td>3. يقلل المسافة بين المرضى والمهنيين (<strong class="lec-keyword">narrows the role distance between clients and professionals</strong>).</td>
+          <td>3. تمثيل مصطنع فممكن يفتقر لبعض الواقعية (<strong class="lec-keyword">artificial dramatization / lacks some realism</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>4. يزود مهارات الملاحظة (<strong class="lec-keyword">observational skills</strong>).</td>
+          <td>4. بعض الممثلين ممكن ميحسوش بالراحة (<strong class="lec-keyword">uncomfortable</strong>) في تمثيل الأدوار المسندة ليهم.</td>
+        </tr>
+        <tr>
+          <td>5. يشجع التعلم النشط (<strong class="lec-keyword">active learning</strong>).</td>
+          <td>5. يكلف هيئة التدريس وقت كبير في إعداد السيناريوهات (<strong class="lec-keyword">high time cost for faculty to develop scenarios</strong>).</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td>6. يحسن مهارات اتخاذ القرار (<strong class="lec-keyword">decision-making skills</strong>).</td>
+          <td>—</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 8. الرحلات الميدانية -->
+    <div class="lec-section-banner">8. الرحلات الميدانية (Field Trips)</div>
+    <h4 class="lec-term-heading">تعريف الرحلات الميدانية (Definition of Field Trips)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It is one of the teaching methods by which the students get <strong class="lec-keyword">first-hand experience</strong> or knowledge by visiting objects or materials in the <strong class="lec-keyword">natural environment</strong>.
+    </div>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من الكلمة المفتاحية:</strong> <strong class="lec-keyword">first-hand experience</strong> (خبرة مباشرة من المصدر نفسه في البيئة الطبيعية <strong class="lec-keyword">natural environment</strong>). بتشمل زيارات لأقسام ووحدات خاصة في المستشفى، أو هيئات ومنظمات خارجية وخدمات مجتمعية. وأمثلتها: <strong class="lec-keyword">Educational trips</strong> (الرحلات التعليمية) و<strong class="lec-keyword">Observational visits</strong> (الزيارات الاستطلاعية/الملاحظة).
+    </div>
+
+    <h4 class="lec-term-heading">مميزات الرحلات الميدانية (Advantages of Field Trips)</h4>
+    <p class="lec-bullet">• بتكمل المعلومات اللي اتاخدت في المحاضرة بمعلومات مباشرة من الواقع (<strong class="lec-keyword">supplement classroom instruction through first-hand information</strong>).</p>
+    <p class="lec-bullet">• بتوفر مواقف تنمي الملاحظة ودقة الانتباه (<strong class="lec-keyword">observation and keenness</strong>).</p>
+    <p class="lec-bullet">• مفيدة جداً لما يكون الموقف صعب يتكرر أو يتعمله محاكاة في الفصل (<strong class="lec-keyword">when some situation is not reproducible</strong>).</p>
+    <p class="lec-bullet">• بتوفر مصادر حقيقية وواقعية للدراسة (<strong class="lec-keyword">actual resources for study</strong>).</p>
+    <p class="lec-bullet">• بتخلق اهتمام ودافعية أكبر (<strong class="lec-keyword">more interest and motivation</strong>) عند الطلبة.</p>
+
+    <!-- 9. العوامل المؤثرة -->
+    <div class="lec-section-banner">9. العوامل المؤثرة في اختيار طريقة التدريس (Factors Affecting Selection of Teaching Methods)</div>
+    <p class="lec-subpoint">لو سألك في الامتحان: <strong>«على أي أساس المدرس بيختار طريقة التدريس؟»</strong> بص كدا على الـ 7 عوامل دول:</p>
+    <p class="lec-bullet">• <strong>1. خصائص الجمهور/الطلبة (<strong class="lec-keyword">Audience characteristics</strong>):</strong> تشمل الحجم (size)، التنوع (diversity)، تفضيلات أسلوب التعلم (learning style preferences)، الاحتياجات (needs)، والقدرات (abilities).</p>
+    <p class="lec-bullet">• <strong>2. خبرة المعلم وكفاءته كمدرس (<strong class="lec-keyword">Educator's expertise as a teacher</strong>):</strong> هل المعلم متمكن من إدارة الطريقة دي ولا لأ.</p>
+    <p class="lec-bullet">• <strong>3. أهداف التعلم (<strong class="lec-keyword">Objectives of learning</strong>):</strong> الهدف معرفي ولا وجداني ولا مهاري؟ ده اللي بيحدد الطريقة.</p>
+    <p class="lec-bullet">• <strong>4. احتمالية تحقيق نواتج التعلم (<strong class="lec-keyword">Potential for achieving learning outcomes</strong>):</strong> مدى قدرة الطريقة على توصيلنا للنتيجة المطلوبة.</p>
+    <p class="lec-bullet">• <strong>5. الفعالية من حيث التكلفة (<strong class="lec-keyword">Cost-effectiveness</strong>):</strong> هل التكلفة مناسبة مقارنة بالعائد التعليمي؟</p>
+    <p class="lec-bullet">• <strong>6. بيئة ومكان التدريس (<strong class="lec-keyword">Setting for teaching</strong>):</strong> مدرج كبير، معمل مهارات، ولا مستشفى؟</p>
+    <p class="lec-bullet">• <strong>7. التكنولوجيا المتطورة (<strong class="lec-keyword">Evolving technology</strong>):</strong> إمكانية دمج التكنولوجيا والوسائل الحديثة المتاحة.</p>
+
+    <!-- 10. خريطة الاستنتاج السريعة للامتحان -->
+    <div class="lec-section-banner">10. خريطة الاستنتاج السريعة للامتحان (إزاي تحل أي سؤال؟)</div>
+    <p class="lec-subpoint">بص كدا على الجدول ده، ده ملخص الفهم اللي يخليك تستنتج إجابة أي سؤال اختيار من متعدد في ثانية:</p>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>الطريقة (Method)</th>
+          <th>المجال (Domain)</th>
+          <th>حجم المجموعة</th>
+          <th>دور المدرس</th>
+          <th>مفتاح الاستنتاج في السؤال</th>
+        </tr>
+        <tr>
+          <td><strong>Lecture</strong></td>
+          <td><strong class="lec-keyword">Cognitive</strong> (معرفي)</td>
+          <td>عدد كبير (Large group)</td>
+          <td>مُلقِي / مُنظِّم (Highly structured)</td>
+          <td>نقل معلومات كتير لناس كتير بتكلفة قليلة + تمهيد للنقاش.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Demonstration & Re-demonstration</strong></td>
+          <td><strong class="lec-keyword">Psychomotor</strong> (مهاري حركي)</td>
+          <td>أفراد أو مجموعات صغيرة (أو فيديو للعدد الكبير)</td>
+          <td>يعرض + يشرح rationale + يشرف (1:1 في التقييم)</td>
+          <td>مهارة عملية بأدوات حقيقية + عدم مقاطعة الطالب أثناء التنفيذ.</td>
+        </tr>
+        <tr>
+          <td><strong>Group Discussion</strong></td>
+          <td><strong class="lec-keyword">Affective + Cognitive</strong> (وجداني + معرفي)</td>
+          <td>مجموعة صغيرة نسبياً (Relatively small)</td>
+          <td>مُيسّر (Facilitator) + قدوة احترام</td>
+          <td>مشاركة آراء ومشاعر + خطر سيطرة شخص أو الخروج عن الموضوع.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Role-Play</strong></td>
+          <td>Attitudes, Feelings, Decision-making</td>
+          <td>مجموعات صغيرة</td>
+          <td>مصمم سيناريو + موزع أدوار (Briefing &rarr; Running &rarr; Debriefing)</td>
+          <td>أسلوب درامي عفوي، التركيز على التصرفات مش موهبة التمثيل.</td>
+        </tr>
+        <tr>
+          <td><strong>Field Trips</strong></td>
+          <td>First-hand experience (واقعي + ملاحظة)</td>
+          <td>مجموعات</td>
+          <td>منظم الزيارة الميدانية</td>
+          <td>تجربة حية في البيئة الطبيعية لمواقف لا يمكن تكرارها بالفصل.</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراجعة الأدبيات والدراسات السابقة (Review of Literature) - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+      } catch (e) {}
+    })();
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    /* لو الملف اتفتح لوحده بره الموقع الرئيسي يظهر بشكل شيك وملموم */
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* تنسيقات جاهزة تقدر تستخدمها في أي محاضرة جديدة */
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper {padding: 20px 16px;
+      }
+      .lec-section-banner {font-size: 1.02rem;padding: 12px 14px;
+      }
+      .lec-term-heading {font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- المقدمة -->
+    <div class="lec-section-banner">مراجعة الأدبيات والدراسات السابقة (Review of Literature)</div>
+    <p class="lec-subpoint">قبل ما تكتب كلمة واحدة في بحثك أو تنزل تجمع بيانات، لازم تعرف الناس اللي قبلك وصلوا لإيه ووقفوا فين. الـ <strong>Literature Review</strong> هي الأساس اللي بتبني عليه فكرة بحثك، وبتتأكد منه إنك ماشي صح ومش بتعيد اختراع العجلة.</p>
+
+    <!-- 1. تعريف مراجعة الأدبيات -->
+    <div class="lec-section-banner">أولاً | تعريف مراجعة الأدبيات (Definition of Literature Review)</div>
+
+    <h4 class="lec-term-heading">1. التعريف الرسمي (Literature Review Definition)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • It is a <strong class="lec-keyword">systematic identification</strong>, <strong class="lec-keyword">location</strong>, <strong class="lec-keyword">strong analysis</strong>, and <strong class="lec-keyword">summary of written materials</strong> that contain information on the research problem.
+    </div>
+
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> التعريف ده متقسم 4 خطوات عقلية، كل كلمة بالأحمر هي مفتاح إجابة في الامتحان:</p>
+    <p class="lec-bullet">• <strong>Systematic identification:</strong> يعني تحديد المراجع بطريقة منظمة وممنهجة، مش بحث عشوائي على جوجل وخلاص.</p>
+    <p class="lec-bullet">• <strong>Location:</strong> توصل لمكان المصادر دي وتجيبها فعلياً (سواء من مكتبة أو قاعدة بيانات).</p>
+    <p class="lec-bullet">• <strong>Strong analysis:</strong> ودي أهم نقطة! مش مجرد "قص ولزق" لكلام الباحثين، لأ أنت بتحلل وتنقد وتشوف مين اتفق مع مين ومين اختلف.</p>
+    <p class="lec-bullet">• <strong>Summary of written materials:</strong> بتلخص كل المواد المكتوبة اللي بتتكلم عن مشكلة البحث (research problem) بشكل يخدم دراستك.</p>
+
+    <!-- 2. أهداف وأهمية مراجعة الأدبيات -->
+    <div class="lec-section-banner">ثانياً | أهداف وأهمية مراجعة الأدبيات (Purposes of Literature Review)</div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / تِركة امتحان:</strong> السؤال هنا في الامتحان ممكن يجي بشكل مباشر أو موقف عملي (مثلاً: باحث عايز يتأكد إن بحثه قابل للتنفيذ، يبقى ده تبع أنهي هدف؟). عشان كدا افهم الـ 9 أهداف دول بالترتيب:
+    </div>
+
+    <p class="lec-bullet">• <strong>1. تحديد أفكار البحث (To identify the research ideas):</strong> لما تقرأ كتير في مجالك، عينك بتقع على فجوات أو أسئلة محدش جاوبها، ومن هنا بتطلعلك فكرة بحث جديدة.</p>
+    <p class="lec-bullet">• <strong>2. صياغة مشكلة البحث بشكل سليم (Formulate appropriate research problem):</strong> القراءة بتساعدك تحول الفكرة العامة لمشكلة بحث دقيقة ومحددة ينفع تشتغل عليها.</p>
+    <p class="lec-bullet">• <strong>3. التعرف على ما هو معروف بالفعل (To be oriented to what is already known):</strong> عشان ما تتعبش نفسك في دراسة حاجة اتقتلت بحثاً والناس عارفاها، بتعرف العلم وقف فين وتكمل من بعده.</p>
+    <p class="lec-bullet">• <strong>4. التأكد من شمولية الدراسة لكل المفاهيم الأساسية (Help assure that the study include all of the major relevant constructs):</strong> يعني لو بتدرس القلق عند مرضى القلب، القراءة هتفكرك إنك لازم تقيس كمان الدعم النفسي أو شدة الألم عشان بحثك ما يبقاش ناقص ركن أساسي (constructs).</p>
+    <p class="lec-bullet">• <strong>5. تقييم جدوى وإمكانية تطبيق البحث (To assess the feasibility of the research):</strong> بتعرف من تجارب غيرك هل البحث ده ينفع يتعمل بالوقت والميزانية والإمكانيات المتاحة ولا مستحيل؟</p>
+    <p class="lec-bullet">• <strong>6. إيجاد واختيار أدوات القياس المناسبة (Help to find and select appropriate measurement instruments):</strong> بدل ما تخترع استبيان أو مقياس من الصفر، بتلاقي أدوات قياس جاهزة ومجربة ونتائجها مضمونة في الدراسات السابقة.</p>
+    <p class="lec-bullet">• <strong>7. معرفة منهج البحث المناسب (To give information on research approach):</strong> بتفهم الدراسات المشابهة استخدمت أنهي منهج (كمي ولا كيفي، تجريبي ولا وصفي) فتختار المنهج الصح لدراستك.</p>
+    <p class="lec-bullet">• <strong>8. توقع المشاكل الشائعة وتفادي الأخطاء (Help to anticipate common problems in the research context):</strong> بص كدا على الجملة دي في المحاضرة: <span dir="ltr"><em>using the prior experiences of others to avoid common traps and pitfalls</em></span>. يعني بتتعلم من أخطاء غيرك عشان ما تقعش في نفس الفخاخ والمطبات.</p>
+    <p class="lec-bullet">• <strong>9. تفسير النتائج (Interpret the findings):</strong> بعد ما تخلص بحثك وتطلعلك نتائج، بترجع للـ Literature Review عشان تقارن: هل نتيجتك طلعت زيهم ولا عكسهم؟ وليه؟</p>
+
+    <!-- 3. مصادر مراجعة الأدبيات -->
+    <div class="lec-section-banner">ثالثاً | مصادر مراجعة الأدبيات (Sources of Literature Review)</div>
+
+    <p class="lec-subpoint">أول حاجة لازم تعرف الأشكال العامة اللي بنجيب منها المعلومات: الكتب (<strong>books</strong>)، المقالات العلمية في المجلات (<strong>journal articles</strong>)، التقارير (<strong>reports</strong>)، رسائل الماجستير والدكتوراه (<strong>theses</strong>)، المواقع الإلكترونية (<strong>websites</strong>)، قواعد بيانات الملخصات (<strong>abstracting databases</strong>)، وأبحاث المؤتمرات (<strong>conference proceedings</strong>).</p>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب بنقسم المصادر دي إزاي من حيث قربها من الحدث أو المعلومة الأصلية؟</strong> بنقسمها لـ 3 درجات: <strong>Primary sources</strong>، و <strong>Secondary sources</strong>، و <strong>Tertiary sources</strong>.</p>
+
+    <h4 class="lec-term-heading">1. المصادر الأولية (Primary Sources)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Materials that you are <strong class="lec-keyword">directly writing about</strong>, the <strong class="lec-keyword">raw materials</strong> of the research.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> دي المادة الخام (raw materials) اللي لسه محدش حللها أو لخصها قبلك، أنت اللي بتتعامل معاها وتكتب عنها مباشرة.</p>
+    <p class="lec-bullet">• <strong>الأمثلة في المحاضرة:</strong> <span dir="ltr">data sets</span> (مجموعات البيانات الخام)، <span dir="ltr">computer programs</span> (برامج الكمبيوتر)، <span dir="ltr">scale models</span> (النماذج المصغرة)، و <span dir="ltr">drawings</span> (الرسومات).</p>
+
+    <h4 class="lec-term-heading">2. المصادر الثانوية (Secondary Sources)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Books and articles in which <strong class="lec-keyword">other researchers report the results</strong> of their research based on (their) <strong class="lec-keyword">primary data or sources</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> باحثين تانيين خدوا البيانات الخام بتاعتهم، حللوها، وكتبوا نتائجهم في صورة كتب (books) أو مقالات في مجلات علمية (journals).</p>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / نقطتين مهمين جداً عن الـ Journal Articles:</strong><br>
+      • غالباً بتكون أحدث مصدر للمعلومات (<span dir="ltr">most current source of information</span>) خصوصاً لو الموضوع جديد أو بيتغير بسرعة (<span dir="ltr">new or subject to rapid change</span>).<br>
+      • قوائم المراجع (<span dir="ltr">Lists of references</span>) اللي في آخر كل مقال بتشتغل كخريطة كنز، لأنها بتديك خيوط توصلك لمصادر تانية أكتر (<span dir="ltr">provide leads to further sources</span>).
+    </div>
+
+    <h4 class="lec-term-heading">3. المصادر من الدرجة الثالثة (Tertiary Sources)</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Books and articles <strong class="lec-keyword">based on secondary sources</strong>, on the research of others.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> دي مصادر بتجمع وتشرح شغل الباحثين التانيين (بتعتمد على المصادر الثانوية)، زي الموسوعات (<strong>encyclopedias</strong>) والكتيبات الإرشادية (<strong>handbooks</strong>).</p>
+    <p class="lec-bullet">• <strong>الفايدة:</strong> بتكون مفيدة في بداية البحث (<span dir="ltr">useful early in the research</span>)، والـ Encyclopedias بالذات نقطة بداية ممتازة (<span dir="ltr">excellent starting points</span>) لأنها بتديك خلفية عامة (<span dir="ltr">general background information</span>) تساعدك تضيق أو توسع نطاق الموضوع (<span dir="ltr">narrow or broaden the focus of a topic</span>)، وكمان بتعرفك المصطلحات الغريبة (<span dir="ltr">define unfamiliar terms</span>).</p>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / خطورتها في البحث:</strong> هي دعم ضعيف لحجتك العلمية (<span dir="ltr">generally weak support for your own arguments</span>)، يعني تبدأ بيها تفهم الفكرة العامة، بس ما تعتمدش عليها كدليل قوي جوا بحثك!
+    </div>
+
+    <div class="lec-table-caption">مقارنة سريعة بين أنواع المصادر الثلاثة:</div>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>نوع المصدر</th>
+          <th>بيعتمد على إيه؟</th>
+          <th>أمثلة من المحاضرة</th>
+          <th>قوته واستخدامه في البحث</th>
+        </tr>
+        <tr>
+          <td><strong>Primary Sources</strong></td>
+          <td>المادة الخام (raw materials) مباشرة</td>
+          <td dir="ltr">data sets, computer programs, scale models, drawings</td>
+          <td>الأساس اللي بتكتب عنه مباشرة</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Secondary Sources</strong></td>
+          <td>نتائج باحثين تانيين بناءً على primary data</td>
+          <td dir="ltr">journals, books</td>
+          <td>المقالات العلمية أحدث مصدر للمواضيع المتغيرة وقائمة مراجعها بتوصلك لمصادر تانية</td>
+        </tr>
+        <tr>
+          <td><strong>Tertiary Sources</strong></td>
+          <td>تجميع وشرح لـ secondary sources</td>
+          <td dir="ltr">encyclopedias, handbooks</td>
+          <td>ممتازة كبداية لتوضيح الخلفية والمصطلحات، لكنها weak support للحجة العلمية</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 4. إرشادات مهمة قبل ما تكتب -->
+    <div class="lec-section-banner">رابعاً | إرشادات مهمة قبل ما تكتب (Guidelines Before Writing the Literature Review)</div>
+    <p class="lec-subpoint">قبل ما تفتح ملف الوورد وتبدأ تكتب، في 6 قواعد ذهبية لازم تمشي عليها:</p>
+
+    <h4 class="lec-term-heading">1. وضّح لنفسك الصورة من الأول (Clarify the following)</h4>
+    <p class="lec-bullet">• هتحتاج كام مصدر؟ (<span dir="ltr">How many sources should include?</span>)</p>
+    <p class="lec-bullet">• إيه نوعية المصادر اللي هتستخدمها؟ (<span dir="ltr">What types of sources?</span>)</p>
+    <p class="lec-bullet">• هل المفروض تحط عناوين فرعية ومعلومات خلفية زي التعريفات أو التاريخ؟ (<span dir="ltr">subheadings and other background information, such as definitions and/or a history?</span>)</p>
+
+    <h4 class="lec-term-heading">2. ابدأ مراجعة الأدبيات بدري (Do the review early in the research process)</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ ليه؟</strong> لأنك هتتعلم منها حاجات كتير تساعدك تاخد قرارات الموازنة الصعبة (<span dir="ltr">making the tradeoffs the researcher will need to face</span>) اللي هتقابلك وأنت بتصمم البحث.</p>
+
+    <h4 class="lec-term-heading">3. ضيّق نطاق الموضوع (Narrow the topic)</h4>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك:</strong> في مئات بل آلاف المقالات والكتب في معظم المجالات. كل ما الموضوع كان ضيق ومحدد أكتر (<span dir="ltr">The narrower topic</span>)، كل ما كان أسهل عليك تقلل عدد المصادر اللي محتاج تقرأها عشان تاخد مسح كويس وشامل للمادة (<span dir="ltr">limit the number of sources needed to read in order to get a good survey of the material</span>).
+    </div>
+
+    <h4 class="lec-term-heading">4. دوّر على نماذج سابقة (Find models)</h4>
+    <p class="lec-subpoint">هات نماذج لمراجعات أدبيات (<span dir="ltr">model of literature reviews</span>) في نفس مجالك أو تخصصك (<span dir="ltr">in the area of interest or in the discipline</span>) واقرأها، عشان تاخد إحساس بنوعية المحاور (<span dir="ltr">types of themes</span>) اللي هتحتاجها وطرق تنظيم المراجعة النهائية (<span dir="ltr">ways to organize the final review</span>).</p>
+
+    <h4 class="lec-term-heading">5. ركّز مجهودك على الأدبيات العلمية (Concentrate the efforts on the scientific literature)</h4>
+    <p class="lec-subpoint">ما تضيعش وقتك في مقالات عامة أو كلام غير علمي؛ تركيزك كله يكون على الأبحاث المحكمة والعلمية.</p>
+
+    <h4 class="lec-term-heading">6. قيّم مصادر المعلومات كويس (Evaluate the sources of information)</h4>
+    <p class="lec-subpoint">مش أي ورقة تلاقيها تاخد منها! بص كدا على الـ 5 معايير اللي بتقيم بيهم أي مصدر:</p>
+    <p class="lec-bullet">• <strong>Authority of the author and the publisher:</strong> سلطة ومكانة المؤلف والناشر: هل هما مؤهلين كفاية يتكلموا في الموضوع ده (<span dir="ltr">well qualified to speak to the topic at hand</span>)؟</p>
+    <p class="lec-bullet">• <strong>Objectivity of the author:</strong> موضوعية المؤلف: هل بيكتب بحيادية علمية ولا منحاز لوجهة نظر أو شركة معينة؟</p>
+    <p class="lec-bullet">• <strong>Quality of the work:</strong> جودة العمل: هل البحث متعوب فيه ومنهجيته سليمة؟</p>
+    <p class="lec-bullet">• <strong>Coverage of the work:</strong> تغطية العمل: هل غطى الموضوع بشكل كافي ولا ساب أجزاء مهمة؟</p>
+    <p class="lec-bullet">• <strong>Currency:</strong> الحداثة: البحث ده اتعمل واتنشر إمتى (<span dir="ltr">How recently was the research done and the work published?</span>)؟ طبعاً الأحدث أفضل.</p>
+
+    <!-- 5. خطوات عمل مراجعة الأدبيات -->
+    <div class="lec-section-banner">خامساً | خطوات عمل مراجعة الأدبيات (Steps of Literature Review)</div>
+    <p class="lec-subpoint">لما تيجي تنفذ الـ Literature Review على أرض الواقع، بتمشي في 4 خطوات بالترتيب:</p>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>الخطوة</th>
+          <th>المصطلح في المحاضرة</th>
+          <th>إيه اللي بتعمله فيها بالظبط؟</th>
+        </tr>
+        <tr>
+          <td><strong>الخطوة الأولى</strong></td>
+          <td dir="ltr"><strong>Identify and locating the relevant references</strong></td>
+          <td>بتدور وتحدد أماكن المراجع والأبحاث اللي ليها علاقة بموضوعك.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>الخطوة الثانية</strong></td>
+          <td dir="ltr"><strong>Summarize</strong></td>
+          <td>بتلخص اللي بتقرأه. <strong>خلي بالك:</strong> مفيد جداً تفحص الـ <span dir="ltr">abstract or summary</span> بتاع الورقة الأول عشان تحدد قيمتها المحتملة (<span dir="ltr">determine its potential value</span>) قبل ما تضيع وقتك في قرايتها كلها.</td>
+        </tr>
+        <tr>
+          <td><strong>الخطوة الثالثة</strong></td>
+          <td dir="ltr"><strong>Classify information and recording</strong></td>
+          <td>بتصنف المعلومات اللي طلعت بيها (مثلاً حسب الموضوع أو النتيجة) وتسجلها بشكل منظم.</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>الخطوة الرابعة</strong></td>
+          <td dir="ltr"><strong>Organize and report the material covered</strong></td>
+          <td>بترتب المادة العلمية اللي جمعتها وتكتبها في صورة التقرير النهائي.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 6. محتوى وشروط كتابة مراجعة الأدبيات -->
+    <div class="lec-section-banner">سادساً | محتوى وشروط كتابة مراجعة الأدبيات (Content of Literature Review)</div>
+    <p class="lec-subpoint">خلاص جمعت وصنفت وداخل تكتب؟ ركز في الـ 5 شروط دول عشان دول اللي بيتسأل عليهم في الصح والغلط والاختيارات:</p>
+
+    <p class="lec-bullet">• <strong>1. اكتب بأسلوبك أنت (Write in your own words):</strong> ممنوع النقل الحرفي (النسخ واللصق)؛ لازم تعبر عن الأفكار بكلماتك أنت.</p>
+    <p class="lec-bullet">• <strong>2. وضّح الاتفاق والاختلاف (Point out both consistencies and contradictions):</strong> لازم تبرز الحاجات اللي الدراسات متفقة فيها (<span dir="ltr">consistencies</span>) والحاجات اللي متناقضة ومختلفة فيها (<span dir="ltr">contradictions</span>).</p>
+    <p class="lec-bullet">• <strong>3. قدّم تفسيرات محتملة (Offer possible explanations):</strong> حاول تفسر ليه المواد والدراسات دي وصلت للنتائج دي وعلاقتها بمشكلة البحث بتاعك.</p>
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك من الفخ ده (4. خليك موضوعي على قد ما تقدر - Be as objective as possible):</strong><br>
+      الدراسات اللي فشلت تدعم فرضيتك (<span dir="ltr">fail to support the hypothesis</span>) أو اللي بتتعارض مع قيمك الشخصية (<span dir="ltr">conflict with personal value</span>) <strong>ممنوع تتحذف أو تتخبى</strong> (<span dir="ltr">should not be omitted</span>). الأمانة العلمية تحتم عليك تذكرها.
+    </div>
+    <p class="lec-bullet">• <strong>5. الوقت المستغرق (Length of time):</strong> إتمام مراجعة الأدبيات مش بيخلص في يوم وليلة، ده بياخد من عدة أيام لعدة أسابيع (<span dir="ltr">from several days to many weeks</span>).</p>
+
+  </div>
+  <script>
+    function syncParentTheme() {
+      try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {syncParentTheme();const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 24  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: 'lecture-height', height: h }, '*');}
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {try {  new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {    attributes: true,    attributeFilter: ['data-theme']  });} catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+    (function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+(function () {
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (e.ctrlKey && ["u", "s", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluation — التقييم التربوي - Switch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-main: #eef5f9;
+      --bg-card: #ffffff;
+      --bg-surface-soft: #f8fbfd;
+      --bg-row-alt: #f4f9fc;
+      --primary: #0f6e8c;
+      --primary-dark: #094c63;
+      --primary-light: #e6f4f8;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #e5f7f5;
+      --text-main: #182230;
+      --text-muted: #64748b;
+      --border: #dce6f0;
+      --keyword-color: #c0392b;
+      --trick-bg: #fffbeb;
+      --trick-border: #f59e0b;
+      --trick-accent: #b45309;
+      --shadow-sm: 0 4px 14px rgba(9, 76, 99, 0.06);
+      --shadow-md: 0 12px 28px rgba(9, 76, 99, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-main: #08121a;
+      --bg-card: #0e1c26;
+      --bg-surface-soft: #0b161f;
+      --bg-row-alt: #122330;
+      --primary: #1488a8;
+      --primary-dark: #67c5de;
+      --primary-light: rgba(20, 136, 168, 0.16);
+      --accent: #14b8a6;
+      --accent-hover: #5eead4;
+      --accent-light: rgba(20, 184, 166, 0.14);
+      --text-main: #e6f0f5;
+      --text-muted: #93a8b8;
+      --border: #1e3242;
+      --keyword-color: #f87171;
+      --trick-bg: rgba(245, 158, 11, 0.11);
+      --trick-border: rgba(245, 158, 11, 0.55);
+      --trick-accent: #fbbf24;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      line-height: 1.78;
+      font-size: 1.02rem;
+      padding: 4px 2px 16px;
+      transition: color 0.45s var(--ease-smooth), background-color 0.45s var(--ease-smooth);
+    }
+
+    body.standalone {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+      background: var(--bg-main);
+    }
+
+    body.standalone .lecture-wrapper {
+      background: var(--bg-card);
+      padding: 30px 28px;
+      border-radius: var(--radius-lg);
+      border: 1.6px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lec-section-banner {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 72%, #0d9488 120%);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin-top: 22px;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(9, 76, 99, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lec-section-banner:first-child { margin-top: 4px; }
+
+    .lec-term-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 16px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .lec-def-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(15, 110, 140, 0.18);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 4px 0 8px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .lec-keyword {
+      color: var(--keyword-color);
+      font-weight: 700;
+    }
+
+    .lec-exam-trick {
+      background: var(--trick-bg);
+      border: 1.5px solid var(--trick-border);
+      border-right: 5px solid var(--trick-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 10px 0;
+      color: var(--text-main);
+    }
+
+    .lec-trick-title {
+      color: var(--trick-accent);
+      font-weight: 800;
+    }
+
+    .lec-subpoint {
+      padding-right: 6px;
+      color: var(--text-main);
+    }
+
+    .lec-subpoint-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .lec-bullet {
+      padding-right: 18px;
+      color: var(--text-main);
+    }
+
+    .lec-table-caption {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 14px;
+    }
+
+    .lec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .lec-table th {
+      background: linear-gradient(135deg, #094c63 0%, #0f6e8c 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .lec-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .lec-table tr.lec-tr-alt td {
+      background: var(--bg-row-alt);
+    }
+
+    @media (max-width: 600px) {
+      body.standalone .lecture-wrapper { padding: 20px 16px; }
+      .lec-section-banner { font-size: 1.02rem; padding: 12px 14px; }
+      .lec-term-heading { font-size: 1.02rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-wrapper">
+
+    <!-- 1. Definition of Evaluation -->
+    <div class="lec-section-banner">أولاً | تعريف التقييم التربوي (Definition of Evaluation)</div>
+
+    <p class="lec-subpoint">
+      <strong class="lec-subpoint-label">▪ الفكرة الكبيرة:</strong>
+      عملية التعليم مش بتنتهي بمجرد ما المحاضر يخلص شرحه؛ لازم نتأكد هل الطالب اتعلم فعلاً، وهل طريقة التدريس نجحت، وهل المنهج نفسه كويس ولا محتاج تعديل. هنا بييجي دور الـ Evaluation كآخر خطوة بتقفل الدايرة وبتبدأ بيها التحسين الجديد.
+    </p>
+
+    <h4 class="lec-term-heading">1. Evaluation — تعريف التقييم</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Evaluation is a means of <strong class="lec-keyword">appraising data</strong> or placing a value on data gathered through one or more measurements. It is a <strong class="lec-keyword">continuous process</strong> based upon criteria which <strong class="lec-keyword">cooperatively developed</strong> and concerned with the measurement of: the <strong class="lec-keyword">performance of learners</strong>, the <strong class="lec-keyword">effectiveness of teachers</strong>, and the <strong class="lec-keyword">quality of the program</strong>.
+    </div>
+
+    <p class="lec-subpoint">
+      <strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong>
+      لو جبت ميزان ووزنت حاجة أو عملت امتحان وجبت درجة (زي 18 من 20)، ده اسمه Measurement (قياس رقمي بس). إنما لما تاخد الرقم ده وتحكم عليه بقى (هل ده ممتاز؟ ولا ضعيف ومحتاج مساعدة؟) يبقى إنت كدا عملت Evaluation — يعني تقدير قيمة البيانات اللي جمعتها من قياس واحد أو أكتر.
+    </p>
+    <p class="lec-bullet">• <strong>أداء المتعلمين (The performance of learners):</strong> هل الطالب حقق المطلوب وفهم وطبق صح؟</p>
+    <p class="lec-bullet">• <strong>فاعلية المدرسين (The effectiveness of teachers):</strong> هل طريقة شرح المعلم وأسلوبه وصلت المعلومة؟</p>
+    <p class="lec-bullet">• <strong>جودة البرنامج (The quality of the program):</strong> هل المنهج والبرنامج التعليمي نفسه مصمم صح ومناسب؟</p>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">خلي بالك / تِركة امتحان:</strong>
+      التقييم بيقيس 3 حاجات (أداء المتعلمين، فاعلية المدرسين، جودة البرنامج) مش الطالب لوحده، وهو <strong>continuous process</strong> (عملية مستمرة مش يوم الامتحان بس)، ويعتمد على معايير (<strong>criteria</strong>) بتتحط بشكل تعاوني (<strong>cooperatively developed</strong>) ومربوطة بأهداف التقييم.
+    </div>
+
+    <!-- 2. Importance of Evaluation -->
+    <div class="lec-section-banner">ثانياً | أهمية التقييم (Importance of Evaluation)</div>
+
+    <p class="lec-bullet">• <strong>1. تسهيل التعلم أو تغيير السلوك (To facilitate learning or change behavior):</strong> سواء لموظف أو طالب؛ لما الشخص يعرف نقاط قوته وضعفه بيتشجع يغير سلوكه ويتعلم أحسن.</p>
+    <p class="lec-bullet">• <strong>2. تشخيص المشاكل (To diagnose problems):</strong> بيكشف لنا فين الخلل بالظبط — هل في نقص عند الطالب (<strong>learning deficits</strong>)، ولا طريقة تدريس مش فعالة (<strong>ineffective teaching practices</strong>)، ولا عيوب في المنهج نفسه (<strong>curriculum defects</strong>) وهكذا.</p>
+    <p class="lec-bullet">• <strong>3. اتخاذ القرارات (To make decisions):</strong> زي إننا ندي درجات (<strong>to assign grades</strong>) ونقرر مين ناجح ومين محتاج إعادة.</p>
+    <p class="lec-bullet">• <strong>4. تحسين المنتجات التعليمية (To improve products):</strong> زي إننا نراجع ونعدل كتاب دراسي (<strong>to revise a textbook</strong>) لو لقينا فيه أجزاء مش واضحة للطلبة.</p>
+    <p class="lec-bullet">• <strong>5. الحكم على الفاعلية (To judge effectiveness):</strong> عشان نحدد هل الأهداف والمعايير المطلوبة (<strong>goals or standards</strong>) اتحققت فعلاً ولا لأ.</p>
+
+    <!-- 3. Types of Evaluation -->
+    <div class="lec-section-banner">ثالثاً | أنواع التقييم (Types of Evaluation)</div>
+
+    <p class="lec-subpoint">
+      <strong class="lec-subpoint-label">▪ التوقيت والهدف:</strong>
+      أنواع التقييم الـ 3 متقسمة حسب إمتى بنعمل التقييم وليه: قبل الشرح (Diagnostic)، ولا أثناء الشرح (Formative)، ولا في آخر الكورس (Summative).
+    </p>
+
+    <h4 class="lec-term-heading">3.1 Formative Evaluation — التقييم التكويني / البنائي</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Formative Evaluation: It takes place <strong class="lec-keyword">during programs or learning activities</strong>. It focuses on identifying <strong class="lec-keyword">progress</strong> toward purpose, objective, or outcome to <strong class="lec-keyword">improve</strong> activities, courses, curricula, and programs.
+    </div>
+    <p class="lec-subpoint">
+      <strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong>
+      تخيل طباخ بيدوق الأكل وهو لسه على النار! ده بالظبط الـ Formative: بيتعمل أثناء البرنامج أو النشاط التعليمي عشان نتابع التقدم ونلحق نحسّن ونصلّح الأنشطة والكورسات والمناهج قبل ما الوقت يخلص.
+    </p>
+    <p class="lec-bullet">• <strong>المميزات (Advantages):</strong> الأحداث اللي بتتقيّم لسه طازة وحصلت قريب (<strong>The evaluated events are recent</strong>) مما يحافظ على الدقة ويمنع إن الوقت يشوّه الذاكرة أو الملاحظة (<strong>guarding accuracy and preventing distortion by time</strong>)، والنتائج بتستخدم لتحسين أداء الطالب أو برنامج التدريس أو مخرجات التعلم (<strong>improve student performance, program of instruction, or learning outcomes</strong>) قبل انتهاء الكورس.</p>
+    <p class="lec-bullet">• <strong>العيوب (Disadvantages):</strong> بيصدر أحكام قبل اكتمال الأنشطة (سواء في الفصل أو برنامج التمريض)، وبالتالي ما بيقدرش يشوف النتيجة النهائية قبل ما يحكم (<strong>makes judgments before the activities are completed and is not able to see the result before judgments are made</strong>).</p>
+    <p class="lec-bullet">• <strong>أمثلة من المحاضرة:</strong> ملاحظات المدرس باستخدام <strong>checklist</strong> في التدريب العملي (<strong>practical area</strong>)، وسؤال الطلبة عن حالة المريض (<strong>patient case</strong>) في المستشفى، واجبات منزلية (<strong>Homework exercises</strong>) ومناقشات الفصل (<strong>class discussions</strong>)، وتكليف كتابي أثناء مناقشة الفصل (<strong>Written assignment during class discussion</strong>).</p>
+
+    <h4 class="lec-term-heading">3.2 Summative Evaluation — التقييم الختامي / النهائي</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Summative Evaluation: It takes place <strong class="lec-keyword">at the end of activity, course, instruction, or program</strong>. It emphasizes the <strong class="lec-keyword">whole event</strong>. It focuses on extent to which objectives and outcomes were met for the purpose of <strong class="lec-keyword">accountability</strong>, <strong class="lec-keyword">resource allocation</strong>, and <strong class="lec-keyword">assignment of grades</strong> (students).
+    </div>
+    <p class="lec-subpoint">
+      <strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong>
+      زي ما الضيوف يدوقوا الأكل بعد ما الطبخة خلصت واتحطت على السفرة! هنا إحنا بنقيم الحدث كله على بعضه في نهاية الكورس عشان نحكم هل الأهداف اتحققت ولا لأ، وبناءً عليه بنحاسب (<strong>accountability</strong>)، ونوزع الموارد (<strong>resource allocation</strong>)، وندي الدرجات للطلبة.
+    </p>
+    <p class="lec-bullet">• <strong>المميزات (Advantages):</strong> كل الشغل بيكون خلص واكتمل، ونتائج التقييم بتورّينا الحصيلة والنتائج النهائية (<strong>All work has been completed and the findings of evaluation show results</strong>).</p>
+    <p class="lec-bullet">• <strong>العيوب (Disadvantages):</strong> مافيش أي حاجة تقدر تعملها عشان تغير أو تعدل النتيجة (<strong>nothing can be done to alter the results</strong>) — خلاص الكورس خلص والدرجة اتحطت.</p>
+    <p class="lec-bullet">• <strong>مثال من المحاضرة:</strong> الامتحان النهائي (<strong>Final examination</strong>).</p>
+
+    <h4 class="lec-term-heading">3.3 Diagnostic Evaluation — التقييم التشخيصي</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Diagnostic Evaluation: It is <strong class="lec-keyword">initial evaluation</strong> of students' knowledge and skills <strong class="lec-keyword">before instruction takes place</strong>. They give teachers direction for the best instructional starting points to meet the needs of individuals and groups of students, set realistic goals and appropriate time frames, and identify <strong class="lec-keyword">strengths and weaknesses</strong> to better plan what to teach and how to teach it.
+    </div>
+    <p class="lec-subpoint">
+      <strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong>
+      زي ما الدكتور بيكشف على المريض قبل ما يكتب الدوا! المدرس بيعمل تقييم مبدئي قبل ما يبدأ الشرح عشان يعرف الطالب واقف فين بالظبط: إيه نقط قوته وضعفه؟ ده بيخليه يبدأ من النقطة الصح، ويحط أهداف واقعية ومواعيد مناسبة، ويخطط هيدرّس إيه وإزاي.
+    </p>
+    <p class="lec-bullet">• <strong>المميزات (Advantages):</strong> متابعة وتقييم تقدم الطلبة بشكل مستمر (<strong>evaluate student's progress in an ongoing manner</strong>)، كشف ما يعرفه الطلبة وما لا يعرفونه (<strong>reveals what students do and do not know</strong>)، مصدر للدعم النفسي والعاطفي بالراحة والاطمئنان عند معرفة سبب المشكلة (<strong>Source of emotional support — comfort and relief</strong>)، دليل لعمل خطط التدريس أو التكيف والمساعدة (<strong>Guide for making instructional and/or accommodation plans</strong>)، وفهم صعوبات التعلم وعلاجها (<strong>learning disabilities</strong>).</p>
+    <p class="lec-bullet">• <strong>العيوب (Disadvantages):</strong> الطلبة ممكن يقضوا وقت أطول في التجهيز للامتحانات وأدائها أكتر من الوقت اللي بيقضوه في التعلم نفسه (<strong>Students may spend more time preparing for and taking tests than learning</strong>).</p>
+    <p class="lec-bullet">• <strong>أمثلة من المحاضرة:</strong> الاختبارات القبلية (<strong>Pre-tests</strong>) على المحتوى والقدرات في الكورسات والتدريبات وورش العمل (<strong>workshop</strong>)، التقييم الذاتي (<strong>Self-assessments</strong>) لتحديد المهارات والكفاءات، والمقابلات الشخصية (<strong>Interviews</strong>: مقابلة خاصة مختصرة مدتها 10 دقائق لكل طالب في بداية السنة قبل دخول الكلية).</p>
+
+    <!-- 4. Methods of Evaluation -->
+    <div class="lec-section-banner">رابعاً | طرق التقييم (Methods of Evaluation)</div>
+
+    <div class="lec-exam-trick">
+      <strong class="lec-trick-title">قاعدة ذهبية:</strong>
+      طرق التقييم لازم تتبني على أساس مجالات الأهداف التعليمية (<strong>must be based on the domain of educational objectives</strong>). وحسب <strong>Bloom's Taxonomy (1956)</strong>، عندنا 3 مجالات للتعلم بنسميها برضو <strong>Knowledge, Skills, and Abilities</strong>.
+    </div>
+
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>المجال (Domain)</th>
+          <th>المعنى / التركيز</th>
+          <th>أداة التقييم المناسبة (Evaluation Method)</th>
+        </tr>
+        <tr>
+          <td><strong>Cognitive (Knowledge)</strong></td>
+          <td>المعرفة وتذكر المعلومات والتفكير</td>
+          <td>1. Written exam &nbsp;&nbsp; 2. Oral exam</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Psychomotor (Skills)</strong></td>
+          <td>المهارات والأداء الحركي والعملي</td>
+          <td>Practical exam (+ Checklists / Rating scales)</td>
+        </tr>
+        <tr>
+          <td><strong>Affective (Abilities/Attitude)</strong></td>
+          <td>المشاعر والاتجاهات والقيم الداخلية</td>
+          <td>Observational rating scale (+ Open-ended questions)</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 5. Cognitive Domain -->
+    <div class="lec-section-banner">خامساً | المجال المعرفي (Cognitive Domain)</div>
+
+    <p class="lec-subpoint">
+      <strong class="lec-subpoint-label">▪ التركيز:</strong>
+      المجال ده بيركز على المعرفة وتذكر المعلومات (<strong>concentrates on knowledge and recalling information</strong>)، وعشان نقيم التعلم فيه بنركز على اختبارات الورقة والقلم (<strong>paper and pencil-type tests</strong>).
+    </p>
+    <p class="lec-bullet">• <strong>المستويات الدنيا (lower levels):</strong> لقياسها نستخدم أسئلة صح وغلط (<strong>True and False</strong>) أو اختيار من متعدد (<strong>Multiple Choice</strong>).</p>
+    <p class="lec-bullet">• <strong>المستويات العليا (higher levels):</strong> لقياس الاحتفاظ بالمعرفة وتقييم التحليل والتقييم (<strong>analysis and evaluation</strong>) نستخدم إجابات قصيرة (<strong>Short answers</strong>) أو مقالات (<strong>Essays</strong>).</p>
+
+    <h4 class="lec-term-heading">5.1 Written Items — الأسئلة التحريرية</h4>
+    <p class="lec-subpoint">
+      <strong class="lec-subpoint-label">▪ التقسيم:</strong>
+      بتنقسم لنوعين كبار: <strong>1. Essay</strong> (زي: discuss, mention)، و <strong>2. Objectives</strong> (زي: True and false, M.C.Q, Short answer or completion, Matching).
+    </p>
+
+    <h4 class="lec-term-heading">A. Essay Examination — الامتحان المقالي</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Essay Examination: It is a <strong class="lec-keyword">traditional form of exam</strong>; the teacher constructs the exam by <strong class="lec-keyword">three questions</strong>, e.g., mention, explain, or define.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> الامتحان التقليدي اللي كلنا عارفينه: الدكتور يحطلك 3 أسئلة مفتوحة (اذكر، اشرح، عرف) وتقعد تكتب وتعبّر بأسلوبك.</p>
+    <p class="lec-bullet">• <strong>المميزات:</strong> سهل في وضعه وبياخد وقت قصير في الإعداد (<strong>Easy to compose and take short time to construct</strong>)، بيدي فرصة للطالب يظهر معرفته (<strong>demonstrate his knowledge</strong>)، بيساعد الطلبة يعبّروا عن قدرتهم وينظموا أفكارهم (<strong>express their ability and organize ideas</strong>)، وبيقلل التخمين وبينمي التفكير النقدي (<strong>Minimize guessing, develops critical thinking</strong>).</p>
+    <p class="lec-bullet">• <strong>العيوب:</strong> ما بيغطيش كل المحتوى وبيغطي جزء صغير بس من المنهج (<strong>Does not cover the content / cover small part of content</strong>)، بياخد وقت طويل في التصحيح (<strong>Take more time to score</strong>)، المدرس ممكن ينجذب لجودة الكتابة والخط وتنسيق الكلام أكتر من المعرفة نفسها (<strong>more attracted to the quality of writing than knowledge</strong>)، وبيظهر قدرة الطالب على تكرار أو استرجاع المعلومات أكتر من قدرته على استخدامها (<strong>repeat or recall knowledge rather than to use it</strong>).</p>
+
+    <h4 class="lec-term-heading">B. Objectives Examination (True &amp; False) — أسئلة الصح والغلط</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Objectives Examination (True/False): It is a <strong class="lec-keyword">declarative sentence</strong> that the student must determine to be <strong class="lec-keyword">true or false</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> جملة خبرية واضحة، والمطلوب منك تحدد هل هي صح (True) ولا غلط (False).</p>
+    <p class="lec-bullet">• <strong>المميزات:</strong> هيئة التدريس بتقدر تاخد عينة معلومات أكتر عن الموضوع (<strong>sample more information about a topic</strong>)، الطالب بيقدر يحل عدد أكبر من الأسئلة في نفس الوقت المحدد (<strong>complete more of these items in a given period</strong>)، والتصحيح سهل جداً (<strong>Scoring is easy</strong>).</p>
+    <p class="lec-bullet">• <strong>العيوب:</strong> درجات الطالب بتتأثر بالتخمين — احتمال 50% (<strong>Student's scores are influenced by guessing</strong>)، بيشجع على حفظ النصوص والمحاضرات صم (<strong>encourages memorization of text or lectures</strong>)، وإن الطالب يعلم على سؤال إنه "غلط" (<strong>Marking a question "false"</strong>) مش معناه إنه عارف المعلومة الصح فعلاً إيه.</p>
+
+    <h4 class="lec-term-heading">C. Matching Items — أسئلة التوصيل</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Matching Items: <strong class="lec-keyword">Two lists or two columns</strong> and students are required to match the item of the first column to the second list or column. It is preferred that the <strong class="lec-keyword">answers are more than the questions</strong> to avoid more guessing.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> عمودين (أ) و(ب)، بتوصل كل حاجة في الأول باللي يناسبها في التاني. خلي بالك من التركة: ليه يفضل الإجابات في العمود التاني تكون أكتر من الأسئلة؟ عشان ما تحلش آخر نقطة بالاستبعاد والتخمين!</p>
+    <p class="lec-bullet">• <strong>المميزات:</strong> بيتصحح بموضوعية وبسرعة (<strong>scored objectively and quickly</strong>)، سؤال مدمج ومضغوط يختبر معلومات كتير في صفحة واحدة (<strong>compact so a great deal of information can be tested on a single page</strong>)، والطلبة بيحتاجوا يربطوا ويدمجوا المعرفة لاكتشاف العلاقة بين العمودين (<strong>integrate knowledge to discover the relationship</strong>).</p>
+    <p class="lec-bullet">• <strong>العيوب:</strong> الأسئلة من النوع ده بتميل إنها تقتصر على العمليات المعرفية الدنيا (<strong>restricted to lower-level cognitive processes</strong>).</p>
+
+    <h4 class="lec-term-heading">D. Multiple Choice Items (M.C.Q) — الاختيار من متعدد</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Multiple Choice Items: It consists of two parts: the first is the <strong class="lec-keyword">stem</strong>, which can be a question or incomplete statement. The second part consists of several options from which to select the correct answer, and other options are <strong class="lec-keyword">distractors</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> رأس السؤال بنسميها <strong>stem</strong> (سواء سؤال أو جملة ناقصة)، وتحتها اختيارات: واحد صح، والباقي اسمهم <strong>distractors</strong> (مشتتات بتختبر فهمك عشان لو مش فاهم تتلخبط).</p>
+    <p class="lec-bullet">• <strong>المميزات:</strong> يسمح للمدرس بأخذ عينة من كمية كبيرة من المحتوى في امتحان واحد (<strong>sample a large amount of content in a single test</strong>)، تصحيح سهل وموضوعي (<strong>scored easily and objectively</strong>)، وأقل تأثراً بالتخمين مقارنة بالصح والغلط (<strong>less influenced by guessing</strong>).</p>
+    <p class="lec-bullet">• <strong>العيوب:</strong> يأخذ وقتاً طويلاً من المدرس في التصميم والكتابة (<strong>Time-consuming for the instructor to construct</strong>)، ووقتاً طويلاً من الطالب في القراءة والفهم (<strong>Time-consuming for students to read and understand</strong>)، وغالباً يُكتب في المستويات المعرفية الدنيا مركزاً على التذكر والفهم فقط (<strong>written at the lower cognitive levels, focusing only on recall and comprehension</strong>).</p>
+
+    <h4 class="lec-term-heading">E. Short Answers — الإجابات القصيرة / الإكمال</h4>
+    <div class="lec-def-box" dir="ltr">
+      • Short Answers: Short-answer items can be answered by a <strong class="lec-keyword">word, phrase, or number</strong>. It is used for the recall of facts and specific information and for <strong class="lec-keyword">calculations</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> سؤال إجابته كلمة واحدة، أو جملة قصيرة، أو رقم — ممتاز لاختبار تذكر حقيقة محددة أو مسائل وحسابات.</p>
+    <p class="lec-bullet">• <strong>المميزات:</strong> يُستخدم لقياس قدرة الطالب على تفسير البيانات، استخدام المعادلات صح، إكمال الحسابات، وحل المسائل الرياضية (<strong>interpret data, use formulas correctly, complete calculations, and solve math problems</strong>)، ويقلل التخمين (<strong>reduces guessing</strong>).</p>
+    <p class="lec-bullet">• <strong>العيوب:</strong> صعب تصيغ السؤال بحيث يكون ليه إجابة واحدة صح بس (<strong>difficult to phrase the question so there is only one correct answer</strong>)، التصحيح ممكن ياخد وقت لو الطالب كتب إجابة المدرس ما عملش حسابها (<strong>student may supply an answer the instructor had not considered</strong>)، وأخطاء الإملاء ممكن تصعّب التصحيح (<strong>student's spelling can make it difficult to score</strong>).</p>
+
+    <h4 class="lec-term-heading">5.2 Oral Exam — الامتحان الشفوي</h4>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ الوصف:</strong> تاني طريقة لتقييم المجال المعرفي (Cognitive domain).</p>
+    <p class="lec-bullet">• <strong>المميزات:</strong> تواصل مباشر بين الطالب والممتحن (<strong>direct contact between students and examiner</strong>)، مرونة في الانتقال من نقاط القوة لنقاط الضعف (<strong>flexibility in moving from student's strong points to weak points</strong>)، وفرصة للممتحن لتقييم الطالب وفهم مستواه الحقيقي (<strong>opportunity for evaluating or assessing students</strong>).</p>
+    <p class="lec-bullet">• <strong>العيوب:</strong> تكلفة عالية في الوقت (<strong>High cost in time</strong>)، تحيز محتمل بسبب مظهر الطالب (<strong>Bias by student appearance</strong>)، نقص التوحيد القياسي في الدرجات (<strong>Lack of standardization of scoring</strong>)، واختلاف كبير في قدرة الطلبة على التعبير عن نفسهم لفظياً (<strong>Wide variation to students' ability to express himself verbal</strong>).</p>
+
+    <!-- 6. Psychomotor Domain -->
+    <div class="lec-section-banner">سادساً | المجال الحركي / المهاري (Psychomotor Domain)</div>
+
+    <div class="lec-def-box" dir="ltr">
+      • Psychomotor Domain: This domain is about the <strong class="lec-keyword">physical actions</strong> that people are able to perform after studying content. Evaluation methods include <strong class="lec-keyword">performing, demonstration, and creating</strong>.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> المهم هنا إيدك بتعرف تنفذ الأداء البدني عملياً إزاي (<strong>performing, demonstration, creating</strong>) مش بس حفظ الخطوات نظرياً.</p>
+
+    <h4 class="lec-term-heading">6.1 Practical Exam — الامتحان العملي</h4>
+    <p class="lec-bullet">• <strong>1. موقف حقيقي (Real life situation):</strong> في المستشفى / المنطقة الإكلينيكية (<strong>clinical area</strong>).</p>
+    <p class="lec-bullet">• <strong>2. ظروف محاكاة (Simulated condition):</strong> في المعمل (<strong>lab</strong>) على مانيكان مثلاً.</p>
+    <p class="lec-bullet">• <strong>المميزات:</strong> اختبار الطلبة في موقف حقيقي (<strong>test students in a real situation</strong>)، استخدام كل الحواس بينما يلاحظ المدرس ويفحص أداء الطالب واتجاهه/أسلوبه (<strong>use all senses ... observes and checks students' performance and attitude</strong>)، واختبار القدرة على التواصل تحت ضغط وترتيب البيانات في صورتها النهائية (<strong>communicate under pressure ... arrange the data in final form</strong>).</p>
+    <p class="lec-bullet">• <strong>العيوب:</strong> قد يضع المريض في موقف غير مريح أو خطر (<strong>Put the patient in a disagreeable (discomfort) or dangerous situation</strong>)، عدم توحيد الظروف لأن المريض قد يكون متعاوناً (<strong>co-operative</strong>) مع طالب وغير متعاون (<strong>non-cooperative</strong>) مع آخر (<strong>Lack of standardization of conditions</strong>)، ويأخذ وقتاً طويلاً في التصحيح/التقييم (<strong>Take a long time to score</strong>).</p>
+
+    <h4 class="lec-term-heading">6.2 Rating Scales and Checklists — مقاييس التقدير وقوائم المراجعة</h4>
+    <p class="lec-bullet">• <strong>قائمة المراجعة (Checklists):</strong> لتقييم قدرة الطالب على أداء مهارة معينة (<strong>evaluate a student ability to perform a specific skill</strong>) — هل اتعملت ولا لأ.</p>
+    <p class="lec-bullet">• <strong>مقياس التقدير (Rating scales):</strong> للتعبير عن درجة أو مستوى أداء الطالب لسلوك معين (<strong>express the degree to which a student performs a specific behavior</strong>) — ضعيف، جيد، ممتاز.</p>
+    <p class="lec-bullet">• <strong>المشترك بينهم:</strong> سهلان في الاستخدام (<strong>easy to use</strong>)، يسمحان للملاحظ بمراقبة عدة مهارات في نفس الوقت (<strong>monitor multiple skills at one time</strong>)، والتصحيح/التسجيل فيهما سهل عادةً جداً (<strong>Scoring is usually very easy</strong>).</p>
+
+    <!-- 7. Affective Domain -->
+    <div class="lec-section-banner">سابعاً | المجال الوجداني / الانفعالي (Affective Domain)</div>
+
+    <div class="lec-def-box" dir="ltr">
+      • Affective Domain: This domain deals with how the students process the information internally and how it changes their <strong class="lec-keyword">emotions and feelings</strong> toward something. An evaluation method is to give <strong class="lec-keyword">open-ended questions</strong> that require students to give their opinions on a subject; there are <strong class="lec-keyword">no right or wrong answers</strong>, only the ability of the student to express their feelings on information or situation.
+    </div>
+    <p class="lec-subpoint"><strong class="lec-subpoint-label">▪ طب ده معناه إيه؟</strong> بيقيس المشاعر والاتجاهات الداخلية للطالب بعد تعلم المعلومة، لذلك نستخدم أسئلة مفتوحة (<strong>open-ended questions</strong>) للتعبير عن الرأي والإحساس بدون إجابة صح أو غلط مطلقة، وبحسب الجدول الأول يُقاس أيضاً بـ <strong>Observational rating scale</strong>.</p>
+
+    <!-- 8. Types of Evaluators -->
+    <div class="lec-section-banner">ثامناً | أنواع المقيمين (Types of Evaluators)</div>
+
+    <p class="lec-bullet">• <strong>1. المقيم الداخلي (Internal evaluator(s)):</strong> الأشخاص المشتركون بشكل مباشر في التعلم أو الكورس أو البرنامج اللي بيتقيّم (<strong>directly involved with the learning, course or program to be evaluated</strong>)، زي أعضاء هيئة التدريس (<strong>faculty</strong>) وهيئة التمريض (<strong>nursing staff</strong>).</p>
+    <p class="lec-bullet">• <strong>2. المقيم الخارجي (External evaluator(s)):</strong> الأشخاص اللي مش مشتركين بشكل مباشر في الأحداث اللي بتتقيّم (<strong>not directly involved in the events being evaluated</strong>)، وغالباً بيتم الاستعانة بيهم كمستشارين (<strong>consultants</strong>).</p>
+
+    <!-- 9. Characteristics of Good Test / Exam -->
+    <div class="lec-section-banner">تاسعاً | خصائص الامتحان الجيد (Characteristics of Good Test / Exam)</div>
+
+    <p class="lec-bullet">• <strong>1. مرتبط بشكل مباشر بالأهداف التعليمية (Should be directly related to educational objectives):</strong> لا يخرج عن المطلوب تعلمه.</p>
+    <p class="lec-bullet">• <strong>2. مختصر وشامل (Brief and comprehensive):</strong> يغطي المنهج دون تطويل ممل.</p>
+    <p class="lec-bullet">• <strong>3. واضح (Should be Clear):</strong> صياغة الأسئلة مفهومة وبلا ألغاز.</p>
+    <p class="lec-bullet">• <strong>4. مهتم بالحاجات المهمة والمفيدة (Concerned with important and useful matter):</strong> يركز على الأساسيات لا على الحشو والتفاصيل التافهة.</p>
+
+    <!-- 10. Quick Exam Map -->
+    <div class="lec-section-banner">عاشراً | خريطة الاستنتاج السريعة للامتحان</div>
+
+    <div class="lec-table-caption">مقارنة أنواع التقييم (Diagnostic vs. Formative vs. Summative)</div>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>النوع</th>
+          <th>التوقيت</th>
+          <th>الهدف الأساسي</th>
+          <th>أهم ميزة</th>
+          <th>أهم عيب</th>
+          <th>أمثلة</th>
+        </tr>
+        <tr>
+          <td><strong>Diagnostic</strong></td>
+          <td>قبل بداية الشرح</td>
+          <td>كشف نقاط القوة والضعف وتحديد نقطة البداية</td>
+          <td>دعم نفسي + خطط علاجية لصعوبات التعلم</td>
+          <td>الطلبة يضيعوا وقت في التحضير للاختبار أكتر من التعلم</td>
+          <td>Pre-tests, Self-assessments, 10-min Interviews</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>Formative</strong></td>
+          <td>أثناء البرنامج/الشرح</td>
+          <td>متابعة التقدم والتحسين قبل ما الكورس يخلص</td>
+          <td>الأحداث طازة (دقة) + تعديل المسار بدري</td>
+          <td>حكم قبل اكتمال النشاط ورؤية النتيجة النهائية</td>
+          <td>Checklist in hospital, Case questions, Homework, Class assignment</td>
+        </tr>
+        <tr>
+          <td><strong>Summative</strong></td>
+          <td>في نهاية الكورس/النشاط</td>
+          <td>الحكم النهائي، المحاسبة، توزيع الموارد، الدرجات</td>
+          <td>كل الشغل خلص والنتائج النهائية واضحة</td>
+          <td>مافيش حاجة تتعدل في النتيجة خلاص</td>
+          <td>Final examination</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="lec-table-caption">مقارنة أنواع الأسئلة التحريرية (Written Items)</div>
+    <div class="lec-table-wrap">
+      <table class="lec-table">
+        <tr>
+          <th>نوع السؤال التحريري</th>
+          <th>تأثير التخمين</th>
+          <th>الوقت (للإعداد / للتصحيح)</th>
+          <th>المستوى المعرفي / التغطية</th>
+        </tr>
+        <tr>
+          <td><strong>Essay</strong></td>
+          <td>قليل جداً (ينمي التفكير النقدي)</td>
+          <td>سهل وسريع في الإعداد / بطيء في التصحيح</td>
+          <td>مستويات عليا (تنظيم أفكار) / تغطية قليلة للمحتوى</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>True / False</strong></td>
+          <td>عالي جداً (50% تخمين)</td>
+          <td>سريع في الحل والتصحيح</td>
+          <td>تغطية كبيرة / يشجع الحفظ الصم</td>
+        </tr>
+        <tr>
+          <td><strong>Matching</strong></td>
+          <td>يقل لو الإجابات &gt; الأسئلة</td>
+          <td>سريع وموضوعي في التصحيح</td>
+          <td>مضغوط في صفحة واحدة / مستويات دنيا</td>
+        </tr>
+        <tr class="lec-tr-alt">
+          <td><strong>M.C.Q</strong></td>
+          <td>أقل تأثراً بالتخمين</td>
+          <td>بطيء في الإعداد والقراءة / سهل وموضوعي في التصحيح</td>
+          <td>عينة كبيرة من المحتوى / غالباً مستويات دنيا (تذكر وفهم)</td>
+        </tr>
+        <tr>
+          <td><strong>Short Answer</strong></td>
+          <td>يقلل التخمين جداً</td>
+          <td>صعب في الصياغة / بطيء في التصحيح (إملاء وإجابات غير متوقعة)</td>
+          <td>تذكر حقائق، معادلات، وحسابات</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+
+  <script>
+    function syncParentTheme() {
+      try {
+        if (window.parent && window.parent !== window && window.parent.document) {
+          const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");
+          if (parentTheme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+          }
+        }
+      } catch (e) {}
+    }
+
+    syncParentTheme();
+
+    if (window.self === window.top) {
+      document.body.classList.add('standalone');
+    } else {
+      let lastSentHeight = 0;
+      const wrapper = document.querySelector('.lecture-wrapper');
+      function notifyHeight() {
+        syncParentTheme();
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 24
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: 'lecture-height', height: h }, '*');
+        }
+      }
+      window.addEventListener('load', notifyHeight);
+      if (typeof ResizeObserver !== 'undefined' && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
+      }
+      if (window.parent && window.parent !== window && window.parent.document) {
+        try {
+          new MutationObserver(notifyHeight).observe(window.parent.document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+          });
+        } catch (e) {}
+      }
+      setTimeout(notifyHeight, 150);
+      setTimeout(notifyHeight, 600);
+    }
+  </script>
+</body>
+</html>
