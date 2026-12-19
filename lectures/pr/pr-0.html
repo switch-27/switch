@@ -11,8 +11,7 @@
       rel="stylesheet"
     />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <script>
-      (function () {
+      <script>      (function () {
         try {
           if (localStorage.getItem("switch-theme") === "dark") {
             document.documentElement.setAttribute("data-theme", "dark");
@@ -1804,7 +1803,7 @@
     <header>
       <div class="header-inner">
         <a
-          href="../../index.html"
+          href="../../../index.html"
           class="brand-link"
           aria-label="Switch - العودة للصفحة الرئيسية"
         >
@@ -1982,8 +1981,7 @@
       </span>
     </footer>
 
-    <script>
-      const EXAM_TITLE = "اختبار الصور العملي وأسئلة الـ List التفاعلي";
+      <script>      const EXAM_TITLE = "اختبار الصور العملي وأسئلة الـ List التفاعلي";
       const LECTURE_NAME = "Final-Practical-Images";
 
       // جميع الصور الـ 120 مدمجة بصيغة Base64 — لا حاجة لإضافة أي مجلد صور
@@ -6680,7 +6678,7 @@
         }
         let html = `<div class="suggestions-label">المحاضرات المطابقة (${matches.length})</div>`;
         matches.forEach((item) => {
-          const targetUrl = `../../index.html#lecture=${encodeURIComponent(item.subjectId + ":" + item.id)}`;
+          const targetUrl = `../../../index.html#lecture=${encodeURIComponent(item.subjectId + ":" + item.id)}`;
           html += `<button type="button" class="suggestion-item" onclick="window.location.href='${targetUrl}'">
           <div class="suggestion-main">
             <span class="suggestion-icon">${item.icon}</span>
@@ -7128,7 +7126,6 @@
               <div class="result-actions">
                 <button type="button" class="btn-nav" onclick="submitExam()">← العودة للنتيجة</button>
                 <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">📄 حفظ إجاباتي (PDF)</button>
-                <button type="button" class="btn-secondary" onclick="printFallback()">🖨️ طباعة / PDF</button>
                 <button type="button" class="btn-submit" onclick="resetExam()">↺ إعادة الاختبار</button>
               </div>
             </div>

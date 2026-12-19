@@ -7,8 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <script>
-    (function () {
+    <script>    (function () {
       try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
       } catch (e) {}
     })();
@@ -615,8 +614,7 @@
     <p class="lec-bullet">• لأن مستحيل نتعلم كل حاجة في المجال الصحي في عمر واحد، المحتوى العلمي بيتقسم 3 مستويات: <strong>Must know (Vital)</strong> و <strong>Should know (Essential)</strong> و <strong>Could know (Desirable)</strong>. وكمان التعلُّم بيشمل 3 مجالات متكاملة: <strong>Cognitive</strong> (Knowledge / Think)، و <strong>Affective</strong> (Attitude / Feel)، و <strong>Psychomotor</strong> (Skills / Do).</p>
 
   </div>
-  <script>
-    function syncParentTheme() {
+    <script>    function syncParentTheme() {
       try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
       } catch (e) {}
     }
