@@ -6,81 +6,23 @@
   <title>بنك الاختبارات التفاعلية - Switch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">  (function () {
-    document.addEventListener("contextmenu", function (e) {
-      e.preventDefault();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      const key = e.key.toLowerCase();
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
-        (e.ctrlKey && ["u", "s", "c"].includes(key))
-      ) {
-        e.preventDefault();
-      }
-    });
-  })();
-(function () {
-    document.addEventListener("contextmenu", function (e) {
-      e.preventDefault();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      const key = e.key.toLowerCase();
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
-        (e.ctrlKey && ["u", "s", "c"].includes(key))
-      ) {
-        e.preventDefault();
-      }
-    });
-  })();
-</script>
-  <script>
-    (function () {
+  <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="../../logo.png"
+    />
+    <script>    (function () {
       try {
         if (localStorage.getItem("switch-theme") === "dark") {
           document.documentElement.setAttribute("data-theme", "dark");
         }
       } catch (e) {}
     })();
-    (function () {
-    document.addEventListener("contextmenu", function (e) {
-      e.preventDefault();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      const key = e.key.toLowerCase();
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
-        (e.ctrlKey && ["u", "s", "c"].includes(key))
-      ) {
-        e.preventDefault();
-      }
-    });
-  })();
-(function () {
-    document.addEventListener("contextmenu", function (e) {
-      e.preventDefault();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      const key = e.key.toLowerCase();
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
-        (e.ctrlKey && ["u", "s", "c"].includes(key))
-      ) {
-        e.preventDefault();
-      }
-    });
-  })();
-</script>
+  </script>
   <style>
     :root {
       --bg-main: #eef5f9;
@@ -856,6 +798,13 @@
 
     .answers-view.is-active { display: flex; }
 
+    .answers-view bdi[dir="ltr"] {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline;
+      padding: 0 2px;
+    }
+
     .answers-banner {
       background: linear-gradient(135deg, #094c63 0%, #0f6e8c 70%, #0d9488 120%);
       color: #ffffff;
@@ -1065,53 +1014,75 @@
       border-radius: 10px;
       padding: 12px 15px;
       font-size: 0.94rem;
-      line-height: 1.75;
+      line-height: 1.78;
       color: var(--text-main);
     }
 
-    .pdf-render-sandbox {
-      position: fixed;
-      left: -14000px;
-      top: 0;
-      width: 780px;
-      z-index: -10;
-      pointer-events: none;
+    .answer-rationale-label {
+      color: var(--amber);
+      font-weight: 800;
+      margin-left: 6px;
+      white-space: nowrap;
     }
 
-    .switch-pdf-doc,
-    .switch-pdf-doc * {
-      letter-spacing: normal !important;
-      word-spacing: normal !important;
-      font-kerning: none !important;
-      font-variant-ligatures: none !important;
-      text-rendering: geometricPrecision;
-      box-sizing: border-box;
+    .answer-rationale-text.is-ltr {
+      display: block;
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+      margin-top: 4px;
+    }
+
+    /* تنسيقات تصدير / طباعة PDF الأصلية بالمتصفح (بدون تداخل أو تشويه للعربي) */
+    #switch-print-root {
+      display: none;
     }
 
     .switch-pdf-doc {
-      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
       direction: rtl;
+      text-align: right;
       background: #ffffff;
       color: #182230;
-      padding: 24px 26px;
-      line-height: 1.85;
-      font-size: 14px;
+      width: 100%;
+      padding: 0;
+      line-height: 1.75;
+      font-size: 13.5px;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      word-break: normal;
     }
 
-    .switch-pdf-doc span[dir="ltr"] {
-      display: inline-block;
+    .switch-pdf-doc * {
+      box-sizing: border-box;
+    }
+
+    .switch-pdf-doc bdi[dir="ltr"] {
       direction: ltr;
       unicode-bidi: isolate;
-      font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
-      margin: 0 2px;
+      display: inline;
+      padding: 0 2px;
+    }
+
+    .pdf-sep {
+      display: inline-block;
+      margin: 0 7px;
+      opacity: 0.72;
     }
 
     .pdf-brand-header {
-      background: linear-gradient(135deg, #073b4f 0%, #094c63 55%, #0f6e8c 90%, #0d9488 120%);
+      background-color: #094c63;
+      background-image: linear-gradient(
+        135deg,
+        #073b4f 0%,
+        #094c63 55%,
+        #0f6e8c 90%,
+        #0d9488 120%
+      );
       color: #ffffff;
-      padding: 20px 24px;
-      border-radius: 16px;
-      margin-bottom: 18px;
+      padding: 18px 22px;
+      border-radius: 14px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1122,14 +1093,15 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
     }
 
     .pdf-brand-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1137,53 +1109,66 @@
     }
 
     .pdf-brand-name {
-      font-size: 1.65rem;
+      font-size: 24px;
       font-weight: 900;
       line-height: 1.2;
       color: #ffffff;
     }
 
     .pdf-brand-sub {
-      font-size: 0.88rem;
+      font-size: 13px;
       color: #ccfbf1;
       font-weight: 700;
-      line-height: 1.6;
-      margin-top: 2px;
+      line-height: 1.55;
+      margin-top: 3px;
     }
 
     .pdf-meta-box {
       text-align: left;
-      font-size: 0.86rem;
+      font-size: 12.5px;
       color: #e0f7fa;
       font-weight: 700;
-      line-height: 1.7;
+      line-height: 1.75;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .pdf-meta-label {
+      margin-left: 5px;
+      color: #99f6e4;
+      font-weight: 800;
     }
 
     .pdf-summary-bar {
       background: #e6f4f8;
       border: 1.5px solid #0f6e8c;
-      border-radius: 12px;
-      padding: 12px 18px;
-      margin-bottom: 18px;
+      border-radius: 10px;
+      padding: 11px 16px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      font-size: 0.94rem;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13.5px;
       font-weight: 800;
       color: #094c63;
       line-height: 1.6;
     }
 
+    .pdf-summary-label {
+      color: #0f6e8c;
+      margin-left: 6px;
+    }
+
     .pdf-q-block {
-      border: 1.5px solid #dce6f0;
+      display: block;
+      border: 1.5px solid #cbd5e1;
       border-right: 5px solid #10b981;
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-bottom: 14px;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
       background: #ffffff;
-      page-break-inside: avoid;
-      break-inside: avoid;
     }
 
     .pdf-q-top {
@@ -1197,28 +1182,33 @@
     }
 
     .pdf-q-title {
-      font-size: 0.98rem;
+      font-size: 14px;
       font-weight: 800;
       color: #094c63;
       line-height: 1.5;
     }
 
     .pdf-q-tag {
-      font-size: 0.78rem;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 3px 12px;
+      padding: 4px 12px;
       border-radius: 999px;
       background: #e6f4f8;
+      border: 1px solid #bae6fd;
       color: #094c63;
       line-height: 1.4;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .pdf-q-stem {
-      font-size: 1rem;
+      font-size: 14px;
       font-weight: 700;
       color: #182230;
-      margin-bottom: 12px;
-      line-height: 1.85;
+      margin: 0 0 11px;
+      line-height: 1.78;
+      text-align: right;
+      direction: rtl;
     }
 
     .pdf-q-stem.is-ltr {
@@ -1228,38 +1218,205 @@
     }
 
     .pdf-ans-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
       padding: 10px 14px;
       border-radius: 9px;
-      font-size: 0.92rem;
-      font-weight: 800;
+      font-size: 13px;
+      font-weight: 700;
       margin-bottom: 8px;
       background: #ecfdf5;
-      border: 1px solid #a7f3d0;
+      border: 1.5px solid #6ee7b7;
       color: #065f46;
-      line-height: 1.8;
+      line-height: 1.7;
+    }
+
+    .pdf-ans-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #10b981;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .pdf-ans-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pdf-ans-header {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pdf-ans-label {
+      font-weight: 800;
+      color: #065f46;
+      white-space: nowrap;
+    }
+
+    .pdf-ans-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background: #065f46;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .pdf-ans-text {
+      color: #064e3b;
+      font-weight: 700;
+      unicode-bidi: isolate;
+    }
+
+    .pdf-ans-text.is-ltr {
+      display: block;
+      direction: ltr;
+      text-align: left;
+      margin-top: 4px;
+    }
+
+    .pdf-ans-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 5px;
+    }
+
+    .pdf-ans-item:first-child {
+      margin-top: 0;
+    }
+
+    .pdf-ans-item-text {
+      flex: 1;
+      min-width: 0;
+      color: #064e3b;
+      font-weight: 700;
+    }
+
+    .pdf-ans-item-text.is-ltr {
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
     }
 
     .pdf-rationale-box {
-      background: #fef9e7;
-      border: 1px solid #fcd34d;
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
       border-right: 4px solid #b45309;
       border-radius: 8px;
       padding: 10px 14px;
-      font-size: 0.9rem;
+      font-size: 12.5px;
       color: #182230;
       margin-top: 8px;
-      line-height: 1.85;
+      line-height: 1.78;
+      text-align: right;
+    }
+
+    .pdf-rationale-label {
+      color: #b45309;
+      font-weight: 800;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+
+    .pdf-rationale-text {
+      display: inline;
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .pdf-rationale-text.is-ltr {
+      display: block;
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+      margin-top: 4px;
     }
 
     .pdf-doc-footer {
-      margin-top: 18px;
-      padding-top: 12px;
-      border-top: 1.5px solid #dce6f0;
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1.5px solid #cbd5e1;
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 12px;
       color: #64748b;
       font-weight: 700;
       line-height: 1.7;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+
+      html,
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #182230 !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif !important;
+      }
+
+      body.has-print-answers > *:not(#switch-print-root) {
+        display: none !important;
+      }
+
+      body.has-print-answers #switch-print-root {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .pdf-q-block,
+      .pdf-brand-header,
+      .pdf-summary-bar,
+      .pdf-doc-footer {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .pdf-brand-header,
+      .pdf-summary-bar {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
     }
 
     .quiz-card.featured { border-right-color: var(--amber); }
@@ -1456,9 +1613,9 @@
 
   <header>
     <div class="header-inner">
-      <a href="../../index.html" class="brand-link" aria-label="Switch - العودة للصفحة الرئيسية">
+      <a href="../../../index.html" class="brand-link" aria-label="Switch - العودة للصفحة الرئيسية">
         <span class="brand-cap" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <img src="/logo.png" alt="logo" height="24px" width="24px">
             <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
             <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
           </svg>
@@ -1530,19 +1687,34 @@
     </span>
   </footer>
 
-  <script>
-    // =========================================================================
+  <div id="switch-print-root" aria-hidden="true"></div>
+
+    <script>    // =========================================================================
     // اكتب اسم المحاضرة وبيانات الاختبارات وعدد الأسئلة هنا مباشرة:
     // =========================================================================
 
     const QUIZZES_CONFIG = [
-      // {
-      //   file: "exam-2-1.html",
-      //   title: "الاختبار (1)",
-      //   description: "أسئلة تراجع بيها أهم المعلومات وتثبّت الأساسيات، وتتأكد إنك فاهم المحاضرة.",
-      //   count: 20,
-      //   featured: false
-      // },
+      {
+        file: "exam-7-1.html",
+        title: "الاختبار (1)",
+        // // // description: "أسئلة تشغل تفكيرك وبتيجي في الامتحانات",
+        count: 36,
+        featured: true
+      },
+      {
+        file: "exam-7-2.html",
+        title: "الاختبار (2)",
+        // // // description: "أسئلة تشغل تفكيرك وبتيجي في الامتحانات",
+        count: 50,
+        featured: true
+      },
+      {
+        file: "exam-7-3.html",
+        title: "الاختبار (3)",
+        // // // description: "أسئلة تشغل تفكيرك وبتيجي في الامتحانات",
+        count: 111,
+        featured: true
+      },
     ];
     // =========================================================================
 
@@ -1576,6 +1748,13 @@
     const mainQuizzesView = document.getElementById("main-quizzes-view");
     const answersView = document.getElementById("answers-view");
     const quizListEl = document.getElementById("quiz-list");
+    const printRoot = document.getElementById("switch-print-root");
+    const CHECK_ICON_SVG = `
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    `;
+    let activeAnswerQuizObj = null;
 
     const MOON_SVG = `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
     const SUN_SVG = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
@@ -1617,10 +1796,15 @@
 
     function normalizePunctuationAndSpaces(rawStr) {
       return String(rawStr || "")
+        .replace(/\u00a0/g, " ")
+        .replace(/[\u200B-\u200D\uFEFF]/g, "")
         .replace(/\s+/g, " ")
-        .replace(/\s*:\s*/g, " : ")
-        .replace(/\s*([،؛؟!.])\s*/g, "$1 ")
-        .replace(/\s+/g, " ")
+        .replace(/\s+([،؛؟!.])/g, "$1")
+        .replace(/([،؛؟])(?!\s|$|[)"'\]\}])/g, "$1 ")
+        .replace(/(!)(?=\S)(?![)"'\]\}!])/g, "$1 ")
+        .replace(/(\d)\s*:\s*(\d)/g, "$1:$2")
+        .replace(/([\u0600-\u06FF])\s*:\s*(?=\S)/g, "$1: ")
+        .replace(/\s{2,}/g, " ")
         .trim();
     }
 
@@ -1628,16 +1812,49 @@
       const clean = normalizePunctuationAndSpaces(rawStr);
       if (!clean) return "";
       if (forceLtrBlock) return escapeHtml(clean);
-      const tokens = clean.split(/([A-Za-z0-9][A-Za-z0-9\s\-\/.,()'%:+]*[A-Za-z0-9)]|[A-Za-z])/g).filter(Boolean);
-      return tokens.map(part => {
-        if (part.trim() === ":") return " : ";
-        if (/^[A-Za-z0-9][A-Za-z0-9\s\-\/.,()'%:+]*$/.test(part.trim()) && /[A-Za-z]/.test(part)) {
-          const leadingSpace = /^\s/.test(part) ? " " : "";
-          const trailingSpace = /\s$/.test(part) ? " " : "";
-          return `${leadingSpace}<span dir="ltr">${escapeHtml(part.trim())}</span>${trailingSpace}`;
+
+      const pattern =
+        /(\([A-Za-z0-9][A-Za-z0-9\s\-\/.,'%+:°–—]*\)|(?:\d+(?:[.,–—\-\/]\d+)*\s*°?[A-Za-z%]+|[A-Za-z])[A-Za-z0-9\-\/.,'%+:°–—]*(?:\s+(?:[A-Za-z0-9][A-Za-z0-9\-\/.,'%+:°–—]*|\([A-Za-z0-9][A-Za-z0-9\s\-\/.,'%+:°–—]*\)))*)/g;
+
+      const out = [];
+      let lastIndex = 0;
+      let match;
+
+      while ((match = pattern.exec(clean)) !== null) {
+        if (match.index > lastIndex) {
+          out.push(escapeHtml(clean.slice(lastIndex, match.index)));
         }
-        return escapeHtml(part);
-      }).join("").replace(/\s{2,}/g, " ");
+
+        let seg = match[0];
+        let trailing = "";
+        const trailMatch = seg.match(/([,;:.!?]+)$/);
+
+        if (trailMatch && !seg.startsWith("(")) {
+          const isAbbr = /^(?:e\.g\.|i\.e\.|etc\.|vs\.|Dr\.|Mr\.|Mrs\.)$/i.test(
+            seg,
+          );
+          if (!isAbbr) {
+            trailing = trailMatch[1];
+            seg = seg.slice(0, seg.length - trailing.length);
+          }
+        }
+
+        if (seg && /[A-Za-z\d]/.test(seg) && /[A-Za-z%]/.test(seg)) {
+          out.push(
+            `<bdi dir="ltr">${escapeHtml(seg)}</bdi>${escapeHtml(trailing)}`,
+          );
+        } else {
+          out.push(escapeHtml(seg + trailing));
+        }
+
+        lastIndex = match.index + match[0].length;
+      }
+
+      if (lastIndex < clean.length) {
+        out.push(escapeHtml(clean.slice(lastIndex)));
+      }
+
+      return out.join("");
     }
 
     function renderSuggestions() {
@@ -1656,7 +1873,7 @@
       }
       let html = `<div class="suggestions-label">المحاضرات المطابقة (${matches.length})</div>`;
       matches.forEach(item => {
-        const targetUrl = `../../index.html#lecture=${encodeURIComponent(item.subjectId + ":" + item.id)}`;
+        const targetUrl = `../../../index.html#lecture=${encodeURIComponent(item.subjectId + ":" + item.id)}`;
         html += `<button type="button" class="suggestion-item" onclick="window.location.href='${targetUrl}'"><div class="suggestion-main"><span class="suggestion-icon">${item.icon}</span><div class="suggestion-text-group"><span class="suggestion-title">${escapeHtml(item.title)}</span><span class="suggestion-meta">${escapeHtml(item.subjectName)}</span></div></div><span class="suggestion-pill">محاضرة</span></button>`;
       });
       searchSuggestionsEl.innerHTML = html;
@@ -1693,7 +1910,19 @@
     }
 
     function detectTextDir(text) {
-      return /[a-zA-Z]{3,}/.test(text) && !/[\u0600-\u06FF]{3,}/.test(text) ? "ltr" : "rtl";
+      const str = String(text || "");
+      const arMatches = str.match(/[\u0600-\u06FF]/g);
+      const enMatches = str.match(/[A-Za-z]/g);
+      const arCount = arMatches ? arMatches.length : 0;
+      const enCount = enMatches ? enMatches.length : 0;
+      if (enCount > 0 && arCount === 0) return "ltr";
+      if (arCount > 0 && enCount === 0) return "rtl";
+      if (arCount === 0 && enCount === 0) return "rtl";
+      const firstStrong = str.match(/[\u0600-\u06FF]|[A-Za-z]/);
+      if (firstStrong && /[A-Za-z]/.test(firstStrong[0]) && enCount > arCount) {
+        return "ltr";
+      }
+      return "rtl";
     }
 
     function formatArabicQuestionsCount(count) {
@@ -1924,10 +2153,152 @@
       if (typeof notifyHeight === "function") setTimeout(notifyHeight, 40);
     }
 
+    function clearPrintRoot() {
+      activeAnswerQuizObj = null;
+      document.body.classList.remove("has-print-answers");
+      if (printRoot) {
+        printRoot.innerHTML = "";
+      }
+    }
+
+    function buildAnswersPrintHtml(quizObj) {
+      const lectureTitle = normalizePunctuationAndSpaces(
+        quizObj.lectureName || "المحاضرة",
+      );
+      const nowStr = new Date().toLocaleDateString("ar-EG", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+
+      const questionsHtml = quizObj.questions
+        .map((q, idx) => {
+          const isLtr = q.dir === "ltr";
+          const correctOpts = Array.isArray(q.options)
+            ? q.options.filter((o) => o.isCorrect === true)
+            : [];
+
+          let answerInnerHtml = "";
+          if (correctOpts.length === 0) {
+            answerInnerHtml = `
+              <div class="pdf-ans-header">
+                <span class="pdf-ans-label">الإجابة الصحيحة:</span>
+                <span class="pdf-ans-text">غير محدد</span>
+              </div>
+            `;
+          } else if (correctOpts.length === 1) {
+            const opt = correctOpts[0];
+            const ansDir = isLtr ? "ltr" : detectTextDir(opt.text);
+            const formattedAns = formatBidiHtml(opt.text, ansDir === "ltr");
+            if (ansDir === "ltr") {
+              answerInnerHtml = `
+                <div class="pdf-ans-header">
+                  <span class="pdf-ans-label">الإجابة الصحيحة:</span>
+                  <span class="pdf-ans-letter" dir="ltr">${escapeHtml(opt.letter)}</span>
+                </div>
+                <div class="pdf-ans-text is-ltr" dir="ltr">${formattedAns}</div>
+              `;
+            } else {
+              answerInnerHtml = `
+                <div class="pdf-ans-header">
+                  <span class="pdf-ans-label">الإجابة الصحيحة:</span>
+                  <span class="pdf-ans-letter" dir="ltr">${escapeHtml(opt.letter)}</span>
+                  <span class="pdf-ans-text" dir="rtl">${formattedAns}</span>
+                </div>
+              `;
+            }
+          } else {
+            const multiItems = correctOpts
+              .map((opt) => {
+                const ansDir = isLtr ? "ltr" : detectTextDir(opt.text);
+                const formattedAns = formatBidiHtml(opt.text, ansDir === "ltr");
+                return `
+                  <div class="pdf-ans-item">
+                    <span class="pdf-ans-letter" dir="ltr">${escapeHtml(opt.letter)}</span>
+                    <div class="pdf-ans-item-text ${ansDir === "ltr" ? "is-ltr" : ""}" dir="${ansDir}">${formattedAns}</div>
+                  </div>
+                `;
+              })
+              .join("");
+            answerInnerHtml = `
+              <div class="pdf-ans-header" style="margin-bottom:4px;">
+                <span class="pdf-ans-label">الإجابات الصحيحة:</span>
+              </div>
+              ${multiItems}
+            `;
+          }
+
+          let rationaleHtml = "";
+          if (q.rationale) {
+            const rationaleDir = detectTextDir(q.rationale);
+            const formattedRationale = formatBidiHtml(
+              q.rationale,
+              rationaleDir === "ltr",
+            );
+            rationaleHtml = `
+              <div class="pdf-rationale-box">
+                <span class="pdf-rationale-label">التعليل والتوضيح:</span>
+                <div class="pdf-rationale-text ${rationaleDir === "ltr" ? "is-ltr" : ""}" dir="${rationaleDir}">${formattedRationale}</div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="pdf-q-block">
+              <div class="pdf-q-top">
+                <span class="pdf-q-title">السؤال ${idx + 1}</span>
+                <span class="pdf-q-tag" dir="ltr">${escapeHtml(q.tag || "سؤال")}</span>
+              </div>
+              <div class="pdf-q-stem ${isLtr ? "is-ltr" : ""}" dir="${isLtr ? "ltr" : "rtl"}">${formatBidiHtml(q.question, isLtr)}</div>
+              <div class="pdf-ans-row">
+                <span class="pdf-ans-check">${CHECK_ICON_SVG}</span>
+                <div class="pdf-ans-body">${answerInnerHtml}</div>
+              </div>
+              ${rationaleHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      return `
+        <div class="switch-pdf-doc" id="switch-pdf-doc" dir="rtl">
+          <div class="pdf-brand-header">
+            <div class="pdf-brand-left">
+              <div class="pdf-brand-badge">
+                <img src="/logo.png" alt="logo" height="24px" width="24px">
+              </div>
+              <div>
+                <div class="pdf-brand-name">Switch</div>
+                <div class="pdf-brand-sub">نموذج الإجابة والتعليل<span class="pdf-sep">•</span>${formatBidiHtml(lectureTitle, false)}</div>
+              </div>
+            </div>
+            <div class="pdf-meta-box">
+              <div><span class="pdf-meta-label"></span><span>${formatBidiHtml(lectureTitle, false)}</span></div>
+              <div>${escapeHtml(nowStr)}</div>
+            </div>
+          </div>
+          <div class="pdf-summary-bar">
+            <span><span class="pdf-summary-label">الاختبار:</span>${formatBidiHtml(quizObj.title, false)}</span>
+            <span><span class="pdf-summary-label">إجمالي الأسئلة:</span>${quizObj.questions.length} سؤال</span>
+          </div>
+          ${questionsHtml}
+          <div class="pdf-doc-footer">جميع الحقوق محفوظة &copy; 2026 - Switch<span class="pdf-sep">•</span><span dir="ltr">Developed by youssef</span></div>
+        </div>
+      `;
+    }
+
+    function ensurePrintRoot(quizObj) {
+      if (!printRoot || !quizObj) return;
+      activeAnswerQuizObj = quizObj;
+      printRoot.innerHTML = buildAnswersPrintHtml(quizObj);
+      document.body.classList.add("has-print-answers");
+    }
+
     async function openAnswersView(quizKey) {
       activeQuizKey = quizKey || "quiz-0";
       if (!answersView || !mainQuizzesView) return;
 
+      clearPrintRoot();
       mainQuizzesView.style.display = "none";
       answersView.classList.add("is-active");
       answersView.innerHTML = `<div class="answers-banner"><div><div class="answers-banner-title">⏳ جاري تحميل الأسئلة والإجابات...</div><div class="answers-banner-sub">يتم الآن سحب الأسئلة مباشرة من ملف الاختبار</div></div><div class="answers-banner-actions"><button type="button" class="btn-back-list" onclick="closeAnswersView()">→ العودة للاختبارات</button></div></div>`;
@@ -1945,18 +2316,42 @@
         return;
       }
 
-      const cardsHtml = quizObj.questions.map((q, idx) => {
-        const isLtr = q.dir === "ltr";
-        const dirAttr = isLtr ? 'dir="ltr"' : "";
-        const optionsHtml = q.options.map(opt => {
-          const isRight = opt.isCorrect === true;
-          return `<div class="answer-opt-item ${isRight ? "is-correct" : ""}"><div class="answer-opt-left"><span class="answer-opt-letter">${escapeHtml(opt.letter)}</span><span>${formatBidiHtml(opt.text, isLtr)}</span></div>${isRight ? `<span class="correct-badge-pill">✓ الإجابة الصحيحة</span>` : ""}</div>`;
-        }).join("");
+      // تجهيز نسخة الطباعة / PDF النظيفة فوراً لدعم زر التحميل و Ctrl+P
+      ensurePrintRoot(quizObj);
 
-        return `<article class="answer-q-card"><div class="answer-q-header"><span class="answer-q-num">السؤال ${idx + 1} من ${quizObj.questions.length}</span><span class="answer-q-tag">${escapeHtml(q.tag || "سؤال")}</span></div><div class="answer-q-stem" ${dirAttr}>${formatBidiHtml(q.question, isLtr)}</div><div class="answer-options-list" ${dirAttr}>${optionsHtml}</div>${q.rationale ? `<div class="answer-rationale-box"><strong style="color: var(--amber);">التعليل والتوضيح : </strong>${formatBidiHtml(q.rationale, false)}</div>` : ""}</article>`;
-      }).join("");
+      const cardsHtml = quizObj.questions
+        .map((q, idx) => {
+          const isLtr = q.dir === "ltr";
+          const dirAttr = isLtr ? 'dir="ltr"' : "";
+          const optionsHtml = q.options
+            .map((opt) => {
+              const isRight = opt.isCorrect === true;
+              const optDir = isLtr ? "ltr" : detectTextDir(opt.text);
+              const optContent =
+                optDir === "ltr" && !isLtr
+                  ? `<bdi dir="ltr">${escapeHtml(normalizePunctuationAndSpaces(opt.text))}</bdi>`
+                  : formatBidiHtml(opt.text, isLtr);
+              return `<div class="answer-opt-item ${isRight ? "is-correct" : ""}"><div class="answer-opt-left"><span class="answer-opt-letter" dir="ltr">${escapeHtml(opt.letter)}</span><span>${optContent}</span></div>${isRight ? `<span class="correct-badge-pill">✓ الإجابة الصحيحة</span>` : ""}</div>`;
+            })
+            .join("");
 
-      answersView.innerHTML = `<div class="answers-banner"><div><div class="answers-banner-title">نموذج الإجابة والتعليل — ${escapeHtml(quizObj.title)}</div><div class="answers-banner-sub">Lecture : ${escapeHtml(quizObj.lectureName || LECTURE_NAME)}</div><div> • عدد الأسئلة : ${quizObj.questions.length}</div></div><div class="answers-banner-actions"><button type="button" class="btn-download-pdf-inline" onclick="downloadAnswerKeyPdf(this, '${escapeHtml(activeQuizKey)}')">📄 تحميل الإجابات PDF</button><button type="button" class="btn-back-list" onclick="closeAnswersView()">→ العودة للاختبارات</button></div></div>${cardsHtml}`;
+          let rationaleHtml = "";
+          if (q.rationale) {
+            const rDir = detectTextDir(q.rationale);
+            rationaleHtml = `
+              <div class="answer-rationale-box">
+                <span class="answer-rationale-label">التعليل والتوضيح:</span>
+                <span class="answer-rationale-text ${rDir === "ltr" ? "is-ltr" : ""}" dir="${rDir}">${formatBidiHtml(q.rationale, rDir === "ltr")}</span>
+              </div>
+            `;
+          }
+
+          return `<article class="answer-q-card"><div class="answer-q-header"><span class="answer-q-num">السؤال ${idx + 1} من ${quizObj.questions.length}</span><span class="answer-q-tag" dir="ltr">${escapeHtml(q.tag || "سؤال")}</span></div><div class="answer-q-stem" ${dirAttr}>${formatBidiHtml(q.question, isLtr)}</div><div class="answer-options-list" ${dirAttr}>${optionsHtml}</div>${rationaleHtml}</article>`;
+        })
+        .join("");
+
+      const lectureLabel = normalizePunctuationAndSpaces(quizObj.lectureName || "المحاضرة");
+      answersView.innerHTML = `<div class="answers-banner"><div><div class="answers-banner-title">نموذج الإجابة والتعليل — ${formatBidiHtml(quizObj.title, false)}</div><div class="answers-banner-sub">المحاضرة: ${formatBidiHtml(lectureLabel, false)}<span class="pdf-sep">•</span>عدد الأسئلة: ${quizObj.questions.length}</div></div><div class="answers-banner-actions"><button type="button" class="btn-download-pdf-inline" onclick="downloadAnswerKeyPdf(this, '${escapeHtml(activeQuizKey)}')">📄 تحميل الإجابات PDF</button><button type="button" class="btn-back-list" onclick="closeAnswersView()">→ العودة للاختبارات</button></div></div>${cardsHtml}`;
 
       window.scrollTo({ top: 0, behavior: "smooth" });
       if (typeof notifyHeight === "function") setTimeout(notifyHeight, 60);
@@ -1964,6 +2359,7 @@
 
     function closeAnswersView() {
       if (!answersView || !mainQuizzesView) return;
+      clearPrintRoot();
       answersView.classList.remove("is-active");
       mainQuizzesView.style.display = "flex";
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1978,55 +2374,48 @@
       const originalHtml = btnEl ? btnEl.innerHTML : "";
       if (btnEl) {
         btnEl.disabled = true;
-        btnEl.innerHTML = "⏳ جاري التجهيز...";
+        btnEl.innerHTML = "⏳ جاري تجهيز الـ PDF...";
       }
 
-      const lectureTitle = normalizePunctuationAndSpaces(quizObj.lectureName || LECTURE_NAME || "Lecture");
-      const nowStr = new Date().toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
-      const safeFileLectureName = String(lectureTitle).trim().replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, "-");
+      const lectureTitle = normalizePunctuationAndSpaces(
+        quizObj.lectureName || "Lecture",
+      );
+      const safeFileLectureName = String(lectureTitle)
+        .trim()
+        .replace(/[\/:*?"<>|]+/g, "-")
+        .replace(/\s+/g, "-");
 
-      const questionsHtml = quizObj.questions.map((q, idx) => {
-        const isLtr = q.dir === "ltr";
-        const correctOpt = q.options.find(o => o.isCorrect === true);
-        const rightAnswerText = correctOpt ? `${correctOpt.letter} - ${correctOpt.text}` : "غير محدد";
-        return `<div class="pdf-q-block"><div class="pdf-q-top"><span class="pdf-q-title">السؤال ${idx + 1}</span><span class="pdf-q-tag">${escapeHtml(q.tag || "سؤال")}</span></div><div class="pdf-q-stem ${isLtr ? "is-ltr" : ""}">${formatBidiHtml(q.question, isLtr)}</div><div class="pdf-ans-row">✓ الإجابة الصحيحة : ${formatBidiHtml(rightAnswerText, false)}</div>${q.rationale ? `<div class="pdf-rationale-box"><strong style="color:#b45309;">التعليل والتوضيح : </strong>${formatBidiHtml(q.rationale, false)}</div>` : ""}</div>`;
-      }).join("");
+      ensurePrintRoot(quizObj);
 
-      const sandbox = document.createElement("div");
-      sandbox.className = "pdf-render-sandbox";
-      sandbox.innerHTML = `<div class="switch-pdf-doc" id="switch-pdf-doc"><div class="pdf-brand-header"><div class="pdf-brand-left"><div class="pdf-brand-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg></div><div><div class="pdf-brand-name">Switch</div><div class="pdf-brand-sub">Answer model Lecture : ${escapeHtml(lectureTitle)}</div></div></div><div class="pdf-meta-box"><div>Lecture : ${escapeHtml(lectureTitle)}</div><div>${escapeHtml(nowStr)}</div></div></div><div class="pdf-summary-bar"><span>الاختبار : ${escapeHtml(quizObj.title)}</span><span>إجمالي الأسئلة : ${quizObj.questions.length} سؤال</span></div>${questionsHtml}<div class="pdf-doc-footer">جميع الحقوق محفوظة &copy; 2026 - Switch • Developed by youssef</div></div>`;
+      const prevTitle = document.title;
+      const pdfDocTitle = `Switch-${safeFileLectureName}-Answer-Key`;
 
-      document.body.appendChild(sandbox);
-
-      try {
-        if (document.fonts && document.fonts.ready) await document.fonts.ready;
-        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        const element = sandbox.querySelector("#switch-pdf-doc");
-        if (typeof html2pdf !== "undefined") {
-          await html2pdf().set({
-            margin: [10, 10, 10, 10],
-            filename: `Switch-${safeFileLectureName}-Answer-Key.pdf`,
-            image: { type: "jpeg", quality: 0.98 },
-            html2canvas: {
-              scale: 2,
-              useCORS: true,
-              letterRendering: false,
-              backgroundColor: "#ffffff"
-            },
-            jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-            pagebreak: { mode: ["avoid-all", "css", "legacy"] }
-          }).from(element).save();
-        } else {
-          window.print();
-        }
-      } catch (err) {
-        console.error("PDF export error:", err);
-      } finally {
-        sandbox.remove();
+      let cleanedUp = false;
+      const cleanupPrint = () => {
+        if (cleanedUp) return;
+        cleanedUp = true;
+        document.title = prevTitle;
         if (btnEl) {
           btnEl.disabled = false;
           btnEl.innerHTML = originalHtml;
         }
+        window.removeEventListener("afterprint", cleanupPrint);
+      };
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        await new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        );
+        document.title = pdfDocTitle;
+        window.addEventListener("afterprint", cleanupPrint);
+        window.print();
+        setTimeout(cleanupPrint, 3000);
+      } catch (err) {
+        console.error("PDF print error:", err);
+        cleanupPrint();
       }
     }
 
@@ -2075,38 +2464,29 @@
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);
     }
+
+    window.addEventListener("beforeprint", function () {
+      if (answersView?.classList.contains("is-active") && activeAnswerQuizObj) {
+        ensurePrintRoot(activeAnswerQuizObj);
+      }
+    });
+
     (function () {
-    document.addEventListener("contextmenu", function (e) {
-      e.preventDefault();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      const key = e.key.toLowerCase();
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
-        (e.ctrlKey && ["u", "s", "c"].includes(key))
-      ) {
+      document.addEventListener("contextmenu", function (e) {
         e.preventDefault();
-      }
-    });
-  })();
-(function () {
-    document.addEventListener("contextmenu", function (e) {
-      e.preventDefault();
-    });
+      });
 
-    document.addEventListener("keydown", function (e) {
-      const key = e.key.toLowerCase();
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
-        (e.ctrlKey && ["u", "s", "c"].includes(key))
-      ) {
-        e.preventDefault();
-      }
-    });
-  })();
-</script>
+      document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+          (e.ctrlKey && ["u", "s", "c"].includes(key))
+        ) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

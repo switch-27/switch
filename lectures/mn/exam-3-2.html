@@ -3,81 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بنك أسئلة Fertilization Test - Switch</title>
+  <title>اختبار Fertilization, Implantation & Fetal Development التفاعلي - Switch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">  (function () {
-    document.addEventListener("contextmenu", function (e) {
-      e.preventDefault();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      const key = e.key.toLowerCase();
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
-        (e.ctrlKey && ["u", "s", "c"].includes(key))
-      ) {
-        e.preventDefault();
-      }
-    });
-  })();
-(function () {
-    document.addEventListener("contextmenu", function (e) {
-      e.preventDefault();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      const key = e.key.toLowerCase();
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
-        (e.ctrlKey && ["u", "s", "c"].includes(key))
-      ) {
-        e.preventDefault();
-      }
-    });
-  })();
-</script>
-  <script>
-    (function () {
-      try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
+  <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="../../logo.png"
+    />
+    <script>    (function () {
+      try {
+        if (localStorage.getItem("switch-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
       } catch (e) {}
     })();
-    (function () {
-    document.addEventListener("contextmenu", function (e) {
-      e.preventDefault();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      const key = e.key.toLowerCase();
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
-        (e.ctrlKey && ["u", "s", "c"].includes(key))
-      ) {
-        e.preventDefault();
-      }
-    });
-  })();
-(function () {
-    document.addEventListener("contextmenu", function (e) {
-      e.preventDefault();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      const key = e.key.toLowerCase();
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
-        (e.ctrlKey && ["u", "s", "c"].includes(key))
-      ) {
-        e.preventDefault();
-      }
-    });
-  })();
-</script>
+  </script>
   <style>
     :root {
       --bg-main: #eef5f9;
@@ -167,7 +112,10 @@
     body {
       font-family: 'Cairo', Tahoma, Arial, sans-serif;
       background-color: var(--bg-main);
-      background-image:radial-gradient(circle at 12% 14%, rgba(15, 110, 140, 0.15), transparent 44%),radial-gradient(circle at 88% 82%, rgba(13, 148, 136, 0.15), transparent 46%),radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(15, 110, 140, 0.15), transparent 44%),
+        radial-gradient(circle at 88% 82%, rgba(13, 148, 136, 0.15), transparent 46%),
+        radial-gradient(var(--dot-color) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 24px 24px;
       color: var(--text-main);
       line-height: 1.78;
@@ -1087,90 +1035,149 @@
       padding: 12px 15px;
       margin-top: 12px;
       font-size: 0.94rem;
-      line-height: 1.65;
+      line-height: 1.75;
       color: var(--text-main);
     }
 
-    /* قالب PDF المخفي بنفس هوية Switch */
-    .pdf-render-sandbox {
-      position: fixed;
-      left: -12000px;
-      top: 0;
-      width: 760px;
-      z-index: -10;
-      pointer-events: none;
+    .quiz-rationale-label {
+      color: var(--amber);
+      font-weight: 800;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+
+    .quiz-rationale-text.is-ltr {
+      display: block;
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+      margin-top: 4px;
+    }
+
+    bdi[dir="ltr"] {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline;
+      padding: 0 2px;
+    }
+
+    /* تنسيقات تصدير / طباعة PDF الأصلية بالمتصفح (بدون تداخل أو تشويه للعربي) */
+    #switch-print-root {
+      display: none;
     }
 
     .switch-pdf-doc {
-      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
       direction: rtl;
+      text-align: right;
       background: #ffffff;
       color: #182230;
-      padding: 24px 26px;
-      line-height: 1.7;
+      width: 100%;
+      padding: 0;
+      line-height: 1.75;
+      font-size: 13.5px;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      word-break: normal;
+    }
+
+    .switch-pdf-doc * {
+      box-sizing: border-box;
+    }
+
+    .switch-pdf-doc bdi[dir="ltr"] {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline;
+      padding: 0 2px;
+    }
+
+    .pdf-sep {
+      display: inline-block;
+      margin: 0 7px;
+      opacity: 0.72;
     }
 
     .pdf-brand-header {
-      background: linear-gradient(135deg, #073b4f 0%, #094c63 55%, #0f6e8c 90%, #0d9488 120%);
+      background-color: #094c63;
+      background-image: linear-gradient(
+        135deg,
+        #073b4f 0%,
+        #094c63 55%,
+        #0f6e8c 90%,
+        #0d9488 120%
+      );
       color: #ffffff;
-      padding: 20px 24px;
-      border-radius: 16px;
-      margin-bottom: 18px;
+      padding: 18px 22px;
+      border-radius: 14px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
     }
 
     .pdf-brand-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+      min-width: 0;
     }
 
     .pdf-brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .pdf-brand-name {
-      font-size: 1.65rem;
+      font-size: 24px;
       font-weight: 900;
-      line-height: 1.1;
+      line-height: 1.2;
       color: #ffffff;
     }
 
     .pdf-brand-sub {
-      font-size: 0.85rem;
+      font-size: 13px;
       color: #ccfbf1;
       font-weight: 700;
+      line-height: 1.55;
+      margin-top: 3px;
     }
 
     .pdf-meta-box {
       text-align: left;
-      font-size: 0.82rem;
+      font-size: 12.5px;
       color: #e0f7fa;
       font-weight: 700;
+      line-height: 1.75;
+      flex-shrink: 0;
+    }
+
+    .pdf-meta-label {
+      margin-left: 5px;
+      color: #99f6e4;
+      font-weight: 800;
     }
 
     .pdf-summary-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .pdf-stat-card {
-      border-radius: 12px;
-      padding: 12px 10px;
+      border-radius: 11px;
+      padding: 11px 10px;
       text-align: center;
-      border: 1.5px solid #dce6f0;
+      border: 1.5px solid #cbd5e1;
       background: #f8fbfd;
     }
 
@@ -1200,24 +1207,23 @@
 
     .pdf-stat-val {
       display: block;
-      font-size: 1.2rem;
+      font-size: 15px;
       font-weight: 900;
-      line-height: 1.2;
+      line-height: 1.3;
     }
 
     .pdf-stat-lbl {
-      font-size: 0.78rem;
+      font-size: 11.5px;
       font-weight: 700;
     }
 
     .pdf-q-block {
-      border: 1.5px solid #dce6f0;
-      border-radius: 14px;
+      display: block;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
       padding: 14px 16px;
       margin-bottom: 12px;
       background: #ffffff;
-      page-break-inside: avoid;
-      break-inside: avoid;
     }
 
     .pdf-q-block.is-right { border-right: 5px solid #10b981; }
@@ -1227,78 +1233,189 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 7px;
-      margin-bottom: 8px;
+      gap: 12px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
       border-bottom: 1px solid #e2e8f0;
     }
 
     .pdf-q-title {
-      font-size: 0.96rem;
+      font-size: 14px;
       font-weight: 800;
       color: #094c63;
+      line-height: 1.5;
     }
 
     .pdf-q-status {
-      font-size: 0.76rem;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 2px 10px;
+      padding: 3px 11px;
       border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .pdf-q-status.right { background: #ecfdf5; color: #065f46; }
-    .pdf-q-status.wrong { background: #fef2f2; color: #991b1b; }
+    .pdf-q-status.right { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .pdf-q-status.wrong { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
 
     .pdf-q-stem {
-      font-size: 0.98rem;
+      font-size: 14px;
       font-weight: 700;
       color: #182230;
-      margin-bottom: 10px;
+      margin: 0 0 10px;
+      line-height: 1.75;
+      text-align: right;
+      direction: rtl;
     }
 
-    .pdf-q-stem[dir="ltr"] {
-      font-family: 'Segoe UI', Tahoma, sans-serif;
+    .pdf-q-stem.is-ltr {
       text-align: left;
+      direction: ltr;
+      unicode-bidi: isolate;
     }
 
     .pdf-ans-row {
-      padding: 8px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 13px;
       border-radius: 9px;
-      font-size: 0.88rem;
+      font-size: 13px;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
+      line-height: 1.68;
     }
 
     .pdf-ans-row.right {
       background: #ecfdf5;
-      border: 1px solid #a7f3d0;
+      border: 1.5px solid #6ee7b7;
       color: #065f46;
     }
 
     .pdf-ans-row.wrong {
       background: #fef2f2;
-      border: 1px solid #fecaca;
+      border: 1.5px solid #fca5a5;
       color: #991b1b;
     }
 
+    .pdf-ans-label {
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pdf-ans-text {
+      flex: 1;
+      min-width: 0;
+      unicode-bidi: isolate;
+    }
+
+    .pdf-ans-text.is-ltr {
+      direction: ltr;
+      text-align: left;
+    }
+
     .pdf-rationale-box {
-      background: #fef9e7;
-      border: 1px solid #fcd34d;
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
       border-right: 4px solid #b45309;
       border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.85rem;
+      padding: 10px 14px;
+      font-size: 12.5px;
       color: #182230;
-      margin-top: 6px;
+      margin-top: 8px;
+      line-height: 1.78;
+      text-align: right;
+    }
+
+    .pdf-rationale-label {
+      color: #b45309;
+      font-weight: 800;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+
+    .pdf-rationale-text {
+      display: inline;
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .pdf-rationale-text.is-ltr {
+      display: block;
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+      margin-top: 4px;
     }
 
     .pdf-doc-footer {
-      margin-top: 18px;
-      padding-top: 12px;
-      border-top: 1.5px solid #dce6f0;
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1.5px solid #cbd5e1;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 12px;
       color: #64748b;
       font-weight: 700;
+      line-height: 1.7;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+
+      html,
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #182230 !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif !important;
+      }
+
+      body.has-print-answers > *:not(#switch-print-root) {
+        display: none !important;
+      }
+
+      body.has-print-answers #switch-print-root {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .pdf-q-block,
+      .pdf-brand-header,
+      .pdf-summary-grid,
+      .pdf-doc-footer {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .pdf-brand-header,
+      .pdf-summary-grid {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
     }
 
     /* زر الرجوع للأعلى */
@@ -1402,9 +1519,13 @@
     }
 
     @keyframes scrollTopPulseFloat {
-      0%, 100% {transform: translateY(0) scale(1);box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 12px 26px rgba(9, 76, 99, 0.3);
       }
-      50% {transform: translateY(-9px) scale(1.05);box-shadow: 0 18px 32px rgba(13, 148, 136, 0.38);
+      50% {
+        transform: translateY(-9px) scale(1.05);
+        box-shadow: 0 18px 32px rgba(13, 148, 136, 0.38);
       }
     }
 
@@ -1434,7 +1555,10 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .scroll-top-btn.is-visible { animation: none !important; }
-      *, *::before, *::after {animation-duration: 0.01ms !important;animation-iteration-count: 1 !important;transition-duration: 0.01ms !important;
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }
 
@@ -1463,13 +1587,74 @@
 
   <header>
     <div class="header-inner">
-      <a href="../../index.html" class="brand-link" aria-label="Switch - العودة للصفحة الرئيسية"><span class="brand-cap" aria-hidden="true">  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>    <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>  </svg></span><span class="brand-title">Switch</span>
+      <a href="../../../index.html" class="brand-link" aria-label="Switch - العودة للصفحة الرئيسية">
+        <span class="brand-cap" aria-hidden="true">
+            <img src="/logo.png" alt="logo" height="24px" width="24px">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
+          </svg>
+        </span>
+        <span class="brand-title">Switch</span>
       </a>
 
-      <div class="header-actions"><button  type="button"  id="theme-toggle-btn"  class="header-icon-btn"  aria-label="تبديل الوضع الداكن"  aria-pressed="false"  title="الوضع الداكن"  onclick="toggleDarkMode()">  <span id="theme-icon-wrap" aria-hidden="true"></span></button>
-<div class="search-launcher" id="search-launcher">  <button    type="button"    id="search-logo-btn"    class="header-icon-btn"    aria-label="فتح البحث"    aria-expanded="false"    title="بحث"    onclick="toggleSearchPopover(event)"  >    <svg viewBox="0 0 24 24">      <circle cx="11" cy="11" r="8"></circle>      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>    </svg>  </button>
-  <div id="glass-search-popover" class="glass-search-popover" role="dialog" aria-label="نافذة البحث">    <div class="glass-input-row">      <span class="glass-input-icon" aria-hidden="true">        <svg viewBox="0 0 24 24">          <circle cx="11" cy="11" r="8"></circle>          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>        </svg>      </span>      <input        type="text"        id="header-search-input"        class="glass-search-input"        placeholder="اكتب اسم lecture..."        aria-label="اكتب اسم lecture"        oninput="handleHeaderSearch(this.value)"      />      <button        type="button"        id="clear-search-btn"        class="clear-search-btn"        aria-label="مسح البحث"        title="مسح البحث"        onclick="clearHeaderSearch()"      >✕</button>    </div>
-    <div id="search-suggestions" class="search-suggestions"></div>  </div></div>
+      <div class="header-actions">
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="header-icon-btn"
+          aria-label="تبديل الوضع الداكن"
+          aria-pressed="false"
+          title="الوضع الداكن"
+          onclick="toggleDarkMode()"
+        >
+          <span id="theme-icon-wrap" aria-hidden="true"></span>
+        </button>
+
+        <div class="search-launcher" id="search-launcher">
+          <button
+            type="button"
+            id="search-logo-btn"
+            class="header-icon-btn"
+            aria-label="فتح البحث"
+            aria-expanded="false"
+            title="بحث"
+            onclick="toggleSearchPopover(event)"
+          >
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <div id="glass-search-popover" class="glass-search-popover" role="dialog" aria-label="نافذة البحث">
+            <div class="glass-input-row">
+              <span class="glass-input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="header-search-input"
+                class="glass-search-input"
+                placeholder="اكتب اسم lecture..."
+                aria-label="اكتب اسم lecture"
+                oninput="handleHeaderSearch(this.value)"
+              />
+              <button
+                type="button"
+                id="clear-search-btn"
+                class="clear-search-btn"
+                aria-label="مسح البحث"
+                title="مسح البحث"
+                onclick="clearHeaderSearch()"
+              >✕</button>
+            </div>
+
+            <div id="search-suggestions" class="search-suggestions"></div>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -1477,11 +1662,22 @@
   <main class="container">
     <div class="lecture-wrapper">
 
-      <div class="lec-section-banner"><span>اختبار Fertilization Test التفاعلي</span><span id="progress-badge" style="font-size: 0.9rem; font-weight: 700; opacity: 0.95;">0 / 0 محلول</span>
+      <div class="lec-section-banner">
+        <span>اختبار Fertilization, Implantation & Fetal Development التفاعلي</span>
+        <span id="progress-badge" style="font-size: 0.9rem; font-weight: 700; opacity: 0.95;">0 / 0 محلول</span>
       </div>
 
       <!-- مربع أرقام الأسئلة قبل بداية الأسئلة -->
-      <section class="navigator-box" aria-label="أرقام الأسئلة"><div class="navigator-header">  <div class="navigator-title">أرقام الأسئلة (اضغط على أي رقم لفتح السؤال)</div>  <div class="navigator-legend">    <span class="legend-item"><span class="legend-swatch swatch-solved"></span> محلول</span>    <span class="legend-item"><span class="legend-swatch swatch-visited"></span> تم فتحه</span>    <span class="legend-item"><span class="legend-swatch swatch-unopened"></span> لم يُفتح بعد</span>  </div></div><div class="question-numbers-grid" id="question-numbers-grid"></div>
+      <section class="navigator-box" aria-label="أرقام الأسئلة">
+        <div class="navigator-header">
+          <div class="navigator-title">أرقام الأسئلة (اضغط على أي رقم لفتح السؤال)</div>
+          <div class="navigator-legend">
+            <span class="legend-item"><span class="legend-swatch swatch-solved"></span> محلول</span>
+            <span class="legend-item"><span class="legend-swatch swatch-visited"></span> تم فتحه</span>
+            <span class="legend-item"><span class="legend-swatch swatch-unopened"></span> لم يُفتح بعد</span>
+          </div>
+        </div>
+        <div class="question-numbers-grid" id="question-numbers-grid"></div>
       </section>
 
       <!-- منطقة عرض السؤال الحالي / النتيجة / مراجعة الإجابات -->
@@ -1506,17 +1702,18 @@
   <footer>
     جميع الحقوق محفوظة &copy; 2026 - Switch •
     <span class="dev-credit">
-      <a id="dev-profile-link" href="https://wa.me/201006312072" class="dev-signature-link"  rel="noopener noreferrer">youssef</a>
+      <a id="dev-profile-link" href="https://wa.me/201006312072" class="dev-signature-link" target="_blank" rel="noopener noreferrer">youssef</a>
       Developed by
     </span>
   </footer>
 
-  <script>
-    // ===================================================================
+  <div id="switch-print-root" aria-hidden="true"></div>
+
+    <script>    // ===================================================================
     // أضف أو عدّل أسئلة الامتحان هنا بسهولة
     // ===================================================================
-    const LECTURE_NAME = "Fertilization Test";
-    const EXAM_TITLE = "اختبار Fertilization Test التفاعلي";
+    const EXAM_TITLE = "اختبار Fertilization, Implantation & Fetal Development التفاعلي";
+    const LECTURE_NAME = "Fertilization";
 
     const EXAM_QUESTIONS = [
   {
@@ -1723,6 +1920,7 @@
     const questionNumbersGrid = document.getElementById("question-numbers-grid");
     const examStage = document.getElementById("exam-stage");
     const progressBadge = document.getElementById("progress-badge");
+    const printRoot = document.getElementById("switch-print-root");
 
     const MOON_SVG = `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
     const SUN_SVG = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
@@ -1741,35 +1939,143 @@
     function syncThemeButton() {
       const dark = isDarkMode();
       if (themeIconWrap) themeIconWrap.innerHTML = dark ? SUN_SVG : MOON_SVG;
-      if (themeToggleBtn) {themeToggleBtn.setAttribute("aria-pressed", String(dark));themeToggleBtn.setAttribute("title", dark ? "الوضع الفاتح" : "الوضع الداكن");themeToggleBtn.setAttribute("aria-label", dark ? "تبديل إلى الوضع الفاتح" : "تبديل إلى الوضع الداكن");
+      if (themeToggleBtn) {
+        themeToggleBtn.setAttribute("aria-pressed", String(dark));
+        themeToggleBtn.setAttribute("title", dark ? "الوضع النهاري" : "الوضع الداكن");
+        themeToggleBtn.setAttribute("aria-label", dark ? "تبديل إلى الوضع النهاري" : "تبديل إلى الوضع الداكن");
       }
     }
 
     function toggleDarkMode() {
       const nextDark = !isDarkMode();
-      if (nextDark) {document.documentElement.setAttribute("data-theme", "dark");
-      } else {document.documentElement.removeAttribute("data-theme");
+      if (nextDark) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
       }
-      try {localStorage.setItem("switch-theme", nextDark ? "dark" : "light");
+      try {
+        localStorage.setItem("switch-theme", nextDark ? "dark" : "light");
       } catch (e) {}
       syncThemeButton();
     }
 
     function escapeHtml(str) {
-      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizePunctuationAndSpaces(rawStr) {
+      return String(rawStr || "")
+        .replace(/\u00a0/g, " ")
+        .replace(/[\u200B-\u200D\uFEFF]/g, "")
+        .replace(/\s+/g, " ")
+        .replace(/\s+([،؛؟!.])/g, "$1")
+        .replace(/([،؛؟])(?!\s|$|[)"'\]\}])/g, "$1 ")
+        .replace(/(!)(?=\S)(?![)"'\]\}!])/g, "$1 ")
+        .replace(/(\d)\s*:\s*(\d)/g, "$1:$2")
+        .replace(/([\u0600-\u06FF])\s*:\s*(?=\S)/g, "$1: ")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    }
+
+    function detectTextDir(text) {
+      const str = String(text || "");
+      const arMatches = str.match(/[\u0600-\u06FF]/g);
+      const enMatches = str.match(/[A-Za-z]/g);
+      const arCount = arMatches ? arMatches.length : 0;
+      const enCount = enMatches ? enMatches.length : 0;
+      if (enCount > 0 && arCount === 0) return "ltr";
+      if (arCount > 0 && enCount === 0) return "rtl";
+      if (arCount === 0 && enCount === 0) return "rtl";
+      const firstStrong = str.match(/[\u0600-\u06FF]|[A-Za-z]/);
+      if (firstStrong && /[A-Za-z]/.test(firstStrong[0]) && enCount > arCount) {
+        return "ltr";
+      }
+      return "rtl";
+    }
+
+    function formatBidiHtml(rawStr, forceLtrBlock = false) {
+      const clean = normalizePunctuationAndSpaces(rawStr);
+      if (!clean) return "";
+      if (forceLtrBlock) return escapeHtml(clean);
+
+      const pattern =
+        /(\([A-Za-z0-9][A-Za-z0-9\s\-\/.,'%+:°–—]*\)|(?:\d+(?:[.,–—\-\/]\d+)*\s*°?[A-Za-z%]+|[A-Za-z])[A-Za-z0-9\-\/.,'%+:°–—]*(?:\s+(?:[A-Za-z0-9][A-Za-z0-9\-\/.,'%+:°–—]*|\([A-Za-z0-9][A-Za-z0-9\s\-\/.,'%+:°–—]*\)))*)/g;
+
+      const out = [];
+      let lastIndex = 0;
+      let match;
+
+      while ((match = pattern.exec(clean)) !== null) {
+        if (match.index > lastIndex) {
+          out.push(escapeHtml(clean.slice(lastIndex, match.index)));
+        }
+
+        let seg = match[0];
+        let trailing = "";
+        const trailMatch = seg.match(/([,;:.!?]+)$/);
+
+        if (trailMatch && !seg.startsWith("(")) {
+          const isAbbr = /^(?:e\.g\.|i\.e\.|etc\.|vs\.|Dr\.|Mr\.|Mrs\.)$/i.test(
+            seg,
+          );
+          if (!isAbbr) {
+            trailing = trailMatch[1];
+            seg = seg.slice(0, seg.length - trailing.length);
+          }
+        }
+
+        if (seg && /[A-Za-z\d]/.test(seg) && /[A-Za-z%]/.test(seg)) {
+          out.push(
+            `<bdi dir="ltr">${escapeHtml(seg)}</bdi>${escapeHtml(trailing)}`,
+          );
+        } else {
+          out.push(escapeHtml(seg + trailing));
+        }
+
+        lastIndex = match.index + match[0].length;
+      }
+
+      if (lastIndex < clean.length) {
+        out.push(escapeHtml(clean.slice(lastIndex)));
+      }
+
+      return out.join("");
     }
 
     function renderSuggestions() {
       if (!searchSuggestionsEl) return;
       const q = searchQuery.trim().toLowerCase();
-      if (!q) {searchSuggestionsEl.classList.remove("is-visible");searchSuggestionsEl.innerHTML = "";return;
+      if (!q) {
+        searchSuggestionsEl.classList.remove("is-visible");
+        searchSuggestionsEl.innerHTML = "";
+        return;
       }
       searchSuggestionsEl.classList.add("is-visible");
       const matches = SEARCHABLE_LECTURES.filter(item => item.title.toLowerCase().includes(q)).slice(0, 6);
-      if (matches.length === 0) {searchSuggestionsEl.innerHTML = `<div class="suggestion-empty">لا توجد محاضرة بهذا الاسم: "<strong>${escapeHtml(searchQuery.trim())}</strong>"</div>`;return;
+      if (matches.length === 0) {
+        searchSuggestionsEl.innerHTML = `<div class="suggestion-empty">لا توجد محاضرة بهذا الاسم: "<strong>${escapeHtml(searchQuery.trim())}</strong>"</div>`;
+        return;
       }
       let html = `<div class="suggestions-label">المحاضرات المطابقة (${matches.length})</div>`;
-      matches.forEach(item => {const targetUrl = `../../index.html#lecture=${encodeURIComponent(item.subjectId + ":" + item.id)}`;html += `  <button type="button" class="suggestion-item" onclick="window.location.href='${targetUrl}'">    <div class="suggestion-main">      <span class="suggestion-icon">${item.icon}</span>      <div class="suggestion-text-group">        <span class="suggestion-title">${escapeHtml(item.title)}</span>        <span class="suggestion-meta">${escapeHtml(item.subjectName)}</span>      </div>    </div>    <span class="suggestion-pill">محاضرة</span>  </button>`;
+      matches.forEach(item => {
+        const targetUrl = `../../../index.html#lecture=${encodeURIComponent(item.subjectId + ":" + item.id)}`;
+        html += `
+          <button type="button" class="suggestion-item" onclick="window.location.href='${targetUrl}'">
+            <div class="suggestion-main">
+              <span class="suggestion-icon">${item.icon}</span>
+              <div class="suggestion-text-group">
+                <span class="suggestion-title">${escapeHtml(item.title)}</span>
+                <span class="suggestion-meta">${escapeHtml(item.subjectName)}</span>
+              </div>
+            </div>
+            <span class="suggestion-pill">محاضرة</span>
+          </button>
+        `;
       });
       searchSuggestionsEl.innerHTML = html;
     }
@@ -1779,7 +2085,9 @@
       glassSearchPopover?.classList.toggle("is-open", open);
       searchLogoBtn?.classList.toggle("is-active", open);
       searchLogoBtn?.setAttribute("aria-expanded", String(open));
-      if (open) {renderSuggestions();setTimeout(() => headerSearchInput?.focus(), 80);
+      if (open) {
+        renderSuggestions();
+        setTimeout(() => headerSearchInput?.focus(), 80);
       }
     }
 
@@ -1807,13 +2115,26 @@
     }
 
     function updateProgressBadge() {
-      if (progressBadge) {progressBadge.textContent = `${getSolvedCount()} / ${EXAM_QUESTIONS.length} محلول`;
+      if (progressBadge) {
+        progressBadge.textContent = `${getSolvedCount()} / ${EXAM_QUESTIONS.length} محلول`;
       }
     }
 
     function renderNavigator() {
       if (!questionNumbersGrid) return;
-      questionNumbersGrid.innerHTML = EXAM_QUESTIONS.map((_, idx) => {const isSolved = selectedAnswers[idx] !== undefined;const isVisited = visitedIndices.has(idx);const stateClass = isSolved ? "state-solved" : (isVisited ? "state-visited" : "state-unopened");const currentClass = (viewMode === "question" && idx === currentIndex) ? "is-current" : "";return `  <button    type="button"    class="q-nav-btn ${stateClass} ${currentClass}"    onclick="openQuestion(${idx})"    aria-label="السؤال ${idx + 1}"  >${idx + 1}</button>`;
+      questionNumbersGrid.innerHTML = EXAM_QUESTIONS.map((_, idx) => {
+        const isSolved = selectedAnswers[idx] !== undefined;
+        const isVisited = visitedIndices.has(idx);
+        const stateClass = isSolved ? "state-solved" : (isVisited ? "state-visited" : "state-unopened");
+        const currentClass = (viewMode === "question" && idx === currentIndex) ? "is-current" : "";
+        return `
+          <button
+            type="button"
+            class="q-nav-btn ${stateClass} ${currentClass}"
+            onclick="openQuestion(${idx})"
+            aria-label="السؤال ${idx + 1}"
+          >${idx + 1}</button>
+        `;
       }).join("");
     }
 
@@ -1833,12 +2154,14 @@
     }
 
     function goPrev() {
-      if (currentIndex > 0) {openQuestion(currentIndex - 1);
+      if (currentIndex > 0) {
+        openQuestion(currentIndex - 1);
       }
     }
 
     function goNext() {
-      if (currentIndex < EXAM_QUESTIONS.length - 1) {openQuestion(currentIndex + 1);
+      if (currentIndex < EXAM_QUESTIONS.length - 1) {
+        openQuestion(currentIndex + 1);
       }
     }
 
@@ -1868,9 +2191,30 @@
       let wrongCount = 0;
       let unansweredCount = 0;
 
-      const details = EXAM_QUESTIONS.map((q, idx) => {const chosenIdx = selectedAnswers[idx];const correctOptIndex = q.options.findIndex(o => o.isCorrect === true);const chosenOpt = chosenIdx !== undefined ? q.options[chosenIdx] : null;const correctOpt = correctOptIndex >= 0 ? q.options[correctOptIndex] : null;
-let isCorrect = false;if (chosenIdx === undefined) {  unansweredCount++;} else if (chosenOpt && chosenOpt.isCorrect === true) {  correctCount++;  isCorrect = true;} else {  wrongCount++;}
-return {  index: idx,  questionObj: q,  chosenOpt,  correctOpt,  isCorrect,  isAnswered: chosenIdx !== undefined};
+      const details = EXAM_QUESTIONS.map((q, idx) => {
+        const chosenIdx = selectedAnswers[idx];
+        const correctOptIndex = q.options.findIndex(o => o.isCorrect === true);
+        const chosenOpt = chosenIdx !== undefined ? q.options[chosenIdx] : null;
+        const correctOpt = correctOptIndex >= 0 ? q.options[correctOptIndex] : null;
+
+        let isCorrect = false;
+        if (chosenIdx === undefined) {
+          unansweredCount++;
+        } else if (chosenOpt && chosenOpt.isCorrect === true) {
+          correctCount++;
+          isCorrect = true;
+        } else {
+          wrongCount++;
+        }
+
+        return {
+          index: idx,
+          questionObj: q,
+          chosenOpt,
+          correctOpt,
+          isCorrect,
+          isAnswered: chosenIdx !== undefined
+        };
       });
 
       const total = EXAM_QUESTIONS.length;
@@ -1878,61 +2222,337 @@ return {  index: idx,  questionObj: q,  chosenOpt,  correctOpt,  isCorrect,  isA
       return { correctCount, wrongCount, unansweredCount, total, percent, details };
     }
 
-    async function downloadAnswersPdf(btnEl) {
-      const originalHtml = btnEl ? btnEl.innerHTML : "";
-      if (btnEl) {btnEl.disabled = true;btnEl.innerHTML = "⏳ جاري تجهيز الـ PDF...";
+    function clearPrintRoot() {
+      document.body.classList.remove("has-print-answers");
+      if (printRoot) {
+        printRoot.innerHTML = "";
       }
+    }
 
+    function buildAnswersPrintHtml() {
       const { correctCount, wrongCount, unansweredCount, total, percent, details } = calculateResults();
-      const nowStr = new Date().toLocaleDateString("ar-EG", {year: "numeric",month: "long",day: "numeric"
+      const lectureTitle = normalizePunctuationAndSpaces(LECTURE_NAME || "المحاضرة");
+      const nowStr = new Date().toLocaleDateString("ar-EG", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
       });
 
-      const safeFileLectureName = String(LECTURE_NAME || "Lecture").trim().replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, "-");
+      const questionsHtml = details
+        .map((item) => {
+          const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;
+          const isLtr = questionObj.dir === "ltr";
+          const userAnswerText = isAnswered
+            ? `${chosenOpt.letter} - ${chosenOpt.text}`
+            : "لم يتم اختيار إجابة";
+          const rightAnswerText = correctOpt
+            ? `${correctOpt.letter} - ${correctOpt.text}`
+            : "غير محدد";
 
-      const questionsHtml = details.map(item => {const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";const userAnswerText = isAnswered  ? `${chosenOpt.letter} - ${chosenOpt.text}`  : "لم يتم اختيار إجابة";const rightAnswerText = correctOpt  ? `${correctOpt.letter} - ${correctOpt.text}`  : "غير محدد";
-return `  <div class="pdf-q-block ${isCorrect ? "is-right" : "is-wrong"}">    <div class="pdf-q-top">      <span class="pdf-q-title">السؤال ${index + 1} (${escapeHtml(questionObj.tag || "سؤال")})</span>      <span class="pdf-q-status ${isCorrect ? "right" : "wrong"}">        ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}      </span>    </div>    <div class="pdf-q-stem" ${dirAttr}>${escapeHtml(questionObj.question)}</div>    <div class="pdf-ans-row ${isCorrect ? "right" : "wrong"}">      إجابتك: ${escapeHtml(userAnswerText)}    </div>    ${!isCorrect ? `      <div class="pdf-ans-row right">        التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}      </div>    ` : ""}    ${questionObj.rationale ? `      <div class="pdf-rationale-box">        <strong style="color:#b45309;">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}      </div>    ` : ""}  </div>`;
-      }).join("");
+          const userAnsDir = isAnswered
+            ? (isLtr ? "ltr" : detectTextDir(userAnswerText))
+            : "rtl";
+          const rightAnsDir = correctOpt
+            ? (isLtr ? "ltr" : detectTextDir(rightAnswerText))
+            : "rtl";
 
-      const sandbox = document.createElement("div");
-      sandbox.className = "pdf-render-sandbox";
-      sandbox.innerHTML = `<div class="switch-pdf-doc" id="switch-pdf-doc">  <div class="pdf-brand-header">    <div class="pdf-brand-left">      <div class="pdf-brand-badge">        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>          <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>        </svg>      </div>      <div>        <div class="pdf-brand-name">Switch</div>        <div class="pdf-brand-sub">${escapeHtml(EXAM_TITLE)} • Lecture: ${escapeHtml(LECTURE_NAME)}</div>      </div>    </div>    <div class="pdf-meta-box">      <div>Lecture: ${escapeHtml(LECTURE_NAME)}</div>      <div>${escapeHtml(nowStr)}</div>    </div>  </div>
-  <div class="pdf-summary-grid">    <div class="pdf-stat-card score">      <span class="pdf-stat-val">${correctCount} / ${total} (${percent}%)</span>      <span class="pdf-stat-lbl">النتيجة النهائية</span>    </div>    <div class="pdf-stat-card right">      <span class="pdf-stat-val">${correctCount}</span>      <span class="pdf-stat-lbl">إجابات صحيحة</span>    </div>    <div class="pdf-stat-card wrong">      <span class="pdf-stat-val">${wrongCount}</span>      <span class="pdf-stat-lbl">إجابات خاطئة</span>    </div>    <div class="pdf-stat-card unanswered">      <span class="pdf-stat-val">${unansweredCount}</span>      <span class="pdf-stat-lbl">غير مجاب</span>    </div>  </div>
-  ${questionsHtml}
-  <div class="pdf-doc-footer">    Lecture: ${escapeHtml(LECTURE_NAME)} • جميع الحقوق محفوظة &copy; 2026 - Switch • Developed by youssef  </div></div>
+          let rationaleHtml = "";
+          if (questionObj.rationale) {
+            const rationaleDir = detectTextDir(questionObj.rationale);
+            rationaleHtml = `
+              <div class="pdf-rationale-box">
+                <span class="pdf-rationale-label">التوضيح:</span>
+                <div class="pdf-rationale-text ${rationaleDir === "ltr" ? "is-ltr" : ""}" dir="${rationaleDir}">${formatBidiHtml(questionObj.rationale, rationaleDir === "ltr")}</div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="pdf-q-block ${isCorrect ? "is-right" : "is-wrong"}">
+              <div class="pdf-q-top">
+                <span class="pdf-q-title">السؤال ${index + 1} (${escapeHtml(questionObj.tag || "سؤال")})</span>
+                <span class="pdf-q-status ${isCorrect ? "right" : "wrong"}">
+                  ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}
+                </span>
+              </div>
+              <div class="pdf-q-stem ${isLtr ? "is-ltr" : ""}" dir="${isLtr ? "ltr" : "rtl"}">${formatBidiHtml(questionObj.question, isLtr)}</div>
+              <div class="pdf-ans-row ${isCorrect ? "right" : "wrong"}">
+                <span class="pdf-ans-label">إجابتك:</span>
+                <div class="pdf-ans-text ${userAnsDir === "ltr" ? "is-ltr" : ""}" dir="${userAnsDir}">${formatBidiHtml(userAnswerText, userAnsDir === "ltr")}</div>
+              </div>
+              ${!isCorrect ? `
+                <div class="pdf-ans-row right">
+                  <span class="pdf-ans-label">التصحيح (الإجابة الصحيحة):</span>
+                  <div class="pdf-ans-text ${rightAnsDir === "ltr" ? "is-ltr" : ""}" dir="${rightAnsDir}">${formatBidiHtml(rightAnswerText, rightAnsDir === "ltr")}</div>
+                </div>
+              ` : ""}
+              ${rationaleHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      return `
+        <div class="switch-pdf-doc" id="switch-pdf-doc" dir="rtl">
+          <div class="pdf-brand-header">
+            <div class="pdf-brand-left">
+              <div class="pdf-brand-badge">
+                <img src="/logo.png" alt="logo" height="24px" width="24px">
+              </div>
+              <div>
+                <div class="pdf-brand-name">Switch</div>
+                <div class="pdf-brand-sub">تقرير إجابات الاختبار<span class="pdf-sep">•</span>${formatBidiHtml(lectureTitle, false)}</div>
+              </div>
+            </div>
+            <div class="pdf-meta-box">
+              <div><span class="pdf-meta-label"></span><span>${formatBidiHtml(lectureTitle, false)}</span></div>
+              <div>${escapeHtml(nowStr)}</div>
+            </div>
+          </div>
+
+          <div class="pdf-summary-grid">
+            <div class="pdf-stat-card score">
+              <span class="pdf-stat-val">${correctCount} / ${total} (${percent}%)</span>
+              <span class="pdf-stat-lbl">النتيجة النهائية</span>
+            </div>
+            <div class="pdf-stat-card right">
+              <span class="pdf-stat-val">${correctCount}</span>
+              <span class="pdf-stat-lbl">إجابات صحيحة</span>
+            </div>
+            <div class="pdf-stat-card wrong">
+              <span class="pdf-stat-val">${wrongCount}</span>
+              <span class="pdf-stat-lbl">إجابات خاطئة</span>
+            </div>
+            <div class="pdf-stat-card unanswered">
+              <span class="pdf-stat-val">${unansweredCount}</span>
+              <span class="pdf-stat-lbl">غير مجاب</span>
+            </div>
+          </div>
+
+          ${questionsHtml}
+
+          <div class="pdf-doc-footer">
+            جميع الحقوق محفوظة &copy; 2026 - Switch<span class="pdf-sep">•</span><span dir="ltr">Developed by youssef</span>
+          </div>
+        </div>
       `;
+    }
 
-      document.body.appendChild(sandbox);
+    function ensurePrintRoot() {
+      if (!printRoot) return;
+      printRoot.innerHTML = buildAnswersPrintHtml();
+      document.body.classList.add("has-print-answers");
+    }
 
-      try {if (document.fonts && document.fonts.ready) {  await document.fonts.ready;}const element = sandbox.querySelector("#switch-pdf-doc");
-if (typeof html2pdf !== "undefined") {  await html2pdf()    .set({      margin: [10, 10, 10, 10],      filename: `Switch-${safeFileLectureName}-Answers.pdf`,      image: { type: "jpeg", quality: 0.98 },      html2canvas: { scale: 2, useCORS: true, letterRendering: false },      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },      pagebreak: { mode: ["avoid-all", "css", "legacy"] }    })    .from(element)    .save();} else {  window.print();}
-      } catch (err) {console.error("PDF export error:", err);
-      } finally {sandbox.remove();if (btnEl) {  btnEl.disabled = false;  btnEl.innerHTML = originalHtml;}
+    async function downloadAnswersPdf(btnEl) {
+      const originalHtml = btnEl ? btnEl.innerHTML : "";
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerHTML = "⏳ جاري تجهيز الـ PDF...";
+      }
+
+      const safeFileLectureName = String(LECTURE_NAME || "Lecture")
+        .trim()
+        .replace(/[\/:*?"<>|]+/g, "-")
+        .replace(/\s+/g, "-");
+
+      ensurePrintRoot();
+
+      const prevTitle = document.title;
+      const pdfDocTitle = `Switch-${safeFileLectureName}-Answers`;
+
+      let cleanedUp = false;
+      const cleanupPrint = () => {
+        if (cleanedUp) return;
+        cleanedUp = true;
+        document.title = prevTitle;
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = originalHtml;
+        }
+        window.removeEventListener("afterprint", cleanupPrint);
+      };
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        await new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        );
+        document.title = pdfDocTitle;
+        window.addEventListener("afterprint", cleanupPrint);
+        window.print();
+        setTimeout(cleanupPrint, 3000);
+      } catch (err) {
+        console.error("PDF print error:", err);
+        cleanupPrint();
       }
     }
 
     function renderStage() {
       if (!examStage) return;
 
-      if (viewMode === "question") {const q = EXAM_QUESTIONS[currentIndex];const chosenIdx = selectedAnswers[currentIndex];const dirAttr = q.dir === "ltr" ? 'dir="ltr"' : "";
-const optionsHtml = q.options.map((opt, oIdx) => {  const isSelected = chosenIdx === oIdx;  return `    <div      class="quiz-option ${isSelected ? "selected" : ""}"      onclick="selectOption(${currentIndex}, ${oIdx})"    >      <span class="opt-letter">${escapeHtml(opt.letter)}</span>      <span>${escapeHtml(opt.text)}</span>    </div>  `;}).join("");
-examStage.innerHTML = `  <article class="quiz-card">    <div class="quiz-q-header">      <span class="quiz-q-num">السؤال ${currentIndex + 1} من ${EXAM_QUESTIONS.length}</span>      <span class="quiz-q-tag">${escapeHtml(q.tag || "سؤال")}</span>    </div>
-    <div class="quiz-q-text" ${dirAttr}>${escapeHtml(q.question)}</div>
-    <div class="quiz-options" ${dirAttr}>      ${optionsHtml}    </div>
-    <div class="q-controls-bar">      <div class="nav-step-group">        <button type="button" class="btn-nav" onclick="goPrev()" ${currentIndex === 0 ? "disabled" : ""}>          → السابق        </button>        <button type="button" class="btn-nav" onclick="goNext()" ${currentIndex === EXAM_QUESTIONS.length - 1 ? "disabled" : ""}>          التالي ←        </button>      </div>
-      <button type="button" class="btn-submit" onclick="submitExam()">        ✓ تسليم الاختبار      </button>    </div>  </article>`;return;
+      if (viewMode === "question") {
+        clearPrintRoot();
+        const q = EXAM_QUESTIONS[currentIndex];
+        const chosenIdx = selectedAnswers[currentIndex];
+        const dirAttr = q.dir === "ltr" ? 'dir="ltr"' : "";
+
+        const optionsHtml = q.options.map((opt, oIdx) => {
+          const isSelected = chosenIdx === oIdx;
+          return `
+            <div
+              class="quiz-option ${isSelected ? "selected" : ""}"
+              onclick="selectOption(${currentIndex}, ${oIdx})"
+            >
+              <span class="opt-letter">${escapeHtml(opt.letter)}</span>
+              <span>${escapeHtml(opt.text)}</span>
+            </div>
+          `;
+        }).join("");
+
+        examStage.innerHTML = `
+          <article class="quiz-card">
+            <div class="quiz-q-header">
+              <span class="quiz-q-num">السؤال ${currentIndex + 1} من ${EXAM_QUESTIONS.length}</span>
+              <span class="quiz-q-tag">${escapeHtml(q.tag || "سؤال")}</span>
+            </div>
+
+            <div class="quiz-q-text" ${dirAttr}>${escapeHtml(q.question)}</div>
+
+            <div class="quiz-options" ${dirAttr}>
+              ${optionsHtml}
+            </div>
+
+            <div class="q-controls-bar">
+              <div class="nav-step-group">
+                <button type="button" class="btn-nav" onclick="goPrev()" ${currentIndex === 0 ? "disabled" : ""}>
+                  → السابق
+                </button>
+                <button type="button" class="btn-nav" onclick="goNext()" ${currentIndex === EXAM_QUESTIONS.length - 1 ? "disabled" : ""}>
+                  التالي ←
+                </button>
+              </div>
+
+              <button type="button" class="btn-submit" onclick="submitExam()">
+                ✓ تسليم الاختبار
+              </button>
+            </div>
+          </article>
+        `;
+        return;
       }
 
-      if (viewMode === "result") {const { correctCount, wrongCount, unansweredCount, total, percent } = calculateResults();examStage.innerHTML = `  <section class="result-card" aria-label="نتيجة الاختبار">    <div class="result-badge">تم تسليم الاختبار</div>    <div class="result-score-main">نتيجتك: ${correctCount} من ${total}</div>    <div class="result-percent">النسبة المئوية: ${percent}%</div>
-    <div class="result-stats-row">      <div class="stat-box is-correct">        <span class="stat-num">${correctCount}</span>        <span class="stat-label">إجابات صحيحة</span>      </div>      <div class="stat-box is-wrong">        <span class="stat-num">${wrongCount}</span>        <span class="stat-label">إجابات خاطئة</span>      </div>      <div class="stat-box is-unanswered">        <span class="stat-num">${unansweredCount}</span>        <span class="stat-label">غير مجاب</span>      </div>    </div>
-    <div class="result-actions">      <button type="button" class="btn-secondary" onclick="openReview()">        📋 راجع إجاباتك      </button>      <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">        📄 حفظ إجاباتي (PDF)      </button>      <button type="button" class="btn-submit" onclick="resetExam()">        ↺ إعادة الاختبار      </button>    </div>  </section>`;return;
+      if (viewMode === "result") {
+        ensurePrintRoot();
+        const { correctCount, wrongCount, unansweredCount, total, percent } = calculateResults();
+        examStage.innerHTML = `
+          <section class="result-card" aria-label="نتيجة الاختبار">
+            <div class="result-badge">تم تسليم الاختبار</div>
+            <div class="result-score-main">نتيجتك: ${correctCount} من ${total}</div>
+            <div class="result-percent">النسبة المئوية: ${percent}%</div>
+
+            <div class="result-stats-row">
+              <div class="stat-box is-correct">
+                <span class="stat-num">${correctCount}</span>
+                <span class="stat-label">إجابات صحيحة</span>
+              </div>
+              <div class="stat-box is-wrong">
+                <span class="stat-num">${wrongCount}</span>
+                <span class="stat-label">إجابات خاطئة</span>
+              </div>
+              <div class="stat-box is-unanswered">
+                <span class="stat-num">${unansweredCount}</span>
+                <span class="stat-label">غير مجاب</span>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" class="btn-secondary" onclick="openReview()">
+                📋 راجع إجاباتك
+              </button>
+              <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">
+                📄 حفظ إجاباتي (PDF)
+              </button>
+              <button type="button" class="btn-submit" onclick="resetExam()">
+                ↺ إعادة الاختبار
+              </button>
+            </div>
+          </section>
+        `;
+        return;
       }
 
-      if (viewMode === "review") {const { correctCount, total, percent, details } = calculateResults();const cardsHtml = details.map(item => {  const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;  const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";  const userAnswerText = isAnswered    ? `${chosenOpt.letter} - ${chosenOpt.text}`    : "لم يتم اختيار إجابة";  const rightAnswerText = correctOpt    ? `${correctOpt.letter} - ${correctOpt.text}`    : "غير محدد";
-  return `    <article class="review-q-card ${isCorrect ? "is-right" : "is-wrong"}">      <div class="quiz-q-header">        <span class="quiz-q-num">السؤال ${index + 1}</span>        <span class="review-status-pill ${isCorrect ? "pill-right" : "pill-wrong"}">          ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}        </span>      </div>
-      <div class="quiz-q-text" ${dirAttr}>${escapeHtml(questionObj.question)}</div>
-      <div class="review-answers-summary">        <div class="answer-line ${isCorrect ? "user-correct" : "user-wrong"}">          إجابتك: ${escapeHtml(userAnswerText)}        </div>        ${!isCorrect ? `          <div class="answer-line right-model">            التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}          </div>        ` : ""}      </div>
-      ${questionObj.rationale ? `        <div class="quiz-rationale">          <strong style="color: var(--amber);">التوضيح:</strong> ${escapeHtml(questionObj.rationale)}        </div>      ` : ""}    </article>  `;}).join("");
-examStage.innerHTML = `  <section class="review-container" aria-label="مراجعة الإجابات">    <div class="review-topbar">      <div>        <h2 class="navigator-title">مراجعة الإجابات الكاملة (${correctCount} / ${total} • ${percent}%)</h2>      </div>      <div class="result-actions">        <button type="button" class="btn-nav" onclick="submitExam()">          ← العودة للنتيجة        </button>        <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">          📄 حفظ إجاباتي (PDF)        </button>        <button type="button" class="btn-submit" onclick="resetExam()">          ↺ إعادة الاختبار        </button>      </div>    </div>    ${cardsHtml}  </section>`;
+      if (viewMode === "review") {
+        ensurePrintRoot();
+        const { correctCount, total, percent, details } = calculateResults();
+        const cardsHtml = details.map(item => {
+          const { index, questionObj, chosenOpt, correctOpt, isCorrect, isAnswered } = item;
+          const dirAttr = questionObj.dir === "ltr" ? 'dir="ltr"' : "";
+          const userAnswerText = isAnswered
+            ? `${chosenOpt.letter} - ${chosenOpt.text}`
+            : "لم يتم اختيار إجابة";
+          const rightAnswerText = correctOpt
+            ? `${correctOpt.letter} - ${correctOpt.text}`
+            : "غير محدد";
+
+          return `
+            <article class="review-q-card ${isCorrect ? "is-right" : "is-wrong"}">
+              <div class="quiz-q-header">
+                <span class="quiz-q-num">السؤال ${index + 1}</span>
+                <span class="review-status-pill ${isCorrect ? "pill-right" : "pill-wrong"}">
+                  ${isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة"}
+                </span>
+              </div>
+
+              <div class="quiz-q-text" ${dirAttr}>${escapeHtml(questionObj.question)}</div>
+
+              <div class="review-answers-summary">
+                <div class="answer-line ${isCorrect ? "user-correct" : "user-wrong"}">
+                  إجابتك: ${escapeHtml(userAnswerText)}
+                </div>
+                ${!isCorrect ? `
+                  <div class="answer-line right-model">
+                    التصحيح (الإجابة الصحيحة): ${escapeHtml(rightAnswerText)}
+                  </div>
+                ` : ""}
+              </div>
+
+              ${questionObj.rationale ? (() => {
+                const rDir = detectTextDir(questionObj.rationale);
+                return `
+                  <div class="quiz-rationale">
+                    <span class="quiz-rationale-label">التوضيح:</span>
+                    <span class="quiz-rationale-text ${rDir === "ltr" ? "is-ltr" : ""}" dir="${rDir}">${formatBidiHtml(questionObj.rationale, rDir === "ltr")}</span>
+                  </div>
+                `;
+              })() : ""}
+            </article>
+          `;
+        }).join("");
+
+        examStage.innerHTML = `
+          <section class="review-container" aria-label="مراجعة الإجابات">
+            <div class="review-topbar">
+              <div>
+                <h2 class="navigator-title">مراجعة الإجابات الكاملة (${correctCount} / ${total} • ${percent}%)</h2>
+              </div>
+              <div class="result-actions">
+                <button type="button" class="btn-nav" onclick="submitExam()">
+                  ← العودة للنتيجة
+                </button>
+                <button type="button" class="btn-pdf" onclick="downloadAnswersPdf(this)">
+                  📄 حفظ إجاباتي (PDF)
+                </button>
+                <button type="button" class="btn-submit" onclick="resetExam()">
+                  ↺ إعادة الاختبار
+                </button>
+              </div>
+            </div>
+            ${cardsHtml}
+          </section>
+        `;
       }
     }
 
@@ -1948,18 +2568,22 @@ examStage.innerHTML = `  <section class="review-container" aria-label="مراج�
 
     function updateScrollTopVisibility() {
       if (!scrollTopBtn || isEmbeddedFrame) return;
-      if (window.scrollY > 180) {scrollTopBtn.classList.add("is-visible");
-      } else {scrollTopBtn.classList.remove("is-visible");
+      if (window.scrollY > 180) {
+        scrollTopBtn.classList.add("is-visible");
+      } else {
+        scrollTopBtn.classList.remove("is-visible");
       }
     }
 
     document.addEventListener("click", function (e) {
-      if (isSearchPopoverOpen && searchLauncher && !searchLauncher.contains(e.target)) {setSearchPopoverOpen(false);
+      if (isSearchPopoverOpen && searchLauncher && !searchLauncher.contains(e.target)) {
+        setSearchPopoverOpen(false);
       }
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && isSearchPopoverOpen) {setSearchPopoverOpen(false);
+      if (e.key === "Escape" && isSearchPopoverOpen) {
+        setSearchPopoverOpen(false);
       }
     });
 
@@ -1972,31 +2596,29 @@ examStage.innerHTML = `  <section class="review-container" aria-label="مراج�
     if (isEmbeddedFrame) {
       let lastSentHeight = 0;
       const wrapper = document.querySelector(".lecture-wrapper");
-      notifyHeight = function () {const h = wrapper  ? Math.ceil(wrapper.getBoundingClientRect().height) + 28  : document.body.offsetHeight;if (h > 0 && Math.abs(h - lastSentHeight) > 2) {  lastSentHeight = h;  window.parent.postMessage({ type: "lecture-height", height: h }, "*");}
+      notifyHeight = function () {
+        const h = wrapper
+          ? Math.ceil(wrapper.getBoundingClientRect().height) + 28
+          : document.body.offsetHeight;
+        if (h > 0 && Math.abs(h - lastSentHeight) > 2) {
+          lastSentHeight = h;
+          window.parent.postMessage({ type: "lecture-height", height: h }, "*");
+        }
       };
       window.addEventListener("load", notifyHeight);
-      if (typeof ResizeObserver !== "undefined" && wrapper) {new ResizeObserver(notifyHeight).observe(wrapper);
+      if (typeof ResizeObserver !== "undefined" && wrapper) {
+        new ResizeObserver(notifyHeight).observe(wrapper);
       }
       setTimeout(notifyHeight, 150);
       setTimeout(notifyHeight, 600);
     }
-    (function () {
-    document.addEventListener("contextmenu", function (e) {
-      e.preventDefault();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      const key = e.key.toLowerCase();
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
-        (e.ctrlKey && ["u", "s", "c"].includes(key))
-      ) {
-        e.preventDefault();
+    window.addEventListener("beforeprint", function () {
+      if (viewMode === "result" || viewMode === "review") {
+        ensurePrintRoot();
       }
     });
-  })();
-(function () {
+
+  (function () {
     document.addEventListener("contextmenu", function (e) {
       e.preventDefault();
     });
@@ -2014,4 +2636,4 @@ examStage.innerHTML = `  <section class="review-container" aria-label="مراج�
   })();
 </script>
 </body>
-</html>
+  </html>
