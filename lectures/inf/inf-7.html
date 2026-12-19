@@ -7,8 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <script>
-    (function () {
+    <script>    (function () {
       try {if (localStorage.getItem("switch-theme") === "dark") {  document.documentElement.setAttribute("data-theme", "dark");}
       } catch (e) {}
     })();
@@ -480,8 +479,7 @@
     <p class="lec-bullet">• <strong>7. التجزؤ والتشتت (Fragmentation):</strong> النظام الصحي بطبيعته مجزأ (<strong class="lec-keyword">fragmented</strong>) وفيه فرق وأقسام وأنظمة صحية كتير متفرقة، وعشان كده إدارة نظام معقد زي الـ HCIS مبتبقاش مهمة سهلة.</p>
 
   </div>
-  <script>
-    function syncParentTheme() {
+    <script>    function syncParentTheme() {
       try {if (window.parent && window.parent !== window && window.parent.document) {  const parentTheme = window.parent.document.documentElement.getAttribute("data-theme");  if (parentTheme === "dark") {    document.documentElement.setAttribute("data-theme", "dark");  } else {    document.documentElement.removeAttribute("data-theme");  }}
       } catch (e) {}
     }
